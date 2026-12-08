@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Biểu Đồ Tỷ Lệ Đủ Điều Kiện Dự Thi Từng Môn — KS26 CNTT & QTKD (Kỳ 2026-W50)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --card: #ffffff;
+      --card-sub: #f8fafc;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-sec: #334155;
+      --text-muted: #64748b;
+      --grid-line: rgba(148, 163, 184, 0.22);
+    }
+    html.dark {
+      --bg: #0b0f19;
+      --panel: rgba(17, 24, 39, 0.92);
+      --card: #111827;
+      --card-sub: #1e293b;
+      --border: #1f2937;
+      --text-main: #f8fafc;
+      --text-sec: #cbd5e1;
+      --text-muted: #94a3b8;
+      --grid-line: rgba(148, 163, 184, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s, color 0.2s;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .capture-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      position: relative;
+    }
+    .kpi-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .btn-tool {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-tool:hover { border-color: #6366f1; color: #6366f1; }
+    .btn-shot-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-sub);
+      color: var(--text-sec);
+      cursor: pointer;
+    }
+    .btn-shot-mini:hover { background: #4f46e5; color: #ffffff; border-color: #4f46e5; }
+    table.exec-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.exec-tbl th {
+      text-align: left;
+      padding: 10px 12px;
+      background: var(--card-sub);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border);
+    }
+    table.exec-tbl td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-sec);
+    }
+    .pill-ok { background: rgba(16, 185, 129, 0.16); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.35); padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; }
+    .pill-bad { background: rgba(239, 68, 68, 0.16); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.35); padding: 2px 9px; border-radius: 999px; font-weight: 700; font-size: 11.5px; }
+
+    /* Screenshot Mode: hides action buttons & enlarges typography for crisp slide capture */
+    body.screenshot-mode .no-shot { display: none !important; }
+    body.screenshot-mode .topbar { position: relative !important; }
+    body.screenshot-mode .capture-card { box-shadow: none !important; }
+  </style>
+</head>
+
+<body>
+  <header class="topbar px-6 py-4">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white text-lg shadow-lg">
+          <i class="fa-solid fa-chart-column"></i>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg lg:text-xl font-extrabold tracking-tight">TỶ LỆ SINH VIÊN ĐỦ ĐIỀU KIỆN DỰ THI TỪNG MÔN — KHÓA KS26 (CNTT &amp; QTKD)</h1>
+            <span class="pill-ok mono">2026-W50 · Chốt 07/12/2026</span>
+          </div>
+          <p class="text-xs mt-0.5" style="color:var(--text-muted)">Nguồn: LMS R-Point Snapshot (<code class="mono">rpoint.examEligible</code>) · 6 Lớp CNTT (229 SV) &amp; 4 Lớp QTKD (143 SV) · Sẵn sàng xuất ảnh PNG đưa vào Báo cáo Giao ban</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 no-shot">
+        <button class="btn-tool" onclick="toggleTheme()"><i class="fa-solid fa-circle-half-stroke text-indigo-400"></i> <span id="theme-lbl">Nền Sáng (Chèn Word/Slide)</span></button>
+        <button class="btn-tool" onclick="toggleScreenshotMode()"><i class="fa-solid fa-expand text-amber-400"></i> Chế độ Chụp Ảnh</button>
+        <button class="btn-tool" style="background:#4f46e5;color:#fff;border-color:#4f46e5" onclick="downloadCardPNG('full-capture-area', 'KS26_Tong_Hop_Ty_Le_Du_DK_Thi_CNTT_QTKD')"><i class="fa-solid fa-download"></i> Tải Ảnh Toàn Trang (PNG HD)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="full-capture-area" class="max-w-[1440px] mx-auto px-6 py-6 space-y-6">
+    <!-- KPI SUMMARY STRIP -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="kpi-tile">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--text-muted)">CNTT · Thiết kế UI/UX (IT216 - Đang học)</div>
+        <div class="text-2xl font-extrabold mono mt-1 text-amber-400">81.66% <span class="text-sm font-semibold" style="color:var(--text-muted)">(187/229 SV)</span></div>
+        <div class="text-xs mt-1" style="color:var(--text-sec)">Giảm <strong class="text-rose-400">-14.32%</strong> vs IT206 (95.98%) do nợ BTVN mới; cao hơn IT108 (<strong class="text-emerald-400">+1.91%</strong>)</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--text-muted)">CNTT · Đỉnh cao nhất (IT206 Prompting AI)</div>
+        <div class="text-2xl font-extrabold mono mt-1 text-emerald-400">95.98% <span class="text-sm font-semibold" style="color:var(--text-muted)">(215/224 SV)</span></div>
+        <div class="text-xs mt-1" style="color:var(--text-sec)">2 lớp <strong class="text-emerald-400">HN-CNTT3 &amp; HN-CNTT4</strong> giữ vững <strong>100%</strong> ở IT216</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--text-muted)">QTKD · Bán hàng thực chiến (SEL101)</div>
+        <div class="text-2xl font-extrabold mono mt-1 text-cyan-400">95.10% <span class="text-sm font-semibold" style="color:var(--text-muted)">(136/143 SV)</span></div>
+        <div class="text-xs mt-1" style="color:var(--text-sec)">Giảm nhẹ <strong class="text-amber-400">-3.48%</strong> vs MAN101 (98.58%); tăng <strong class="text-emerald-400">+7.84%</strong> vs SSK101</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color:var(--text-muted)">QTKD · Điểm nóng thi 08/12 (HN-QTKD3)</div>
+        <div class="text-2xl font-extrabold mono mt-1 text-rose-400">86.84% <span class="text-sm font-semibold" style="color:var(--text-muted)">(33/38 SV)</span></div>
+        <div class="text-xs mt-1" style="color:var(--text-sec)">HN-QTKD2 &amp; HCM-QTKD1 đạt <strong>100%</strong>; cấm thi 5/7 SV nằm ở QTKD3</div>
+      </div>
+    </div>
+
+    <!-- ROW 1: COURSE-BY-COURSE OVERALL RATES FOR CNTT & QTKD -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section id="card-cntt-courses" class="capture-card">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">KHỐI CNTT K26 (6 LỚP)</span>
+            <h2 class="text-base font-extrabold mt-0.5">1. Tỷ lệ SV Đủ Điều kiện Dự thi ở Từng Môn học — Khối CNTT</h2>
+            <p class="text-xs" style="color:var(--text-muted)">So sánh xuyên suốt từ đầu khóa (SSK101 &rarr; IT108 &rarr; IT206 &rarr; IT216 UI/UX &amp; Ngoại ngữ)</p>
+          </div>
+          <button class="btn-shot-mini no-shot" onclick="downloadCardPNG('card-cntt-courses', '01_KS26_CNTT_Ty_Le_Du_DK_Thi_Tung_Mon')"><i class="fa-solid fa-camera"></i> Tải PNG</button>
+        </div>
+        <div style="height: 320px;"><canvas id="chartCnttCourses"></canvas></div>
+      </section>
+
+      <section id="card-qtkd-courses" class="capture-card">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400">KHỐI QTKD K26 (4 LỚP)</span>
+            <h2 class="text-base font-extrabold mt-0.5">2. Tỷ lệ SV Đủ Điều kiện Dự thi ở Từng Môn học — Khối QTKD</h2>
+            <p class="text-xs" style="color:var(--text-muted)">So sánh xuyên suốt SSK101 &rarr; MAN101 (Quản trị học) &rarr; SEL101 (Thi 07–08/12) &amp; Tiếng Anh</p>
+          </div>
+          <button class="btn-shot-mini no-shot" onclick="downloadCardPNG('card-qtkd-courses', '02_KS26_QTKD_Ty_Le_Du_DK_Thi_Tung_Mon')"><i class="fa-solid fa-camera"></i> Tải PNG</button>
+        </div>
+        <div style="height: 320px;"><canvas id="chartQtkdCourses"></canvas></div>
+      </section>
+    </div>
+
+    <!-- ROW 2: CLASS x COURSE COMPARISON FOR CNTT & QTKD -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <section id="card-cntt-byclass" class="capture-card">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-400">ĐỐI SÁNH THEO LỚP CNTT</span>
+            <h2 class="text-base font-extrabold mt-0.5">3. So sánh Tỷ lệ Đủ ĐK Thi từng Lớp CNTT: IT108 &rarr; IT206 &rarr; IT216 (UI/UX)</h2>
+            <p class="text-xs" style="color:var(--text-muted)">Làm rõ sự phân hóa: CNTT3 &amp; CNTT4 đạt 100% vs CNTT1 sụt xuống 58.1% do BTVN mới</p>
+          </div>
+          <button class="btn-shot-mini no-shot" onclick="downloadCardPNG('card-cntt-byclass', '03_KS26_CNTT_So_Sanh_Theo_Lop_UIUX_vs_MonTruoc')"><i class="fa-solid fa-camera"></i> Tải PNG</button>
+        </div>
+        <div style="height: 330px;"><canvas id="chartCnttByClass"></canvas></div>
+      </section>
+
+      <section id="card-qtkd-byclass" class="capture-card">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">ĐỐI SÁNH THEO LỚP QTKD</span>
+            <h2 class="text-base font-extrabold mt-0.5">4. So sánh Tỷ lệ Đủ ĐK Thi từng Lớp QTKD: SSK101 &rarr; MAN101 &rarr; SEL101</h2>
+            <p class="text-xs" style="color:var(--text-muted)">QTKD2 &amp; HCM-QTKD1 giữ trọn 100%; riêng HN-QTKD3 giảm từ 94.7% xuống 86.8% (5 SV cấm thi)</p>
+          </div>
+          <button class="btn-shot-mini no-shot" onclick="downloadCardPNG('card-qtkd-byclass', '04_KS26_QTKD_So_Sanh_Theo_Lop_SEL101_vs_MAN101')"><i class="fa-solid fa-camera"></i> Tải PNG</button>
+        </div>
+        <div style="height: 330px;"><canvas id="chartQtkdByClass"></canvas></div>
+      </section>
+    </div>
+
+    <!-- ROW 3: COMPACT DATA MATRIX FOR SLIDE PASTE -->
+    <section id="card-matrix-table" class="capture-card">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div>
+          <h2 class="text-base font-extrabold">5. Bảng Ma trận Tỷ lệ &amp; Số lượng SV Đủ Điều kiện Dự thi Toàn khóa KS26 (Từng Lớp &times; Từng Môn)</h2>
+          <p class="text-xs" style="color:var(--text-muted)">Định dạng chuẩn phục vụ đính kèm trực tiếp dưới biểu đồ trong Báo cáo Giao ban</p>
+        </div>
+        <button class="btn-shot-mini no-shot" onclick="downloadCardPNG('card-matrix-table', '05_KS26_Bang_Ma_Tran_Du_DK_Thi_Toan_Khoa')"><i class="fa-solid fa-camera"></i> Tải PNG Bảng</button>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="overflow-x-auto">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-cyan-400 mb-2">A. Khối CNTT K26 (6 Lớp)</div>
+          <table class="exec-tbl" id="tbl-cntt"></table>
+        </div>
+        <div class="overflow-x-auto">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-amber-400 mb-2">B. Khối QTKD K26 (4 Lớp)</div>
+          <table class="exec-tbl" id="tbl-qtkd"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PAYLOAD = {"cnttAgg": [{"courseCode": "SSK101", "label": "SSK101 · Kỹ năng Học tập chủ động", "classCount": 6, "elig": 212, "inelig": 25, "total": 237, "pct": 89.45, "ineligPct": 10.55, "perClass": {"HN-KS26-CNTT1": {"className": "HN-KS26-CNTT1", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Trần Minh Cường", "elig": 39, "inelig": 4, "total": 43, "pct": 90.7, "ineligPct": 9.3, "ccViol": 55.81, "btViol": 13.95, "elViol": 55.81}, "HN-KS26-CNTT2": {"className": "HN-KS26-CNTT2", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Hồ Xuân Hùng", "elig": 42, "inelig": 0, "total": 42, "pct": 100.0, "ineligPct": 0.0, "ccViol": 33.33, "btViol": 16.67, "elViol": 0.0}, "HN-KS26-CNTT3": {"className": "HN-KS26-CNTT3", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Nguyễn Duy Quang", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 47.5, "btViol": 22.5, "elViol": 0.0}, "HN-KS26-CNTT4": {"className": "HN-KS26-CNTT4", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Hoàng Thị Hậu", "elig": 18, "inelig": 3, "total": 21, "pct": 85.71, "ineligPct": 14.29, "ccViol": 42.86, "btViol": 9.52, "elViol": 42.86}, "HCM-KS26-CNTT1": {"className": "HCM-KS26-CNTT1", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Nguyễn Bá Minh Đạo", "elig": 35, "inelig": 11, "total": 46, "pct": 76.09, "ineligPct": 23.91, "ccViol": 41.3, "btViol": 52.17, "elViol": 95.65}, "HCM-KS26-CNTT2": {"className": "HCM-KS26-CNTT2", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Nguyễn Bá Minh Đạo", "elig": 38, "inelig": 7, "total": 45, "pct": 84.44, "ineligPct": 15.56, "ccViol": 24.44, "btViol": 51.11, "elViol": 91.11}}}, {"courseCode": "IT108-K26", "label": "IT108 · Nhập môn CNTT", "classCount": 6, "elig": 189, "inelig": 48, "total": 237, "pct": 79.75, "ineligPct": 20.25, "perClass": {"HN-KS26-CNTT1": {"className": "HN-KS26-CNTT1", "courseCode": "IT108-K26", "courseName": "Nhập Môn Công Nghệ Thông Tin", "teacher": "Trịnh Quốc Hai", "elig": 36, "inelig": 7, "total": 43, "pct": 83.72, "ineligPct": 16.28, "ccViol": 32.56, "btViol": 11.63, "elViol": 34.88}, "HN-KS26-CNTT2": {"className": "HN-KS26-CNTT2", "courseCode": "IT108-K26", "courseName": "Nhập Môn Công Nghệ Thông Tin", "teacher": "Trịnh Quốc Hai", "elig": 34, "inelig": 6, "total": 40, "pct": 85.0, "ineligPct": 15.0, "ccViol": 17.5, "btViol": 10.0, "elViol": 17.5}, "HN-KS26-CNTT3": {"className": "HN-KS26-CNTT3", "courseCode": "IT108-K26", "courseName": "Nhập Môn Công Nghệ Thông Tin", "teacher": "Lương Quốc Tuấn", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 0.0, "btViol": 0.0, "elViol": 7.5}, "HN-KS26-CNTT4": {"className": "HN-KS26-CNTT4", "courseCode": "IT108-K26", "courseName": "Nhập Môn Công Nghệ Thông Tin", "teacher": "Lương Quốc Tuấn", "elig": 18, "inelig": 11, "total": 29, "pct": 62.07, "ineligPct": 37.93, "ccViol": 44.83, "btViol": 37.93, "elViol": 48.28}, "HCM-KS26-CNTT1": {"className": "HCM-KS26-CNTT1", "courseCode": "IT108-K26", "courseName": "Nhập Môn Công Nghệ Thông Tin", "teacher": "Lê Hà Thanh Sang", "elig": 25, "inelig": 20, "total": 45, "pct": 55.56, "ineligPct": 44.44, "ccViol": 31.11, "btViol": 20.0, "elViol": 62.22}, "HCM-KS26-CNTT2": {"className": "HCM-KS26-CNTT2", "courseCode": "IT108-K26", "courseName": "Nhập Môn Công Nghệ Thông Tin", "teacher": "Lê Hà Thanh Sang", "elig": 36, "inelig": 4, "total": 40, "pct": 90.0, "ineligPct": 10.0, "ccViol": 5.0, "btViol": 5.0, "elViol": 35.0}}}, {"courseCode": "IT206-K26", "label": "IT206 · Kỹ năng Prompting với AI", "classCount": 6, "elig": 215, "inelig": 9, "total": 224, "pct": 95.98, "ineligPct": 4.02, "perClass": {"HN-KS26-CNTT1": {"className": "HN-KS26-CNTT1", "courseCode": "IT206-K26", "courseName": "Kỹ Năng Promting với AI", "teacher": "Hồ Xuân Hùng", "elig": 39, "inelig": 3, "total": 42, "pct": 92.86, "ineligPct": 7.14, "ccViol": 54.76, "btViol": 9.52, "elViol": 4.76}, "HN-KS26-CNTT2": {"className": "HN-KS26-CNTT2", "courseCode": "IT206-K26", "courseName": "Kỹ Năng Promting với AI", "teacher": "Trịnh Quốc Hai", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 15.0, "btViol": 2.5, "elViol": 15.0}, "HN-KS26-CNTT3": {"className": "HN-KS26-CNTT3", "courseCode": "IT206-K26", "courseName": "Kỹ Năng Promting với AI", "teacher": "Lương Quốc Tuấn", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 0.0, "btViol": 0.0, "elViol": 0.0}, "HN-KS26-CNTT4": {"className": "HN-KS26-CNTT4", "courseCode": "IT206-K26", "courseName": "Kỹ Năng Promting với AI", "teacher": "Lương Quốc Tuấn", "elig": 19, "inelig": 2, "total": 21, "pct": 90.48, "ineligPct": 9.52, "ccViol": 14.29, "btViol": 9.52, "elViol": 9.52}, "HCM-KS26-CNTT1": {"className": "HCM-KS26-CNTT1", "courseCode": "IT206-K26", "courseName": "Kỹ Năng Promting với AI", "teacher": "Lê Hà Thanh Sang", "elig": 39, "inelig": 2, "total": 41, "pct": 95.12, "ineligPct": 4.88, "ccViol": 19.51, "btViol": 2.44, "elViol": 12.2}, "HCM-KS26-CNTT2": {"className": "HCM-KS26-CNTT2", "courseCode": "IT206-K26", "courseName": "Kỹ Năng Promting với AI", "teacher": "Lê Hà Thanh Sang", "elig": 38, "inelig": 2, "total": 40, "pct": 95.0, "ineligPct": 5.0, "ccViol": 5.0, "btViol": 7.5, "elViol": 20.0}}}, {"courseCode": "IT216-K26", "label": "IT216 · Thiết kế giao diện Web (UI/UX)", "classCount": 6, "elig": 187, "inelig": 42, "total": 229, "pct": 81.66, "ineligPct": 18.34, "perClass": {"HN-KS26-CNTT1": {"className": "HN-KS26-CNTT1", "courseCode": "IT216-K26", "courseName": "Thiết kế giao diện Web", "teacher": "Hồ Xuân Hùng", "elig": 25, "inelig": 18, "total": 43, "pct": 58.14, "ineligPct": 41.86, "ccViol": 41.86, "btViol": 48.84, "elViol": 16.28}, "HN-KS26-CNTT2": {"className": "HN-KS26-CNTT2", "courseCode": "IT216-K26", "courseName": "Thiết kế giao diện Web", "teacher": "Hồ Xuân Hùng", "elig": 34, "inelig": 7, "total": 41, "pct": 82.93, "ineligPct": 17.07, "ccViol": 29.27, "btViol": 26.83, "elViol": 24.39}, "HN-KS26-CNTT3": {"className": "HN-KS26-CNTT3", "courseCode": "IT216-K26", "courseName": "Thiết kế giao diện Web", "teacher": "Lương Quốc Tuấn", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 0.0, "btViol": 0.0, "elViol": 0.0}, "HN-KS26-CNTT4": {"className": "HN-KS26-CNTT4", "courseCode": "IT216-K26", "courseName": "Thiết kế giao diện Web", "teacher": "Lương Quốc Tuấn", "elig": 19, "inelig": 0, "total": 19, "pct": 100.0, "ineligPct": 0.0, "ccViol": 5.26, "btViol": 0.0, "elViol": 5.26}, "HCM-KS26-CNTT1": {"className": "HCM-KS26-CNTT1", "courseCode": "IT216-K26", "courseName": "Thiết kế giao diện Web", "teacher": "Lê Hà Thanh Sang", "elig": 35, "inelig": 10, "total": 45, "pct": 77.78, "ineligPct": 22.22, "ccViol": 35.56, "btViol": 20.0, "elViol": 6.67}, "HCM-KS26-CNTT2": {"className": "HCM-KS26-CNTT2", "courseCode": "IT216-K26", "courseName": "Thiết kế giao diện Web", "teacher": "Lê Hà Thanh Sang", "elig": 34, "inelig": 7, "total": 41, "pct": 82.93, "ineligPct": 17.07, "ccViol": 14.63, "btViol": 41.46, "elViol": 14.63}}}, {"courseCode": "ENG105-K26", "label": "ENG105 · Tiếng Anh Basic Speaking", "classCount": 4, "elig": 143, "inelig": 8, "total": 151, "pct": 94.7, "ineligPct": 5.3, "perClass": {"HN-KS26-CNTT1": null, "HN-KS26-CNTT2": {"className": "HN-KS26-CNTT2", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Nguyễn Hồng Nhung", "elig": 38, "inelig": 2, "total": 40, "pct": 95.0, "ineligPct": 5.0, "ccViol": 15.0, "btViol": 0.0, "elViol": 20.0}, "HN-KS26-CNTT3": {"className": "HN-KS26-CNTT3", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Lò Thị Ngọc Anh", "elig": 38, "inelig": 1, "total": 39, "pct": 97.44, "ineligPct": 2.56, "ccViol": 10.26, "btViol": 0.0, "elViol": 10.26}, "HN-KS26-CNTT4": null, "HCM-KS26-CNTT1": {"className": "HCM-KS26-CNTT1", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Huỳnh Thị Kim Khánh", "elig": 33, "inelig": 3, "total": 36, "pct": 91.67, "ineligPct": 8.33, "ccViol": 11.11, "btViol": 0.0, "elViol": 27.78}, "HCM-KS26-CNTT2": {"className": "HCM-KS26-CNTT2", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Huỳnh Thị Kim Khánh", "elig": 34, "inelig": 2, "total": 36, "pct": 94.44, "ineligPct": 5.56, "ccViol": 13.89, "btViol": 0.0, "elViol": 38.89}}}, {"courseCode": "JPN105-K26", "label": "JPN105 · Tiếng Nhật cơ sở 1 (CNTT1)", "classCount": 1, "elig": 36, "inelig": 6, "total": 42, "pct": 85.71, "ineligPct": 14.29, "perClass": {"HN-KS26-CNTT1": {"className": "HN-KS26-CNTT1", "courseCode": "JPN105-K26", "courseName": "Tiếng Nhật cơ sở 1", "teacher": "Nguyễn Thu Uyên", "elig": 36, "inelig": 6, "total": 42, "pct": 85.71, "ineligPct": 14.29, "ccViol": 2.38, "btViol": 0.0, "elViol": 11.9}, "HN-KS26-CNTT2": null, "HN-KS26-CNTT3": null, "HN-KS26-CNTT4": null, "HCM-KS26-CNTT1": null, "HCM-KS26-CNTT2": null}}], "qtkdAgg": [{"courseCode": "SSK101", "label": "SSK101 · Kỹ năng Học tập chủ động", "classCount": 4, "elig": 137, "inelig": 20, "total": 157, "pct": 87.26, "ineligPct": 12.74, "perClass": {"HN-K26-QTKD1": {"className": "HN-K26-QTKD1", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Hoàng Thị Hậu", "elig": 40, "inelig": 4, "total": 44, "pct": 90.91, "ineligPct": 9.09, "ccViol": 31.82, "btViol": 4.55, "elViol": 29.55}, "HN-K26-QTKD2": {"className": "HN-K26-QTKD2", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Hoàng Thị Kim Oanh", "elig": 40, "inelig": 5, "total": 45, "pct": 88.89, "ineligPct": 11.11, "ccViol": 22.22, "btViol": 6.67, "elViol": 60.0}, "HN-K26-QTKD3": {"className": "HN-K26-QTKD3", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Hoàng Thị Hậu", "elig": 36, "inelig": 8, "total": 44, "pct": 81.82, "ineligPct": 18.18, "ccViol": 29.55, "btViol": 13.64, "elViol": 40.91}, "HCM-K26-QTKD1": {"className": "HCM-K26-QTKD1", "courseCode": "SSK101", "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân", "teacher": "Lê Nhựt Mi", "elig": 21, "inelig": 3, "total": 24, "pct": 87.5, "ineligPct": 12.5, "ccViol": 16.67, "btViol": 8.33, "elViol": 37.5}}}, {"courseCode": "MAN101", "label": "MAN101 · Quản trị học căn bản", "classCount": 4, "elig": 139, "inelig": 2, "total": 141, "pct": 98.58, "ineligPct": 1.42, "perClass": {"HN-K26-QTKD1": {"className": "HN-K26-QTKD1", "courseCode": "MAN101", "courseName": "Quản trị học căn bản", "teacher": "Nguyễn Ngọc Vân Khanh", "elig": 41, "inelig": 0, "total": 41, "pct": 100.0, "ineligPct": 0.0, "ccViol": 9.76, "btViol": 0.0, "elViol": 17.07}, "HN-K26-QTKD2": {"className": "HN-K26-QTKD2", "courseCode": "MAN101", "courseName": "Quản trị học căn bản", "teacher": "Đặng Quỳnh Trang", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 2.5, "btViol": 0.0, "elViol": 30.0}, "HN-K26-QTKD3": {"className": "HN-K26-QTKD3", "courseCode": "MAN101", "courseName": "Quản trị học căn bản", "teacher": "Đặng Quỳnh Trang", "elig": 36, "inelig": 2, "total": 38, "pct": 94.74, "ineligPct": 5.26, "ccViol": 21.05, "btViol": 0.0, "elViol": 23.68}, "HCM-K26-QTKD1": {"className": "HCM-K26-QTKD1", "courseCode": "MAN101", "courseName": "Quản trị học căn bản", "teacher": "Lê Nhựt Mi", "elig": 22, "inelig": 0, "total": 22, "pct": 100.0, "ineligPct": 0.0, "ccViol": 0.0, "btViol": 0.0, "elViol": 4.55}}}, {"courseCode": "SEL101", "label": "SEL101 · Kỹ năng bán hàng thực chiến", "classCount": 4, "elig": 136, "inelig": 7, "total": 143, "pct": 95.1, "ineligPct": 4.9, "perClass": {"HN-K26-QTKD1": {"className": "HN-K26-QTKD1", "courseCode": "SEL101", "courseName": "Kỹ năng bán hàng thực chiến", "teacher": "Hoàng Thị Hậu", "elig": 41, "inelig": 2, "total": 43, "pct": 95.35, "ineligPct": 4.65, "ccViol": 4.65, "btViol": 2.33, "elViol": 34.88}, "HN-K26-QTKD2": {"className": "HN-K26-QTKD2", "courseCode": "SEL101", "courseName": "Kỹ năng bán hàng thực chiến", "teacher": "Đặng Quỳnh Trang", "elig": 40, "inelig": 0, "total": 40, "pct": 100.0, "ineligPct": 0.0, "ccViol": 10.0, "btViol": 0.0, "elViol": 17.5}, "HN-K26-QTKD3": {"className": "HN-K26-QTKD3", "courseCode": "SEL101", "courseName": "Kỹ năng bán hàng thực chiến", "teacher": "Đặng Quỳnh Trang", "elig": 33, "inelig": 5, "total": 38, "pct": 86.84, "ineligPct": 13.16, "ccViol": 31.58, "btViol": 13.16, "elViol": 18.42}, "HCM-K26-QTKD1": {"className": "HCM-K26-QTKD1", "courseCode": "SEL101", "courseName": "Kỹ năng bán hàng thực chiến", "teacher": "Lê Nhựt Mi", "elig": 22, "inelig": 0, "total": 22, "pct": 100.0, "ineligPct": 0.0, "ccViol": 0.0, "btViol": 0.0, "elViol": 9.09}}}, {"courseCode": "ENG105-K26", "label": "ENG105 · Tiếng Anh Basic Speaking", "classCount": 4, "elig": 126, "inelig": 9, "total": 135, "pct": 93.33, "ineligPct": 6.67, "perClass": {"HN-K26-QTKD1": {"className": "HN-K26-QTKD1", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Lò Thị Ngọc Anh", "elig": 37, "inelig": 2, "total": 39, "pct": 94.87, "ineligPct": 5.13, "ccViol": 12.82, "btViol": 0.0, "elViol": 23.08}, "HN-K26-QTKD2": {"className": "HN-K26-QTKD2", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Nguyễn Hồng Nhung", "elig": 36, "inelig": 2, "total": 38, "pct": 94.74, "ineligPct": 5.26, "ccViol": 26.32, "btViol": 0.0, "elViol": 28.95}, "HN-K26-QTKD3": {"className": "HN-K26-QTKD3", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Nguyễn Hồng Nhung", "elig": 31, "inelig": 5, "total": 36, "pct": 86.11, "ineligPct": 13.89, "ccViol": 19.44, "btViol": 0.0, "elViol": 22.22}, "HCM-K26-QTKD1": {"className": "HCM-K26-QTKD1", "courseCode": "ENG105-K26", "courseName": "Basic Speaking", "teacher": "Huỳnh Thị Kim Khánh", "elig": 22, "inelig": 0, "total": 22, "pct": 100.0, "ineligPct": 0.0, "ccViol": 0.0, "btViol": 0.0, "elViol": 31.82}}}], "cnttClasses": ["HN-KS26-CNTT1", "HN-KS26-CNTT2", "HN-KS26-CNTT3", "HN-KS26-CNTT4", "HCM-KS26-CNTT1", "HCM-KS26-CNTT2"], "qtkdClasses": ["HN-K26-QTKD1", "HN-K26-QTKD2", "HN-K26-QTKD3", "HCM-K26-QTKD1"], "ks26ColStats": [{"col": "Cơ sở vật chất", "pos": 259, "neu": 19, "neg": 47, "junk": 18, "posPct": 75.5, "neuPct": 5.5, "negPct": 13.7, "junkPct": 5.2}, {"col": "Giảng viên/Trợ giảng", "pos": 302, "neu": 15, "neg": 8, "junk": 18, "posPct": 88.0, "neuPct": 4.4, "negPct": 2.3, "junkPct": 5.2}, {"col": "Học liệu Elearning môn học hiện tại", "pos": 279, "neu": 23, "neg": 18, "junk": 23, "posPct": 81.3, "neuPct": 6.7, "negPct": 5.2, "junkPct": 6.7}, {"col": "Hệ thống LMS", "pos": 266, "neu": 20, "neg": 35, "junk": 22, "posPct": 77.6, "neuPct": 5.8, "negPct": 10.2, "junkPct": 6.4}, {"col": "Công tác hỗ trợ sinh viên", "pos": 286, "neu": 18, "neg": 17, "junk": 22, "posPct": 83.4, "neuPct": 5.2, "negPct": 5.0, "junkPct": 6.4}, {"col": "Khác", "pos": 175, "neu": 120, "neg": 23, "junk": 25, "posPct": 51.0, "neuPct": 35.0, "negPct": 6.7, "junkPct": 7.3}], "ks26ByClass": [{"className": "HN-KS26-CNTT1", "classSize": 43, "submitted": 41, "junkStudents": 7, "validStudents": 34}, {"className": "HN-KS26-CNTT2", "classSize": 41, "submitted": 38, "junkStudents": 2, "validStudents": 36}, {"className": "HN-KS26-CNTT3", "classSize": 40, "submitted": 41, "junkStudents": 7, "validStudents": 34}, {"className": "HN-KS26-CNTT4", "classSize": 21, "submitted": 21, "junkStudents": 3, "validStudents": 18}, {"className": "HCM-KS26-CNTT1", "classSize": 45, "submitted": 44, "junkStudents": 5, "validStudents": 39}, {"className": "HCM-KS26-CNTT2", "classSize": 41, "submitted": 38, "junkStudents": 5, "validStudents": 33}, {"className": "HN-K26-QTKD1", "classSize": 43, "submitted": 35, "junkStudents": 2, "validStudents": 33}, {"className": "HN-K26-QTKD2", "classSize": 40, "submitted": 29, "junkStudents": 2, "validStudents": 27}, {"className": "HN-K26-QTKD3", "classSize": 38, "submitted": 37, "junkStudents": 1, "validStudents": 36}, {"className": "HCM-K26-QTKD1", "classSize": 22, "submitted": 19, "junkStudents": 0, "validStudents": 19}], "ks25ByClass": [{"className": "HN-KS25-CNTT1", "submitted": 38, "junkStudents": 6, "validStudents": 32}, {"className": "HN-KS25-CNTT2", "submitted": 41, "junkStudents": 2, "validStudents": 39}, {"className": "HN-KS25-CNTT3", "submitted": 40, "junkStudents": 7, "validStudents": 33}, {"className": "HN-KS25-CNTT4", "submitted": 40, "junkStudents": 1, "validStudents": 39}, {"className": "HN-KS25-CNTT5", "submitted": 40, "junkStudents": 2, "validStudents": 38}, {"className": "HCM-KS25-CNTT5", "submitted": 41, "junkStudents": 4, "validStudents": 37}, {"className": "HCM-KS25-CNTT6", "submitted": 39, "junkStudents": 7, "validStudents": 32}, {"className": "HCM-KS25-CNTT7", "submitted": 42, "junkStudents": 4, "validStudents": 38}], "ks25Career": {"Điền ký tự rác ('.' / 'z')": 25, "Chưa rõ định hướng / Đang mông lung": 63, "Đã nhận diện kỹ năng cần trau dồi thêm": 158, "Định hướng rõ: Fullstack / Web Dev": 9, "Định hướng rõ: AI Engineer / Ứng dụng AI": 52, "Định hướng rõ: Backend / DevOps / QA / Chuyên sâu": 14}};
+    
+  Chart.register(ChartDataLabels);
+  const ALL_CHARTS = [];
+
+  function isDark() {
+    return document.documentElement.classList.contains('dark');
+  }
+  function txtColor() { return isDark() ? '#f1f5f9' : '#0f172a'; }
+  function subColor() { return isDark() ? '#94a3b8' : '#475569'; }
+  function gridColor() { return isDark() ? 'rgba(148,163,184,0.13)' : 'rgba(148,163,184,0.25)'; }
+
+  function toggleTheme() {
+    document.documentElement.classList.toggle('dark');
+    const lbl = document.getElementById('theme-lbl');
+    if (lbl) lbl.textContent = isDark() ? 'Nền Sáng (Chèn Word/Slide)' : 'Nền Tối (Form Giao Ban)';
+    if (typeof renderAllCharts === 'function') {
+      ALL_CHARTS.splice(0).forEach(c => c.destroy());
+      renderAllCharts();
+    }
+  }
+
+  function toggleScreenshotMode() {
+    document.body.classList.toggle('screenshot-mode');
+  }
+
+  async function downloadCardPNG(elId, filename) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const btns = el.querySelectorAll('.no-shot');
+    btns.forEach(b => b.style.visibility = 'hidden');
+    try {
+      const bg = isDark() ? '#111827' : '#ffffff';
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: bg, useCORS: true, logging: false });
+      const a = document.createElement('a');
+      a.download = filename + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    } finally {
+      btns.forEach(b => b.style.visibility = '');
+    }
+  }
+
+
+    function makeGrad(ctx, cTop, cBot) {
+      const g = ctx.createLinearGradient(0, 0, 0, 300);
+      g.addColorStop(0, cTop);
+      g.addColorStop(1, cBot);
+      return g;
+    }
+
+    function renderAllCharts() {
+      // 1. CNTT Aggregate by Course
+      const ctx1 = document.getElementById('chartCnttCourses').getContext('2d');
+      const cnttLabels = PAYLOAD.cnttAgg.map(x => [x.courseCode.replace('-K26',''), x.label.split('·')[1].trim().slice(0, 22)]);
+      const cnttColors = PAYLOAD.cnttAgg.map(x =>
+        x.courseCode === 'IT216-K26' ? makeGrad(ctx1, '#f59e0b', 'rgba(245,158,11,0.45)') :
+        (x.pct >= 90 ? makeGrad(ctx1, '#10b981', 'rgba(16,185,129,0.45)') : makeGrad(ctx1, '#3b82f6', 'rgba(59,130,246,0.45)'))
+      );
+      ALL_CHARTS.push(new Chart(ctx1, {
+        type: 'bar',
+        data: {
+          labels: cnttLabels,
+          datasets: [{
+            label: '% Đủ điều kiện thi',
+            data: PAYLOAD.cnttAgg.map(x => x.pct),
+            backgroundColor: cnttColors,
+            borderColor: PAYLOAD.cnttAgg.map(x => x.courseCode === 'IT216-K26' ? '#f59e0b' : (x.pct >= 90 ? '#10b981' : '#3b82f6')),
+            borderWidth: 1.5,
+            borderRadius: 8,
+            maxBarThickness: 54
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 32 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 2,
+              color: txtColor(),
+              font: { family: 'JetBrains Mono', size: 11.5, weight: '700' },
+              formatter: (v, ctx) => {
+                const row = PAYLOAD.cnttAgg[ctx.dataIndex];
+                return v.toFixed(1) + '%\n(' + row.elig + '/' + row.total + ')';
+              },
+              textAlign: 'center'
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: subColor(), font: { size: 11, weight: '600' } } },
+            y: { min: 0, max: 112, grid: { color: gridColor() }, ticks: { color: subColor(), callback: v => v <= 100 ? v + '%' : '' } }
+          }
+        }
+      }));
+
+      // 2. QTKD Aggregate by Course
+      const ctx2 = document.getElementById('chartQtkdCourses').getContext('2d');
+      const qtkdLabels = PAYLOAD.qtkdAgg.map(x => [x.courseCode.replace('-K26',''), x.label.split('·')[1].trim().slice(0, 24)]);
+      const qtkdColors = PAYLOAD.qtkdAgg.map(x =>
+        x.courseCode === 'SEL101' ? makeGrad(ctx2, '#06b6d4', 'rgba(6,182,212,0.45)') :
+        (x.pct >= 95 ? makeGrad(ctx2, '#10b981', 'rgba(16,185,129,0.45)') : makeGrad(ctx2, '#6366f1', 'rgba(99,102,241,0.45)'))
+      );
+      ALL_CHARTS.push(new Chart(ctx2, {
+        type: 'bar',
+        data: {
+          labels: qtkdLabels,
+          datasets: [{
+            label: '% Đủ điều kiện thi',
+            data: PAYLOAD.qtkdAgg.map(x => x.pct),
+            backgroundColor: qtkdColors,
+            borderColor: PAYLOAD.qtkdAgg.map(x => x.courseCode === 'SEL101' ? '#06b6d4' : (x.pct >= 95 ? '#10b981' : '#6366f1')),
+            borderWidth: 1.5,
+            borderRadius: 8,
+            maxBarThickness: 64
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 32 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 2,
+              color: txtColor(),
+              font: { family: 'JetBrains Mono', size: 12, weight: '700' },
+              formatter: (v, ctx) => {
+                const row = PAYLOAD.qtkdAgg[ctx.dataIndex];
+                return v.toFixed(1) + '%\n(' + row.elig + '/' + row.total + ')';
+              },
+              textAlign: 'center'
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: subColor(), font: { size: 11.5, weight: '600' } } },
+            y: { min: 0, max: 112, grid: { color: gridColor() }, ticks: { color: subColor(), callback: v => v <= 100 ? v + '%' : '' } }
+          }
+        }
+      }));
+
+      // 3. CNTT Per-Class Grouped Bar (IT108 vs IT206 vs IT216)
+      const ctx3 = document.getElementById('chartCnttByClass').getContext('2d');
+      const mapCntt = Object.fromEntries(PAYLOAD.cnttAgg.map(x => [x.courseCode, x.perClass]));
+      const shortCnttCls = PAYLOAD.cnttClasses.map(c => c.replace('-KS26-', '-'));
+      ALL_CHARTS.push(new Chart(ctx3, {
+        type: 'bar',
+        data: {
+          labels: shortCnttCls,
+          datasets: [
+            {
+              label: 'IT108 (Nhập môn CNTT)',
+              data: PAYLOAD.cnttClasses.map(c => (mapCntt['IT108-K26'][c] || {}).pct || 0),
+              backgroundColor: 'rgba(148, 163, 184, 0.55)',
+              borderColor: '#94a3b8',
+              borderWidth: 1,
+              borderRadius: 5
+            },
+            {
+              label: 'IT206 (Prompting AI - Môn liền trước)',
+              data: PAYLOAD.cnttClasses.map(c => (mapCntt['IT206-K26'][c] || {}).pct || 0),
+              backgroundColor: 'rgba(16, 185, 129, 0.78)',
+              borderColor: '#10b981',
+              borderWidth: 1,
+              borderRadius: 5
+            },
+            {
+              label: 'IT216 (Thiết kế UI/UX - Đang học)',
+              data: PAYLOAD.cnttClasses.map(c => (mapCntt['IT216-K26'][c] || {}).pct || 0),
+              backgroundColor: 'rgba(245, 158, 11, 0.88)',
+              borderColor: '#f59e0b',
+              borderWidth: 1.5,
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { position: 'top', labels: { color: txtColor(), font: { size: 11.5, weight: '600' }, boxWidth: 12 } },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 0,
+              color: txtColor(),
+              font: { family: 'JetBrains Mono', size: 9.5, weight: '700' },
+              formatter: v => Math.round(v) + '%'
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: subColor(), font: { size: 11, weight: '700' } } },
+            y: { min: 0, max: 112, grid: { color: gridColor() }, ticks: { color: subColor(), callback: v => v <= 100 ? v + '%' : '' } }
+          }
+        }
+      }));
+
+      // 4. QTKD Per-Class Grouped Bar (SSK101 vs MAN101 vs SEL101)
+      const ctx4 = document.getElementById('chartQtkdByClass').getContext('2d');
+      const mapQtkd = Object.fromEntries(PAYLOAD.qtkdAgg.map(x => [x.courseCode, x.perClass]));
+      const shortQtkdCls = PAYLOAD.qtkdClasses.map(c => c.replace('-K26-', '-'));
+      ALL_CHARTS.push(new Chart(ctx4, {
+        type: 'bar',
+        data: {
+          labels: shortQtkdCls,
+          datasets: [
+            {
+              label: 'SSK101 (Đầu khóa)',
+              data: PAYLOAD.qtkdClasses.map(c => (mapQtkd['SSK101'][c] || {}).pct || 0),
+              backgroundColor: 'rgba(148, 163, 184, 0.55)',
+              borderColor: '#94a3b8',
+              borderWidth: 1,
+              borderRadius: 5
+            },
+            {
+              label: 'MAN101 (Quản trị học - Môn liền trước)',
+              data: PAYLOAD.qtkdClasses.map(c => (mapQtkd['MAN101'][c] || {}).pct || 0),
+              backgroundColor: 'rgba(99, 102, 241, 0.78)',
+              borderColor: '#6366f1',
+              borderWidth: 1,
+              borderRadius: 5
+            },
+            {
+              label: 'SEL101 (Bán hàng thực chiến - Thi 07-08/12)',
+              data: PAYLOAD.qtkdClasses.map(c => (mapQtkd['SEL101'][c] || {}).pct || 0),
+              backgroundColor: 'rgba(6, 182, 212, 0.88)',
+              borderColor: '#06b6d4',
+              borderWidth: 1.5,
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { position: 'top', labels: { color: txtColor(), font: { size: 11.5, weight: '600' }, boxWidth: 12 } },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 0,
+              color: txtColor(),
+              font: { family: 'JetBrains Mono', size: 10.5, weight: '700' },
+              formatter: v => v.toFixed(1) + '%'
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: subColor(), font: { size: 11.5, weight: '700' } } },
+            y: { min: 0, max: 112, grid: { color: gridColor() }, ticks: { color: subColor(), callback: v => v <= 100 ? v + '%' : '' } }
+          }
+        }
+      }));
+    }
+
+    function pillFor(pct) {
+      if (pct >= 95) return '<span class="pill-ok mono">' + pct.toFixed(1) + '%</span>';
+      if (pct >= 80) return '<span class="pill-warn mono">' + pct.toFixed(1) + '%</span>';
+      return '<span class="pill-bad mono">' + pct.toFixed(1) + '%</span>';
+    }
+
+    function renderTables() {
+      const mapCntt = Object.fromEntries(PAYLOAD.cnttAgg.map(x => [x.courseCode, x.perClass]));
+      let h1 = '<thead><tr><th>Lớp CNTT</th><th>SSK101</th><th>IT108</th><th>IT206</th><th>IT216 (UI/UX)</th><th>Ngoại ngữ</th></tr></thead><tbody>';
+      PAYLOAD.cnttClasses.forEach(cn => {
+        const cSsk = mapCntt['SSK101'][cn];
+        const c108 = mapCntt['IT108-K26'][cn];
+        const c206 = mapCntt['IT206-K26'][cn];
+        const c216 = mapCntt['IT216-K26'][cn];
+        const cLang = mapCntt['ENG105-K26'][cn] || mapCntt['JPN105-K26'][cn];
+        const cell = o => o ? pillFor(o.pct) + ' <span class="text-xs mono">(' + o.elig + '/' + o.total + ')</span>' : '—';
+        h1 += '<tr><td class="font-bold mono" style="color:var(--text-main)">' + cn.replace('-KS26-','-') + '</td>' +
+              '<td>' + cell(cSsk) + '</td><td>' + cell(c108) + '</td><td>' + cell(c206) + '</td><td>' + cell(c216) + '</td><td>' + cell(cLang) + '</td></tr>';
+      });
+      h1 += '</tbody>';
+      document.getElementById('tbl-cntt').innerHTML = h1;
+
+      const mapQtkd = Object.fromEntries(PAYLOAD.qtkdAgg.map(x => [x.courseCode, x.perClass]));
+      let h2 = '<thead><tr><th>Lớp QTKD</th><th>SSK101</th><th>MAN101</th><th>SEL101 (Thi)</th><th>ENG105</th></tr></thead><tbody>';
+      PAYLOAD.qtkdClasses.forEach(cn => {
+        const cell = code => {
+          const o = mapQtkd[code][cn];
+          return o ? pillFor(o.pct) + ' <span class="text-xs mono">(' + o.elig + '/' + o.total + ')</span>' : '—';
+        };
+        h2 += '<tr><td class="font-bold mono" style="color:var(--text-main)">' + cn.replace('-K26-','-') + '</td>' +
+              '<td>' + cell('SSK101') + '</td><td>' + cell('MAN101') + '</td><td>' + cell('SEL101') + '</td><td>' + cell('ENG105-K26') + '</td></tr>';
+      });
+      h2 += '</tbody>';
+      document.getElementById('tbl-qtkd').innerHTML = h2;
+    }
+
+    renderTables();
+    renderAllCharts();
+  </script>
+</body>
+</html>

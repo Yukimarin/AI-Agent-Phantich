@@ -1,0 +1,966 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khảo sát Thực tập OJT Sinh viên KS25 — Tuần 50</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-2: #374151;
+      --muted: #6b7280;
+      --accent: #be123c;
+      --accent-soft: #fff1f2;
+      --accent-bd: #fecdd3;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-2);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Switcher */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 6px 14px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { color: var(--text); }
+    .nav-pill.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #9f1239; color: #ffffff; }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.accent {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+      border-color: var(--accent-bd);
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-card.accent .kpi-val { color: var(--accent); }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    /* Clean Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Card Box */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .card-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fcfcfd;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .card-body { padding: 18px 20px; }
+
+    /* 2-Col Chart Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .chart-box { position: relative; width: 100%; height: 290px; }
+
+    /* Concise Problem Cards Grid (THE HERO!) */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin: 6px 0 14px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-header span { font-size: 13px; color: var(--muted); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) { .problem-grid { grid-template-columns: 1fr; } }
+
+    .p-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .p-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .p-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .p-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .p-title-wrap { display: flex; align-items: flex-start; gap: 10px; }
+    .p-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .b-red    { background: #fff1f2; color: #be123c; }
+    .b-amber  { background: #fffbeb; color: #b45309; }
+    .b-blue   { background: #eff6ff; color: #1d4ed8; }
+    .b-purple { background: #f5f3ff; color: #6d28d9; }
+    .b-teal   { background: #f0fdfa; color: #0f766e; }
+    .b-green  { background: #ecfdf5; color: #047857; }
+    .b-slate  { background: #f1f5f9; color: #475569; }
+
+    /* Visual Progress Bar */
+    .p-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .p-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Crisp Short Description */
+    .p-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.58;
+    }
+    .p-where {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .p-where strong { color: var(--text); font-weight: 600; }
+
+    /* Short Action Strip */
+    .p-foot {
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .p-action {
+      font-size: 12.5px;
+      color: #065f46;
+      background: #ecfdf5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      flex: 1;
+      min-width: 200px;
+    }
+    .p-more-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .p-more-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* Filters & Tables */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 160px 185px 220px 1fr;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 860px) { .filter-row { grid-template-columns: 1fr 1fr; } }
+    .filter-row select, .filter-row input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .table-wrap { overflow-x: auto; max-height: 580px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      text-align: left;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-2);
+      vertical-align: top;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    tr:hover td { background: #f9fafb; }
+    .td-strong { font-weight: 600; color: var(--text); white-space: nowrap; }
+
+    /* Clean Modal Drawer for Verbatim Student Voices */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fcfcfd;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quote-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .quote-meta strong { color: var(--text); }
+    .quote-text { font-size: 13.5px; color: var(--text-2); line-height: 1.5; word-break: break-word; }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- TOP SWITCHER -->
+    <div class="top-bar">
+      <div class="nav-pills">
+        <a class="nav-pill" href="Bieu_Do_Ty_Le_Du_Dieu_Kien_Thi_Tung_Mon_KS26_CNTT_QTKD.html">1. Đủ ĐK thi KS26</a>
+        <a class="nav-pill" href="Bao_Cao_Khao_Sat_Dinh_Ky_Sinh_Vien_KS26_W50.html">2. Khảo sát KS26 (N = 343)</a>
+        <a class="nav-pill active" href="Bao_Cao_Khao_Sat_Thuc_Tap_OJT_Sinh_Vien_KS25_W50.html">3. Khảo sát OJT KS25 (N = 321)</a>
+      </div>
+      <button class="btn btn-primary" onclick="savePNG('captureMain', 'BaoCao_KhaoSat_OJT_KS25_W50')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Tải ảnh Báo cáo PNG</button>
+    </div>
+
+    <div id="captureMain">
+      <!-- HERO -->
+      <div class="hero">
+        <div>
+          <h1>Báo cáo Khó khăn &amp; Trở ngại Kỳ Thực tập OJT — Sinh viên KS25</h1>
+          <p class="hero-sub">Tổng hợp 321 phiếu (319 SV thuộc 8 lớp CNTT: Hà Nội 199 phiếu · TP.HCM 122 phiếu).</p>
+        </div>
+        <span class="badge b-green">CTĐT &amp; Mentor đạt chuẩn: ~78.8%</span>
+      </div>
+
+      <!-- 4 KPIS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Tổng phiếu OJT</div>
+          <div class="kpi-val">321 phiếu</div>
+          <div class="kpi-note">8 lớp CNTT (HN &amp; TP.HCM)</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-label">SV nêu trở ngại thực tế</div>
+          <div class="kpi-val">151 SV</div>
+          <div class="kpi-note">Chiếm 47.0% tổng số phiếu</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2 trở ngại chuyên môn chính</div>
+          <div class="kpi-val">FE–BE &amp; Nhóm</div>
+          <div class="kpi-note">42 SV ghép API · 40 SV gánh team</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Chưa rõ hướng nghề nghiệp</div>
+          <div class="kpi-val">65 SV (20.2%)</div>
+          <div class="kpi-note">Cần Mentor tư vấn Track cuối kỳ</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs no-cap">
+        <button class="tab-btn active" onclick="openTab('tab-main', this)">Tổng quan &amp; 6 Trở ngại Chính</button>
+        <button class="tab-btn" onclick="openTab('tab-list', this)">Tra cứu theo Lớp (177)</button>
+        <button class="tab-btn" onclick="openTab('tab-spam', this)">Phiếu điền đối phó (33 phiếu)</button>
+      </div>
+
+      <!-- TAB 1: MAIN -->
+      <div id="tab-main" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card" id="cardChart1" style="margin-bottom:0;">
+            <div class="card-head">
+              <h2 class="card-title">Xếp hạng 6 Nhóm Khó khăn trong Kỳ OJT KS25</h2>
+              <button class="btn btn-sm no-cap" onclick="savePNG('cardChart1', 'KS25_OJT_BieuDo_6_KhoKhan')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> PNG</button>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartIssues"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card" id="cardChart2" style="margin-bottom:0;">
+            <div class="card-head">
+              <h2 class="card-title">Định hướng Nghề nghiệp sau OJT (N = 321)</h2>
+              <button class="btn btn-sm no-cap" onclick="savePNG('cardChart2', 'KS25_OJT_BieuDo_DinhHuong')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> PNG</button>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartCareer"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:24px;">
+          <h2>6 Khó khăn &amp; Trở ngại Chính (Tóm tắt ngắn gọn)</h2>
+          <span>Bấm “Xem ý kiến” trên từng thẻ để đọc nguyên văn phản ánh của sinh viên</span>
+        </div>
+
+        <div class="problem-grid">
+          
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-purple">1</span>
+                <h3 class="p-title">Chưa rõ định hướng nghề nghiệp sau OJT</h3>
+              </div>
+              <span class="badge b-purple">65 SV · 20.2%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:100%;background:#7c3aed;"></div>
+            </div>
+            <p class="p-desc">Gần 1/5 sinh viên trả lời &#x27;Chưa rõ / Không biết&#x27; hướng chuyên sâu sau OJT, lo ngại tốc độ phát triển của AI và cạnh tranh ngành IT.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Tập trung tại:</strong> Rải đều cả 8 lớp CNTT (HN &amp; TP.HCM)</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Mentor &amp; Career Coach: Tư vấn chốt Track chuyên sâu sau bảo vệ OJT</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('CAREER', 'Chưa rõ định hướng nghề nghiệp sau OJT')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 65 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-red">2</span>
+                <h3 class="p-title">Lúng túng ghép nối FE–BE, Codebase lớn &amp; lệ thuộc AI</h3>
+              </div>
+              <span class="badge b-red">42 SV · 13.1%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:65%;background:#e11d48;"></div>
+            </div>
+            <p class="p-desc">Học tách từng môn nên khi vào dự án thật SV khó nối API Frontend–Backend, đồng bộ DB/Docker và hay phụ thuộc ChatGPT chưa hiểu luồng.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Tập trung tại:</strong> HN-CNTT2, HN-CNTT4, HN-CNTT3, HCM-CNTT6</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Chuyên môn CNTT: Thêm 2 buổi Bootcamp &#x27;Nối FE–BE &amp; Docker&#x27; trước OJT</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('TECH', 'Lúng túng ghép nối FE–BE, Codebase lớn &amp; lệ thuộc AI')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 42 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-red">3</span>
+                <h3 class="p-title">Phối hợp nhóm lệch &amp; tình trạng &#x27;Gánh team&#x27;</h3>
+              </div>
+              <span class="badge b-red">40 SV · 12.5%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:62%;background:#be123c;"></div>
+            </div>
+            <p class="p-desc">Ghép nhóm ngẫu nhiên khiến &#x27;nhóm 4 bạn chỉ 2 bạn làm&#x27;; thành viên yếu/ỷ lại trễ task, không trả lời tin nhắn, dồn ghép code cuối kỳ.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Tập trung tại:</strong> HN-CNTT4, HN-CNTT2, HCM-CNTT5 (Hà Nội nhiều hơn TP.HCM)</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>QLĐT &amp; Mentor: Chia nhóm theo năng lực FE/BE + chấm điểm theo Git PR</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('TEAMWORK', 'Phối hợp nhóm lệch &amp; tình trạng &#x27;Gánh team&#x27;')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 40 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-amber">4</span>
+                <h3 class="p-title">Áp lực lịch kép (PTIT + Rikkei) &amp; hổng kiến thức cũ</h3>
+              </div>
+              <span class="badge b-amber">35 SV · 10.9%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:54%;background:#d97706;"></div>
+            </div>
+            <p class="p-desc">Vừa chạy dự án OJT vừa học chính quy PTIT nên thiếu thời gian; nhóm SV quên kiến thức kỳ 1–2 bị ngợp tốc độ; TKB tháng mới đôi lúc báo gấp.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Tập trung tại:</strong> HN-CNTT1, HCM-CNTT5, HN-CNTT5, HN-CNTT4</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Giáo vụ: Công bố TKB sớm 1–2 tuần + gửi tài liệu ôn nền trước OJT</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('TIME_GAP', 'Áp lực lịch kép (PTIT + Rikkei) &amp; hổng kiến thức cũ')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 35 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-amber">5</span>
+                <h3 class="p-title">Xung đột mã nguồn Git/GitHub &amp; đẩy nhầm venv</h3>
+              </div>
+              <span class="badge b-amber">17 SV · 5.3%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:26%;background:#f59e0b;"></div>
+            </div>
+            <p class="p-desc">Tuần đầu nhiều nhóm liên tục bị merge conflict khi làm chung nhánh, có nhóm đẩy nhầm cả thư mục venv lên GitHub làm mất nhiều giờ sửa.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Tập trung tại:</strong> HN-CNTT1, HN-CNTT4, HCM-CNTT6</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Mentor: Workshop bắt buộc &#x27;Git Workflow &amp; .gitignore&#x27; ngay Ngày 1 OJT</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('GIT', 'Xung đột mã nguồn Git/GitHub &amp; đẩy nhầm venv')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 17 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-blue">6</span>
+                <h3 class="p-title">LMS nộp bài/ghi hình rườm rà &amp; độ phủ Mentor</h3>
+              </div>
+              <span class="badge b-blue">13 SV · 4.0%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:20%;background:#2563eb;"></div>
+            </div>
+            <p class="p-desc">Nộp xong bài trên LMS bị văng ra ngoài; họp nhóm LMS không tự ghi hình phải quay ngoài up Drive; 7 ý kiến cần thêm Mentor sát từng nhóm.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Tập trung tại:</strong> HN-CNTT5, HN-CNTT4, HCM-CNTT5</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>LMS AI &amp; QLĐT: Giữ trang sau nộp bài + chốt 100% nhóm có Mentor riêng</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('LMS_MENTOR', 'LMS nộp bài/ghi hình rườm rà &amp; độ phủ Mentor')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 13 ý kiến</button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EXPLORER -->
+      <div id="tab-list" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tra cứu Khó khăn &amp; Trở ngại OJT theo Lớp</h2>
+            <span style="font-size:12.5px;color:var(--muted);" id="expCount">Hiển thị 177 mục</span>
+          </div>
+          <div class="filter-row">
+            <select id="fCampus" onchange="renderTable()">
+              <option value="ALL">Tất cả cơ sở</option>
+              <option value="Hà Nội">Hà Nội</option>
+              <option value="TP.HCM">TP.HCM</option>
+            </select>
+            <select id="fClass" onchange="renderTable()">
+              <option value="ALL">Tất cả 8 lớp KS25</option>
+              <option value="HN-KS25-CNTT1">HN-KS25-CNTT1</option><option value="HN-KS25-CNTT2">HN-KS25-CNTT2</option><option value="HN-KS25-CNTT3">HN-KS25-CNTT3</option><option value="HN-KS25-CNTT4">HN-KS25-CNTT4</option><option value="HN-KS25-CNTT5">HN-KS25-CNTT5</option><option value="HCM-KS25-CNTT5">HCM-KS25-CNTT5</option><option value="HCM-KS25-CNTT6">HCM-KS25-CNTT6</option><option value="HCM-KS25-CNTT7">HCM-KS25-CNTT7</option>
+            </select>
+            <select id="fGroup" onchange="renderTable()">
+              <option value="ALL">Tất cả nhóm trở ngại</option>
+              <option value="CAREER">Mông lung định hướng (65)</option><option value="TECH">Ghép API FE–BE & AI (42)</option><option value="TEAMWORK">Gánh team & Chia task (40)</option><option value="TIME_GAP">Lịch kép & Hổng nền (35)</option><option value="GIT">Git & Merge Conflict (17)</option><option value="LMS_MENTOR">LMS, Họp tối & Mentor (13)</option>
+            </select>
+            <input type="text" id="fKw" placeholder="Tìm nhanh (VD: gánh, API, Git, venv, Mentor, LMS...)" oninput="renderTable()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px;">#</th>
+                  <th>Lớp</th>
+                  <th>Mã SV</th>
+                  <th>Nhóm trở ngại</th>
+                  <th>Nội dung sinh viên phản ánh</th>
+                </tr>
+              </thead>
+              <tbody id="expTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SPAM -->
+      <div id="tab-spam" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Danh sách 33 Phiếu OJT Điền Ký tự Rác / Đối phó (10.3%)</h2>
+            <span class="badge b-amber">Gửi CVHT nhắc nhở ý thức điền khảo sát</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Lớp</th>
+                  <th>Mã SV</th>
+                  <th>Họ và Tên</th>
+                  <th>Số mục spam</th>
+                  <th>Hành vi</th>
+                  <th>Nội dung gõ đối phó</th>
+                </tr>
+              </thead>
+              <tbody><tr><td>1</td><td class='td-strong'>HCM-KS25-CNTT5</td><td>N25DTCN027</td><td class='td-strong'>Trịnh Trần Công Huy</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;...&#x27; | [Chất lượng Mentor]: &#x27;...&#x27; | [Quy trình làm việc]: &#x27;...&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;...&#x27; | [Định hướng bản thân]: &#x27;...&#x27;</td></tr><tr><td>2</td><td class='td-strong'>HCM-KS25-CNTT5</td><td>STU-N25DTCN057-RER</td><td class='td-strong'>Nguyễn Ngô Quốc Thịnh</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>3</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>N25DTCN034</td><td class='td-strong'>Trần Tuấn Minh</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>4</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>N25DTCN075</td><td class='td-strong'>Trần Nguyễn Quốc Việt</td><td><span class='badge b-red'>5/5 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;3&#x27; | [Chất lượng Mentor]: &#x27;3&#x27; | [Quy trình làm việc]: &#x27;3&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;3&#x27; | [Định hướng bản thân]: &#x27;3&#x27;</td></tr><tr><td>5</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>PTIT-HCM-080</td><td class='td-strong'>Nguyễn Minh Khôi</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>6</td><td class='td-strong'>HCM-KS25-CNTT7</td><td>1573</td><td class='td-strong'>Hứa Xuân Thiên</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>7</td><td class='td-strong'>HCM-KS25-CNTT7</td><td>N25DTCN061</td><td class='td-strong'>Đỗ Minh Tiến</td><td><span class='badge b-red'>5/5 mục</span></td><td>Gõ loạn phím / lặp ký tự, Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;z&#x27; | [Chất lượng Mentor]: &#x27;z&#x27; | [Quy trình làm việc]: &#x27;z&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;zzz&#x27; | [Định hướng bản thân]: &#x27;z&#x27;</td></tr><tr><td>8</td><td class='td-strong'>HCM-KS25-CNTT7</td><td>N25DTCN139</td><td class='td-strong'>Phạm Việt Thành 2</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>9</td><td class='td-strong'>HN-KS25-CNTT1</td><td>B25DTCN083</td><td class='td-strong'>Nguyễn Quý Dũng</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>10</td><td class='td-strong'>HN-KS25-CNTT1</td><td>B25DTCN232</td><td class='td-strong'>Nguyễn Minh Đức 9</td><td><span class='badge b-red'>5/5 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;4&#x27; | [Chất lượng Mentor]: &#x27;5&#x27; | [Quy trình làm việc]: &#x27;5&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;3&#x27; | [Định hướng bản thân]: &#x27;2&#x27;</td></tr><tr><td>11</td><td class='td-strong'>HN-KS25-CNTT1</td><td>B25dtcn081</td><td class='td-strong'>Nguyễn Tấn Dũng 2</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>12</td><td class='td-strong'>HN-KS25-CNTT3</td><td>B25DTCN152</td><td class='td-strong'>Lê Tuấn Đạo</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>13</td><td class='td-strong'>HN-KS25-CNTT3</td><td>PTIT-HN-050</td><td class='td-strong'>Hà Bích Ngọc</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;...&#x27; | [Chất lượng Mentor]: &#x27;...&#x27; | [Quy trình làm việc]: &#x27;....&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;....&#x27; | [Định hướng bản thân]: &#x27;....&#x27;</td></tr><tr><td>14</td><td class='td-strong'>HN-KS25-CNTT3</td><td>PTIT-HN-152</td><td class='td-strong'>Lương Trọng Đạt</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>15</td><td class='td-strong'>HN-KS25-CNTT4</td><td>PTIT - K25 - 01</td><td class='td-strong'>Trần Thành Đạt</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>16</td><td class='td-strong'>HN-KS25-CNTT5</td><td>SV1441</td><td class='td-strong'>Ngô Tiến Khang</td><td><span class='badge b-red'>5/5 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;a&#x27; | [Chất lượng Mentor]: &#x27;a&#x27; | [Quy trình làm việc]: &#x27;a&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;a&#x27; | [Định hướng bản thân]: &#x27;a&#x27;</td></tr><tr><td>17</td><td class='td-strong'>HN-KS25-CNTT5</td><td>SV1500</td><td class='td-strong'>Hoàng Phúc Hiếu</td><td><span class='badge b-red'>5/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>18</td><td class='td-strong'>HCM-KS25-CNTT5</td><td>N25DTCN006</td><td class='td-strong'>Huỳnh Hồ Nhĩ Đan</td><td><span class='badge b-red'>4/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>19</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>N25DTCN079</td><td class='td-strong'>Trần Phạm Minh Cường</td><td><span class='badge b-red'>4/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>20</td><td class='td-strong'>HN-KS25-CNTT1</td><td>B25DTCN314</td><td class='td-strong'>Trần Đức Thành 2</td><td><span class='badge b-red'>4/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;.&#x27; | [Chất lượng Mentor]: &#x27;.&#x27; | [Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27;</td></tr><tr><td>21</td><td class='td-strong'>HN-KS25-CNTT3</td><td>B25DTCN229</td><td class='td-strong'>Phạm Thành Đạt 2</td><td><span class='badge b-red'>4/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;hbjh&#x27; | [Chất lượng Mentor]: &#x27;đss&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;ádas&#x27; | [Định hướng bản thân]: &#x27;ádas&#x27;</td></tr><tr><td>22</td><td class='td-strong'>HN-KS25-CNTT3</td><td>PTIT-HN-038</td><td class='td-strong'>Thiều Tiến Dũng</td><td><span class='badge b-amber'>3/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;adf&#x27; | [Chất lượng Mentor]: &#x27;adf&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;adf&#x27;</td></tr><tr><td>23</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>PTIT-HCM-089</td><td class='td-strong'>Võ Thanh Nguyên</td><td><span class='badge b-amber'>2/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Khó khăn &amp; Trở ngại thực tế]: &#x27;.&#x27; | [Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>24</td><td class='td-strong'>HN-KS25-CNTT1</td><td>PTIT-HN-250</td><td class='td-strong'>Nguyễn Hoàng Long</td><td><span class='badge b-amber'>2/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Khó khăn &amp; Trở ngại thực tế]: &#x27;PK&#x27; | [Định hướng bản thân]: &#x27;PK&#x27;</td></tr><tr><td>25</td><td class='td-strong'>HN-KS25-CNTT2</td><td>PTIT-HN-244</td><td class='td-strong'>Nguyễn Minh Thắng</td><td><span class='badge b-amber'>2/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt, Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Quy trình làm việc]: &#x27;.&#x27; | [Khó khăn &amp; Trở ngại thực tế]: &#x27;f&#x27;</td></tr><tr><td>26</td><td class='td-strong'>HCM-KS25-CNTT5</td><td>N25DTCN106</td><td class='td-strong'>Tạ Ngọc Phúc</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Quy trình làm việc]: &#x27;5/10&#x27;</td></tr><tr><td>27</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>N25DTCN045</td><td class='td-strong'>Lương Hoàng Phúc</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Quy trình làm việc]: &#x27;7/10&#x27;</td></tr><tr><td>28</td><td class='td-strong'>HCM-KS25-CNTT6</td><td>N25DTCN144</td><td class='td-strong'>Nguyễn Tuấn Khang 2</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Khó khăn &amp; Trở ngại thực tế]: &#x27;ki&#x27;</td></tr><tr><td>29</td><td class='td-strong'>HCM-KS25-CNTT7</td><td>N25DTCN127</td><td class='td-strong'>Huỳnh Quốc Huy</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>30</td><td class='td-strong'>HN-KS25-CNTT1</td><td>PTIT-HN-065</td><td class='td-strong'>Trần Minh Quang</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Định hướng bản thân]: &#x27;.&#x27;</td></tr><tr><td>31</td><td class='td-strong'>HN-KS25-CNTT2</td><td>B25DTCN077</td><td class='td-strong'>Trần Minh Đức 3</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Chương trình đào tạo]: &#x27;Lhoong&#x27;</td></tr><tr><td>32</td><td class='td-strong'>HN-KS25-CNTT3</td><td>B25DTCN247</td><td class='td-strong'>Nguyễn Thị Khánh Huyền 3</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Chất lượng Mentor]: &#x27;75/100&#x27;</td></tr><tr><td>33</td><td class='td-strong'>HN-KS25-CNTT3</td><td>PTIT-HN-116</td><td class='td-strong'>Trần Việt Anh</td><td><span class='badge b-amber'>1/5 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Định hướng bản thân]: &#x27;.&#x27;</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL FOR VERBATIM QUOTES -->
+  <div class="modal-backdrop" id="quoteModal" onclick="closeQuoteModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modalTitle">Ý kiến sinh viên</h3>
+        <button class="modal-close" onclick="closeQuoteModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    Chart.register(ChartDataLabels);
+    const REPORT_DATA = {"labels": ["Mông lung định hướng", "Ghép API FE–BE & AI", "Gánh team & Chia task", "Lịch kép & Hổng nền", "Git & Merge Conflict", "LMS, Họp tối & Mentor"], "counts": [65, 42, 40, 35, 17, 13], "pcts": [20.2, 13.1, 12.5, 10.9, 5.3, 4.0], "colors": ["#7c3aed", "#e11d48", "#be123c", "#d97706", "#f59e0b", "#2563eb"], "careerLabels": ["Biết rõ kỹ năng cần bù", "Chưa rõ / Mông lung", "Fullstack / Web Dev", "Backend / DevOps / QA", "AI Engineer / Ứng dụng AI", "Điền ký tự rác"], "careerCounts": [158, 63, 9, 14, 52, 25], "careerColors": ["#10b981", "#e11d48", "#2563eb", "#7c3aed", "#0d9488", "#f59e0b"], "groupQuotes": {"CAREER": [{"code": "PTIT-K25", "className": "HN-KS25-CNTT1", "col": "Định hướng bản thân", "text": "Có thể nói việc thực tập có cho thêm kinh nghiệm, trải nghiệm và cái nhìn thực tế về 1 phần công việc phải trải qua khi đi làm trong tương lai nhưng để nói nó có thể định hướng ngay công việc chính thức thì hơi khó. Vì với em việc thực tập sẽ như  1 chất xúc tác nhỏ trong 1 phần quyết định của định hướng trong tương lai. Đôi khi nó củng cố hoặc làm em thêm mông lung về công việc tương lai nên để có thể hoàn thiện định hướng thì em vẫn cần phải tích lũy thêm kinh nghiệm và trải nghiệm từ nhiều thứ thì từ đó mới đưa ra quyết định công việc có thể gắn liền một phần hoặc có khi là cả đời em được."}, {"code": "N25DTCN131", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "Định hướng đến việc làm trong 1 công ty vừa tầm trong những năm đầu tiên tốt nghiệp để lấy nền tảng làm việc, sau này muốn xa hơn là những công ty lớn cả trong và ngoài nước, start ups, hoặc có thể freelance để lấy thêm thật nhiều kinh nghiệm.\nThực sự sau buổi thực tập em cảm thấy vẫn chưa có quá nhiều trải nghiệm để em có thể thực hiện được những điều đó. Ví dụ có thể cho sinh viên xem những định hướng công việc thực tế sẽ như thế nào, trên những trang tuyển dụng uy tín yêu cầu như thế nào và cách để đạt được những điều đó."}, {"code": "PTIT-K25-001", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "em đang cố học thêm tiếng nhật để bù đắp sự không giỏi về code, và thêm nữa bh đăng học web nhiều nên em đang định hướng nghề nghiệp sắp tới là fullstack và nếu chưa có cơ hội nhiều em sẽ học thêm mảng AI vì mai sau có thể giúp ích cho mình rất nhiều. ( đây chỉ là mong muốn chứ em chưa dám nhận năng lực mình bh đang ở đâu ạ )"}, {"code": "B25DTCN158", "className": "HN-KS25-CNTT1", "col": "Định hướng bản thân", "text": "e thấy code của e đang rất yếu kiểu lúc học thì rất hiểu nma 1 thời gian sau lại quên ,chưa biết sau này sẽ phù hợp với cái j cả"}, {"code": "B25DTCN093", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "hiện tại em chua có dự định dai hạn cụ thể , chỉ có mục tiêu ngắn hạn ladf sẽ được hsinh xuất sắc xong môn học hiện tại"}, {"code": "B25DTCN075", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "em cảm thấy kết quả học tập tốt cho bản thân, còn về phần định hướng nghề nghiệp thì em vẫn còn mông lung"}, {"code": "PTIT-HCM-058", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "Chưa có định hướng cho dù quá trình cũng đã trải qua nhiều vấn đề và va chạm được với nhiều kiến thức"}, {"code": "N25DTCN104", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "Hiện tại em vẫn đang cố gắng nên chưa có định hướng gì thêm"}, {"code": "PTIT-HN-047", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "hiện tại em rất mông lung về định hướng của bản thân"}, {"code": "N25DTCN035", "className": "HCM-KS25-CNTT5", "col": "Định hướng bản thân", "text": "em chưa có định hướng nào và còn đang mông lung"}, {"code": "B25DTCN280", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "chưa có vẫn đang chưa định hướng rõ ràng"}, {"code": "N25DTCN024", "className": "HCM-KS25-CNTT5", "col": "Định hướng bản thân", "text": "chưa có định hướng rõ ràng về tương lai"}, {"code": "B25DTCN195", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "Em đang chưa có định hướng sau này"}, {"code": "B25DTCN089", "className": "HN-KS25-CNTT1", "col": "Định hướng bản thân", "text": "Chưa  rõ về định hướng bản thân"}, {"code": "N25DTCN009", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "không biết đánh giá như thế nào"}, {"code": "B25DTCN211", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "En tạm thòi chưa có định hướng"}, {"code": "N25DTCN084", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "Vẫn chưa có định hướng rõ ràng"}, {"code": "N25DTCN032", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "Chưa có định hướng rõ ràng"}, {"code": "B25DTCN297", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "Chưa có định hướng rõ ràng"}, {"code": "1656", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "chưa có định hướng cụ thể"}, {"code": "HN1683", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "vẫn chưa rõ ràng lắm"}, {"code": "B25DTCN237", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "chưa có định hướng"}, {"code": "B25DTCN221", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "Chua co dinh huong"}, {"code": "N25DTCN149", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "tạm thời chưa"}, {"code": "PTIT-HCM-008", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "chưa rõ ràng"}, {"code": "B25DTCN295", "className": "HN-KS25-CNTT2", "col": "Định hướng bản thân", "text": "chưa rõ lắm"}, {"code": "B25DTCN132", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "không biết"}, {"code": "N25DTCN082", "className": "HCM-KS25-CNTT5", "col": "Định hướng bản thân", "text": "khong biết"}, {"code": "B25DTCN326", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "em chưa rõ"}, {"code": "PTIT-HCM-066", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "chưa biết"}, {"code": "B25DTCN316", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "không có"}, {"code": "N25DTCN101", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "không có"}, {"code": "N25DTCN023", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "không có"}, {"code": "N25DTCN050", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "không có"}, {"code": "PTIT-HN-244", "className": "HN-KS25-CNTT2", "col": "Định hướng bản thân", "text": "không có"}, {"code": "B25DTCN257", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "Không có"}, {"code": "B25DTCN087", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "không có"}, {"code": "B25DTCN250", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "không có"}, {"code": "PTIT-HN-262", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "không có"}, {"code": "N25DTCN036", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "Chưa rõ"}, {"code": "B25DTCN116", "className": "HN-KS25-CNTT2", "col": "Định hướng bản thân", "text": "Chưa có"}, {"code": "PTIT-HN-075", "className": "HN-KS25-CNTT1", "col": "Định hướng bản thân", "text": "chưa có"}, {"code": "N25DTCN135", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "chua co"}, {"code": "B25DTCN226", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "chưa rõ"}, {"code": "N25DTCN013", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "chưa có"}, {"code": "PTIT-HN-029", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "Chưa có"}, {"code": "B25DTCN186", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "chưa có"}, {"code": "B25DTCN245", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "Chưa có"}, {"code": "N25DTCN102", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "chưa có"}, {"code": "ND25DTCN067", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "chưa rõ"}, {"code": "B25DTCN289", "className": "HN-KS25-CNTT1", "col": "Định hướng bản thân", "text": "chưa có"}, {"code": "B25DTCN161", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "không"}, {"code": "B25DTCN077", "className": "HN-KS25-CNTT2", "col": "Định hướng bản thân", "text": "Không"}, {"code": "N25DTCN097", "className": "HCM-KS25-CNTT7", "col": "Định hướng bản thân", "text": "không"}, {"code": "B25DTCN174", "className": "HN-KS25-CNTT3", "col": "Định hướng bản thân", "text": "không"}, {"code": "N25DTCN028", "className": "HCM-KS25-CNTT5", "col": "Định hướng bản thân", "text": "Không"}, {"code": "B25DTCN167", "className": "HN-KS25-CNTT2", "col": "Định hướng bản thân", "text": "Không"}, {"code": "B25dtcn196", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "không"}, {"code": "B25DTCN070", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "không"}, {"code": "B25DTCN184", "className": "HN-KS25-CNTT2", "col": "Định hướng bản thân", "text": "không"}, {"code": "B25DTCN071", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "ko có"}, {"code": "PTIT-HN-228", "className": "HN-KS25-CNTT1", "col": "Định hướng bản thân", "text": "ko"}, {"code": "N25DTCN144", "className": "HCM-KS25-CNTT6", "col": "Định hướng bản thân", "text": "ko"}, {"code": "B25DTCN162", "className": "HN-KS25-CNTT5", "col": "Định hướng bản thân", "text": "ko"}, {"code": "B25DTCN304", "className": "HN-KS25-CNTT4", "col": "Định hướng bản thân", "text": "Ko"}], "TECH": [{"code": "N25DTCN043", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "những khó khăn và trở ngại trong quá trình thực tập thì em có một vào điều:\nThứ nhất: Có những điều mà bọn em mới tiếp xúc lần đầu và nó rất mới mẻ với bọn em như là tích hợp các AI vào trong dự án của mình, tích hợp bản đồ,...\nThứ hai: Đó là làm việc cùng nhóm những người mà em có thể ít tiếp xúc và chưa thể nắm rõ được năng lực cá nhân của mỗi người cũng là một trở ngại lớn đối với 1 người nhóm trưởng như em, từ đó có thể là phân việc quá sức với người đó mà không nhận ra sớm để có thể tiếp tục dự án nhanh chóng đi đến hoàn thành.\nThứ ba: trong quá trình thực hiện dự án thì đôi khi hoạt động nhóm sẽ sinh ra các lỗi mà cần phải điều chỉnh ngay để có thể tiếp tục đây là một điều rất mới mẽ với bọn em vì xưa tới giờ bọn em chưa được học về điều đó và phải tự tìm hiểu về cơ chế và cách để fix lỗi lại và thậm chí là đôi khi cũng có xung đột code với nhau trên github."}, {"code": "B25DTCN263", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn thực tế như: thời gian đầu mất nhiều công sức để làm quen với cấu trúc codebase lớn có nhiều vai trò (Người mua, Người bán, Quản trị viên) và đảm bảo dữ liệu đồng bộ chính xác giữa Frontend, Backend và cơ sở dữ liệu MySQL. Ngoài ra, khi cả nhóm cùng phát triển song song nhiều tính năng cũng thường phát sinh xung đột code (merge conflict) trên Git và các lỗi tích hợp nhỏ về phân quyền, giỏ hàng, thanh toán hoặc hiển thị dữ liệu. Tuy nhiên, nhờ chủ động kiểm thử kỹ, trao đổi thường xuyên với nhóm và được mentor góp ý kịp thời, em đã từng bước khắc phục và rút ra nhiều kinh nghiệm thực tế quý giá."}, {"code": "N25DTCN131", "className": "HCM-KS25-CNTT7", "col": "Chương trình đào tạo", "text": "Kiến thức của video khá dễ hiểu và tiếp thu, còn bài đọc khi đọc cảm giác không quá tạo sự liên kết đến lý thuyết và các buổi học. Nên đánh mạnh vào vấn đề thực tiễn xảy ra như thế nào, vào thẳng trọng tâm của vấn đề hơn là xây dựng 1 tình huống mơ hồ không thể tưởng tượng trong đầu được.\nTất cả các kiến thức làm việc nhóm, giải quyết vấn đề được trải nghiệm và sử lí trong các buổi thực tập rất tốt nhưng giảng viên cần phải can thiệp xâu hơn trong việc 1 nhóm làm việc có hiệu quả hay không, ai làm, không làm hoặc trễ task hoặc không quan tâm đến các thông báo."}, {"code": "N25DTCN114", "className": "HCM-KS25-CNTT6", "col": "Chương trình đào tạo", "text": "Đây là đánh giá riêng của em là rất tốt về mặt cho tụi em va vấp với những thứ thực tế và kiến thức đôi khi thật sự chưa đủ vì nhiều cái tụi em vẫn mò thêm và phải tự học nhưg cũng không quá đáng kể vì được phép sử dụng AI để hỗ trợ khi làm dự án nên thật sự kiến thức thiếu tụi em vẫn có thể dùng AI để bổ sung và học hỏi thêm cảm ơn doanh nghiệp và đội ngũ giảng viên đã cho chúng em được va vấp với các dự án thật tế và giúp cho chúng em có tư duy từ sớm ạ"}, {"code": "B25DTCN209", "className": "HN-KS25-CNTT2", "col": "Chương trình đào tạo", "text": "Kiến thức được học trong 2 kỳ có sự liên kết khá cao với công việc thực tập, đặc biệt là HTML/CSS/JS, FastAPI, cơ sở dữ liệu. Tuy nhiên, trong thực tế, em cũng gặp một số công việc đòi hỏi phải tìm hiểu thêm công nghệ, thư viện và quy trình làm việc mới. Nhìn chung, kiến thức trên trường đã cung cấp nền tảng cần thiết, giúp em tiếp cận công việc thực tập nhanh hơn và có định hướng rõ ràng trong việc bổ sung kiến thức còn thiếu."}, {"code": "B25DTCN169", "className": "HN-KS25-CNTT2", "col": "Chương trình đào tạo", "text": "Chương trình đào tạo trong 2 kỳ vừa qua có tính liên kết cao và sát với thực tế công việc trong đợt thực tập (OJT). Các kiến thức nền tảng từ thiết kế cơ sở dữ liệu quan hệ (MySQL, chuẩn hóa ERD), phân tích thiết kế hệ thống (vẽ biểu đồ UML, viết tài liệu SRS) cho đến lập trình Frontend (HTML/CSS, React.js) và xây dựng Backend API (FastAPI/Node.js, xác thực JWT) đều được áp dụng trực tiếp vào dự án thực tế của nhóm."}, {"code": "N25dtcn054", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn lớn nhất của em là kinh nghiệm thực tế còn hạn chế, đặc biệt khi phải tiếp cận những kiến thức và công nghệ mới. Bên cạnh đó, việc xử lý các vấn đề phát sinh, tìm hiểu code có sẵn và phối hợp với các thành viên trong nhóm đôi lúc còn mất nhiều thời gian, đôi lúc họp nhóm thì có khi mà sẽ được sẽ được nhóm trưởng kèm cặp nhưng hỏi thăm dồn dập và sẽ có tâm lý lo sợ không trả lời được"}, {"code": "N25DTCN037", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận công nghệ mới, đọc hiểu mã nguồn có sẵn, xử lý lỗi và tích hợp các chức năng vào dự án. Ngoài ra, việc sử dụng Git, xử lý xung đột mã nguồn và quản lý thời gian hoàn thành nhiệm vụ cũng là những trở ngại. Tuy nhiên, thông qua việc tự tìm hiểu và trao đổi với các thành viên trong nhóm, em đã từng bước cải thiện những hạn chế này."}, {"code": "B25DTCN236", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn trong quá trình thực tập là có nhiều kiến thức mới phải tự tìm hiểu trong khi tài liệu trên mạng khá đa dạng khó lựa chọn tài liệu phù hợp và đáng tin cậy, đôi khi em cảm thấy không biết nên học thêm gì để có thể áp dụng vào bài nên em mong các ác môn học tiếp theo có thêm định hướng, gợi ý kiến thức cần học và tài liệu tham khảo trong mỗi bài đọc để sinh viên tự học hiệu quả hơn"}, {"code": "B25DTCN188", "className": "HN-KS25-CNTT4", "col": "Chương trình đào tạo", "text": "em cảm thấy học hỏi được từ các bạn trong nhóm khi làm dự án được rất nhiều điều hữu ích mà có thể em chưa được học qua và sử dụng qua, em thấy học được đi đôi với thực hành giúp em được trải nghiệm rất nhiều điều về dự án , cũng như công việc thực tế, và em rất mong có nhiều kỳ thực tập được áp dụng việc học với thực tế cùng mọi người như vậy"}, {"code": "PTIT-HN-041", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn lớn nhất của em là việc chuyển đổi từ kiến thức lý thuyết sang áp dụng thực tế. Một số công nghệ, công cụ và quy trình làm việc còn mới nên ban đầu em mất thời gian để tìm hiểu và thích nghi. Bên cạnh đó, việc phân tích yêu cầu, xử lý lỗi và quản lý thời gian cũng là những thử thách giúp em học hỏi và trưởng thành hơn."}, {"code": "B25DTCN073", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, khó khăn lớn nhất của em là làm quen với môi trường làm việc thực tế, công nghệ sử dụng trong dự án và cách triển khai các chức năng theo yêu cầu. Một số vấn đề liên quan đến xử lý lỗi, kết nối giữa các thành phần của hệ thống và sử dụng Git còn khiến em mất nhiều thời gian tìm hiểu."}, {"code": "PTIT-K25-001", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn của em chỉ là đang bị chưa biết thực tập để em có kinh nghiệm gì thêm chứ em thấy em toàn chat gpt không ạ, còn nếu code bình thường mới học như em rất khó tiếp cận liên kết như backend với fontend, trong lúc học thì học từng phần đó nhưng mà chưa được dạy chuyên sâu cách liên kết với nhau ạ."}, {"code": "N25DTCN080", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu thực tập, em gặp đôi chút bỡ ngỡ khi tiếp cận với quy trình nghiệp vụ thực tế và tốc độ xử lý công việc nhanh của doanh nghiệp. Tuy nhiên, nhờ chủ động tìm hiểu tài liệu và nhận được sự hỗ trợ kịp thời từ mọi người, em đã dần thích nghi và khắc phục tốt các trở ngại này."}, {"code": "B25DTCN260", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn về thời gian : với 1 dự án full-stack như hiện tại thì thời gian phát triển có thể chưa đủ với cá nhân em và các bạn trong nhóm , với kiến thức bọn em học thêm là ReactJS để làm giao diện hiệu quả hơn cho dự án , vừa học vừa làm nên có thể sẽ hơi chậm so với tiến độ thực tế"}, {"code": "N25DTCN113", "className": "HCM-KS25-CNTT7", "col": "Chương trình đào tạo", "text": "Kiến thức nền tảng học trong 2 kỳ khá sát với lúc làm dự án thực tế, nhất là phần tư duy code, database với dùng Git. Nếu chương trình cho thực hành thêm mấy case fix bug hay xử lý lỗi thực tế nữa thì lúc vào OJT tụi em sẽ đỡ bỡ ngỡ hơn."}, {"code": "B25DTCN179", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu em cần mất một khoảng thời gian để làm quen với cấu trúc dự án lớn, tài liệu nghiệp vụ và cách làm việc thực tế tại doanh nghiệp. Ngoài ra, việc sắp xếp thời gian giữa thực tập và học tập trên lớp đôi lúc cũng hơi áp lực."}, {"code": "B25DTCN317", "className": "HN-KS25-CNTT1", "col": "Chương trình đào tạo", "text": "Những kiến thức đã học trong hai kỳ giúp em có nền tảng để thực hiện các công việc trong đợt thực tập tuy nhiên khi làm thực tế vẫn có một số nội dung em chưa nắm rõ và cần tìm hiểu thêm"}, {"code": "B25DTCN204", "className": "HN-KS25-CNTT1", "col": "Chương trình đào tạo", "text": "ứng dụng được khá nhiều nhưng vẫn thiếu 1 số thứ hay gặp trong các  trang web hiện đại như là , thông báo nổi (toast) , ... Nói chung là khả năng liên kết trên thang 10 sẽ khoảng 8.5/10"}, {"code": "B25DTCN180", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Ban đầu mình hơi bỡ ngỡ khi làm quen với codebase thực tế, luồng xử lý phức tạp hơn bài tập trên lớp và đôi lúc mất nhiều thời gian để tự debug hoặc ước lượng thời gian hoàn thành task."}, {"code": "PTIT-HN-111", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ban đầu là về kĩ năng git cho nhóm nên phải mất khá nhiều thời gian để hướng dẫn các bạn \nKhó khắn về hạn chế kiến thức nên các bạn bị phụ thuộc vào vide code khá nhiều"}, {"code": "B25DTCN177", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "đôi khi bên đào tạo miss một vài kiến thức,điển hình như lần thực tập vừa rồi khi giảng viên hỏi docker là gì,cách kết nối FE và BE trong lớp có khá nhiều bạn không hiểu"}, {"code": "B25DTCN068", "className": "HN-KS25-CNTT3", "col": "Chương trình đào tạo", "text": "em thấy các kiến thức và công việc được giao trong đợt thực tập có độ liên kết với nhau khá lớn. Nếu trong 2 kì mà chúng ta hổng kiến thức thì có thể sẽ không làm được"}, {"code": "B25DTCN065", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, khó khăn lớn nhất là làm quen với quy trình làm việc thực tế, hệ thống của dự án và các yêu cầu chi tiết khác với bài tập trên lớp"}, {"code": "N25dtcn016", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu còn hơi bỡ ngỡ với quy trình làm việc nhóm thực tế và cách áp dụng kiến thức vào bài toán lớn, nhưng sau khi quen dần thì mọi thứ ổn hơn."}, {"code": "B25DTCN085", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Nhiều công nghệ vẫn chưa được áp dụng hết vào dự án và kinh nghiệm thực tế vẫn còn chưa được giảng dạy và truyền tải từ giảng viên vào trong dự án"}, {"code": "B25DTCN294", "className": "HN-KS25-CNTT3", "col": "Chương trình đào tạo", "text": "em thấy liên kết giữa 2 kỳ đa phần là đều dựa vào cách tư duy, vận hành cũ.Có 1 số môn thì như kiểu học lại từ đầu nên nếu không chăm thì khá khó"}, {"code": "PTIT-HCM-049", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "em thấy khó khăn và trở ngại khi thức tập chỉ là kiến thức chưa đủ để có thể làm 1 dự án chạy và đưa ra thị trường"}, {"code": "N25DTCN105", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Việc làm để kiếm lợi nhuận khó hơn suy nghĩ rất nhiều, còn nhiều khó khăn trong fix code, chưa tương tác nhiều"}, {"code": "B25DTCN211", "className": "HN-KS25-CNTT4", "col": "Chương trình đào tạo", "text": "Ở mức ổn. Nhưng chưa được học liên kết giữa backend với frontend mà phải tự học"}, {"code": "B25DTCN298", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "việc kết nối giữa các phần liên kết code giữa các thành viên chưa được ổn đinh"}, {"code": "STuB25DTCN290", "className": "HN-KS25-CNTT2", "col": "Chương trình đào tạo", "text": "Mức độ liên kết tốt nhưng vẫn có một phần chưa được học và cần tìm hiểu thêm"}, {"code": "N25DTCN136", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "kiến thức chưa đủ sâu rộng và chưa hình dung được khi áp dụng vào thực tế"}, {"code": "B25DTCN119", "className": "HN-KS25-CNTT2", "col": "Chương trình đào tạo", "text": "chưa thấy áp dụng được trong thực tế, đa số chỉ là lý thuyết trên sách vở"}, {"code": "B25DTCN143", "className": "HN-KS25-CNTT2", "col": "Chương trình đào tạo", "text": "liên kết chặt chẽ nhưng chưa ap dụng được nhiều trong kì thực tập"}, {"code": "B25DTCN320", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa có khó khăn gì trong quá trình thực tập vì phân rõ FE và BE"}, {"code": "N25DTCN104", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "lượng kiến thức em không đủ để làm 1 web  thực tế"}, {"code": "B25DTCN184", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "nhiều phần chưa hiểu rõ phải dùng AI làm nhiều"}, {"code": "B25DTCN186", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa được ứng dụng vào thực tế"}, {"code": "B25DTCN295", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "nhiều thứ mới cần tự tìm hiểu"}, {"code": "N25DTCN065", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "khó mà áp dụng vào thực tế"}, {"code": "B25DTCN059", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "vẫn còn yếu về api"}], "TEAMWORK": [{"code": "N25dtcn054", "className": "HCM-KS25-CNTT5", "col": "Quy trình làm việc", "text": "Quy trình làm việc theo nhóm giúp em hiểu hơn về cách tổ chức và triển khai một dự án thực tế. Việc phân chia nhiệm vụ, theo dõi tiến độ và trao đổi giữa các thành viên giúp công việc được triển khai có kế hoạch hơn. Tuy nhiên, đôi khi việc phối hợp và thống nhất công việc vẫn còn gặp khó khăn, đòi hỏi các thành viên phải chủ động trao đổi và hỗ trợ lẫn nhau, đôi lúc gặp khó khăn trong việc phân chia task và phải hoàn thành để mấy task khác không trì hoãn"}, {"code": "N25DTCN037", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận công nghệ mới, đọc hiểu mã nguồn có sẵn, xử lý lỗi và tích hợp các chức năng vào dự án. Ngoài ra, việc sử dụng Git, xử lý xung đột mã nguồn và quản lý thời gian hoàn thành nhiệm vụ cũng là những trở ngại. Tuy nhiên, thông qua việc tự tìm hiểu và trao đổi với các thành viên trong nhóm, em đã từng bước cải thiện những hạn chế này."}, {"code": "N25DTCN018", "className": "HCM-KS25-CNTT5", "col": "Quy trình làm việc", "text": "LMS PM RẤT LỖI, TASK BỊ TRẢ VỀ VỚI LÝ DO KHÔNG CÓ MINH CHỨNG NHƯNG KHÔNG CÓ MINH CHỨNG THÌ KHÔNG THỂ CHECK DONE, TASK BỊ LỆCH SPRINT, TASK NHẢY THÀNH VIÊN, CHẢ CÓ AI HƯỚNG DẪN 1 QUY TRÌNH CỤ THỂ, YÊU CẦU CÁC BAN LÃNH ĐẠO XEM LẠI CHÍNH QUY TRÌNH KIỂM DUYỆT GIÁO TRÌNH VÀ CÔNG CỤ HỌC TẬP (LMS) ! THÂN"}, {"code": "PTIT-HN-140", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn nhất là lúc khớp dữ liệu và logic giữa phần của các thành viên với nhau, nhiều khi thiếu cột trong database hoặc chưa hiểu rõ điều kiện dữ liệu của phần khác nên chạy thử hay bị lỗi. Ngoài ra trao đổi trong nhóm đôi lúc chưa thống nhất ngay từ đầu nên sửa đi sửa lại hơi mất thời gian."}, {"code": "N25DTCN008", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "Thành viên nhóm thiếu ý thức tự chủ, 1 phần vì đã học chung nên thành ra hiệu quả của việc ghép nhóm chưa thực sự hiệu quả hầu như cũng biết được khả năng của các bạn nên là ghép nhóm ngẫu nhiên khi mà gặp được 1 số bạn đã biết trước khả năng thì thật sự không muốn làm chung."}, {"code": "B25DTCN209", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận một số kiến thức mới, xử lý các vấn đề phát sinh và làm quen với quy trình làm việc thực tế. Bên cạnh đó, việc quản lý thời gian và phối hợp công việc đôi lúc còn chưa hiệu quả."}, {"code": "B25DTCN240", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn trong tuần đầu tiên, khi mà mọi người đều làm việc với 1 sự mới mẻ hoàn toàn, nhưng sau mỗi sprint, đúc rút kinh nghiệm thì quy trình trở nên khép kín hơn, mỗi thành viên đều đóng góp để hoàn thành sản phẩm của nhóm ạ."}, {"code": "N25DTCN113", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "Mấy tuần đầu em hơi ngợp với luồng làm việc nhóm thực tế, nhất là lúc merge code trên Git hay bị conflict với việc ước lượng thời gian làm task chưa chuẩn. Sau được mentor và team góp ý thì em cũng quen dần và khắc phục được."}, {"code": "B25DTCN180", "className": "HN-KS25-CNTT4", "col": "Quy trình làm việc", "text": "Quy trình họp, chia task và báo cáo tiến độ khá rõ ràng nên cả nhóm dễ theo dõi công việc của nhau. Mọi người phối hợp ổn, trao đổi nhanh khi có vướng mắc để không bị chậm tiến độ chung."}, {"code": "N25DTCN140", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Làm đồ án nhóm  có 4 bạn  nhưng chỉ có 2 bạn làm thôi nên thầy các xem xét việc phân chia nhóm trên dựa trên năng lực trên hệ thống xếp cho hợp lý với ạ."}, {"code": "N25dtcn016", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu còn hơi bỡ ngỡ với quy trình làm việc nhóm thực tế và cách áp dụng kiến thức vào bài toán lớn, nhưng sau khi quen dần thì mọi thứ ổn hơn."}, {"code": "N25DTCN115", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "- Phối hợp làm việc cùng nha\n- Phân chia đầu việc hợp lý\n- Trao đổi qua lại và truyền đạt được cánh hiểu, cách làm của mình tới những thành viên khác"}, {"code": "PTIT-HN-117", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "một vài thành viên trong nhóm chỉ tập trung vào làm phần task của mình và không quan tâm đến kết quả cuối cùng của sản phẩm sau khi merge code"}, {"code": "B25DTCN151", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Lúc đầu chưa quen môi trường và cách làm việc nhóm nên hơi bỡ ngỡ, làm một thời gian sau thì mọi người dần quen hơn với cách làm việc mới"}, {"code": "N25DTCN138", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "vấn đề làm việc nhóm và trách nhiệm cá nhân, có thể chia cho em team yếu nhma đừng chia vô mấy bạn ko có ý thức ạ -("}, {"code": "B25DTCN276", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Task không rõ ràng lắm, nhận thấy có một số lượng thành viên hay nộp nhầm quy định hoặc sai với task hoàn toàn"}, {"code": "PTIT-K25", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Đôi khi có chút bất đồng quan điểm hoặc misunderstood giữa các thành viên nên phải mất thời gian để làm rõ."}, {"code": "N25DTCN084", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "Thành viên không chủ động phối hợp hoàn thành công việc , thường xuyên chậm trễ task, hay đùn đẩy công việc"}, {"code": "N25DTCN002", "className": "HCM-KS25-CNTT5", "col": "Quy trình làm việc", "text": "phần phân chia task hay làm việc nhóm em đánh giá ở mức trung bình, task phân chia chưa rõ ràng"}, {"code": "B25DTCN155", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "các thành viên trong nhóm còn chưa thật sự biết cách phối hợp làm việc giữa BE và FE"}, {"code": "N25DTCN035", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn là em đang phân vân và mông lung về ngành học này vì AI quá phát triển"}, {"code": "B25DTCN298", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "việc kết nối giữa các phần liên kết code giữa các thành viên chưa được ổn đinh"}, {"code": "N25DTCN091", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn trong học tập là: E thg khó khăn giao tiếp trong việc trao đổi ạ"}, {"code": "B25DTCN187", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Có bạn nghỉ dự án, chậm tiến độ, khó khăn trong việc chọn giờ họp cụ thể"}, {"code": "B25DTCN216", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn là vẫn còn khó trong việc làm vc nhóm lần đầu tiên phối hợp"}, {"code": "B25DTCN239", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian ít, member có 4 thành viên, phân chia task vẫn còn nhiều"}, {"code": "B25DTCN159", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "Sự bất đồng bộ khi cả 2 đẩy code lên git và lên kế hoạch dự án"}, {"code": "N25DTCN126", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "các thành viên không hoàn thành và không trả lời tin nhắn"}, {"code": "B25DTCN256", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "các nhánh vẫn bị xung đột, các thành viên có người nghỉ"}, {"code": "B25DTCN176", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn duy là về là về ý thức thành viên trong nhóm"}, {"code": "PTIT-HN-188", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Việc chia task vẫn còn hơi không rõ ràng"}, {"code": "B25DTCN108", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Các thành viên chưa tích cực cho lắm"}, {"code": "B25DTCN195", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "Giao tiếp với nhóm chưa hiệu quả lắm"}, {"code": "B25DTCN164", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa quen với làm việc nhóm qua git"}, {"code": "PTIT-HN-086", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "việc làm việc nhóm chưa ổn định"}, {"code": "ND25DTCN067", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "làm việc nhóm xích mích"}, {"code": "B25DTCN105", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Thiếu sự giao tiếp"}, {"code": "PTIT-HN-109", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "- làm việc nhóm"}, {"code": "B25dtcn079", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Không có nhóm"}, {"code": "N25DTCN064", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Làm việc nhóm"}], "TIME_GAP": [{"code": "B25DTCN263", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn thực tế như: thời gian đầu mất nhiều công sức để làm quen với cấu trúc codebase lớn có nhiều vai trò (Người mua, Người bán, Quản trị viên) và đảm bảo dữ liệu đồng bộ chính xác giữa Frontend, Backend và cơ sở dữ liệu MySQL. Ngoài ra, khi cả nhóm cùng phát triển song song nhiều tính năng cũng thường phát sinh xung đột code (merge conflict) trên Git và các lỗi tích hợp nhỏ về phân quyền, giỏ hàng, thanh toán hoặc hiển thị dữ liệu. Tuy nhiên, nhờ chủ động kiểm thử kỹ, trao đổi thường xuyên với nhóm và được mentor góp ý kịp thời, em đã từng bước khắc phục và rút ra nhiều kinh nghiệm thực tế quý giá."}, {"code": "N25dtcn054", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn lớn nhất của em là kinh nghiệm thực tế còn hạn chế, đặc biệt khi phải tiếp cận những kiến thức và công nghệ mới. Bên cạnh đó, việc xử lý các vấn đề phát sinh, tìm hiểu code có sẵn và phối hợp với các thành viên trong nhóm đôi lúc còn mất nhiều thời gian, đôi lúc họp nhóm thì có khi mà sẽ được sẽ được nhóm trưởng kèm cặp nhưng hỏi thăm dồn dập và sẽ có tâm lý lo sợ không trả lời được"}, {"code": "N25DTCN037", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận công nghệ mới, đọc hiểu mã nguồn có sẵn, xử lý lỗi và tích hợp các chức năng vào dự án. Ngoài ra, việc sử dụng Git, xử lý xung đột mã nguồn và quản lý thời gian hoàn thành nhiệm vụ cũng là những trở ngại. Tuy nhiên, thông qua việc tự tìm hiểu và trao đổi với các thành viên trong nhóm, em đã từng bước cải thiện những hạn chế này."}, {"code": "PTIT-HN-041", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn lớn nhất của em là việc chuyển đổi từ kiến thức lý thuyết sang áp dụng thực tế. Một số công nghệ, công cụ và quy trình làm việc còn mới nên ban đầu em mất thời gian để tìm hiểu và thích nghi. Bên cạnh đó, việc phân tích yêu cầu, xử lý lỗi và quản lý thời gian cũng là những thử thách giúp em học hỏi và trưởng thành hơn."}, {"code": "B25DTCN179", "className": "HN-KS25-CNTT5", "col": "Chương trình đào tạo", "text": "Kiến thức nền tảng được học trong 2 kỳ vừa qua giúp em hình dung được các khái niệm cơ bản khi tiếp cận dự án, nhưng để áp dụng vào thực tế thì tốc độ nắm bắt của em ở mức bình thường. Một số công nghệ và quy trình chuyên sâu tại doanh nghiệp vẫn còn mới nên em cần thêm thời gian tự tìm hiểu để quen dần với nhịp độ công việc."}, {"code": "B25DTCN073", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, khó khăn lớn nhất của em là làm quen với môi trường làm việc thực tế, công nghệ sử dụng trong dự án và cách triển khai các chức năng theo yêu cầu. Một số vấn đề liên quan đến xử lý lỗi, kết nối giữa các thành phần của hệ thống và sử dụng Git còn khiến em mất nhiều thời gian tìm hiểu."}, {"code": "PTIT-HN-140", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn nhất là lúc khớp dữ liệu và logic giữa phần của các thành viên với nhau, nhiều khi thiếu cột trong database hoặc chưa hiểu rõ điều kiện dữ liệu của phần khác nên chạy thử hay bị lỗi. Ngoài ra trao đổi trong nhóm đôi lúc chưa thống nhất ngay từ đầu nên sửa đi sửa lại hơi mất thời gian."}, {"code": "N25DTCN080", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu thực tập, em gặp đôi chút bỡ ngỡ khi tiếp cận với quy trình nghiệp vụ thực tế và tốc độ xử lý công việc nhanh của doanh nghiệp. Tuy nhiên, nhờ chủ động tìm hiểu tài liệu và nhận được sự hỗ trợ kịp thời từ mọi người, em đã dần thích nghi và khắc phục tốt các trở ngại này."}, {"code": "B25DTCN260", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn về thời gian : với 1 dự án full-stack như hiện tại thì thời gian phát triển có thể chưa đủ với cá nhân em và các bạn trong nhóm , với kiến thức bọn em học thêm là ReactJS để làm giao diện hiệu quả hơn cho dự án , vừa học vừa làm nên có thể sẽ hơi chậm so với tiến độ thực tế"}, {"code": "B25DTCN209", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận một số kiến thức mới, xử lý các vấn đề phát sinh và làm quen với quy trình làm việc thực tế. Bên cạnh đó, việc quản lý thời gian và phối hợp công việc đôi lúc còn chưa hiệu quả."}, {"code": "N25DTCN113", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "Mấy tuần đầu em hơi ngợp với luồng làm việc nhóm thực tế, nhất là lúc merge code trên Git hay bị conflict với việc ước lượng thời gian làm task chưa chuẩn. Sau được mentor và team góp ý thì em cũng quen dần và khắc phục được."}, {"code": "B25DTCN188", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn em gặp phải lúc đầu là: chưa biết,quen sử dụng github nên thời gian đầu vẫn còn ngơ ngác , cản trở em khi đẩy lên git và em mắc phải 1 lỗi là đẩy cả file venv của máy mình lên làm cho cả nhóm phải đi sửa lại"}, {"code": "B25dtcn220", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ở chỗ là họp hành check mỗi tối ạ, em biết việc họp là có ích rèn luyện. Nhưng nhiều khi em muốn dành thời gian họp đó để em tập trung 1 mình trao dồi kiến thức thêm. Vì nhiều lí do hơn thế nữa"}, {"code": "B25DTCN180", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Ban đầu mình hơi bỡ ngỡ khi làm quen với codebase thực tế, luồng xử lý phức tạp hơn bài tập trên lớp và đôi lúc mất nhiều thời gian để tự debug hoặc ước lượng thời gian hoàn thành task."}, {"code": "PTIT-HN-111", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ban đầu là về kĩ năng git cho nhóm nên phải mất khá nhiều thời gian để hướng dẫn các bạn \nKhó khắn về hạn chế kiến thức nên các bạn bị phụ thuộc vào vide code khá nhiều"}, {"code": "N25DTCN038", "className": "HCM-KS25-CNTT5", "col": "Chương trình đào tạo", "text": "kiến thức khá rộng và nhiều nhưng thời gian dạy rất nhanh và chx đi sâu hoặc khát quát hết được các bài hay trọng tâm , thời gian học ngắn lm ko hiểu hết kiến thức cần học"}, {"code": "B25DTCN317", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập em gặp khó khăn khi áp dụng kiến thức đã học vào công việc thực tế, một số vấn đề phát sinh khiến em mất khá nhiều thời gian để tìm hiểu và xử lý"}, {"code": "PTIT-K25-16", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "do nhà xa đi lại mất nhiều thời gian cùng với thay đổi thời tiết liên tục khiến e nghỉ 1 vài buổi đầu môn, e sẽ cố gắng đi học đầy đủ trong điều kiện sức khỏe cho phép"}, {"code": "B25DTCN068", "className": "HN-KS25-CNTT3", "col": "Chương trình đào tạo", "text": "em thấy các kiến thức và công việc được giao trong đợt thực tập có độ liên kết với nhau khá lớn. Nếu trong 2 kì mà chúng ta hổng kiến thức thì có thể sẽ không làm được"}, {"code": "N25dtcn016", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu còn hơi bỡ ngỡ với quy trình làm việc nhóm thực tế và cách áp dụng kiến thức vào bài toán lớn, nhưng sau khi quen dần thì mọi thứ ổn hơn."}, {"code": "B25DTCN151", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Lúc đầu chưa quen môi trường và cách làm việc nhóm nên hơi bỡ ngỡ, làm một thời gian sau thì mọi người dần quen hơn với cách làm việc mới"}, {"code": "N25DTCN002", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Có 1 vài môn học khó hiểu và phải làm quen rất nhanh khiến em bị tuột lại so với các bạn dần dần em mất đi sự hứng thú khi học"}, {"code": "N25DTCN106", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "cảm giác bị lười học do hệ có quá nhiều thay đổi trong thời gian ngắn và chất lượng đào tạo chưa đáng với số tiền bỏ ra"}, {"code": "PTIT-K25", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Đôi khi có chút bất đồng quan điểm hoặc misunderstood giữa các thành viên nên phải mất thời gian để làm rõ."}, {"code": "PTIT-HN-139", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "Đôi lúc em còn gặp khó khăn khi xử lý công việc mới và cần thêm thời gian để làm quen"}, {"code": "B25dtcn082", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "việc cân bằng học giữa chính quy và rikkei mà muốn cả hai đều ổn thì chắc khá khó ạ"}, {"code": "B25DTCN140", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Phải tiếp xúc với nhiều thư viện mới khác nhau trong thời gian ngắn"}, {"code": "B25DTCN239", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian ít, member có 4 thành viên, phân chia task vẫn còn nhiều"}, {"code": "B25DTCN113", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Có một số chức năng nâng cao, tốn nhiều thời gian xử lý."}, {"code": "B25DTCN266", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "thong nhất về thời gian làm việc chung,"}, {"code": "N25DTCN014", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "kiến thức hơi nặng và áp lực ạ"}, {"code": "N25DTCN012", "className": "HCM-KS25-CNTT7", "col": "Chương trình đào tạo", "text": "Không theo kịp xu thế"}, {"code": "PTIT-HN-211", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "tiền và thời gian"}, {"code": "N25DTCN074", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "Kiến thức nặng"}, {"code": "PTIT-HCM-041", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "thời gian"}], "GIT": [{"code": "N25DTCN043", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "những khó khăn và trở ngại trong quá trình thực tập thì em có một vào điều:\nThứ nhất: Có những điều mà bọn em mới tiếp xúc lần đầu và nó rất mới mẻ với bọn em như là tích hợp các AI vào trong dự án của mình, tích hợp bản đồ,...\nThứ hai: Đó là làm việc cùng nhóm những người mà em có thể ít tiếp xúc và chưa thể nắm rõ được năng lực cá nhân của mỗi người cũng là một trở ngại lớn đối với 1 người nhóm trưởng như em, từ đó có thể là phân việc quá sức với người đó mà không nhận ra sớm để có thể tiếp tục dự án nhanh chóng đi đến hoàn thành.\nThứ ba: trong quá trình thực hiện dự án thì đôi khi hoạt động nhóm sẽ sinh ra các lỗi mà cần phải điều chỉnh ngay để có thể tiếp tục đây là một điều rất mới mẽ với bọn em vì xưa tới giờ bọn em chưa được học về điều đó và phải tự tìm hiểu về cơ chế và cách để fix lỗi lại và thậm chí là đôi khi cũng có xung đột code với nhau trên github."}, {"code": "B25DTCN263", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn thực tế như: thời gian đầu mất nhiều công sức để làm quen với cấu trúc codebase lớn có nhiều vai trò (Người mua, Người bán, Quản trị viên) và đảm bảo dữ liệu đồng bộ chính xác giữa Frontend, Backend và cơ sở dữ liệu MySQL. Ngoài ra, khi cả nhóm cùng phát triển song song nhiều tính năng cũng thường phát sinh xung đột code (merge conflict) trên Git và các lỗi tích hợp nhỏ về phân quyền, giỏ hàng, thanh toán hoặc hiển thị dữ liệu. Tuy nhiên, nhờ chủ động kiểm thử kỹ, trao đổi thường xuyên với nhóm và được mentor góp ý kịp thời, em đã từng bước khắc phục và rút ra nhiều kinh nghiệm thực tế quý giá."}, {"code": "N25DTCN037", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận công nghệ mới, đọc hiểu mã nguồn có sẵn, xử lý lỗi và tích hợp các chức năng vào dự án. Ngoài ra, việc sử dụng Git, xử lý xung đột mã nguồn và quản lý thời gian hoàn thành nhiệm vụ cũng là những trở ngại. Tuy nhiên, thông qua việc tự tìm hiểu và trao đổi với các thành viên trong nhóm, em đã từng bước cải thiện những hạn chế này."}, {"code": "B25DTCN073", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, khó khăn lớn nhất của em là làm quen với môi trường làm việc thực tế, công nghệ sử dụng trong dự án và cách triển khai các chức năng theo yêu cầu. Một số vấn đề liên quan đến xử lý lỗi, kết nối giữa các thành phần của hệ thống và sử dụng Git còn khiến em mất nhiều thời gian tìm hiểu."}, {"code": "N25DTCN113", "className": "HCM-KS25-CNTT7", "col": "Khó khăn & Trở ngại thực tế", "text": "Mấy tuần đầu em hơi ngợp với luồng làm việc nhóm thực tế, nhất là lúc merge code trên Git hay bị conflict với việc ước lượng thời gian làm task chưa chuẩn. Sau được mentor và team góp ý thì em cũng quen dần và khắc phục được."}, {"code": "B25DTCN188", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn em gặp phải lúc đầu là: chưa biết,quen sử dụng github nên thời gian đầu vẫn còn ngơ ngác , cản trở em khi đẩy lên git và em mắc phải 1 lỗi là đẩy cả file venv của máy mình lên làm cho cả nhóm phải đi sửa lại"}, {"code": "PTIT-HN-111", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ban đầu là về kĩ năng git cho nhóm nên phải mất khá nhiều thời gian để hướng dẫn các bạn \nKhó khắn về hạn chế kiến thức nên các bạn bị phụ thuộc vào vide code khá nhiều"}, {"code": "PTIT-HN-221", "className": "HN-KS25-CNTT1", "col": "Quy trình làm việc", "text": "Em thấy vẫn có xung đột tại đôi khi em đưa ra điểm yếu của em thì các bạn luôn tỏ ra thanh cao tỏ ra mình giỏi nhưng thật chất kiến thức các bạn đều vibe code"}, {"code": "N25DTCN045", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "do vấn đề nội bộ của nhóm nên lâu lâu cũng có những xung đột không đáng có ạ nhưng sau đó mọi người đều làm hòa để có thể tập trung hoàn thành công việc ạ."}, {"code": "PTIT-HN-117", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "một vài thành viên trong nhóm chỉ tập trung vào làm phần task của mình và không quan tâm đến kết quả cuối cùng của sản phẩm sau khi merge code"}, {"code": "B25DTCN244", "className": "HN-KS25-CNTT1", "col": "Khó khăn & Trở ngại thực tế", "text": "Lần đầu tiên làm dự án nên có nhiều khó khăn nhất định, như việc triển khai và việc làm trên git có nhiều phần chưa rõ"}, {"code": "B25dtcn082", "className": "HN-KS25-CNTT1", "col": "Quy trình làm việc", "text": "em thấy ổn nhưng có vài bạn chưa quen với quy trình làm việc, lúng túng trong việc dùng git"}, {"code": "N25DTCN038", "className": "HCM-KS25-CNTT5", "col": "Quy trình làm việc", "text": "khá hợp , đôi lúc vẫn có xung đột nhưng vẫn giải quyết đc để hiểu hơn đồng đội cùng team"}, {"code": "B25DTCN159", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "Sự bất đồng bộ khi cả 2 đẩy code lên git và lên kế hoạch dự án"}, {"code": "B25DTCN256", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "các nhánh vẫn bị xung đột, các thành viên có người nghỉ"}, {"code": "B25DTCN164", "className": "HN-KS25-CNTT3", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa quen với làm việc nhóm qua git"}, {"code": "N25DTCN029", "className": "HCM-KS25-CNTT6", "col": "Khó khăn & Trở ngại thực tế", "text": "quản lý nhánh git"}], "LMS_MENTOR": [{"code": "B25DTCN093", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "hiện tại trở ngại khó khăn là lms giao diện mới , còn hơi nhiều bước dân xddeens khó dùng , cụ thể là phần làm btvn , sau khi nộp xong 1 bài out ra là sẽ out ra trang chionj lại môn , rồi lại phải vào ọn buổi , lesion , bài... , rất nheieuf thao tác , và phần họp nhóm của lms khôgn tự động ghi hình , dẫn đến nếu họp phải ghi hình tự động rồi bọne m đẩy lên frv rồi mới nộp link đươc , cong như trước họp trên zôm hay meet các bước sẽ ngắn hơn nhiều"}, {"code": "N25DTCN018", "className": "HCM-KS25-CNTT5", "col": "Quy trình làm việc", "text": "LMS PM RẤT LỖI, TASK BỊ TRẢ VỀ VỚI LÝ DO KHÔNG CÓ MINH CHỨNG NHƯNG KHÔNG CÓ MINH CHỨNG THÌ KHÔNG THỂ CHECK DONE, TASK BỊ LỆCH SPRINT, TASK NHẢY THÀNH VIÊN, CHẢ CÓ AI HƯỚNG DẪN 1 QUY TRÌNH CỤ THỂ, YÊU CẦU CÁC BAN LÃNH ĐẠO XEM LẠI CHÍNH QUY TRÌNH KIỂM DUYỆT GIÁO TRÌNH VÀ CÔNG CỤ HỌC TẬP (LMS) ! THÂN"}, {"code": "B25DTCN217", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Như đã nói ở trên, 3 tuần-1 tháng có thể là lộ trình hợp lí, nhưng các task đc chia chưa đều, như những ngày đầu chỉ là báo cáo, đến cuối mới bắt đầu nối logic của nhau, làm loạn file, và cần thêm mentor để có thể nhóm nào cũng có mentor hướng dẫn, hỏi đáp, cùng nhóm phát triển song song luôn"}, {"code": "B25dtcn220", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ở chỗ là họp hành check mỗi tối ạ, em biết việc họp là có ích rèn luyện. Nhưng nhiều khi em muốn dành thời gian họp đó để em tập trung 1 mình trao dồi kiến thức thêm. Vì nhiều lí do hơn thế nữa"}, {"code": "N25DTCN120", "className": "HCM-KS25-CNTT5", "col": "Quy trình làm việc", "text": "khá ổn ạ , nhưng có vấn đề về bên thời khóa biểu ạ tại có những lúc tụi em nhật được thời khóa biểu cho tháng mới rất chậm ạ có khi sát 1 ngày  lun ạ"}, {"code": "B25DTCN085", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Nhiều công nghệ vẫn chưa được áp dụng hết vào dự án và kinh nghiệm thực tế vẫn còn chưa được giảng dạy và truyền tải từ giảng viên vào trong dự án"}, {"code": "B25DTCN276", "className": "HN-KS25-CNTT4", "col": "Khó khăn & Trở ngại thực tế", "text": "Task không rõ ràng lắm, nhận thấy có một số lượng thành viên hay nộp nhầm quy định hoặc sai với task hoàn toàn"}, {"code": "PTIT-HN-068", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "mong muốn việc có thể chuyển qua lại trang bài tập trên lms vì cứ phải thoát ra vào bài khác"}, {"code": "B25DTCN167", "className": "HN-KS25-CNTT2", "col": "Khó khăn & Trở ngại thực tế", "text": "họp hơi nhiều, chưa thấy cần thiết"}, {"code": "PTIT-HN-029", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Nhiều task chưa được rõ ràng"}, {"code": "B25dtcn196", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Yêu cầu task chung chung"}, {"code": "PTIT-K25-19", "className": "HN-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "họp chưa hiệu quả"}, {"code": "N25DTCN108", "className": "HCM-KS25-CNTT5", "col": "Khó khăn & Trở ngại thực tế", "text": "Web lms lỗi"}]}, "explorer": [{"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN036", "name": "Hồ Hữu Hoài Nam", "col": "Định hướng bản thân", "text": "Chưa rõ"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "PTIT-HCM-041", "name": "Phan Đình Nghị", "col": "Khó khăn & Trở ngại thực tế", "text": "thời gian"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN132", "name": "Nguyễn Thiện Thuật", "col": "Định hướng bản thân", "text": "không biết"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN179", "name": "Phùng Quang Huy", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu em cần mất một khoảng thời gian để làm quen với cấu trúc dự án lớn, tài liệu nghiệp vụ và cách làm việc thực tế tại doanh nghiệp. Ngoài ra, việc sắp xếp thời gian giữa thực tập và học tập trên lớp đôi lúc cũng hơi áp lực."}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN179", "name": "Phùng Quang Huy", "col": "Chương trình đào tạo", "text": "Kiến thức nền tảng được học trong 2 kỳ vừa qua giúp em hình dung được các khái niệm cơ bản khi tiếp cận dự án, nhưng để áp dụng vào thực tế thì tốc độ nắm bắt của em ở mức bình thường. Một số công nghệ và quy trình chuyên sâu tại doanh nghiệp vẫn còn mới nên em cần thêm thời gian tự tìm hiểu để quen dần với nhịp độ công việc."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-HN-041", "name": "Nguyễn Khắc Hưng", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn lớn nhất của em là việc chuyển đổi từ kiến thức lý thuyết sang áp dụng thực tế. Một số công nghệ, công cụ và quy trình làm việc còn mới nên ban đầu em mất thời gian để tìm hiểu và thích nghi. Bên cạnh đó, việc phân tích yêu cầu, xử lý lỗi và quản lý thời gian cũng là những thử thách giúp em học hỏi và trưởng thành hơn."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN082", "name": "Nguyễn Phát Đạt", "col": "Định hướng bản thân", "text": "khong biết"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN151", "name": "Trịnh Huy Đại", "col": "Khó khăn & Trở ngại thực tế", "text": "Lúc đầu chưa quen môi trường và cách làm việc nhóm nên hơi bỡ ngỡ, làm một thời gian sau thì mọi người dần quen hơn với cách làm việc mới"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN149", "name": "Nguyễn Thành Phúc Nguyên", "col": "Định hướng bản thân", "text": "tạm thời chưa"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN038", "name": "Huỳnh Nhơn Nguyên Nghiệp", "col": "Chương trình đào tạo", "text": "kiến thức khá rộng và nhiều nhưng thời gian dạy rất nhanh và chx đi sâu hoặc khát quát hết được các bài hay trọng tâm , thời gian học ngắn lm ko hiểu hết kiến thức cần học"}, {"group": "GIT", "groupTitle": "Kỹ năng Quản lý Nhánh Git/GitHub & Xung đột Mã nguồn (Merge Conflict / Đẩy nhầm venv)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN038", "name": "Huỳnh Nhơn Nguyên Nghiệp", "col": "Quy trình làm việc", "text": "khá hợp , đôi lúc vẫn có xung đột nhưng vẫn giải quyết đc để hiểu hơn đồng đội cùng team"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-K25-16", "name": "Nguyễn Ngọc Hiển Vinh", "col": "Khó khăn & Trở ngại thực tế", "text": "do nhà xa đi lại mất nhiều thời gian cùng với thay đổi thời tiết liên tục khiến e nghỉ 1 vài buổi đầu môn, e sẽ cố gắng đi học đầy đủ trong điều kiện sức khỏe cho phép"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN280", "name": "Vũ Nhất Thống", "col": "Định hướng bản thân", "text": "chưa có vẫn đang chưa định hướng rõ ràng"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN116", "name": "Nguyễn Hữu Nam", "col": "Định hướng bản thân", "text": "Chưa có"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN161", "name": "Vũ Dũng", "col": "Định hướng bản thân", "text": "không"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN106", "name": "Tạ Ngọc Phúc", "col": "Khó khăn & Trở ngại thực tế", "text": "cảm giác bị lười học do hệ có quá nhiều thay đổi trong thời gian ngắn và chất lượng đào tạo chưa đáng với số tiền bỏ ra"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25dtcn016", "name": "Nguyễn Võ Gia Hân", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu còn hơi bỡ ngỡ với quy trình làm việc nhóm thực tế và cách áp dụng kiến thức vào bài toán lớn, nhưng sau khi quen dần thì mọi thứ ổn hơn."}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN256", "name": "Lê Nguyễn Hữu Quốc", "col": "Khó khăn & Trở ngại thực tế", "text": "các nhánh vẫn bị xung đột, các thành viên có người nghỉ"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN115", "name": "Nguyễn Minh Tuấn", "col": "Khó khăn & Trở ngại thực tế", "text": "- Phối hợp làm việc cùng nha\n- Phân chia đầu việc hợp lý\n- Trao đổi qua lại và truyền đạt được cánh hiểu, cách làm của mình tới những thành viên khác"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN260", "name": "Tăng Hiếu Thành", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn về thời gian : với 1 dự án full-stack như hiện tại thì thời gian phát triển có thể chưa đủ với cá nhân em và các bạn trong nhóm , với kiến thức bọn em học thêm là ReactJS để làm giao diện hiệu quả hơn cho dự án , vừa học vừa làm nên có thể sẽ hơi chậm so với tiến độ thực tế"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN276", "name": "Nguyễn Khánh Hoàng", "col": "Khó khăn & Trở ngại thực tế", "text": "Task không rõ ràng lắm, nhận thấy có một số lượng thành viên hay nộp nhầm quy định hoặc sai với task hoàn toàn"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN316", "name": "Hoàng Anh Vũ", "col": "Định hướng bản thân", "text": "không có"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN295", "name": "Nguyễn Xuân Hoà", "col": "Khó khăn & Trở ngại thực tế", "text": "nhiều thứ mới cần tự tìm hiểu"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN295", "name": "Nguyễn Xuân Hoà", "col": "Định hướng bản thân", "text": "chưa rõ lắm"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "STuB25DTCN290", "name": "Lê Văn Gia Huy", "col": "Chương trình đào tạo", "text": "Mức độ liên kết tốt nhưng vẫn có một phần chưa được học và cần tìm hiểu thêm"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN059", "name": "Bùi Nguyễn Thanh An", "col": "Khó khăn & Trở ngại thực tế", "text": "vẫn còn yếu về api"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN211", "name": "Nguyễn Phạm Hoàng Trung", "col": "Chương trình đào tạo", "text": "Ở mức ổn. Nhưng chưa được học liên kết giữa backend với frontend mà phải tự học"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN211", "name": "Nguyễn Phạm Hoàng Trung", "col": "Định hướng bản thân", "text": "En tạm thòi chưa có định hướng"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN077", "name": "Trần Minh Đức 3", "col": "Định hướng bản thân", "text": "Không"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN298", "name": "Phạm Văn Thái", "col": "Khó khăn & Trở ngại thực tế", "text": "việc kết nối giữa các phần liên kết code giữa các thành viên chưa được ổn đinh"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN216", "name": "Thân Văn Minh Tuyến", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn là vẫn còn khó trong việc làm vc nhóm lần đầu tiên phối hợp"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN140", "name": "Nguyễn Văn Thông", "col": "Khó khăn & Trở ngại thực tế", "text": "Làm đồ án nhóm  có 4 bạn  nhưng chỉ có 2 bạn làm thôi nên thầy các xem xét việc phân chia nhóm trên dựa trên năng lực trên hệ thống xếp cho hợp lý với ạ."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-HN-075", "name": "Nguyễn Phạm Vĩnh Thành", "col": "Định hướng bản thân", "text": "chưa có"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-K25", "name": "Trần Bảo Hưng", "col": "Khó khăn & Trở ngại thực tế", "text": "Đôi khi có chút bất đồng quan điểm hoặc misunderstood giữa các thành viên nên phải mất thời gian để làm rõ."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-K25", "name": "Trần Bảo Hưng", "col": "Định hướng bản thân", "text": "Có thể nói việc thực tập có cho thêm kinh nghiệm, trải nghiệm và cái nhìn thực tế về 1 phần công việc phải trải qua khi đi làm trong tương lai nhưng để nói nó có thể định hướng ngay công việc chính thức thì hơi khó. Vì với em việc thực tập sẽ như  1 chất xúc tác nhỏ trong 1 phần quyết định của định hướng trong tương lai. Đôi khi nó củng cố hoặc làm em thêm mông lung về công việc tương lai nên để có thể hoàn thiện định hướng thì em vẫn cần phải tích lũy thêm kinh nghiệm và trải nghiệm từ nhiều thứ thì từ đó mới đưa ra quyết định công việc có thể gắn liền một phần hoặc có khi là cả đời em được."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN043", "name": "Huỳnh Minh Phát", "col": "Khó khăn & Trở ngại thực tế", "text": "những khó khăn và trở ngại trong quá trình thực tập thì em có một vào điều:\nThứ nhất: Có những điều mà bọn em mới tiếp xúc lần đầu và nó rất mới mẻ với bọn em như là tích hợp các AI vào trong dự án của mình, tích hợp bản đồ,...\nThứ hai: Đó là làm việc cùng nhóm những người mà em có thể ít tiếp xúc và chưa thể nắm rõ được năng lực cá nhân của mỗi người cũng là một trở ngại lớn đối với 1 người nhóm trưởng như em, từ đó có thể là phân việc quá sức với người đó mà không nhận ra sớm để có thể tiếp tục dự án nhanh chóng đi đến hoàn thành.\nThứ ba: trong quá trình thực hiện dự án thì đôi khi hoạt động nhóm sẽ sinh ra các lỗi mà cần phải điều chỉnh ngay để có thể tiếp tục đây là một điều rất mới mẽ với bọn em vì xưa tới giờ bọn em chưa được học về điều đó và phải tự tìm hiểu về cơ chế và cách để fix lỗi lại và thậm chí là đôi khi cũng có xung đột code với nhau trên github."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN104", "name": "Nguyễn Trọng Nguyên 2", "col": "Khó khăn & Trở ngại thực tế", "text": "lượng kiến thức em không đủ để làm 1 web  thực tế"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN104", "name": "Nguyễn Trọng Nguyên 2", "col": "Định hướng bản thân", "text": "Hiện tại em vẫn đang cố gắng nên chưa có định hướng gì thêm"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN204", "name": "Lê Trung Sơn", "col": "Chương trình đào tạo", "text": "ứng dụng được khá nhiều nhưng vẫn thiếu 1 số thứ hay gặp trong các  trang web hiện đại như là , thông báo nổi (toast) , ... Nói chung là khả năng liên kết trên thang 10 sẽ khoảng 8.5/10"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN037", "name": "Hoàng Minh Nghĩa", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận công nghệ mới, đọc hiểu mã nguồn có sẵn, xử lý lỗi và tích hợp các chức năng vào dự án. Ngoài ra, việc sử dụng Git, xử lý xung đột mã nguồn và quản lý thời gian hoàn thành nhiệm vụ cũng là những trở ngại. Tuy nhiên, thông qua việc tự tìm hiểu và trao đổi với các thành viên trong nhóm, em đã từng bước cải thiện những hạn chế này."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN143", "name": "Vũ Hoàng Lan Anh", "col": "Chương trình đào tạo", "text": "liên kết chặt chẽ nhưng chưa ap dụng được nhiều trong kì thực tập"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN105", "name": "Vũ Hoàng Nhiệm", "col": "Khó khăn & Trở ngại thực tế", "text": "Việc làm để kiếm lợi nhuận khó hơn suy nghĩ rất nhiều, còn nhiều khó khăn trong fix code, chưa tương tác nhiều"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "1656", "name": "Ngô Thiên Thạch", "col": "Định hướng bản thân", "text": "chưa có định hướng cụ thể"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN237", "name": "Trần Tùng Dương 2", "col": "Định hướng bản thân", "text": "chưa có định hướng"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN138", "name": "Nguyễn Hoàng Thành", "col": "Khó khăn & Trở ngại thực tế", "text": "vấn đề làm việc nhóm và trách nhiệm cá nhân, có thể chia cho em team yếu nhma đừng chia vô mấy bạn ko có ý thức ạ -("}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25dtcn079", "name": "Trịnh Anh Đức", "col": "Khó khăn & Trở ngại thực tế", "text": "Không có nhóm"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN169", "name": "Nguyễn Minh Hiếu 6", "col": "Chương trình đào tạo", "text": "Chương trình đào tạo trong 2 kỳ vừa qua có tính liên kết cao và sát với thực tế công việc trong đợt thực tập (OJT). Các kiến thức nền tảng từ thiết kế cơ sở dữ liệu quan hệ (MySQL, chuẩn hóa ERD), phân tích thiết kế hệ thống (vẽ biểu đồ UML, viết tài liệu SRS) cho đến lập trình Frontend (HTML/CSS, React.js) và xây dựng Backend API (FastAPI/Node.js, xác thực JWT) đều được áp dụng trực tiếp vào dự án thực tế của nhóm."}, {"group": "GIT", "groupTitle": "Kỹ năng Quản lý Nhánh Git/GitHub & Xung đột Mã nguồn (Merge Conflict / Đẩy nhầm venv)", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN029", "name": "Nguyễn Ngọc Khang", "col": "Khó khăn & Trở ngại thực tế", "text": "quản lý nhánh git"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN008", "name": "Huỳnh Công Danh", "col": "Khó khăn & Trở ngại thực tế", "text": "Thành viên nhóm thiếu ý thức tự chủ, 1 phần vì đã học chung nên thành ra hiệu quả của việc ghép nhóm chưa thực sự hiệu quả hầu như cũng biết được khả năng của các bạn nên là ghép nhóm ngẫu nhiên khi mà gặp được 1 số bạn đã biết trước khả năng thì thật sự không muốn làm chung."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN032", "name": "Trần Quang Long 2", "col": "Định hướng bản thân", "text": "Chưa có định hướng rõ ràng"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "PTIT-HN-111", "name": "Nguyễn Danh Nam Khánh", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ban đầu là về kĩ năng git cho nhóm nên phải mất khá nhiều thời gian để hướng dẫn các bạn \nKhó khắn về hạn chế kiến thức nên các bạn bị phụ thuộc vào vide code khá nhiều"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN135", "name": "Nguyễn Văn Quân 2", "col": "Định hướng bản thân", "text": "chua co"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN317", "name": "Lê Vân Anh", "col": "Chương trình đào tạo", "text": "Những kiến thức đã học trong hai kỳ giúp em có nền tảng để thực hiện các công việc trong đợt thực tập tuy nhiên khi làm thực tế vẫn có một số nội dung em chưa nắm rõ và cần tìm hiểu thêm"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN317", "name": "Lê Vân Anh", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập em gặp khó khăn khi áp dụng kiến thức đã học vào công việc thực tế, một số vấn đề phát sinh khiến em mất khá nhiều thời gian để tìm hiểu và xử lý"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN294", "name": "Nguyễn Tiến Đạt 6", "col": "Chương trình đào tạo", "text": "em thấy liên kết giữa 2 kỳ đa phần là đều dựa vào cách tư duy, vận hành cũ.Có 1 số môn thì như kiểu học lại từ đầu nên nếu không chăm thì khá khó"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN297", "name": "Nguyễn Cao Nguyên", "col": "Định hướng bản thân", "text": "Chưa có định hướng rõ ràng"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN084", "name": "Trương Anh Duy", "col": "Khó khăn & Trở ngại thực tế", "text": "Thành viên không chủ động phối hợp hoàn thành công việc , thường xuyên chậm trễ task, hay đùn đẩy công việc"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN084", "name": "Trương Anh Duy", "col": "Định hướng bản thân", "text": "Vẫn chưa có định hướng rõ ràng"}, {"group": "GIT", "groupTitle": "Kỹ năng Quản lý Nhánh Git/GitHub & Xung đột Mã nguồn (Merge Conflict / Đẩy nhầm venv)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN244", "name": "Nguyễn Tuấn Hưng 2", "col": "Khó khăn & Trở ngại thực tế", "text": "Lần đầu tiên làm dự án nên có nhiều khó khăn nhất định, như việc triển khai và việc làm trên git có nhiều phần chưa rõ"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN101", "name": "Trần Thị Kim Ngân", "col": "Định hướng bản thân", "text": "không có"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN097", "name": "Tăng Duy Khánh", "col": "Định hướng bản thân", "text": "không"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN174", "name": "Nguyễn Tiến Hùng", "col": "Định hướng bản thân", "text": "không"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-HN-228", "name": "Chu Văn Ninh", "col": "Định hướng bản thân", "text": "ko"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN068", "name": "Nguyễn Huy Bình", "col": "Chương trình đào tạo", "text": "em thấy các kiến thức và công việc được giao trong đợt thực tập có độ liên kết với nhau khá lớn. Nếu trong 2 kì mà chúng ta hổng kiến thức thì có thể sẽ không làm được"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN326", "name": "Vũ Quốc Khánh", "col": "Định hướng bản thân", "text": "em chưa rõ"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "PTIT-HN-086", "name": "Nguyễn Hữu Đại", "col": "Khó khăn & Trở ngại thực tế", "text": "việc làm việc nhóm chưa ổn định"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN226", "name": "Lưu Mạnh Cường", "col": "Định hướng bản thân", "text": "chưa rõ"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "PTIT-HN-068", "name": "Nguyễn Khắc Phong", "col": "Khó khăn & Trở ngại thực tế", "text": "mong muốn việc có thể chuyển qua lại trang bài tập trên lms vì cứ phải thoát ra vào bài khác"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN028", "name": "Nguyễn Trọng Khang", "col": "Định hướng bản thân", "text": "Không"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25dtcn054", "name": "Nguyễn Vĩnh Thành", "col": "Quy trình làm việc", "text": "Quy trình làm việc theo nhóm giúp em hiểu hơn về cách tổ chức và triển khai một dự án thực tế. Việc phân chia nhiệm vụ, theo dõi tiến độ và trao đổi giữa các thành viên giúp công việc được triển khai có kế hoạch hơn. Tuy nhiên, đôi khi việc phối hợp và thống nhất công việc vẫn còn gặp khó khăn, đòi hỏi các thành viên phải chủ động trao đổi và hỗ trợ lẫn nhau, đôi lúc gặp khó khăn trong việc phân chia task và phải hoàn thành để mấy task khác không trì hoãn"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25dtcn054", "name": "Nguyễn Vĩnh Thành", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn lớn nhất của em là kinh nghiệm thực tế còn hạn chế, đặc biệt khi phải tiếp cận những kiến thức và công nghệ mới. Bên cạnh đó, việc xử lý các vấn đề phát sinh, tìm hiểu code có sẵn và phối hợp với các thành viên trong nhóm đôi lúc còn mất nhiều thời gian, đôi lúc họp nhóm thì có khi mà sẽ được sẽ được nhóm trưởng kèm cặp nhưng hỏi thăm dồn dập và sẽ có tâm lý lo sợ không trả lời được"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN209", "name": "Nguyễn Đức Toàn", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn khi tiếp cận một số kiến thức mới, xử lý các vấn đề phát sinh và làm quen với quy trình làm việc thực tế. Bên cạnh đó, việc quản lý thời gian và phối hợp công việc đôi lúc còn chưa hiệu quả."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN209", "name": "Nguyễn Đức Toàn", "col": "Chương trình đào tạo", "text": "Kiến thức được học trong 2 kỳ có sự liên kết khá cao với công việc thực tập, đặc biệt là HTML/CSS/JS, FastAPI, cơ sở dữ liệu. Tuy nhiên, trong thực tế, em cũng gặp một số công việc đòi hỏi phải tìm hiểu thêm công nghệ, thư viện và quy trình làm việc mới. Nhìn chung, kiến thức trên trường đã cung cấp nền tảng cần thiết, giúp em tiếp cận công việc thực tập nhanh hơn và có định hướng rõ ràng trong việc bổ sung kiến thức còn thiếu."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN023", "name": "Huỳnh Thị Ánh Hồng", "col": "Định hướng bản thân", "text": "không có"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN014", "name": "Nguyễn Khắc Duy 2", "col": "Khó khăn & Trở ngại thực tế", "text": "kiến thức hơi nặng và áp lực ạ"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "PTIT-HN-188", "name": "Vũ Hồng Anh", "col": "Khó khăn & Trở ngại thực tế", "text": "Việc chia task vẫn còn hơi không rõ ràng"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN050", "name": "Hồ Thanh Tài", "col": "Định hướng bản thân", "text": "không có"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN024", "name": "Nguyễn Khánh Hưng", "col": "Định hướng bản thân", "text": "chưa có định hướng rõ ràng về tương lai"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "PTIT-HCM-008", "name": "Dương Trung Dũng", "col": "Định hướng bản thân", "text": "chưa rõ ràng"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN108", "name": "Hoàng Mai Phương", "col": "Khó khăn & Trở ngại thực tế", "text": "Web lms lỗi"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN018", "name": "Lê Trung Hiếu 4", "col": "Quy trình làm việc", "text": "LMS PM RẤT LỖI, TASK BỊ TRẢ VỀ VỚI LÝ DO KHÔNG CÓ MINH CHỨNG NHƯNG KHÔNG CÓ MINH CHỨNG THÌ KHÔNG THỂ CHECK DONE, TASK BỊ LỆCH SPRINT, TASK NHẢY THÀNH VIÊN, CHẢ CÓ AI HƯỚNG DẪN 1 QUY TRÌNH CỤ THỂ, YÊU CẦU CÁC BAN LÃNH ĐẠO XEM LẠI CHÍNH QUY TRÌNH KIỂM DUYỆT GIÁO TRÌNH VÀ CÔNG CỤ HỌC TẬP (LMS) ! THÂN"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN035", "name": "Trần Văn Mỹ", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn là em đang phân vân và mông lung về ngành học này vì AI quá phát triển"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN035", "name": "Trần Văn Mỹ", "col": "Định hướng bản thân", "text": "em chưa có định hướng nào và còn đang mông lung"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN013", "name": "Nguyễn Tấn Duy", "col": "Định hướng bản thân", "text": "chưa có"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN221", "name": "Trịnh Hoàng Anh", "col": "Định hướng bản thân", "text": "Chua co dinh huong"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-K25-001", "name": "Nguyễn Anh Tùng 2", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn của em chỉ là đang bị chưa biết thực tập để em có kinh nghiệm gì thêm chứ em thấy em toàn chat gpt không ạ, còn nếu code bình thường mới học như em rất khó tiếp cận liên kết như backend với fontend, trong lúc học thì học từng phần đó nhưng mà chưa được dạy chuyên sâu cách liên kết với nhau ạ."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-K25-001", "name": "Nguyễn Anh Tùng 2", "col": "Định hướng bản thân", "text": "em đang cố học thêm tiếng nhật để bù đắp sự không giỏi về code, và thêm nữa bh đăng học web nhiều nên em đang định hướng nghề nghiệp sắp tới là fullstack và nếu chưa có cơ hội nhiều em sẽ học thêm mảng AI vì mai sau có thể giúp ích cho mình rất nhiều. ( đây chỉ là mong muốn chứ em chưa dám nhận năng lực mình bh đang ở đâu ạ )"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-HN-029", "name": "Đỗ Trung Hiếu", "col": "Khó khăn & Trở ngại thực tế", "text": "Nhiều task chưa được rõ ràng"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-HN-029", "name": "Đỗ Trung Hiếu", "col": "Định hướng bản thân", "text": "Chưa có"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN113", "name": "Đặng Đức Tín", "col": "Khó khăn & Trở ngại thực tế", "text": "Mấy tuần đầu em hơi ngợp với luồng làm việc nhóm thực tế, nhất là lúc merge code trên Git hay bị conflict với việc ước lượng thời gian làm task chưa chuẩn. Sau được mentor và team góp ý thì em cũng quen dần và khắc phục được."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN113", "name": "Đặng Đức Tín", "col": "Chương trình đào tạo", "text": "Kiến thức nền tảng học trong 2 kỳ khá sát với lúc làm dự án thực tế, nhất là phần tư duy code, database với dùng Git. Nếu chương trình cho thực hành thêm mấy case fix bug hay xử lý lỗi thực tế nữa thì lúc vào OJT tụi em sẽ đỡ bỡ ngỡ hơn."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN144", "name": "Nguyễn Tuấn Khang 2", "col": "Định hướng bản thân", "text": "ko"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25dtcn220", "name": "Nguyễn Đức Anh 12", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn ở chỗ là họp hành check mỗi tối ạ, em biết việc họp là có ích rèn luyện. Nhưng nhiều khi em muốn dành thời gian họp đó để em tập trung 1 mình trao dồi kiến thức thêm. Vì nhiều lí do hơn thế nữa"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN074", "name": "Đỗ Quang Vĩ", "col": "Khó khăn & Trở ngại thực tế", "text": "Kiến thức nặng"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN266", "name": "Nguyễn Tuấn Việt", "col": "Khó khăn & Trở ngại thực tế", "text": "thong nhất về thời gian làm việc chung,"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN188", "name": "Nguyễn Tuấn Minh 2", "col": "Chương trình đào tạo", "text": "em cảm thấy học hỏi được từ các bạn trong nhóm khi làm dự án được rất nhiều điều hữu ích mà có thể em chưa được học qua và sử dụng qua, em thấy học được đi đôi với thực hành giúp em được trải nghiệm rất nhiều điều về dự án , cũng như công việc thực tế, và em rất mong có nhiều kỳ thực tập được áp dụng việc học với thực tế cùng mọi người như vậy"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN188", "name": "Nguyễn Tuấn Minh 2", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn em gặp phải lúc đầu là: chưa biết,quen sử dụng github nên thời gian đầu vẫn còn ngơ ngác , cản trở em khi đẩy lên git và em mắc phải 1 lỗi là đẩy cả file venv của máy mình lên làm cho cả nhóm phải đi sửa lại"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "PTIT-HN-244", "name": "Nguyễn Minh Thắng", "col": "Định hướng bản thân", "text": "không có"}, {"group": "GIT", "groupTitle": "Kỹ năng Quản lý Nhánh Git/GitHub & Xung đột Mã nguồn (Merge Conflict / Đẩy nhầm venv)", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN045", "name": "Lương Hoàng Phúc", "col": "Khó khăn & Trở ngại thực tế", "text": "do vấn đề nội bộ của nhóm nên lâu lâu cũng có những xung đột không đáng có ạ nhưng sau đó mọi người đều làm hòa để có thể tập trung hoàn thành công việc ạ."}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "PTIT-HN-211", "name": "Nguyễn Tùng Dương", "col": "Khó khăn & Trở ngại thực tế", "text": "tiền và thời gian"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN186", "name": "Tạ Thành Long", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa được ứng dụng vào thực tế"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN186", "name": "Tạ Thành Long", "col": "Định hướng bản thân", "text": "chưa có"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN240", "name": "Nguyễn Minh Hiếu 8", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn trong tuần đầu tiên, khi mà mọi người đều làm việc với 1 sự mới mẻ hoàn toàn, nhưng sau mỗi sprint, đúc rút kinh nghiệm thì quy trình trở nên khép kín hơn, mỗi thành viên đều đóng góp để hoàn thành sản phẩm của nhóm ạ."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN136", "name": "Vũ Hữu Tài", "col": "Khó khăn & Trở ngại thực tế", "text": "kiến thức chưa đủ sâu rộng và chưa hình dung được khi áp dụng vào thực tế"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN089", "name": "Vũ Lê Minh Hiếu", "col": "Định hướng bản thân", "text": "Chưa  rõ về định hướng bản thân"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN012", "name": "Bùi Minh Đức 2", "col": "Chương trình đào tạo", "text": "Không theo kịp xu thế"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN114", "name": "Nguyễn Văn Minh Tín", "col": "Chương trình đào tạo", "text": "Đây là đánh giá riêng của em là rất tốt về mặt cho tụi em va vấp với những thứ thực tế và kiến thức đôi khi thật sự chưa đủ vì nhiều cái tụi em vẫn mò thêm và phải tự học nhưg cũng không quá đáng kể vì được phép sử dụng AI để hỗ trợ khi làm dự án nên thật sự kiến thức thiếu tụi em vẫn có thể dùng AI để bổ sung và học hỏi thêm cảm ơn doanh nghiệp và đội ngũ giảng viên đã cho chúng em được va vấp với các dự án thật tế và giúp cho chúng em có tư duy từ sớm ạ"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "PTIT-HN-140", "name": "Nguyễn Gia Bảo 2", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn nhất là lúc khớp dữ liệu và logic giữa phần của các thành viên với nhau, nhiều khi thiếu cột trong database hoặc chưa hiểu rõ điều kiện dữ liệu của phần khác nên chạy thử hay bị lỗi. Ngoài ra trao đổi trong nhóm đôi lúc chưa thống nhất ngay từ đầu nên sửa đi sửa lại hơi mất thời gian."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN257", "name": "Nguyễn Như Quỳnh", "col": "Định hướng bản thân", "text": "Không có"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25dtcn082", "name": "Đặng Việt Dũng", "col": "Khó khăn & Trở ngại thực tế", "text": "việc cân bằng học giữa chính quy và rikkei mà muốn cả hai đều ổn thì chắc khá khó ạ"}, {"group": "GIT", "groupTitle": "Kỹ năng Quản lý Nhánh Git/GitHub & Xung đột Mã nguồn (Merge Conflict / Đẩy nhầm venv)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25dtcn082", "name": "Đặng Việt Dũng", "col": "Quy trình làm việc", "text": "em thấy ổn nhưng có vài bạn chưa quen với quy trình làm việc, lúng túng trong việc dùng git"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "HN1683", "name": "Lưu Đức Anh", "col": "Định hướng bản thân", "text": "vẫn chưa rõ ràng lắm"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN239", "name": "Nguyễn Minh Hiển 3", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian ít, member có 4 thành viên, phân chia task vẫn còn nhiều"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN087", "name": "Nguyễn Khả Minh Đức", "col": "Định hướng bản thân", "text": "không có"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN164", "name": "Nguyễn Hải Dương 3", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa quen với làm việc nhóm qua git"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN085", "name": "Lê Đức Duy 2", "col": "Khó khăn & Trở ngại thực tế", "text": "Nhiều công nghệ vẫn chưa được áp dụng hết vào dự án và kinh nghiệm thực tế vẫn còn chưa được giảng dạy và truyền tải từ giảng viên vào trong dự án"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN002", "name": "Lê Tuấn Anh 4", "col": "Quy trình làm việc", "text": "phần phân chia task hay làm việc nhóm em đánh giá ở mức trung bình, task phân chia chưa rõ ràng"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN002", "name": "Lê Tuấn Anh 4", "col": "Khó khăn & Trở ngại thực tế", "text": "Có 1 vài môn học khó hiểu và phải làm quen rất nhanh khiến em bị tuột lại so với các bạn dần dần em mất đi sự hứng thú khi học"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN158", "name": "Nguyễn Đình Đức", "col": "Định hướng bản thân", "text": "e thấy code của e đang rất yếu kiểu lúc học thì rất hiểu nma 1 thời gian sau lại quên ,chưa biết sau này sẽ phù hợp với cái j cả"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN140", "name": "Quách Trần Anh", "col": "Khó khăn & Trở ngại thực tế", "text": "Phải tiếp xúc với nhiều thư viện mới khác nhau trong thời gian ngắn"}, {"group": "GIT", "groupTitle": "Kỹ năng Quản lý Nhánh Git/GitHub & Xung đột Mã nguồn (Merge Conflict / Đẩy nhầm venv)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-HN-221", "name": "Lê Minh Sơn", "col": "Quy trình làm việc", "text": "Em thấy vẫn có xung đột tại đôi khi em đưa ra điểm yếu của em thì các bạn luôn tỏ ra thanh cao tỏ ra mình giỏi nhưng thật chất kiến thức các bạn đều vibe code"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN108", "name": "Hoàng Tuấn Long", "col": "Khó khăn & Trở ngại thực tế", "text": "Các thành viên chưa tích cực cho lắm"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN091", "name": "Đồng Văn Tiến Hưng", "col": "Khó khăn & Trở ngại thực tế", "text": "Khó khăn trong học tập là: E thg khó khăn giao tiếp trong việc trao đổi ạ"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-HN-109", "name": "Trần Anh Quốc", "col": "Khó khăn & Trở ngại thực tế", "text": "- làm việc nhóm"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN236", "name": "Hoàng Đình Trung Dũng", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn trong quá trình thực tập là có nhiều kiến thức mới phải tự tìm hiểu trong khi tài liệu trên mạng khá đa dạng khó lựa chọn tài liệu phù hợp và đáng tin cậy, đôi khi em cảm thấy không biết nên học thêm gì để có thể áp dụng vào bài nên em mong các ác môn học tiếp theo có thêm định hướng, gợi ý kiến thức cần học và tài liệu tham khảo trong mỗi bài đọc để sinh viên tự học hiệu quả hơn"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN217", "name": "Vũ Quang Việt", "col": "Khó khăn & Trở ngại thực tế", "text": "Như đã nói ở trên, 3 tuần-1 tháng có thể là lộ trình hợp lí, nhưng các task đc chia chưa đều, như những ngày đầu chỉ là báo cáo, đến cuối mới bắt đầu nối logic của nhau, làm loạn file, và cần thêm mentor để có thể nhóm nào cũng có mentor hướng dẫn, hỏi đáp, cùng nhóm phát triển song song luôn"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN245", "name": "Lê Quang Huy 3", "col": "Định hướng bản thân", "text": "Chưa có"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN073", "name": "Hà Minh Diệu", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, khó khăn lớn nhất của em là làm quen với môi trường làm việc thực tế, công nghệ sử dụng trong dự án và cách triển khai các chức năng theo yêu cầu. Một số vấn đề liên quan đến xử lý lỗi, kết nối giữa các thành phần của hệ thống và sử dụng Git còn khiến em mất nhiều thời gian tìm hiểu."}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN064", "name": "Nguyễn Minh Trung", "col": "Khó khăn & Trở ngại thực tế", "text": "Làm việc nhóm"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN162", "name": "Ngô Việt Dũng", "col": "Định hướng bản thân", "text": "ko"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN167", "name": "Nguyễn Thế Hiếu", "col": "Khó khăn & Trở ngại thực tế", "text": "họp hơi nhiều, chưa thấy cần thiết"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN167", "name": "Nguyễn Thế Hiếu", "col": "Định hướng bản thân", "text": "Không"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25dtcn196", "name": "Lương Thiện Nhân", "col": "Khó khăn & Trở ngại thực tế", "text": "Yêu cầu task chung chung"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25dtcn196", "name": "Lương Thiện Nhân", "col": "Định hướng bản thân", "text": "không"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN159", "name": "Nguyễn Minh Đức 8", "col": "Khó khăn & Trở ngại thực tế", "text": "Sự bất đồng bộ khi cả 2 đẩy code lên git và lên kế hoạch dự án"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN155", "name": "Phùng Duy Đạt", "col": "Khó khăn & Trở ngại thực tế", "text": "các thành viên trong nhóm còn chưa thật sự biết cách phối hợp làm việc giữa BE và FE"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN065", "name": "Nguyễn Nhật Anh 2", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, khó khăn lớn nhất là làm quen với quy trình làm việc thực tế, hệ thống của dự án và các yêu cầu chi tiết khác với bài tập trên lớp"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN180", "name": "Trần Gia Huy", "col": "Quy trình làm việc", "text": "Quy trình họp, chia task và báo cáo tiến độ khá rõ ràng nên cả nhóm dễ theo dõi công việc của nhau. Mọi người phối hợp ổn, trao đổi nhanh khi có vướng mắc để không bị chậm tiến độ chung."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN180", "name": "Trần Gia Huy", "col": "Khó khăn & Trở ngại thực tế", "text": "Ban đầu mình hơi bỡ ngỡ khi làm quen với codebase thực tế, luồng xử lý phức tạp hơn bài tập trên lớp và đôi lúc mất nhiều thời gian để tự debug hoặc ước lượng thời gian hoàn thành task."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN320", "name": "Vũ Hàn Thiên Đức", "col": "Khó khăn & Trở ngại thực tế", "text": "chưa có khó khăn gì trong quá trình thực tập vì phân rõ FE và BE"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN131", "name": "Trần Hoàng Nguyên", "col": "Chương trình đào tạo", "text": "Kiến thức của video khá dễ hiểu và tiếp thu, còn bài đọc khi đọc cảm giác không quá tạo sự liên kết đến lý thuyết và các buổi học. Nên đánh mạnh vào vấn đề thực tiễn xảy ra như thế nào, vào thẳng trọng tâm của vấn đề hơn là xây dựng 1 tình huống mơ hồ không thể tưởng tượng trong đầu được.\nTất cả các kiến thức làm việc nhóm, giải quyết vấn đề được trải nghiệm và sử lí trong các buổi thực tập rất tốt nhưng giảng viên cần phải can thiệp xâu hơn trong việc 1 nhóm làm việc có hiệu quả hay không, ai làm, không làm hoặc trễ task hoặc không quan tâm đến các thông báo."}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN131", "name": "Trần Hoàng Nguyên", "col": "Định hướng bản thân", "text": "Định hướng đến việc làm trong 1 công ty vừa tầm trong những năm đầu tiên tốt nghiệp để lấy nền tảng làm việc, sau này muốn xa hơn là những công ty lớn cả trong và ngoài nước, start ups, hoặc có thể freelance để lấy thêm thật nhiều kinh nghiệm.\nThực sự sau buổi thực tập em cảm thấy vẫn chưa có quá nhiều trải nghiệm để em có thể thực hiện được những điều đó. Ví dụ có thể cho sinh viên xem những định hướng công việc thực tế sẽ như thế nào, trên những trang tuyển dụng uy tín yêu cầu như thế nào và cách để đạt được những điều đó."}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "PTIT-HN-139", "name": "Hoàng Văn Quân", "col": "Khó khăn & Trở ngại thực tế", "text": "Đôi lúc em còn gặp khó khăn khi xử lý công việc mới và cần thêm thời gian để làm quen"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "PTIT-HCM-058", "name": "Vũ Trần Anh Hoàng", "col": "Định hướng bản thân", "text": "Chưa có định hướng cho dù quá trình cũng đã trải qua nhiều vấn đề và va chạm được với nhiều kiến thức"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN177", "name": "Nguyễn Việt Hưng 5", "col": "Khó khăn & Trở ngại thực tế", "text": "đôi khi bên đào tạo miss một vài kiến thức,điển hình như lần thực tập vừa rồi khi giảng viên hỏi docker là gì,cách kết nối FE và BE trong lớp có khá nhiều bạn không hiểu"}, {"group": "TIME_GAP", "groupTitle": "Áp lực Thời gian Kép (PTIT + Rikkei) & Đứt gãy Kiến thức Nền Kỳ 1–2", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN113", "name": "Nguyễn Nhật Minh 3", "col": "Khó khăn & Trở ngại thực tế", "text": "Có một số chức năng nâng cao, tốn nhiều thời gian xử lý."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "PTIT-HCM-049", "name": "Trần Minh Ân", "col": "Khó khăn & Trở ngại thực tế", "text": "em thấy khó khăn và trở ngại khi thức tập chỉ là kiến thức chưa đủ để có thể làm 1 dự án chạy và đưa ra thị trường"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN195", "name": "Chu Đoàn Nguyên", "col": "Khó khăn & Trở ngại thực tế", "text": "Giao tiếp với nhóm chưa hiệu quả lắm"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN195", "name": "Chu Đoàn Nguyên", "col": "Định hướng bản thân", "text": "Em đang chưa có định hướng sau này"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN126", "name": "Nguyễn Văn Hoàn", "col": "Khó khăn & Trở ngại thực tế", "text": "các thành viên không hoàn thành và không trả lời tin nhắn"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "PTIT-K25-19", "name": "Trần Đại Vũ", "col": "Khó khăn & Trở ngại thực tế", "text": "họp chưa hiệu quả"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN119", "name": "Phạm Hồng Phong", "col": "Chương trình đào tạo", "text": "chưa thấy áp dụng được trong thực tế, đa số chỉ là lý thuyết trên sách vở"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN009", "name": "Nguyễn Duy Đạt", "col": "Định hướng bản thân", "text": "không biết đánh giá như thế nào"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "PTIT-HN-117", "name": "Nguyễn Hoàng Việt", "col": "Khó khăn & Trở ngại thực tế", "text": "một vài thành viên trong nhóm chỉ tập trung vào làm phần task của mình và không quan tâm đến kết quả cuối cùng của sản phẩm sau khi merge code"}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN093", "name": "Bùi Duy Hoàng", "col": "Khó khăn & Trở ngại thực tế", "text": "hiện tại trở ngại khó khăn là lms giao diện mới , còn hơi nhiều bước dân xddeens khó dùng , cụ thể là phần làm btvn , sau khi nộp xong 1 bài out ra là sẽ out ra trang chionj lại môn , rồi lại phải vào ọn buổi , lesion , bài... , rất nheieuf thao tác , và phần họp nhóm của lms khôgn tự động ghi hình , dẫn đến nếu họp phải ghi hình tự động rồi bọne m đẩy lên frv rồi mới nộp link đươc , cong như trước họp trên zôm hay meet các bước sẽ ngắn hơn nhiều"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN093", "name": "Bùi Duy Hoàng", "col": "Định hướng bản thân", "text": "hiện tại em chua có dự định dai hạn cụ thể , chỉ có mục tiêu ngắn hạn ladf sẽ được hsinh xuất sắc xong môn học hiện tại"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "PTIT-HCM-066", "name": "Đỗ Hoàng Sơn", "col": "Định hướng bản thân", "text": "chưa biết"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "N25DTCN065", "name": "Triệu Tấn Tú", "col": "Khó khăn & Trở ngại thực tế", "text": "khó mà áp dụng vào thực tế"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN187", "name": "Nguyễn Thế Long", "col": "Khó khăn & Trở ngại thực tế", "text": "Có bạn nghỉ dự án, chậm tiến độ, khó khăn trong việc chọn giờ họp cụ thể"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "PTIT-HN-047", "name": "Chu Đình Minh", "col": "Định hướng bản thân", "text": "hiện tại em rất mông lung về định hướng của bản thân"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN263", "name": "Trịnh Quốc Trung", "col": "Khó khăn & Trở ngại thực tế", "text": "Trong quá trình thực tập, em gặp một số khó khăn thực tế như: thời gian đầu mất nhiều công sức để làm quen với cấu trúc codebase lớn có nhiều vai trò (Người mua, Người bán, Quản trị viên) và đảm bảo dữ liệu đồng bộ chính xác giữa Frontend, Backend và cơ sở dữ liệu MySQL. Ngoài ra, khi cả nhóm cùng phát triển song song nhiều tính năng cũng thường phát sinh xung đột code (merge conflict) trên Git và các lỗi tích hợp nhỏ về phân quyền, giỏ hàng, thanh toán hoặc hiển thị dữ liệu. Tuy nhiên, nhờ chủ động kiểm thử kỹ, trao đổi thường xuyên với nhóm và được mentor góp ý kịp thời, em đã từng bước khắc phục và rút ra nhiều kinh nghiệm thực tế quý giá."}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN080", "name": "Đỗ Minh Đặng", "col": "Khó khăn & Trở ngại thực tế", "text": "Thời gian đầu thực tập, em gặp đôi chút bỡ ngỡ khi tiếp cận với quy trình nghiệp vụ thực tế và tốc độ xử lý công việc nhanh của doanh nghiệp. Tuy nhiên, nhờ chủ động tìm hiểu tài liệu và nhận được sự hỗ trợ kịp thời từ mọi người, em đã dần thích nghi và khắc phục tốt các trở ngại này."}, {"group": "LMS_MENTOR", "groupTitle": "Bất cập Thao tác LMS mới, Ghi hình Họp nhóm, Họp tối dày & Độ phủ Mentor", "className": "HCM-KS25-CNTT5", "campus": "TP.HCM", "code": "N25DTCN120", "name": "Nguyễn Đức Huy 2", "col": "Quy trình làm việc", "text": "khá ổn ạ , nhưng có vấn đề về bên thời khóa biểu ạ tại có những lúc tụi em nhật được thời khóa biểu cho tháng mới rất chậm ạ có khi sát 1 ngày  lun ạ"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN075", "name": "Mai Trọng Doanh", "col": "Định hướng bản thân", "text": "em cảm thấy kết quả học tập tốt cho bản thân, còn về phần định hướng nghề nghiệp thì em vẫn còn mông lung"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN070", "name": "Đặng Thị Thu Cúc", "col": "Định hướng bản thân", "text": "không"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT7", "campus": "TP.HCM", "code": "N25DTCN102", "name": "Trần Đức Ngọc", "col": "Định hướng bản thân", "text": "chưa có"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN176", "name": "Nguyễn Tuấn Hưng 3", "col": "Khó khăn & Trở ngại thực tế", "text": "khó khăn duy là về là về ý thức thành viên trong nhóm"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "ND25DTCN067", "name": "Huỳnh Anh Tuấn", "col": "Khó khăn & Trở ngại thực tế", "text": "làm việc nhóm xích mích"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HCM-KS25-CNTT6", "campus": "TP.HCM", "code": "ND25DTCN067", "name": "Huỳnh Anh Tuấn", "col": "Định hướng bản thân", "text": "chưa rõ"}, {"group": "TEAMWORK", "groupTitle": "Phối hợp nhóm, Phân chia Task lệch & Tình trạng 'Gánh team' (Free-rider)", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN105", "name": "Bùi Trung Kiên", "col": "Khó khăn & Trở ngại thực tế", "text": "Thiếu sự giao tiếp"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT3", "campus": "Hà Nội", "code": "B25DTCN250", "name": "Nguyễn Lê Quốc Khánh", "col": "Định hướng bản thân", "text": "không có"}, {"group": "TECH", "groupTitle": "Lỗ hổng Tích hợp Fullstack (Ghép API FE–BE, Đọc Codebase lớn, Docker) & Lệ thuộc AI", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN184", "name": "Nguyễn Quý Khánh", "col": "Khó khăn & Trở ngại thực tế", "text": "nhiều phần chưa hiểu rõ phải dùng AI làm nhiều"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT2", "campus": "Hà Nội", "code": "B25DTCN184", "name": "Nguyễn Quý Khánh", "col": "Định hướng bản thân", "text": "không"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "B25DTCN304", "name": "Nguyễn Tiến Đạt 7", "col": "Định hướng bản thân", "text": "Ko"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT1", "campus": "Hà Nội", "code": "B25DTCN289", "name": "Lê Văn Hùng", "col": "Định hướng bản thân", "text": "chưa có"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT5", "campus": "Hà Nội", "code": "B25DTCN071", "name": "Nguyễn Như Hải Đăng", "col": "Định hướng bản thân", "text": "ko có"}, {"group": "CAREER", "groupTitle": "Mông lung Định hướng Chuyên ngành sau OJT & Lo ngại Cạnh tranh / AI thay thế", "className": "HN-KS25-CNTT4", "campus": "Hà Nội", "code": "PTIT-HN-262", "name": "Đặng Tuấn Minh", "col": "Định hướng bản thân", "text": "không có"}], "shortMap": {"CAREER": "Mông lung định hướng", "TECH": "Ghép API FE–BE & AI", "TEAMWORK": "Gánh team & Chia task", "TIME_GAP": "Lịch kép & Hổng nền", "GIT": "Git & Merge Conflict", "LMS_MENTOR": "LMS, Họp tối & Mentor"}};
+    
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const el = document.getElementById(tabId);
+    if (el) el.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function openQuoteModal(groupKey, title) {
+    const list = REPORT_DATA.groupQuotes[groupKey] || [];
+    document.getElementById('modalTitle').textContent = title + ' (' + list.length + ' phản ánh)';
+    const body = document.getElementById('modalBody');
+    if (!list.length) {
+      body.innerHTML = '<div style="color:#6b7280;padding:12px;">Không có phản ánh chi tiết.</div>';
+    } else {
+      body.innerHTML = list.map(q => `
+        <div class="quote-item">
+          <div class="quote-meta">
+            <strong>${escHtml(q.code)} · ${escHtml(q.className)}</strong>
+            <span>${escHtml(q.col)}</span>
+          </div>
+          <div class="quote-text">${escHtml(q.text)}</div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('quoteModal').classList.add('open');
+  }
+
+  function closeQuoteModal(ev) {
+    if (!ev || ev.target.id === 'quoteModal' || ev.currentTarget.classList.contains('modal-close')) {
+      document.getElementById('quoteModal').classList.remove('open');
+    }
+  }
+
+  async function savePNG(elemId, filename) {
+    const el = document.getElementById(elemId);
+    if (!el || typeof html2canvas === 'undefined') return;
+    const hide = el.querySelectorAll('.no-cap');
+    hide.forEach(x => x.style.visibility = 'hidden');
+    try {
+      const canvas = await html2canvas(el, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        useCORS: true,
+        logging: false
+      });
+      const a = document.createElement('a');
+      a.download = filename + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    } finally {
+      hide.forEach(x => x.style.visibility = '');
+    }
+  }
+
+
+    function initCharts() {
+      const FONT = 'Be Vietnam Pro';
+      new Chart(document.getElementById('chartIssues'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.labels,
+          datasets: [{
+            data: REPORT_DATA.counts,
+            backgroundColor: REPORT_DATA.colors,
+            borderRadius: 6,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 78 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 4,
+              color: '#111827',
+              font: { family: FONT, size: 12, weight: '600' },
+              formatter: (v, ctx) => v + ' SV (' + REPORT_DATA.pcts[ctx.dataIndex] + '%)'
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, suggestedMax: 76, grid: { color: '#f3f4f6' }, ticks: { color: '#6b7280', font: { family: FONT, size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: '#1f2937', font: { family: FONT, size: 12.5, weight: '500' } } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('chartCareer'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.careerLabels,
+          datasets: [{
+            data: REPORT_DATA.careerCounts,
+            backgroundColor: REPORT_DATA.careerColors,
+            borderRadius: 6,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 76 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 4,
+              color: '#111827',
+              font: { family: FONT, size: 12, weight: '600' },
+              formatter: v => v + ' (' + (v / 321 * 100).toFixed(1) + '%)'
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, suggestedMax: 138, grid: { color: '#f3f4f6' }, ticks: { color: '#6b7280', font: { family: FONT, size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: '#1f2937', font: { family: FONT, size: 12, weight: '500' } } }
+          }
+        }
+      });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(initCharts);
+    } else {
+      window.addEventListener('load', initCharts);
+    }
+
+    function renderTable() {
+      const cp = document.getElementById('fCampus').value;
+      const cl = document.getElementById('fClass').value;
+      const gr = document.getElementById('fGroup').value;
+      const kw = document.getElementById('fKw').value.trim().toLowerCase();
+      const rows = REPORT_DATA.explorer.filter(r => {
+        if (cp !== 'ALL' && r.campus !== cp) return false;
+        if (cl !== 'ALL' && r.className !== cl) return false;
+        if (gr !== 'ALL' && r.group !== gr) return false;
+        if (kw && !(r.text.toLowerCase().includes(kw) || r.code.toLowerCase().includes(kw) || r.className.toLowerCase().includes(kw))) return false;
+        return true;
+      });
+      document.getElementById('expCount').textContent = 'Hiển thị ' + rows.length + ' / ' + REPORT_DATA.explorer.length + ' mục';
+      document.getElementById('expTbody').innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="td-strong">${escHtml(r.className)}</td>
+          <td>${escHtml(r.code)}</td>
+          <td><span class="badge b-slate">${escHtml(REPORT_DATA.shortMap[r.group] || r.group)}</span></td>
+          <td>${escHtml(r.text)}</td>
+        </tr>
+      `).join('');
+    }
+    renderTable();
+  </script>
+</body>
+</html>

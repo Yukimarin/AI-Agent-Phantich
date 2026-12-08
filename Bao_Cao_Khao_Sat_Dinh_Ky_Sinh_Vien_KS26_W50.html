@@ -1,0 +1,982 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khảo sát Định kỳ Sinh viên KS26 — Tuần 50</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
+      --text: #111827;
+      --text-2: #374151;
+      --muted: #6b7280;
+      --accent: #be123c;
+      --accent-soft: #fff1f2;
+      --accent-bd: #fecdd3;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { font-size: 16px; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-2);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Top Switcher */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 12px;
+    }
+    .nav-pill {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      padding: 6px 14px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover { color: var(--text); }
+    .nav-pill.active {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Hero Card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+    }
+    .hero-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #9f1239; color: #ffffff; }
+    .btn-sm { padding: 5px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.accent {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffffff 100%);
+      border-color: var(--accent-bd);
+    }
+    .kpi-label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 4px 0 2px;
+      letter-spacing: -0.02em;
+    }
+    .kpi-card.accent .kpi-val { color: var(--accent); }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    /* Clean Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Card Box */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .card-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fcfcfd;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .card-body { padding: 18px 20px; }
+
+    /* 2-Col Chart Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .chart-box { position: relative; width: 100%; height: 290px; }
+
+    /* Concise Problem Cards Grid (THE HERO!) */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin: 6px 0 14px;
+    }
+    .section-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-header span { font-size: 13px; color: var(--muted); }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) { .problem-grid { grid-template-columns: 1fr; } }
+
+    .p-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .p-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+    .p-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .p-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .p-title-wrap { display: flex; align-items: flex-start; gap: 10px; }
+    .p-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .b-red    { background: #fff1f2; color: #be123c; }
+    .b-amber  { background: #fffbeb; color: #b45309; }
+    .b-blue   { background: #eff6ff; color: #1d4ed8; }
+    .b-purple { background: #f5f3ff; color: #6d28d9; }
+    .b-teal   { background: #f0fdfa; color: #0f766e; }
+    .b-green  { background: #ecfdf5; color: #047857; }
+    .b-slate  { background: #f1f5f9; color: #475569; }
+
+    /* Visual Progress Bar */
+    .p-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .p-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Crisp Short Description */
+    .p-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.58;
+    }
+    .p-where {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .p-where strong { color: var(--text); font-weight: 600; }
+
+    /* Short Action Strip */
+    .p-foot {
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .p-action {
+      font-size: 12.5px;
+      color: #065f46;
+      background: #ecfdf5;
+      padding: 5px 10px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      flex: 1;
+      min-width: 200px;
+    }
+    .p-more-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .p-more-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+    /* Filters & Tables */
+    .filter-row {
+      display: grid;
+      grid-template-columns: 160px 185px 220px 1fr;
+      gap: 10px;
+      padding: 14px 20px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 860px) { .filter-row { grid-template-columns: 1fr 1fr; } }
+    .filter-row select, .filter-row input {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .table-wrap { overflow-x: auto; max-height: 580px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      text-align: left;
+      font-weight: 600;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-2);
+      vertical-align: top;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    tr:hover td { background: #f9fafb; }
+    .td-strong { font-weight: 600; color: var(--text); white-space: nowrap; }
+
+    /* Clean Modal Drawer for Verbatim Student Voices */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 720px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+      overflow: hidden;
+    }
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fcfcfd;
+    }
+    .modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: var(--text); }
+    .modal-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-close:hover { color: var(--text); border-color: var(--border-strong); }
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quote-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+    }
+    .quote-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .quote-meta strong { color: var(--text); }
+    .quote-text { font-size: 13.5px; color: var(--text-2); line-height: 1.5; word-break: break-word; }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- TOP SWITCHER -->
+    <div class="top-bar">
+      <div class="nav-pills">
+        <a class="nav-pill" href="Bieu_Do_Ty_Le_Du_Dieu_Kien_Thi_Tung_Mon_KS26_CNTT_QTKD.html">1. Đủ ĐK thi KS26</a>
+        <a class="nav-pill active" href="Bao_Cao_Khao_Sat_Dinh_Ky_Sinh_Vien_KS26_W50.html">2. Khảo sát KS26 (N = 343)</a>
+        <a class="nav-pill" href="Bao_Cao_Khao_Sat_Thuc_Tap_OJT_Sinh_Vien_KS25_W50.html">3. Khảo sát OJT KS25 (N = 321)</a>
+      </div>
+      <button class="btn btn-primary" onclick="savePNG('captureMain', 'BaoCao_KhaoSat_KS26_W50')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> Tải ảnh Báo cáo PNG</button>
+    </div>
+
+    <div id="captureMain">
+      <!-- HERO -->
+      <div class="hero">
+        <div>
+          <h1>Báo cáo Khó khăn &amp; Trở ngại Sinh viên KS26 (Tuần 50)</h1>
+          <p class="hero-sub">Tổng hợp từ 343 sinh viên KS26 thuộc 10 lớp Hà Nội &amp; TP.HCM (đã tách sạch 83 phiếu KS25-QTKD lẫn trong file nguồn).</p>
+        </div>
+        <span class="badge b-green">Hài lòng Giảng viên/Trợ giảng: 88.0%</span>
+      </div>
+
+      <!-- 4 KPIS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Cỡ mẫu chuẩn KS26</div>
+          <div class="kpi-val">343 / 374 SV</div>
+          <div class="kpi-note">Đạt 91.7% quân số 10 lớp</div>
+        </div>
+        <div class="kpi-card accent">
+          <div class="kpi-label">SV nêu khó khăn cụ thể</div>
+          <div class="kpi-val">91 SV</div>
+          <div class="kpi-note">Chiếm 26.5% tổng số phiếu</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">2 vấn đề nóng nhất</div>
+          <div class="kpi-val">LMS &amp; Wifi</div>
+          <div class="kpi-note">32 SV góp ý LMS · 26 SV phản ánh Wifi</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Phiếu điền đối phó</div>
+          <div class="kpi-val">34 SV (9.9%)</div>
+          <div class="kpi-note">19 SV spam từ 4–6 mục</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs no-cap">
+        <button class="tab-btn active" onclick="openTab('tab-main', this)">Tổng quan &amp; 7 Vấn đề Chính</button>
+        <button class="tab-btn" onclick="openTab('tab-list', this)">Tra cứu theo Lớp (129)</button>
+        <button class="tab-btn" onclick="openTab('tab-spam', this)">Phiếu điền đối phó (34 SV)</button>
+      </div>
+
+      <!-- TAB 1: MAIN -->
+      <div id="tab-main" class="tab-panel active">
+        <div class="grid-2">
+          <div class="card" id="cardChart1" style="margin-bottom:0;">
+            <div class="card-head">
+              <h2 class="card-title">Tần suất 7 Nhóm Khó khăn của Sinh viên KS26</h2>
+              <button class="btn btn-sm no-cap" onclick="savePNG('cardChart1', 'KS26_BieuDo_7_KhoKhan')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> PNG</button>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartIssues"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card" id="cardChart2" style="margin-bottom:0;">
+            <div class="card-head">
+              <h2 class="card-title">Mức độ Hài lòng &amp; Phản ánh theo 6 Hạng mục</h2>
+              <button class="btn btn-sm no-cap" onclick="savePNG('cardChart2', 'KS26_BieuDo_6_HangMuc')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg> PNG</button>
+            </div>
+            <div class="card-body">
+              <div class="chart-box"><canvas id="chartCols"></canvas></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:24px;">
+          <h2>7 Vấn đề Cần Xử lý (Tóm tắt ngắn gọn)</h2>
+          <span>Bấm “Xem ý kiến” trên từng thẻ để đọc nguyên văn phản ánh của sinh viên</span>
+        </div>
+
+        <div class="problem-grid">
+          
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-red">1</span>
+                <h3 class="p-title">Giao diện LMS mới khó theo dõi</h3>
+              </div>
+              <span class="badge b-red">32 SV · 9.3%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:100%;background:#be123c;"></div>
+            </div>
+            <p class="p-desc">Lịch học mới khó nhìn hơn bản cũ; bài đọc/BTVN chữ nhỏ, thiếu nút Thoát nhanh và popup khảo sát chặn cứng đầu buổi.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> HCM-CNTT2, HN-CNTT2, HN-CNTT1, HN-CNTT3</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Đội LMS AI: Tăng cỡ chữ BTVN, thêm nút Back &amp; nút Tạm ẩn popup</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('LMS_UI', 'Giao diện LMS mới khó theo dõi')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 32 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-red">2</span>
+                <h3 class="p-title">Wifi phòng học yếu &amp; hay rớt mạng</h3>
+              </div>
+              <span class="badge b-red">26 SV · 7.6%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:81%;background:#e11d48;"></div>
+            </div>
+            <p class="p-desc">Mạng giật lag vào giờ cao điểm khi cả lớp cùng truy cập LMS; sinh viên lo rớt mạng đúng lúc bấm nộp bài thi cuối môn.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> HCM-CNTT2 (9 SV), HN-CNTT3 (5 SV), HN-QTKD1 (4 SV)</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>IT Hạ tầng: Kiểm tra tải Access Point &amp; chuẩn bị 4G dự phòng thi</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('WIFI', 'Wifi phòng học yếu &amp; hay rớt mạng')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 26 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-amber">3</span>
+                <h3 class="p-title">Lệch Video – Bài đọc &amp; áp lực R-Point</h3>
+              </div>
+              <span class="badge b-amber">21 SV · 6.1%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:66%;background:#d97706;"></div>
+            </div>
+            <p class="p-desc">Nội dung giữa Video và Bài đọc chưa khớp hoàn toàn, thiếu mục đính kèm Slide trên lớp; môn ngắn 5–9 buổi trừ R-Point nặng.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> HN-CNTT1, HN-CNTT3, HCM-CNTT2, HN-CNTT4</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Phòng Học liệu: Đồng bộ Bài đọc + đăng Slide bài giảng lên LMS</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('ELEARNING', 'Lệch Video – Bài đọc &amp; áp lực R-Point')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 21 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-amber">4</span>
+                <h3 class="p-title">Ca 7h sáng HCM quá sớm &amp; báo lịch gấp</h3>
+              </div>
+              <span class="badge b-amber">21 SV · 6.1%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:66%;background:#f59e0b;"></div>
+            </div>
+            <p class="p-desc">Sinh viên HCM học ca 07:00 phải đi từ 05:30, hay kẹt xe; lịch môn mới báo sát ngày thay vì trước 2 tuần và thiếu 1 ngày nghỉ sau thi.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> HN-QTKD1, HCM-CNTT2, HCM-CNTT1, HCM-QTKD1</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Giáo vụ: Báo lịch trước 2 tuần; xem xét lùi ca sáng HCM từ kỳ tới</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('SCHEDULE', 'Ca 7h sáng HCM quá sớm &amp; báo lịch gấp')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 21 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-teal">5</span>
+                <h3 class="p-title">Thiết bị phòng học lỗi &amp; thiếu rèm nắng</h3>
+              </div>
+              <span class="badge b-teal">18 SV · 5.2%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:56%;background:#0d9488;"></div>
+            </div>
+            <p class="p-desc">TV phòng 801 (HN) lỗi; TV phòng E35 (HCM) hay đăng xuất/chiếu nhầm và nắng sáng chói do thiếu rèm cửa; một số ghế hỏng.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> Phòng E35 HCM (QTKD1), Phòng 801 HN, HN-CNTT3</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>HC-CSVC: Khóa PIN TV + lắp rèm P.E35 HCM; sửa TV P.801 HN</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('EQUIP', 'Thiết bị phòng học lỗi &amp; thiếu rèm nắng')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 18 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-blue">6</span>
+                <h3 class="p-title">Thiếu ổ cắm điện sạc Laptop</h3>
+              </div>
+              <span class="badge b-blue">14 SV · 4.1%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:44%;background:#2563eb;"></div>
+            </div>
+            <p class="p-desc">Lớp CNTT dùng laptop 100% nhưng thiếu ổ cắm dọc bàn học (chỉ đích danh đầu bàn 1 phòng 2E34 HCM), đã góp ý từ đợt trước.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> Phòng 2E34 TP.HCM (HCM-CNTT1, HCM-CNTT2)</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>HC-CSVC HCM: Bổ sung ngay ổ cắm dây nối công nghiệp P.2E34</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('POWER', 'Thiếu ổ cắm điện sạc Laptop')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 14 ý kiến</button>
+          </div>
+        </div>
+        <div class="p-card">
+          <div>
+            <div class="p-top">
+              <div class="p-title-wrap">
+                <span class="p-rank b-purple">7</span>
+                <h3 class="p-title">Phản hồi ngoài giờ &amp; báo sửa BTVN (Cá biệt)</h3>
+              </div>
+              <span class="badge b-purple">6 SV · 1.7%</span>
+            </div>
+            <div class="p-bar-bg" style="margin:12px 0;">
+              <div class="p-bar-fill" style="width:19%;background:#7c3aed;"></div>
+            </div>
+            <p class="p-desc">88% SV khen Giảng viên/Trợ giảng tận tâm; chỉ 6 ý kiến góp ý nhắn hỏi tối rep chậm hoặc yêu cầu làm lại BTVN chưa báo rõ lý do.</p>
+            <div class="p-where" style="margin-top:8px;"><strong>Điểm nóng:</strong> HN-CNTT1 (2 SV), HCM-CNTT2 (2 SV)</div>
+          </div>
+          <div class="p-foot">
+            <div class="p-action"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> <span>Leader Chuyên môn: Nhắc ghi chú rõ lý do khi trả bài trên LMS</span></div>
+            <button class="p-more-btn no-cap" onclick="openQuoteModal('GVTG', 'Phản hồi ngoài giờ &amp; báo sửa BTVN (Cá biệt)')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg> Xem 6 ý kiến</button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: EXPLORER -->
+      <div id="tab-list" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Tra cứu Phản ánh Thực tế theo Lớp &amp; Vấn đề</h2>
+            <span style="font-size:12.5px;color:var(--muted);" id="expCount">Hiển thị 129 mục</span>
+          </div>
+          <div class="filter-row">
+            <select id="fCampus" onchange="renderTable()">
+              <option value="ALL">Tất cả cơ sở</option>
+              <option value="Hà Nội">Hà Nội</option>
+              <option value="TP.HCM">TP.HCM</option>
+            </select>
+            <select id="fClass" onchange="renderTable()">
+              <option value="ALL">Tất cả 10 lớp KS26</option>
+              <option value="HN-KS26-CNTT1">HN-KS26-CNTT1</option><option value="HN-KS26-CNTT2">HN-KS26-CNTT2</option><option value="HN-KS26-CNTT3">HN-KS26-CNTT3</option><option value="HN-KS26-CNTT4">HN-KS26-CNTT4</option><option value="HCM-KS26-CNTT1">HCM-KS26-CNTT1</option><option value="HCM-KS26-CNTT2">HCM-KS26-CNTT2</option><option value="HN-K26-QTKD1">HN-K26-QTKD1</option><option value="HN-K26-QTKD2">HN-K26-QTKD2</option><option value="HN-K26-QTKD3">HN-K26-QTKD3</option><option value="HCM-K26-QTKD1">HCM-K26-QTKD1</option>
+            </select>
+            <select id="fGroup" onchange="renderTable()">
+              <option value="ALL">Tất cả nhóm vấn đề</option>
+              <option value="LMS_UI">Giao diện LMS mới (32)</option><option value="WIFI">Wifi phòng học yếu (26)</option><option value="ELEARNING">Học liệu & R-Point (21)</option><option value="SCHEDULE">Lịch học & Ca 7h sáng (21)</option><option value="EQUIP">TV P.801/E35 & Rèm (18)</option><option value="POWER">Thiếu ổ cắm điện (14)</option><option value="GVTG">Hỗ trợ ngoài giờ (6)</option>
+            </select>
+            <input type="text" id="fKw" placeholder="Tìm nhanh (VD: 2E34, wifi, 7h, 801, E35...)" oninput="renderTable()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:44px;">#</th>
+                  <th>Lớp</th>
+                  <th>Mã SV</th>
+                  <th>Nhóm vấn đề</th>
+                  <th>Nội dung sinh viên phản ánh</th>
+                </tr>
+              </thead>
+              <tbody id="expTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: SPAM -->
+      <div id="tab-spam" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Danh sách 34 Sinh viên KS26 Điền Ký tự Rác / Đối phó (9.9%)</h2>
+            <span class="badge b-amber">Đề xuất: Thêm nút Tạm ẩn 24h cho Popup LMS</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Lớp</th>
+                  <th>Mã SV</th>
+                  <th>Họ và Tên</th>
+                  <th>Số mục spam</th>
+                  <th>Hành vi</th>
+                  <th>Nội dung gõ đối phó</th>
+                </tr>
+              </thead>
+              <tbody><tr><td>1</td><td class='td-strong'>HCM-KS26-CNTT1</td><td>N26DTCN038</td><td class='td-strong'>Trịnh Mỹ An</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.&#x27; | [Giảng viên/Trợ giảng]: &#x27;.&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>2</td><td class='td-strong'>HCM-KS26-CNTT1</td><td>N26DTCN042</td><td class='td-strong'>Trần Kim Đức</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.&#x27; | [Giảng viên/Trợ giảng]: &#x27;.&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>3</td><td class='td-strong'>HCM-KS26-CNTT1</td><td>RE26440</td><td class='td-strong'>Lê Minh</td><td><span class='badge b-red'>6/6 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;a&#x27; | [Giảng viên/Trợ giảng]: &#x27;a&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;a&#x27; | [Hệ thống LMS]: &#x27;a&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;b&#x27; | [Khác]: &#x27;a&#x27;</td></tr><tr><td>4</td><td class='td-strong'>HCM-KS26-CNTT2</td><td>N26DTCN037</td><td class='td-strong'>Nguyễn Phước Lê Vinh</td><td><span class='badge b-red'>6/6 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;z&#x27; | [Giảng viên/Trợ giảng]: &#x27;z&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;z&#x27; | [Hệ thống LMS]: &#x27;z&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;z&#x27; | [Khác]: &#x27;z&#x27;</td></tr><tr><td>5</td><td class='td-strong'>HCM-KS26-CNTT2</td><td>N26DTCN041</td><td class='td-strong'>Thi Thành Đạt</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.&#x27; | [Giảng viên/Trợ giảng]: &#x27;.&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>6</td><td class='td-strong'>HCM-KS26-CNTT2</td><td>N26DTCN053</td><td class='td-strong'>Nguyễn Đức Nhật Minh</td><td><span class='badge b-red'>6/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;df&#x27; | [Giảng viên/Trợ giảng]: &#x27;dsf&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;sdf&#x27; | [Hệ thống LMS]: &#x27;sdf&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;dsf&#x27; | [Khác]: &#x27;sfsdf&#x27;</td></tr><tr><td>7</td><td class='td-strong'>HCM-KS26-CNTT2</td><td>RE26446</td><td class='td-strong'>Hồ Anh Hào</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.....&#x27; | [Giảng viên/Trợ giảng]: &#x27;.....&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;....&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.....................&#x27; | [Khác]: &#x27;......&#x27;</td></tr><tr><td>8</td><td class='td-strong'>HCM-KS26-CNTT2</td><td>RK2600058</td><td class='td-strong'>Trần Bảo Trân</td><td><span class='badge b-red'>6/6 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;1&#x27; | [Giảng viên/Trợ giảng]: &#x27;1&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;1&#x27; | [Hệ thống LMS]: &#x27;1&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;1&#x27; | [Khác]: &#x27;1&#x27;</td></tr><tr><td>9</td><td class='td-strong'>HN-K26-QTKD2</td><td>B26DTQT022</td><td class='td-strong'>Đặng Bá An</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt, Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;,,,&#x27; | [Giảng viên/Trợ giảng]: &#x27;ghj&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;fgbhnjm&#x27; | [Hệ thống LMS]: &#x27;ghj&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;k,llffg&#x27; | [Khác]: &#x27;,A,,&#x27;</td></tr><tr><td>10</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN100</td><td class='td-strong'>Nguyễn Đăng Minh Nhật</td><td><span class='badge b-red'>6/6 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;c&#x27; | [Giảng viên/Trợ giảng]: &#x27;c&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;e&#x27; | [Hệ thống LMS]: &#x27;c&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;c&#x27; | [Khác]: &#x27;c&#x27;</td></tr><tr><td>11</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN107</td><td class='td-strong'>Lê Minh Thảo</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.&#x27; | [Giảng viên/Trợ giảng]: &#x27;.&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>12</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN121</td><td class='td-strong'>Nguyễn Bùi Gia Bảo</td><td><span class='badge b-red'>6/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;zzz&#x27; | [Giảng viên/Trợ giảng]: &#x27;zzz&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;zzz&#x27; | [Hệ thống LMS]: &#x27;zzz&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;zzz&#x27; | [Khác]: &#x27;zzz&#x27;</td></tr><tr><td>13</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN158</td><td class='td-strong'>Hoàng Ngọc Sơn 2</td><td><span class='badge b-red'>6/6 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;S&#x27; | [Giảng viên/Trợ giảng]: &#x27;D&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;D&#x27; | [Hệ thống LMS]: &#x27;D&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;D&#x27; | [Khác]: &#x27;D&#x27;</td></tr><tr><td>14</td><td class='td-strong'>HN-KS26-CNTT3</td><td>B26DTCN084</td><td class='td-strong'>Bùi Quang Huy 2</td><td><span class='badge b-red'>6/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;aaa&#x27; | [Giảng viên/Trợ giảng]: &#x27;aaaa&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;aaa&#x27; | [Hệ thống LMS]: &#x27;aaaa&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;aaa&#x27; | [Khác]: &#x27;aaa&#x27;</td></tr><tr><td>15</td><td class='td-strong'>HN-KS26-CNTT4</td><td>RK2600005</td><td class='td-strong'>Tạ Hoàng Nam</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.&#x27; | [Giảng viên/Trợ giảng]: &#x27;.&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>16</td><td class='td-strong'>HN-KS26-CNTT4</td><td>RK2600029</td><td class='td-strong'>Nguyễn Trần Anh Dũng</td><td><span class='badge b-red'>6/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;.&#x27; | [Giảng viên/Trợ giảng]: &#x27;.&#x27; | [Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>17</td><td class='td-strong'>HN-KS26-CNTT3</td><td>RK2600123</td><td class='td-strong'>Hoàng Xuân Nam</td><td><span class='badge b-red'>5/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;dsbvzsv&#x27; | [Giảng viên/Trợ giảng]: &#x27;sergwg&#x27; | [Hệ thống LMS]: &#x27;gfw&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;feawf&#x27; | [Khác]: &#x27;gawg&#x27;</td></tr><tr><td>18</td><td class='td-strong'>HN-K26-QTKD1</td><td>B26DTQT038</td><td class='td-strong'>Phạm Bích Hảo</td><td><span class='badge b-red'>4/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Hệ thống LMS]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27; | [Khác]: &#x27;.&#x27;</td></tr><tr><td>19</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN097</td><td class='td-strong'>Nguyễn Vương Anh Minh</td><td><span class='badge b-red'>4/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;to&#x27; | [Hệ thống LMS]: &#x27;ot&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;skdf&#x27; | [Khác]: &#x27;skf&#x27;</td></tr><tr><td>20</td><td class='td-strong'>HN-KS26-CNTT3</td><td>B26DTCN106</td><td class='td-strong'>Nguyễn Trung Thành 2</td><td><span class='badge b-amber'>3/6 mục</span></td><td>Gõ loạn phím / lặp ký tự, Từ cợt nhả / thiếu nghiêm túc</td><td style='color:#6b7280;'>[Hệ thống LMS]: &#x27;nhu vc&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;fesfsfsaefse&#x27; | [Khác]: &#x27;fsefsef&#x27;</td></tr><tr><td>21</td><td class='td-strong'>HN-KS26-CNTT3</td><td>B26DTCN066</td><td class='td-strong'>Bùi Hoàng Anh</td><td><span class='badge b-amber'>2/6 mục</span></td><td>Gõ loạn phím / lặp ký tự, Từ cợt nhả / thiếu nghiêm túc</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;hmm&#x27; | [Hệ thống LMS]: &#x27;Lỏ&#x27;</td></tr><tr><td>22</td><td class='td-strong'>HN-KS26-CNTT3</td><td>B26DTCN104</td><td class='td-strong'>Trần Minh Quân</td><td><span class='badge b-amber'>2/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;.&#x27; | [Công tác hỗ trợ sinh viên]: &#x27;.&#x27;</td></tr><tr><td>23</td><td class='td-strong'>HCM-KS26-CNTT1</td><td>N26DTCN072</td><td class='td-strong'>Võ Quốc Vinh</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Khác]: &#x27;....&#x27;</td></tr><tr><td>24</td><td class='td-strong'>HCM-KS26-CNTT1</td><td>RE26444</td><td class='td-strong'>Phan Gia Hiển</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;...&#x27;</td></tr><tr><td>25</td><td class='td-strong'>HN-K26-QTKD1</td><td>B26DTQT093</td><td class='td-strong'>Từ Văn Lộc</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;hơi nh&#x27;</td></tr><tr><td>26</td><td class='td-strong'>HN-K26-QTKD2</td><td>B26DTQT108</td><td class='td-strong'>Lê Thành Trung 2</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Công tác hỗ trợ sinh viên]: &#x27;krm&#x27;</td></tr><tr><td>27</td><td class='td-strong'>HN-K26-QTKD3</td><td>B26DTQT032</td><td class='td-strong'>Phạm Minh Đức 8</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Từ cợt nhả / thiếu nghiêm túc</td><td style='color:#6b7280;'>[Hệ thống LMS]: &#x27;ảo&#x27;</td></tr><tr><td>28</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN075</td><td class='td-strong'>Nguyễn Tiến Duy 2</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Giảng viên/Trợ giảng]: &#x27;.&#x27;</td></tr><tr><td>29</td><td class='td-strong'>HN-KS26-CNTT1</td><td>B26DTCN089</td><td class='td-strong'>Nguyễn Duy Khánh 5</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Gõ loạn phím / lặp ký tự</td><td style='color:#6b7280;'>[Cơ sở vật chất]: &#x27;tto&#x27;</td></tr><tr><td>30</td><td class='td-strong'>HN-KS26-CNTT2</td><td>B26DTCN071</td><td class='td-strong'>Nguyễn Quỳnh Chi 2</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Khác]: &#x27;.&#x27;</td></tr><tr><td>31</td><td class='td-strong'>HN-KS26-CNTT2</td><td>RK2600114</td><td class='td-strong'>Lã Đức Phát</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Khác]: &#x27;...&#x27;</td></tr><tr><td>32</td><td class='td-strong'>HN-KS26-CNTT3</td><td>B26DTCN069</td><td class='td-strong'>Nguyễn Hải Anh 3</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Từ cợt nhả / thiếu nghiêm túc</td><td style='color:#6b7280;'>[Học liệu Elearning môn học hiện tại]: &#x27;tit&#x27;</td></tr><tr><td>33</td><td class='td-strong'>HN-KS26-CNTT3</td><td>B26DTCN165</td><td class='td-strong'>Nguyễn Minh Tùng 3</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Dấu chấm / ký tự đặc biệt</td><td style='color:#6b7280;'>[Khác]: &#x27;.&#x27;</td></tr><tr><td>34</td><td class='td-strong'>HN-KS26-CNTT4</td><td>RK2600025</td><td class='td-strong'>Phí Anh Minh</td><td><span class='badge b-amber'>1/6 mục</span></td><td>Ký tự / số đơn lẻ đối phó</td><td style='color:#6b7280;'>[Khác]: &#x27;d&#x27;</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MODAL FOR VERBATIM QUOTES -->
+  <div class="modal-backdrop" id="quoteModal" onclick="closeQuoteModal(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <h3 id="modalTitle">Ý kiến sinh viên</h3>
+        <button class="modal-close" onclick="closeQuoteModal()"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    Chart.register(ChartDataLabels);
+    const REPORT_DATA = {"labels": ["Giao diện LMS mới", "Wifi phòng học yếu", "Học liệu & R-Point", "Lịch học & Ca 7h sáng", "TV P.801/E35 & Rèm", "Thiếu ổ cắm điện", "Hỗ trợ ngoài giờ"], "counts": [32, 26, 21, 21, 18, 14, 6], "pcts": [9.3, 7.6, 6.1, 6.1, 5.2, 4.1, 1.7], "colors": ["#be123c", "#e11d48", "#d97706", "#f59e0b", "#0d9488", "#2563eb", "#7c3aed"], "colLabels": ["Cơ sở vật chất", "Giảng viên / TG", "Học liệu EL", "Hệ thống LMS", "Hỗ trợ SV", "Mục Khác"], "colPos": [75.5, 88.0, 81.3, 77.6, 83.4, 51.0], "colNeu": [5.5, 4.4, 6.7, 5.8, 5.2, 35.0], "colNeg": [13.7, 2.3, 5.2, 10.2, 5.0, 6.7], "colJunk": [5.2, 5.2, 6.7, 6.4, 6.4, 7.3], "groupQuotes": {"LMS_UI": [{"code": "RK2600020", "className": "HN-KS26-CNTT4", "col": "Khác", "text": "Chương trình đào tạo gắn liền với thực tiễn doanh nghiệp hiện nay mang lại nhiều giá trị thiết thực, giúp sinh viên sớm làm quen với quy trình làm việc chuyên nghiệp và yêu cầu thực tế của thị trường lao động. Để nâng cao hơn nữa chất lượng trải nghiệm học tập, em kính mong nhà trường và bộ phận đào tạo tổ chức thêm nhiều buổi hội thảo chuyên đề, workshop chia sẻ kinh nghiệm từ các chuyên gia đang làm việc trực tiếp tại doanh nghiệp công nghệ. Bên cạnh đó, việc mở rộng các sân chơi học thuật, cuộc thi lập trình hoặc dự án nhóm liên môn sẽ giúp sinh viên có thêm môi trường cọ xát, rèn luyện kỹ năng mềm và xây dựng sản phẩm thực tế cho hồ sơ cá nhân. Cuối cùng, hy vọng hệ thống tiếp tục duy trì kênh lắng nghe phản hồi định kỳ như hiện tại để kịp thời ghi nhận nguyện vọng của sinh viên, từ đó không ngừng hoàn thiện chất lượng giảng dạy và dịch vụ đào tạo ngày càng vững mạnh hơn."}, {"code": "RK2600113", "className": "HN-KS26-CNTT1", "col": "Hệ thống LMS", "text": "Hệ thống LMS có giao diện tương đối dễ sử dụng, hỗ trợ sinh viên theo dõi lịch học, tài liệu, bài tập và kết quả học tập. Tuy nhiên, đôi khi hệ thống còn tải chậm hoặc gặp một số bất tiện khi truy cập và tìm kiếm thông tin. Mong nhà trường tiếp tục tối ưu tốc độ xử lý, cải thiện giao diện và đảm bảo dữ liệu được cập nhật chính xác, đồng bộ."}, {"code": "B26DTCN118", "className": "HN-KS26-CNTT2", "col": "Hệ thống LMS", "text": "Giao diện hệ thống trực quan, tốc độ truy cập ổn định và thuận tiện cho việc theo dõi tiến độ, nộp bài tập cũng như xem kết quả học tập. Tuy nhiên đôi lúc phần thông báo cảnh báo học vụ và tỉ lệ hoàn thành bài tập chưa đồng bộ kịp thời với nhau."}, {"code": "N26DTCN029", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "dạ giao diện hiện bài tập về nhà chưa tối ưu, bài tập dài nhưng hiển thị lại rất ít và cuộn xuống rất mệt.  Em đề suất bài tập giống như bài tập và cso thể mở 1 tab mới ra để đọc cho dễ"}, {"code": "B26DTCN155", "className": "HN-KS26-CNTT2", "col": "Khác", "text": "Em thấy ổn rồi chưa cần sửa gì nữa, mà có mỗi cái phần lịch học bên ngoài để phần cũ vẫn tốt hơn, phần lịch mới sửa nhìn không nhận ra rõ thời gian học bằng lịch cũ"}, {"code": "N26DTCN019", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "vẫn còn khá nhiều lỗi như việc chuẩn bị E LEARNING xong rồi nhưng hệ thống vẫn báo chưa hoàn thành hay AI chấm bài chấm thiếu chính xác"}, {"code": "B26DTQT073", "className": "HN-K26-QTKD3", "col": "Hệ thống LMS", "text": "hệ thồng lms mới được cập nhật thì em thấy nó đã được đơn giản hóa làm cho ko còn bị rối mắt và tốc độ truy vẫn ổn định"}, {"code": "RK2600125", "className": "HN-KS26-CNTT3", "col": "Hệ thống LMS", "text": "vẫn còn khiếm khuyết về phần quy đổi, mua bán coins chưa thực sự đi vào hoạt động so với mong đợi"}, {"code": "B26DTQT023", "className": "HN-K26-QTKD3", "col": "Hệ thống LMS", "text": "em nghĩ nên nên quay về lại kiểu thời khoá biểu cũ vì kiểu mới nhìn hơi khó và rối mắt"}, {"code": "B26DTCN099", "className": "HN-KS26-CNTT2", "col": "Hệ thống LMS", "text": "Có thể đừng thay đổi nhiều được không ạ, có mấy giao diện mới hơi bất tiện + hơi xấu ạ"}, {"code": "N26DTCN021", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "UI/UX cập nhật nhanh nhưng bản cập nhật này cần thêm nút thoát khi bấm vào bài học"}, {"code": "B26DTCN074", "className": "HN-KS26-CNTT1", "col": "Khác", "text": "về thời gian chờ nếu trả lời sai bài đọc nên giảm xuống 15 phút thôi ạ"}, {"code": "RK2600084", "className": "HN-K26-QTKD2", "col": "Hệ thống LMS", "text": "kiểu mới này hơi khó nhìn, quay về như trc cho dễ nhìn"}, {"code": "B26DTCN142", "className": "HN-KS26-CNTT3", "col": "Hệ thống LMS", "text": "Hay update phải mất 1 lúc mới dùng ok như bình thường"}, {"code": "B26DTCN122", "className": "HN-KS26-CNTT2", "col": "Hệ thống LMS", "text": "thi thoảng vẫn còn lỗi lặt vặt như không hiện bài tập"}, {"code": "RE26444", "className": "HCM-KS26-CNTT1", "col": "Hệ thống LMS", "text": "UI/UX hơi màu mè khó sử dụng và rối hơn Portal cũ"}, {"code": "N26DTCN057", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "Về đóng góp cơ sở vật chất bao lần rồi vẫn vậy."}, {"code": "B26DTCN081", "className": "HN-KS26-CNTT1", "col": "Hệ thống LMS", "text": "Giao diện hơn xấu so với trước khi uodate ạ..."}, {"code": "B26DTCN129", "className": "HN-KS26-CNTT3", "col": "Khác", "text": "một số khoảng thời gian không vào được lms"}, {"code": "B26DTCN113", "className": "HN-KS26-CNTT2", "col": "Hệ thống LMS", "text": "Giao diện lịch học mới khá xấu so với cũ"}, {"code": "RK2600054", "className": "HN-KS26-CNTT4", "col": "Hệ thống LMS", "text": "ok hơn và nhìn đẹp mắt hơn bản cũ"}, {"code": "RK2600103", "className": "HN-KS26-CNTT2", "col": "Hệ thống LMS", "text": "giao diện lịch học hơi khó nhìn"}, {"code": "B26DTCN067", "className": "HN-KS26-CNTT3", "col": "Khác", "text": "vẫn còn lỗi giao diện trên lms"}, {"code": "N26DTCN068", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "còn lỗi trong việc chấm btvn"}, {"code": "N26DTCN060", "className": "HCM-K26-QTKD1", "col": "Hệ thống LMS", "text": "chữ hơi nhỏ khi đổi mới"}, {"code": "N26DTCN022", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "có nhiều lúc bị lỗi"}, {"code": "B26DTCN128", "className": "HN-KS26-CNTT3", "col": "Hệ thống LMS", "text": "Giao diện hơi lạ ạ"}, {"code": "RK2600131", "className": "HN-KS26-CNTT2", "col": "Hệ thống LMS", "text": "nhiều khi hơi lỗi"}, {"code": "N26DTCN062", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "lâu lâu vẫn lỗi"}, {"code": "N26DTCN071", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "Hơi rối mắt"}, {"code": "B26DTCN148", "className": "HN-KS26-CNTT1", "col": "Hệ thống LMS", "text": "hãy lỗi"}, {"code": "N26DTCN025", "className": "HCM-KS26-CNTT2", "col": "Hệ thống LMS", "text": "tệ"}], "WIFI": [{"code": "N26DTCN067", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "phòng học còn nóng, ánh sáng tuyệt vời, ổ điện chưa đáp ứng đủ nhu cầu máy tính, wifi rất yếu."}, {"code": "RK2600099", "className": "HN-K26-QTKD3", "col": "Cơ sở vật chất", "text": "wifi của phòng còn lag hơn dầu năm. Wifi của ptit wifi mượt hơn nhưng đôi khi vẫn lag"}, {"code": "RK2600106", "className": "HCM-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "Wifi còn khá là kém hơi chậm, bàn ghế ổn, (TV, điều hòa, bàn  ghế) tốt chất lượng ổn"}, {"code": "N26DTCN019", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "Nên nâng cấp wifi để tránh trường hợp khi thi đến lúc nộp bài lại rớt mạng"}, {"code": "N26DTCN016", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "thiếu ổ điện,wifi kém vào dịp quan trọng dù đã từng phản hồi"}, {"code": "N26DTCN036", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "cần thêm ổ điện với thay wifi lâu lâu ko kết nối được"}, {"code": "N26DTCN031", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "mạng trường lúc thi rất là yếu hay bị chập chờn"}, {"code": "B26DTQT109", "className": "HN-K26-QTKD1", "col": "Cơ sở vật chất", "text": "Tốt, nhưng wifi kém nên ảnh hưởng đến buổi học"}, {"code": "B26DTCN152", "className": "HN-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Wifi cơ sở PTIT chưa ổn định, lúc ổn lúc không"}, {"code": "N26DTCN057", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Thiếu ổ điện, wifi yếu, hay mất wifi."}, {"code": "RK2600076", "className": "HN-K26-QTKD1", "col": "Cơ sở vật chất", "text": "Wifi quá kém không thể sử dụng được"}, {"code": "B26DTCN164", "className": "HN-KS26-CNTT3", "col": "Cơ sở vật chất", "text": "mọi thứ đeèu tốt trừ wifi quá lag"}, {"code": "N26DTCN056", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "tất cả đều ổn, chỉ có wifi yếu"}, {"code": "B26DTQT093", "className": "HN-K26-QTKD1", "col": "Cơ sở vật chất", "text": "wifi rất yếu và k thể bắt được"}, {"code": "N26DTCN022", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "ổn nhưng wifi trường quá yếu"}, {"code": "RK2600116", "className": "HN-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "mạng nhiều luc hơi yếu"}, {"code": "B26DTQT057", "className": "HN-K26-QTKD2", "col": "Khác", "text": "mạng trường hơi yếu"}, {"code": "B26DTCN141", "className": "HN-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "wifi hay trục trặc"}, {"code": "B26DTCN076", "className": "HN-KS26-CNTT3", "col": "Cơ sở vật chất", "text": "mạng lag thôi ạ"}, {"code": "RK2600110", "className": "HN-KS26-CNTT3", "col": "Khác", "text": "mạng yếu quá"}, {"code": "B26DTQT058", "className": "HN-K26-QTKD1", "col": "Cơ sở vật chất", "text": "Mạng quá lag"}, {"code": "N26DTCN047", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "Wifi yếu"}, {"code": "RK2600117", "className": "HN-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "mạng yếu"}, {"code": "B26DTCN142", "className": "HN-KS26-CNTT3", "col": "Cơ sở vật chất", "text": "Mạng lag"}, {"code": "B26DTCN074", "className": "HN-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "wifi kém"}], "ELEARNING": [{"code": "RK2600020", "className": "HN-KS26-CNTT4", "col": "Học liệu Elearning môn học hiện tại", "text": "Hệ thống học liệu E-learning của môn học hiện tại được biên soạn công phu, bám sát đề cương chi tiết và phân chia theo từng lộ trình kiến thức rất rõ ràng, logic. Các video bài giảng có chất lượng hình ảnh và âm thanh tốt, nội dung súc tích, tập trung vào các trọng tâm kiến thức giúp sinh viên thuận tiện trong việc tự học trước khi lên lớp hoặc ôn tập lại sau mỗi buổi học. Tài liệu đọc thêm, slide bài giảng và hệ thống bài tập trắc nghiệm củng cố kiến thức sau mỗi chương được trình bày trực quan, dễ hiểu, giúp người học tự đánh giá mức độ tiếp thu của bản thân một cách khách quan. Ngoài ra, các bài thực hành mẫu có hướng dẫn từng bước cụ thể tạo điều kiện thuận lợi cho việc tự rèn luyện kỹ năng tại nhà. Để học liệu hoàn thiện hơn nữa, hệ thống có thể bổ sung thêm một số bài tập nâng cao kèm lời giải phân tích chi tiết hoặc tình huống thực tế mới cập nhật để sinh viên mở rộng tư duy."}, {"code": "RK2600113", "className": "HN-KS26-CNTT1", "col": "Học liệu Elearning môn học hiện tại", "text": "Học liệu Elearning được cung cấp tương đối đầy đủ, giúp sinh viên dễ dàng theo dõi nội dung môn học và chủ động ôn tập. Tài liệu có sự liên kết với nội dung giảng dạy trên lớp. Tuy nhiên, mong nhà trường bổ sung thêm video hướng dẫn, ví dụ minh họa và bài tập thực hành để sinh viên có thể tự học và củng cố kiến thức hiệu quả hơn."}, {"code": "RK2600010", "className": "HN-KS26-CNTT4", "col": "Học liệu Elearning môn học hiện tại", "text": "Học liệu trên hệ thống E-learning được trình bày tương đối đầy đủ, nội dung bám sát chương trình học và dễ dàng truy cập. Tài liệu hỗ trợ tốt cho việc tự học, ôn tập và củng cố kiến thức. Tuy nhiên, nên bổ sung thêm ví dụ thực tế, video hướng dẫn và bài tập thực hành để nâng cao hiệu quả học tập."}, {"code": "RK2600062", "className": "HCM-KS26-CNTT1", "col": "Khác", "text": "luật khá khó khăn với sinh viên, tất cả sinh viên cần thoải mái trong việc học, dễ rớt môn hơn chính quy nhiều, rất cần doanh nghiệp giảm luật lệ để cho bọn em được thoải mái tự tin hơn. Đây là ý kiên riêng của em thôi nên có gì thông cảm giúp em ạ"}, {"code": "N26DTCN029", "className": "HCM-KS26-CNTT2", "col": "Học liệu Elearning môn học hiện tại", "text": "Em muốn đề xuất là nội dung bài đọc là nội dung chi tiết, còn video sẽ là giới thiệu tổng quát . Có 1 số môn trước em học thì kiến thức cái thì chỉ có trong bài đọc cái thì chỉ có trong video và ngược lại nên lúc ôn tập rất mất nhiều thời gian ạ"}, {"code": "B26DTCN125", "className": "HN-KS26-CNTT2", "col": "Học liệu Elearning môn học hiện tại", "text": "khá ổn nhưng bài tập khá \"ngộp\" vì lần đầu tiếp xúc nên khá khó để hoàn thành bài 100% -> việc trừ R-point ở môn này nặng dẫn đến gây áp lực lớn và ảnh hưởng tâm lí"}, {"code": "N26DTCN058", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "Cảm thấy dồn kiến thức liên tục, nên có những khoản cách ra một chút để định hình lại môn học trước và chuẩn bị cho môn học mới"}, {"code": "RK2600054", "className": "HN-KS26-CNTT4", "col": "Học liệu Elearning môn học hiện tại", "text": "bài nghe thiếu sức sống và thiếu  demo e không thích giao diện bài đọc vì hơi khó nhìn"}, {"code": "RK2600125", "className": "HN-KS26-CNTT3", "col": "Học liệu Elearning môn học hiện tại", "text": "tương đối khó và phần bài tập khá khác so với video chuẩn bị e-learning"}, {"code": "B26DTCN074", "className": "HN-KS26-CNTT1", "col": "Khác", "text": "về thời gian chờ nếu trả lời sai bài đọc nên giảm xuống 15 phút thôi ạ"}, {"code": "B26DTCN094", "className": "HN-KS26-CNTT1", "col": "Học liệu Elearning môn học hiện tại", "text": "hơi dài và nhiều kiến thức đẩy nhanh tiến độ khiến bị ngộp"}, {"code": "N26DTCN032", "className": "HCM-KS26-CNTT2", "col": "Học liệu Elearning môn học hiện tại", "text": "thấy cũng ok như có còn vài video giảng ko được ok mấy"}, {"code": "B26DTCN099", "className": "HN-KS26-CNTT2", "col": "Khác", "text": "Có thể là nghỉ có phép không bị trừ R-point không ạ"}, {"code": "B26DTCN153", "className": "HN-KS26-CNTT1", "col": "Khác", "text": "cần cho học sinh thực ngành ngay tại trên lớp"}, {"code": "RK2600107", "className": "HN-KS26-CNTT1", "col": "Khác", "text": "Nên có buổi nghỉ không trừ điểm chuyên cần"}, {"code": "N26DTCN022", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "cần dạy chi tiết và chuyên sâu hơn"}, {"code": "B26DTCN077", "className": "HN-KS26-CNTT3", "col": "Học liệu Elearning môn học hiện tại", "text": "Môn hiện tại khá khó ạ"}, {"code": "RE26438", "className": "HN-K26-QTKD1", "col": "Học liệu Elearning môn học hiện tại", "text": "hơi nặng"}, {"code": "RK2600003", "className": "HN-KS26-CNTT4", "col": "Học liệu Elearning môn học hiện tại", "text": "Hơi dài"}, {"code": "B26DTCN167", "className": "HN-KS26-CNTT1", "col": "Học liệu Elearning môn học hiện tại", "text": "Khá khó"}, {"code": "B26DTCN076", "className": "HN-KS26-CNTT3", "col": "Học liệu Elearning môn học hiện tại", "text": "khá khó"}], "SCHEDULE": [{"code": "N26DTQT006", "className": "HCM-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "Lịch học trường dời lên được không ạ tụi em học 7h mà nhà tụi em xa nên 5h30 đã phải đi học r ạ mong trường xem xét giời lịch học lên trễ xí ạ"}, {"code": "N26DTCN058", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "Cảm thấy dồn kiến thức liên tục, nên có những khoản cách ra một chút để định hình lại môn học trước và chuẩn bị cho môn học mới"}, {"code": "N26DTCN060", "className": "HCM-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "mong đổi lịch học từ 7h lên 8h vì 7h thì giờ đó rất kẹt xe dù có đi sớm chăn nữa vẫn lun lun kẹt"}, {"code": "B26DTCN099", "className": "HN-KS26-CNTT2", "col": "Công tác hỗ trợ sinh viên", "text": "Lịch học thì có thể nào sắp xếp 1 buổi thôi được không ạ, 1 là sáng hết 2 là chiều hết ạ."}, {"code": "N26DTCN018", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "chương trình khi thi kết thúc học phần xong nên cho sinh viên nghỉ 1 ngày để giải lao"}, {"code": "RK2600105", "className": "HN-KS26-CNTT1", "col": "Khác", "text": "đổi sang học chiều giúp em với ạ em van xin cac thầy các cô cho em học chiều với ạ"}, {"code": "RK2600103", "className": "HN-KS26-CNTT2", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học hơi sớm tốt nhất là nên xếp kiểu sáng hẳn (8h đổ đi) hoặc chiều hẳn"}, {"code": "RK2600095", "className": "HN-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học nhiều khi sát ngày mới cập nhật, cần cập nhật đầy đủ từ đầu tuần"}, {"code": "RK2600133", "className": "HCM-KS26-CNTT1", "col": "Công tác hỗ trợ sinh viên", "text": "Mong muốn đc sắp lịch đủ trong 1 tháng để nắm bắt lịch hc dễ hơn"}, {"code": "N26DTCN046", "className": "HCM-KS26-CNTT1", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học chưa được cập nhật liên tục gây bất tiện"}, {"code": "N26DTCN023", "className": "HCM-KS26-CNTT2", "col": "Công tác hỗ trợ sinh viên", "text": "Cần lịch học môn sau trước 1-2 tuần"}, {"code": "B26DTCN071", "className": "HN-KS26-CNTT2", "col": "Công tác hỗ trợ sinh viên", "text": "Lịch học giữa trưa khiến mệt"}, {"code": "B26DTQT047", "className": "HN-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học khá nhiều"}, {"code": "N26DTCN040", "className": "HCM-KS26-CNTT1", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học quá sớm"}, {"code": "B26DTQT061", "className": "HN-K26-QTKD3", "col": "Khác", "text": "cố định giờ học"}, {"code": "RE26438", "className": "HN-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "hơi rườm ra"}, {"code": "B26DTQT074", "className": "HN-K26-QTKD3", "col": "Công tác hỗ trợ sinh viên", "text": "hơi dày đặc"}, {"code": "N26DTCN068", "className": "HCM-KS26-CNTT2", "col": "Công tác hỗ trợ sinh viên", "text": "còn chậm"}, {"code": "B26DTCN148", "className": "HN-KS26-CNTT1", "col": "Công tác hỗ trợ sinh viên", "text": "chưa tốt"}, {"code": "B26DTQT110", "className": "HN-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "hơi chậm"}, {"code": "B26DTQT058", "className": "HN-K26-QTKD1", "col": "Công tác hỗ trợ sinh viên", "text": "Hơi dày"}], "EQUIP": [{"code": "RK2600020", "className": "HN-KS26-CNTT4", "col": "Cơ sở vật chất", "text": "Không gian phòng học nhìn chung sạch sẽ, thoáng mát và đáp ứng tốt các nhu cầu học tập cơ bản của sinh viên trong suốt quá trình tham gia lớp học trực tiếp. Hệ thống ánh sáng được bố trí hợp lý, đảm bảo độ sáng tiêu chuẩn giúp việc theo dõi bài giảng cũng như ghi chép diễn ra thuận lợi mà không gây mỏi mắt. Bàn ghế có thiết kế chắc chắn, khoảng cách giữa các hàng ghế tương đối thoải mái để di chuyển và trao đổi bài tập nhóm khi cần thiết. Trang thiết bị hỗ trợ giảng dạy như máy chiếu, màn hình hiển thị và hệ thống âm thanh hoạt động ổn định, hình ảnh sắc nét và âm lượng rõ ràng ở mọi vị trí ngồi. Hệ thống điều hòa duy trì nhiệt độ dễ chịu, tạo môi trường tập trung cao độ trong các ca học kéo dài. Tuy nhiên, nhà trường có thể kiểm tra định kỳ các ổ cắm điện tại bàn học và đường truyền mạng không dây trong giờ cao điểm để đảm bảo mọi thiết bị cá nhân của sinh viên luôn kết nối mượt mà."}, {"code": "RK2600113", "className": "HN-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "Phòng học tương đối sạch sẽ, thoáng mát, bàn ghế được bố trí hợp lý, đáp ứng nhu cầu học tập của sinh viên. Máy chiếu, hệ thống âm thanh và điều hòa cơ bản đáp ứng tốt cho quá trình giảng dạy. Tuy nhiên, mong nhà trường tiếp tục kiểm tra, bảo trì trang thiết bị định kỳ và cải thiện ánh sáng để tạo môi trường học tập thoải mái hơn."}, {"code": "RK2600010", "className": "HN-KS26-CNTT4", "col": "Cơ sở vật chất", "text": "Cơ sở vật chất phòng học nhìn chung khá đầy đủ, đáp ứng tốt nhu cầu học tập. Máy chiếu, hệ thống âm thanh và điều hòa cơ bản hoạt động ổn định. Bàn ghế tương đối thoải mái, ánh sáng đảm bảo và không gian phòng học sạch sẽ, thoáng mát. Tuy nhiên, cần kiểm tra, bảo trì thiết bị thường xuyên để đảm bảo chất lượng học tập."}, {"code": "B26DTCN118", "className": "HN-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Phòng học sạch sẽ, thoáng mát, không gian đủ rộng cho lớp. Các thiết bị như máy chiếu, điều hòa, bàn ghế và ánh sáng cơ bản đáp ứng tốt nhu cầu học tập và thực hành trên lớp."}, {"code": "B26DTCN104", "className": "HN-KS26-CNTT3", "col": "Cơ sở vật chất", "text": "Có 1 số ghế bị hỏng, bàn học chia không đều dẫn đến mỗi khi đổi chỗ 1 số nhóm phải ngồi thành 2 dãy với nhóm khác"}, {"code": "N26DTQT010", "className": "HCM-K26-QTKD1", "col": "Cơ sở vật chất", "text": "Dạ em cơ sở vật chất tốt nhưng mà em nghĩ là cần bổ sung thêm rèm cửa vì buổi sáng nắng chiếu vào khá nhiều ạ"}, {"code": "N26DTCN060", "className": "HCM-K26-QTKD1", "col": "Cơ sở vật chất", "text": "TV hay bị hack qua thành bản nhạc và TV của phòng E35 hay bị đăng xuất ra ngoài không mở lên được"}, {"code": "N26DTCN067", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "phòng học còn nóng, ánh sáng tuyệt vời, ổ điện chưa đáp ứng đủ nhu cầu máy tính, wifi rất yếu."}, {"code": "N26DTCN004", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Phòng học sạch sẽ, thoáng mát; trang thiết bị, máy chiếu  đáp ứng tốt nhu cầu học tập."}, {"code": "RK2600106", "className": "HCM-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "Wifi còn khá là kém hơi chậm, bàn ghế ổn, (TV, điều hòa, bàn  ghế) tốt chất lượng ổn"}, {"code": "N26DTQT016", "className": "HCM-K26-QTKD1", "col": "Cơ sở vật chất", "text": "bàn ghế mới, máy lạnh mát, tivi chiếu ổn định, đề xuất thêm rèm cửa"}, {"code": "RK2600084", "className": "HN-K26-QTKD2", "col": "Cơ sở vật chất", "text": "có nhiều ghế khá bụi bẩn ngồi bị ngứa"}, {"code": "B26DTQT033", "className": "HN-K26-QTKD2", "col": "Cơ sở vật chất", "text": "thang máy rất đông và chậm"}, {"code": "B26DTQT048", "className": "HN-K26-QTKD1", "col": "Cơ sở vật chất", "text": "máy chiếu chập chờn"}, {"code": "B26DTQT110", "className": "HN-K26-QTKD1", "col": "Cơ sở vật chất", "text": "tv phòng 801 lỗi"}, {"code": "RK2600107", "className": "HN-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "Phòng không mát"}, {"code": "N26DTCN023", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Máy chiếu"}, {"code": "B26DTQT064", "className": "HN-K26-QTKD3", "col": "Cơ sở vật chất", "text": "lạnh"}], "POWER": [{"code": "RK2600020", "className": "HN-KS26-CNTT4", "col": "Cơ sở vật chất", "text": "Không gian phòng học nhìn chung sạch sẽ, thoáng mát và đáp ứng tốt các nhu cầu học tập cơ bản của sinh viên trong suốt quá trình tham gia lớp học trực tiếp. Hệ thống ánh sáng được bố trí hợp lý, đảm bảo độ sáng tiêu chuẩn giúp việc theo dõi bài giảng cũng như ghi chép diễn ra thuận lợi mà không gây mỏi mắt. Bàn ghế có thiết kế chắc chắn, khoảng cách giữa các hàng ghế tương đối thoải mái để di chuyển và trao đổi bài tập nhóm khi cần thiết. Trang thiết bị hỗ trợ giảng dạy như máy chiếu, màn hình hiển thị và hệ thống âm thanh hoạt động ổn định, hình ảnh sắc nét và âm lượng rõ ràng ở mọi vị trí ngồi. Hệ thống điều hòa duy trì nhiệt độ dễ chịu, tạo môi trường tập trung cao độ trong các ca học kéo dài. Tuy nhiên, nhà trường có thể kiểm tra định kỳ các ổ cắm điện tại bàn học và đường truyền mạng không dây trong giờ cao điểm để đảm bảo mọi thiết bị cá nhân của sinh viên luôn kết nối mượt mà."}, {"code": "N26DTCN067", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "phòng học còn nóng, ánh sáng tuyệt vời, ổ điện chưa đáp ứng đủ nhu cầu máy tính, wifi rất yếu."}, {"code": "N26DTCN062", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "ổn, nhưng có thể xin thêm ổ điện vì ổ điện trong phòng học không đủ sài"}, {"code": "N26DTCN016", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "thiếu ổ điện,wifi kém vào dịp quan trọng dù đã từng phản hồi"}, {"code": "N26DTCN019", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "cơ sở vật chất ổn không vấn đề gì nhưng khá thiếu ổ điện"}, {"code": "N26DTCN036", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "cần thêm ổ điện với thay wifi lâu lâu ko kết nối được"}, {"code": "N26DTCN032", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "tất cả đều ok như mạng rất yếu và hơi ít ổ cấm"}, {"code": "N26DTCN017", "className": "HCM-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "Em bị thiếu ổ điện ở đầu bàn 1 phòng 2E34"}, {"code": "N26DTCN057", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Thiếu ổ điện, wifi yếu, hay mất wifi."}, {"code": "N26DTCN047", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Tốt nhưng bổ xung thêm ổ điện"}, {"code": "N26DTCN043", "className": "HCM-KS26-CNTT1", "col": "Cơ sở vật chất", "text": "thiếu chỗ cắm điện"}, {"code": "N26DTCN030", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "thiếu ổ điện"}, {"code": "N26DTCN029", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "Thiếu ổ điện"}, {"code": "N26DTCN013", "className": "HCM-KS26-CNTT2", "col": "Cơ sở vật chất", "text": "thiếu ổ điện"}], "GVTG": [{"code": "RK2600102", "className": "HN-KS26-CNTT1", "col": "Giảng viên/Trợ giảng", "text": "9 điểm thôi , nhắn tin thầy cô rep chậm quá chấm bài sai giờ ,không liên hệ như đã nói nếu bắt sinh viên làm lại bài tập không có thông báo cứ vậy trừ R-point"}, {"code": "B26DTCN153", "className": "HN-KS26-CNTT1", "col": "Giảng viên/Trợ giảng", "text": "truyền đạt kiến thức tận tâm , nhưng cần giải thích rõ ràng hơn thay vì bắt học sinh tìm mò rồi phê bình"}, {"code": "RK2600103", "className": "HN-KS26-CNTT2", "col": "Giảng viên/Trợ giảng", "text": "vui tính ,hỗ trợ trên lớp kịp thời,sau h học thì chưa đc kịp thời cho lắm."}, {"code": "B26DTCN164", "className": "HN-KS26-CNTT3", "col": "Giảng viên/Trợ giảng", "text": "môn tiếng anh học khá khó và cũng khó lấy điểm"}, {"code": "N26DTCN068", "className": "HCM-KS26-CNTT2", "col": "Giảng viên/Trợ giảng", "text": "cần hỗ trợ trong vấn đề btvn"}, {"code": "N26DTCN065", "className": "HCM-KS26-CNTT2", "col": "Khác", "text": "em cần chậm lại 1 tí ạ"}]}, "explorer": [{"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT047", "name": "Nguyễn Bảo Ngọc Lan", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học khá nhiều"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "RK2600076", "name": "Lưu Anh Tuấn", "col": "Cơ sở vật chất", "text": "Wifi quá kém không thể sử dụng được"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-K26-QTKD1", "campus": "TP.HCM", "code": "N26DTQT006", "name": "Nguyễn Kiều Duyên", "col": "Công tác hỗ trợ sinh viên", "text": "Lịch học trường dời lên được không ạ tụi em học 7h mà nhà tụi em xa nên 5h30 đã phải đi học r ạ mong trường xem xét giời lịch học lên trễ xí ạ"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN032", "name": "Võ Xuân Thịnh", "col": "Cơ sở vật chất", "text": "tất cả đều ok như mạng rất yếu và hơi ít ổ cấm"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN032", "name": "Võ Xuân Thịnh", "col": "Học liệu Elearning môn học hiện tại", "text": "thấy cũng ok như có còn vài video giảng ko được ok mấy"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN018", "name": "Lê Ngô Hoàng Mạnh", "col": "Khác", "text": "chương trình khi thi kết thúc học phần xong nên cho sinh viên nghỉ 1 ngày để giải lao"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN022", "name": "Nguyễn Trọng Nhân 7", "col": "Hệ thống LMS", "text": "có nhiều lúc bị lỗi"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN022", "name": "Nguyễn Trọng Nhân 7", "col": "Cơ sở vật chất", "text": "ổn nhưng wifi trường quá yếu"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN022", "name": "Nguyễn Trọng Nhân 7", "col": "Khác", "text": "cần dạy chi tiết và chuyên sâu hơn"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN104", "name": "Trần Minh Quân", "col": "Cơ sở vật chất", "text": "Có 1 số ghế bị hỏng, bàn học chia không đều dẫn đến mỗi khi đổi chỗ 1 số nhóm phải ngồi thành 2 dãy với nhóm khác"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN068", "name": "Võ Hoàng Thuận", "col": "Hệ thống LMS", "text": "còn lỗi trong việc chấm btvn"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN068", "name": "Võ Hoàng Thuận", "col": "Công tác hỗ trợ sinh viên", "text": "còn chậm"}, {"group": "GVTG", "groupTitle": "Tương tác ngoài giờ & thông báo chấm lại BTVN của Giảng viên/Trợ giảng", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN068", "name": "Võ Hoàng Thuận", "col": "Giảng viên/Trợ giảng", "text": "cần hỗ trợ trong vấn đề btvn"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN155", "name": "Lê Hồng Quân 2", "col": "Khác", "text": "Em thấy ổn rồi chưa cần sửa gì nữa, mà có mỗi cái phần lịch học bên ngoài để phần cũ vẫn tốt hơn, phần lịch mới sửa nhìn không nhận ra rõ thời gian học bằng lịch cũ"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "RK2600116", "name": "Nguyễn Anh Thư 3", "col": "Cơ sở vật chất", "text": "mạng nhiều luc hơi yếu"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN036", "name": "Phạm Gia Anh Tuân", "col": "Cơ sở vật chất", "text": "cần thêm ổ điện với thay wifi lâu lâu ko kết nối được"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600105", "name": "Phạm Gia Bảo 3", "col": "Khác", "text": "đổi sang học chiều giúp em với ạ em van xin cac thầy các cô cho em học chiều với ạ"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "RE26438", "name": "Trần Anh Vũ", "col": "Học liệu Elearning môn học hiện tại", "text": "hơi nặng"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "RE26438", "name": "Trần Anh Vũ", "col": "Công tác hỗ trợ sinh viên", "text": "hơi rườm ra"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN030", "name": "Lê Hồ Thanh Thảo", "col": "Cơ sở vật chất", "text": "thiếu ổ điện"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN004", "name": "Nguyễn Vũ Quốc Anh", "col": "Cơ sở vật chất", "text": "Phòng học sạch sẽ, thoáng mát; trang thiết bị, máy chiếu  đáp ứng tốt nhu cầu học tập."}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN029", "name": "Nguyễn Quang Thành", "col": "Hệ thống LMS", "text": "dạ giao diện hiện bài tập về nhà chưa tối ưu, bài tập dài nhưng hiển thị lại rất ít và cuộn xuống rất mệt.  Em đề suất bài tập giống như bài tập và cso thể mở 1 tab mới ra để đọc cho dễ"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN029", "name": "Nguyễn Quang Thành", "col": "Cơ sở vật chất", "text": "Thiếu ổ điện"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN029", "name": "Nguyễn Quang Thành", "col": "Học liệu Elearning môn học hiện tại", "text": "Em muốn đề xuất là nội dung bài đọc là nội dung chi tiết, còn video sẽ là giới thiệu tổng quát . Có 1 số môn trước em học thì kiến thức cái thì chỉ có trong bài đọc cái thì chỉ có trong video và ngược lại nên lúc ôn tập rất mất nhiều thời gian ạ"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN077", "name": "Phạm Thị Thu Hà", "col": "Học liệu Elearning môn học hiện tại", "text": "Môn hiện tại khá khó ạ"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN047", "name": "Bùi Tấn Khiêm", "col": "Cơ sở vật chất", "text": "Tốt nhưng bổ xung thêm ổ điện"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN047", "name": "Bùi Tấn Khiêm", "col": "Khác", "text": "Wifi yếu"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD3", "campus": "Hà Nội", "code": "B26DTQT074", "name": "Đoàn Ngọc Bảo", "col": "Công tác hỗ trợ sinh viên", "text": "hơi dày đặc"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN019", "name": "Bùi Hoàng Minh", "col": "Hệ thống LMS", "text": "vẫn còn khá nhiều lỗi như việc chuẩn bị E LEARNING xong rồi nhưng hệ thống vẫn báo chưa hoàn thành hay AI chấm bài chấm thiếu chính xác"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN019", "name": "Bùi Hoàng Minh", "col": "Cơ sở vật chất", "text": "cơ sở vật chất ổn không vấn đề gì nhưng khá thiếu ổ điện"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN019", "name": "Bùi Hoàng Minh", "col": "Khác", "text": "Nên nâng cấp wifi để tránh trường hợp khi thi đến lúc nộp bài lại rớt mạng"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN056", "name": "Huỳnh Gia Nghiêm", "col": "Cơ sở vật chất", "text": "tất cả đều ổn, chỉ có wifi yếu"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600003", "name": "Vũ Cao Minh", "col": "Học liệu Elearning môn học hiện tại", "text": "Hơi dài"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-K26-QTKD3", "campus": "Hà Nội", "code": "B26DTQT073", "name": "Từ Hải Anh", "col": "Hệ thống LMS", "text": "hệ thồng lms mới được cập nhật thì em thấy nó đã được đơn giản hóa làm cho ko còn bị rối mắt và tốc độ truy vẫn ổn định"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "N26DTCN017", "name": "Nguyễn Trần Đan Linh", "col": "Cơ sở vật chất", "text": "Em bị thiếu ổ điện ở đầu bàn 1 phòng 2E34"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-K26-QTKD2", "campus": "Hà Nội", "code": "B26DTQT057", "name": "Lê Ngọc Sơn", "col": "Khác", "text": "mạng trường hơi yếu"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN167", "name": "Phạm Quang Vinh 4", "col": "Học liệu Elearning môn học hiện tại", "text": "Khá khó"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "N26DTCN046", "name": "Vũ Lê Huy", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học chưa được cập nhật liên tục gây bất tiện"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600113", "name": "Lê Quang Hào", "col": "Hệ thống LMS", "text": "Hệ thống LMS có giao diện tương đối dễ sử dụng, hỗ trợ sinh viên theo dõi lịch học, tài liệu, bài tập và kết quả học tập. Tuy nhiên, đôi khi hệ thống còn tải chậm hoặc gặp một số bất tiện khi truy cập và tìm kiếm thông tin. Mong nhà trường tiếp tục tối ưu tốc độ xử lý, cải thiện giao diện và đảm bảo dữ liệu được cập nhật chính xác, đồng bộ."}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600113", "name": "Lê Quang Hào", "col": "Học liệu Elearning môn học hiện tại", "text": "Học liệu Elearning được cung cấp tương đối đầy đủ, giúp sinh viên dễ dàng theo dõi nội dung môn học và chủ động ôn tập. Tài liệu có sự liên kết với nội dung giảng dạy trên lớp. Tuy nhiên, mong nhà trường bổ sung thêm video hướng dẫn, ví dụ minh họa và bài tập thực hành để sinh viên có thể tự học và củng cố kiến thức hiệu quả hơn."}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600113", "name": "Lê Quang Hào", "col": "Cơ sở vật chất", "text": "Phòng học tương đối sạch sẽ, thoáng mát, bàn ghế được bố trí hợp lý, đáp ứng nhu cầu học tập của sinh viên. Máy chiếu, hệ thống âm thanh và điều hòa cơ bản đáp ứng tốt cho quá trình giảng dạy. Tuy nhiên, mong nhà trường tiếp tục kiểm tra, bảo trì trang thiết bị định kỳ và cải thiện ánh sáng để tạo môi trường học tập thoải mái hơn."}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600117", "name": "Đặng Quang Anh", "col": "Cơ sở vật chất", "text": "mạng yếu"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "N26DTCN040", "name": "Hồ Gia Bảo", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học quá sớm"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600010", "name": "Trần Tuấn Anh", "col": "Học liệu Elearning môn học hiện tại", "text": "Học liệu trên hệ thống E-learning được trình bày tương đối đầy đủ, nội dung bám sát chương trình học và dễ dàng truy cập. Tài liệu hỗ trợ tốt cho việc tự học, ôn tập và củng cố kiến thức. Tuy nhiên, nên bổ sung thêm ví dụ thực tế, video hướng dẫn và bài tập thực hành để nâng cao hiệu quả học tập."}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600010", "name": "Trần Tuấn Anh", "col": "Cơ sở vật chất", "text": "Cơ sở vật chất phòng học nhìn chung khá đầy đủ, đáp ứng tốt nhu cầu học tập. Máy chiếu, hệ thống âm thanh và điều hòa cơ bản hoạt động ổn định. Bàn ghế tương đối thoải mái, ánh sáng đảm bảo và không gian phòng học sạch sẽ, thoáng mát. Tuy nhiên, cần kiểm tra, bảo trì thiết bị thường xuyên để đảm bảo chất lượng học tập."}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN058", "name": "Phan Hồng Nhân", "col": "Khác", "text": "Cảm thấy dồn kiến thức liên tục, nên có những khoản cách ra một chút để định hình lại môn học trước và chuẩn bị cho môn học mới"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600107", "name": "Trần Bình An", "col": "Khác", "text": "Nên có buổi nghỉ không trừ điểm chuyên cần"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600107", "name": "Trần Bình An", "col": "Cơ sở vật chất", "text": "Phòng không mát"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-K26-QTKD3", "campus": "Hà Nội", "code": "B26DTQT064", "name": "Lê Danh Võ", "col": "Cơ sở vật chất", "text": "lạnh"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN153", "name": "Trần Đình Phú", "col": "Khác", "text": "cần cho học sinh thực ngành ngay tại trên lớp"}, {"group": "GVTG", "groupTitle": "Tương tác ngoài giờ & thông báo chấm lại BTVN của Giảng viên/Trợ giảng", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN153", "name": "Trần Đình Phú", "col": "Giảng viên/Trợ giảng", "text": "truyền đạt kiến thức tận tâm , nhưng cần giải thích rõ ràng hơn thay vì bắt học sinh tìm mò rồi phê bình"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN129", "name": "Lê Anh Duy 3", "col": "Khác", "text": "một số khoảng thời gian không vào được lms"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "RE26444", "name": "Phan Gia Hiển", "col": "Hệ thống LMS", "text": "UI/UX hơi màu mè khó sử dụng và rối hơn Portal cũ"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-K26-QTKD3", "campus": "Hà Nội", "code": "B26DTQT023", "name": "Nguyễn Vân An", "col": "Hệ thống LMS", "text": "em nghĩ nên nên quay về lại kiểu thời khoá biểu cũ vì kiểu mới nhìn hơi khó và rối mắt"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN071", "name": "Đoàn Hữu Trọng", "col": "Hệ thống LMS", "text": "Hơi rối mắt"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN067", "name": "Lương Thanh Thư", "col": "Cơ sở vật chất", "text": "phòng học còn nóng, ánh sáng tuyệt vời, ổ điện chưa đáp ứng đủ nhu cầu máy tính, wifi rất yếu."}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN142", "name": "Tạ Đình Nam Khánh", "col": "Hệ thống LMS", "text": "Hay update phải mất 1 lúc mới dùng ok như bình thường"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN142", "name": "Tạ Đình Nam Khánh", "col": "Cơ sở vật chất", "text": "Mạng lag"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-K26-QTKD1", "campus": "TP.HCM", "code": "N26DTCN060", "name": "Vũ Như Hoàng Phương", "col": "Hệ thống LMS", "text": "chữ hơi nhỏ khi đổi mới"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-K26-QTKD1", "campus": "TP.HCM", "code": "N26DTCN060", "name": "Vũ Như Hoàng Phương", "col": "Công tác hỗ trợ sinh viên", "text": "mong đổi lịch học từ 7h lên 8h vì 7h thì giờ đó rất kẹt xe dù có đi sớm chăn nữa vẫn lun lun kẹt"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HCM-K26-QTKD1", "campus": "TP.HCM", "code": "N26DTCN060", "name": "Vũ Như Hoàng Phương", "col": "Cơ sở vật chất", "text": "TV hay bị hack qua thành bản nhạc và TV của phòng E35 hay bị đăng xuất ra ngoài không mở lên được"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT093", "name": "Từ Văn Lộc", "col": "Cơ sở vật chất", "text": "wifi rất yếu và k thể bắt được"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN148", "name": "Hà Duy Mạnh", "col": "Hệ thống LMS", "text": "hãy lỗi"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN148", "name": "Hà Duy Mạnh", "col": "Công tác hỗ trợ sinh viên", "text": "chưa tốt"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600054", "name": "Bùi Quang Đạt", "col": "Hệ thống LMS", "text": "ok hơn và nhìn đẹp mắt hơn bản cũ"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600054", "name": "Bùi Quang Đạt", "col": "Học liệu Elearning môn học hiện tại", "text": "bài nghe thiếu sức sống và thiếu  demo e không thích giao diện bài đọc vì hơi khó nhìn"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT109", "name": "Nguyễn Anh Tuấn 9", "col": "Cơ sở vật chất", "text": "Tốt, nhưng wifi kém nên ảnh hưởng đến buổi học"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN021", "name": "Lê Trọng Nhân", "col": "Hệ thống LMS", "text": "UI/UX cập nhật nhanh nhưng bản cập nhật này cần thêm nút thoát khi bấm vào bài học"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN122", "name": "Mai Đình Long Bình", "col": "Hệ thống LMS", "text": "thi thoảng vẫn còn lỗi lặt vặt như không hiện bài tập"}, {"group": "GVTG", "groupTitle": "Tương tác ngoài giờ & thông báo chấm lại BTVN của Giảng viên/Trợ giảng", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN065", "name": "Huỳnh Chí Thiện", "col": "Khác", "text": "em cần chậm lại 1 tí ạ"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "RK2600095", "name": "Nguyễn Phan Mỹ Anh", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học nhiều khi sát ngày mới cập nhật, cần cập nhật đầy đủ từ đầu tuần"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-K26-QTKD3", "campus": "Hà Nội", "code": "RK2600099", "name": "Phạm Thái Dương", "col": "Cơ sở vật chất", "text": "wifi của phòng còn lag hơn dầu năm. Wifi của ptit wifi mượt hơn nhưng đôi khi vẫn lag"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN025", "name": "Nguyễn Minh Quân 12", "col": "Hệ thống LMS", "text": "tệ"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD3", "campus": "Hà Nội", "code": "B26DTQT061", "name": "Vũ Thị Tình", "col": "Khác", "text": "cố định giờ học"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN099", "name": "Đỗ Minh Ngọc", "col": "Hệ thống LMS", "text": "Có thể đừng thay đổi nhiều được không ạ, có mấy giao diện mới hơi bất tiện + hơi xấu ạ"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN099", "name": "Đỗ Minh Ngọc", "col": "Khác", "text": "Có thể là nghỉ có phép không bị trừ R-point không ạ"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN099", "name": "Đỗ Minh Ngọc", "col": "Công tác hỗ trợ sinh viên", "text": "Lịch học thì có thể nào sắp xếp 1 buổi thôi được không ạ, 1 là sáng hết 2 là chiều hết ạ."}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "RK2600062", "name": "Lê Phúc Duy", "col": "Khác", "text": "luật khá khó khăn với sinh viên, tất cả sinh viên cần thoải mái trong việc học, dễ rớt môn hơn chính quy nhiều, rất cần doanh nghiệp giảm luật lệ để cho bọn em được thoải mái tự tin hơn. Đây là ý kiên riêng của em thôi nên có gì thông cảm giúp em ạ"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "RK2600106", "name": "Lê Tuấn Kiệt 2", "col": "Cơ sở vật chất", "text": "Wifi còn khá là kém hơi chậm, bàn ghế ổn, (TV, điều hòa, bàn  ghế) tốt chất lượng ổn"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HCM-K26-QTKD1", "campus": "TP.HCM", "code": "N26DTQT010", "name": "Nguyễn Đức Nguyên Khôi", "col": "Cơ sở vật chất", "text": "Dạ em cơ sở vật chất tốt nhưng mà em nghĩ là cần bổ sung thêm rèm cửa vì buổi sáng nắng chiếu vào khá nhiều ạ"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HCM-K26-QTKD1", "campus": "TP.HCM", "code": "N26DTQT016", "name": "Nguyễn Tường Vy", "col": "Cơ sở vật chất", "text": "bàn ghế mới, máy lạnh mát, tivi chiếu ổn định, đề xuất thêm rèm cửa"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-K26-QTKD2", "campus": "Hà Nội", "code": "RK2600084", "name": "Nguyễn Lê Thiên Thư", "col": "Hệ thống LMS", "text": "kiểu mới này hơi khó nhìn, quay về như trc cho dễ nhìn"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-K26-QTKD2", "campus": "Hà Nội", "code": "RK2600084", "name": "Nguyễn Lê Thiên Thư", "col": "Cơ sở vật chất", "text": "có nhiều ghế khá bụi bẩn ngồi bị ngứa"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN081", "name": "Trần Mạnh Hoa", "col": "Hệ thống LMS", "text": "Giao diện hơn xấu so với trước khi uodate ạ..."}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600020", "name": "Phạm Ngọc Vinh", "col": "Khác", "text": "Chương trình đào tạo gắn liền với thực tiễn doanh nghiệp hiện nay mang lại nhiều giá trị thiết thực, giúp sinh viên sớm làm quen với quy trình làm việc chuyên nghiệp và yêu cầu thực tế của thị trường lao động. Để nâng cao hơn nữa chất lượng trải nghiệm học tập, em kính mong nhà trường và bộ phận đào tạo tổ chức thêm nhiều buổi hội thảo chuyên đề, workshop chia sẻ kinh nghiệm từ các chuyên gia đang làm việc trực tiếp tại doanh nghiệp công nghệ. Bên cạnh đó, việc mở rộng các sân chơi học thuật, cuộc thi lập trình hoặc dự án nhóm liên môn sẽ giúp sinh viên có thêm môi trường cọ xát, rèn luyện kỹ năng mềm và xây dựng sản phẩm thực tế cho hồ sơ cá nhân. Cuối cùng, hy vọng hệ thống tiếp tục duy trì kênh lắng nghe phản hồi định kỳ như hiện tại để kịp thời ghi nhận nguyện vọng của sinh viên, từ đó không ngừng hoàn thiện chất lượng giảng dạy và dịch vụ đào tạo ngày càng vững mạnh hơn."}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600020", "name": "Phạm Ngọc Vinh", "col": "Cơ sở vật chất", "text": "Không gian phòng học nhìn chung sạch sẽ, thoáng mát và đáp ứng tốt các nhu cầu học tập cơ bản của sinh viên trong suốt quá trình tham gia lớp học trực tiếp. Hệ thống ánh sáng được bố trí hợp lý, đảm bảo độ sáng tiêu chuẩn giúp việc theo dõi bài giảng cũng như ghi chép diễn ra thuận lợi mà không gây mỏi mắt. Bàn ghế có thiết kế chắc chắn, khoảng cách giữa các hàng ghế tương đối thoải mái để di chuyển và trao đổi bài tập nhóm khi cần thiết. Trang thiết bị hỗ trợ giảng dạy như máy chiếu, màn hình hiển thị và hệ thống âm thanh hoạt động ổn định, hình ảnh sắc nét và âm lượng rõ ràng ở mọi vị trí ngồi. Hệ thống điều hòa duy trì nhiệt độ dễ chịu, tạo môi trường tập trung cao độ trong các ca học kéo dài. Tuy nhiên, nhà trường có thể kiểm tra định kỳ các ổ cắm điện tại bàn học và đường truyền mạng không dây trong giờ cao điểm để đảm bảo mọi thiết bị cá nhân của sinh viên luôn kết nối mượt mà."}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT4", "campus": "Hà Nội", "code": "RK2600020", "name": "Phạm Ngọc Vinh", "col": "Học liệu Elearning môn học hiện tại", "text": "Hệ thống học liệu E-learning của môn học hiện tại được biên soạn công phu, bám sát đề cương chi tiết và phân chia theo từng lộ trình kiến thức rất rõ ràng, logic. Các video bài giảng có chất lượng hình ảnh và âm thanh tốt, nội dung súc tích, tập trung vào các trọng tâm kiến thức giúp sinh viên thuận tiện trong việc tự học trước khi lên lớp hoặc ôn tập lại sau mỗi buổi học. Tài liệu đọc thêm, slide bài giảng và hệ thống bài tập trắc nghiệm củng cố kiến thức sau mỗi chương được trình bày trực quan, dễ hiểu, giúp người học tự đánh giá mức độ tiếp thu của bản thân một cách khách quan. Ngoài ra, các bài thực hành mẫu có hướng dẫn từng bước cụ thể tạo điều kiện thuận lợi cho việc tự rèn luyện kỹ năng tại nhà. Để học liệu hoàn thiện hơn nữa, hệ thống có thể bổ sung thêm một số bài tập nâng cao kèm lời giải phân tích chi tiết hoặc tình huống thực tế mới cập nhật để sinh viên mở rộng tư duy."}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN094", "name": "Trần Đức Long 2", "col": "Học liệu Elearning môn học hiện tại", "text": "hơi dài và nhiều kiến thức đẩy nhanh tiến độ khiến bị ngộp"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN164", "name": "Nguyễn Ngọc Tú", "col": "Cơ sở vật chất", "text": "mọi thứ đeèu tốt trừ wifi quá lag"}, {"group": "GVTG", "groupTitle": "Tương tác ngoài giờ & thông báo chấm lại BTVN của Giảng viên/Trợ giảng", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN164", "name": "Nguyễn Ngọc Tú", "col": "Giảng viên/Trợ giảng", "text": "môn tiếng anh học khá khó và cũng khó lấy điểm"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN139", "name": "Nguyễn Thế Huy", "col": "Cơ sở vật chất", "text": "wifiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-K26-QTKD2", "campus": "Hà Nội", "code": "B26DTQT033", "name": "Phạm Trung Minh Đức", "col": "Cơ sở vật chất", "text": "thang máy rất đông và chậm"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "RK2600110", "name": "Trần Đức Tài", "col": "Khác", "text": "mạng yếu quá"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT058", "name": "Đào Phương Thảo", "col": "Cơ sở vật chất", "text": "Mạng quá lag"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT058", "name": "Đào Phương Thảo", "col": "Công tác hỗ trợ sinh viên", "text": "Hơi dày"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "RK2600131", "name": "Vũ Minh Quân 2", "col": "Hệ thống LMS", "text": "nhiều khi hơi lỗi"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN067", "name": "Lê Đức Anh 7", "col": "Khác", "text": "vẫn còn lỗi giao diện trên lms"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "RK2600125", "name": "Nguyễn Tiến Dũng 11", "col": "Hệ thống LMS", "text": "vẫn còn khiếm khuyết về phần quy đổi, mua bán coins chưa thực sự đi vào hoạt động so với mong đợi"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "RK2600125", "name": "Nguyễn Tiến Dũng 11", "col": "Học liệu Elearning môn học hiện tại", "text": "tương đối khó và phần bài tập khá khác so với video chuẩn bị e-learning"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN152", "name": "Hoàng Khánh Nhi", "col": "Cơ sở vật chất", "text": "Wifi cơ sở PTIT chưa ổn định, lúc ổn lúc không"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN125", "name": "Bùi Hải Đăng", "col": "Học liệu Elearning môn học hiện tại", "text": "khá ổn nhưng bài tập khá \"ngộp\" vì lần đầu tiếp xúc nên khá khó để hoàn thành bài 100% -> việc trừ R-point ở môn này nặng dẫn đến gây áp lực lớn và ảnh hưởng tâm lí"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN113", "name": "Hồ Anh Tuấn", "col": "Hệ thống LMS", "text": "Giao diện lịch học mới khá xấu so với cũ"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN057", "name": "Nguyễn Trọng Nhân 8", "col": "Khác", "text": "Về đóng góp cơ sở vật chất bao lần rồi vẫn vậy."}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN057", "name": "Nguyễn Trọng Nhân 8", "col": "Cơ sở vật chất", "text": "Thiếu ổ điện, wifi yếu, hay mất wifi."}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN016", "name": "Trịnh Nguyễn Vương Lâm", "col": "Cơ sở vật chất", "text": "thiếu ổ điện,wifi kém vào dịp quan trọng dù đã từng phản hồi"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "RK2600103", "name": "Tạ Hà Việt", "col": "Hệ thống LMS", "text": "giao diện lịch học hơi khó nhìn"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "RK2600103", "name": "Tạ Hà Việt", "col": "Công tác hỗ trợ sinh viên", "text": "lịch học hơi sớm tốt nhất là nên xếp kiểu sáng hẳn (8h đổ đi) hoặc chiều hẳn"}, {"group": "GVTG", "groupTitle": "Tương tác ngoài giờ & thông báo chấm lại BTVN của Giảng viên/Trợ giảng", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "RK2600103", "name": "Tạ Hà Việt", "col": "Giảng viên/Trợ giảng", "text": "vui tính ,hỗ trợ trên lớp kịp thời,sau h học thì chưa đc kịp thời cho lắm."}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "N26DTCN043", "name": "Nguyễn Minh Hiếu 11", "col": "Cơ sở vật chất", "text": "thiếu chỗ cắm điện"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN076", "name": "Phạm Ngọc Duy", "col": "Cơ sở vật chất", "text": "mạng lag thôi ạ"}, {"group": "ELEARNING", "groupTitle": "Học liệu E-Learning lệch giữa Video – Bài đọc, thiếu Slide & áp lực R-Point", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN076", "name": "Phạm Ngọc Duy", "col": "Học liệu Elearning môn học hiện tại", "text": "khá khó"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN071", "name": "Nguyễn Quỳnh Chi 2", "col": "Công tác hỗ trợ sinh viên", "text": "Lịch học giữa trưa khiến mệt"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT110", "name": "Võ Thanh Tùng", "col": "Công tác hỗ trợ sinh viên", "text": "hơi chậm"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT110", "name": "Võ Thanh Tùng", "col": "Cơ sở vật chất", "text": "tv phòng 801 lỗi"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN074", "name": "Mai Việt Dũng", "col": "Khác", "text": "về thời gian chờ nếu trả lời sai bài đọc nên giảm xuống 15 phút thôi ạ"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN074", "name": "Mai Việt Dũng", "col": "Cơ sở vật chất", "text": "wifi kém"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-KS26-CNTT1", "campus": "TP.HCM", "code": "RK2600133", "name": "Nguyễn Thị Hồng Huệ", "col": "Công tác hỗ trợ sinh viên", "text": "Mong muốn đc sắp lịch đủ trong 1 tháng để nắm bắt lịch hc dễ hơn"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN013", "name": "Trần Nguyễn Kha", "col": "Cơ sở vật chất", "text": "thiếu ổ điện"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN118", "name": "Phạm Tuấn Anh 3", "col": "Hệ thống LMS", "text": "Giao diện hệ thống trực quan, tốc độ truy cập ổn định và thuận tiện cho việc theo dõi tiến độ, nộp bài tập cũng như xem kết quả học tập. Tuy nhiên đôi lúc phần thông báo cảnh báo học vụ và tỉ lệ hoàn thành bài tập chưa đồng bộ kịp thời với nhau."}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-KS26-CNTT2", "campus": "Hà Nội", "code": "B26DTCN118", "name": "Phạm Tuấn Anh 3", "col": "Cơ sở vật chất", "text": "Phòng học sạch sẽ, thoáng mát, không gian đủ rộng cho lớp. Các thiết bị như máy chiếu, điều hòa, bàn ghế và ánh sáng cơ bản đáp ứng tốt nhu cầu học tập và thực hành trên lớp."}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN031", "name": "Nguyễn Thành Thịnh", "col": "Khác", "text": "mạng trường lúc thi rất là yếu hay bị chập chờn"}, {"group": "SCHEDULE", "groupTitle": "Thời khóa biểu bất cập (Ca 07:00 HCM kẹt xe, ca trưa HN & báo lịch sát ngày)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN023", "name": "Nguyễn Thành Phát", "col": "Công tác hỗ trợ sinh viên", "text": "Cần lịch học môn sau trước 1-2 tuần"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN023", "name": "Nguyễn Thành Phát", "col": "Cơ sở vật chất", "text": "Máy chiếu"}, {"group": "GVTG", "groupTitle": "Tương tác ngoài giờ & thông báo chấm lại BTVN của Giảng viên/Trợ giảng", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "RK2600102", "name": "Mai Huy Hoàng", "col": "Giảng viên/Trợ giảng", "text": "9 điểm thôi , nhắn tin thầy cô rep chậm quá chấm bài sai giờ ,không liên hệ như đã nói nếu bắt sinh viên làm lại bài tập không có thông báo cứ vậy trừ R-point"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HN-KS26-CNTT3", "campus": "Hà Nội", "code": "B26DTCN128", "name": "Nguyễn Việt Dũng 2", "col": "Hệ thống LMS", "text": "Giao diện hơi lạ ạ"}, {"group": "LMS_UI", "groupTitle": "Giao diện LMS mới cập nhật (Lịch học, Khung BTVN/Bài đọc & Lỗi đồng bộ)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN062", "name": "Lê Quốc Minh Quân", "col": "Hệ thống LMS", "text": "lâu lâu vẫn lỗi"}, {"group": "POWER", "groupTitle": "Thiếu ổ cắm điện sạc Laptop tại phòng học (Nóng nhất tại HCM P.2E34)", "className": "HCM-KS26-CNTT2", "campus": "TP.HCM", "code": "N26DTCN062", "name": "Lê Quốc Minh Quân", "col": "Cơ sở vật chất", "text": "ổn, nhưng có thể xin thêm ổ điện vì ổ điện trong phòng học không đủ sài"}, {"group": "EQUIP", "groupTitle": "Thiết bị phòng học lỗi cục bộ (TV P.801 HN, TV & thiếu rèm P.E35 HCM, bàn ghế)", "className": "HN-K26-QTKD1", "campus": "Hà Nội", "code": "B26DTQT048", "name": "Luyện Hoài Linh", "col": "Cơ sở vật chất", "text": "máy chiếu chập chờn"}, {"group": "WIFI", "groupTitle": "Hạ tầng Wifi phòng học yếu, chập chờn & nỗi lo rớt mạng khi nộp bài thi", "className": "HN-KS26-CNTT1", "campus": "Hà Nội", "code": "B26DTCN141", "name": "Hồ Văn Khang", "col": "Cơ sở vật chất", "text": "wifi hay trục trặc"}], "shortMap": {"LMS_UI": "Giao diện LMS mới", "WIFI": "Wifi phòng học yếu", "ELEARNING": "Học liệu & R-Point", "SCHEDULE": "Lịch học & Ca 7h sáng", "EQUIP": "TV P.801/E35 & Rèm", "POWER": "Thiếu ổ cắm điện", "GVTG": "Hỗ trợ ngoài giờ"}};
+    
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const el = document.getElementById(tabId);
+    if (el) el.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function openQuoteModal(groupKey, title) {
+    const list = REPORT_DATA.groupQuotes[groupKey] || [];
+    document.getElementById('modalTitle').textContent = title + ' (' + list.length + ' phản ánh)';
+    const body = document.getElementById('modalBody');
+    if (!list.length) {
+      body.innerHTML = '<div style="color:#6b7280;padding:12px;">Không có phản ánh chi tiết.</div>';
+    } else {
+      body.innerHTML = list.map(q => `
+        <div class="quote-item">
+          <div class="quote-meta">
+            <strong>${escHtml(q.code)} · ${escHtml(q.className)}</strong>
+            <span>${escHtml(q.col)}</span>
+          </div>
+          <div class="quote-text">${escHtml(q.text)}</div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('quoteModal').classList.add('open');
+  }
+
+  function closeQuoteModal(ev) {
+    if (!ev || ev.target.id === 'quoteModal' || ev.currentTarget.classList.contains('modal-close')) {
+      document.getElementById('quoteModal').classList.remove('open');
+    }
+  }
+
+  async function savePNG(elemId, filename) {
+    const el = document.getElementById(elemId);
+    if (!el || typeof html2canvas === 'undefined') return;
+    const hide = el.querySelectorAll('.no-cap');
+    hide.forEach(x => x.style.visibility = 'hidden');
+    try {
+      const canvas = await html2canvas(el, {
+        backgroundColor: '#ffffff',
+        scale: 2,
+        useCORS: true,
+        logging: false
+      });
+      const a = document.createElement('a');
+      a.download = filename + '.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    } finally {
+      hide.forEach(x => x.style.visibility = '');
+    }
+  }
+
+
+    function initCharts() {
+      const FONT = 'Be Vietnam Pro';
+      new Chart(document.getElementById('chartIssues'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.labels,
+          datasets: [{
+            data: REPORT_DATA.counts,
+            backgroundColor: REPORT_DATA.colors,
+            borderRadius: 6,
+            barThickness: 20
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { right: 78 } },
+          plugins: {
+            legend: { display: false },
+            datalabels: {
+              anchor: 'end',
+              align: 'end',
+              offset: 4,
+              color: '#111827',
+              font: { family: FONT, size: 12, weight: '600' },
+              formatter: (v, ctx) => v + ' SV (' + REPORT_DATA.pcts[ctx.dataIndex] + '%)'
+            }
+          },
+          scales: {
+            x: { beginAtZero: true, suggestedMax: 38, grid: { color: '#f3f4f6' }, ticks: { color: '#6b7280', font: { family: FONT, size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: '#1f2937', font: { family: FONT, size: 12.5, weight: '500' } } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('chartCols'), {
+        type: 'bar',
+        data: {
+          labels: REPORT_DATA.colLabels,
+          datasets: [
+            { label: 'Tích cực', data: REPORT_DATA.colPos, backgroundColor: '#10b981', borderRadius: 3 },
+            { label: 'Bình thường', data: REPORT_DATA.colNeu, backgroundColor: '#d1d5db' },
+            { label: 'Có khó khăn', data: REPORT_DATA.colNeg, backgroundColor: '#e11d48' },
+            { label: 'Điền rác', data: REPORT_DATA.colJunk, backgroundColor: '#f59e0b' }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 11, font: { family: FONT, size: 11.5 }, color: '#374151' } },
+            datalabels: {
+              color: '#ffffff',
+              font: { family: FONT, size: 10.5, weight: '600' },
+              formatter: v => v >= 8 ? v + '%' : ''
+            }
+          },
+          scales: {
+            x: { stacked: true, max: 100, grid: { color: '#f3f4f6' }, ticks: { callback: v => v + '%', color: '#6b7280', font: { family: FONT, size: 11 } } },
+            y: { stacked: true, grid: { display: false }, ticks: { color: '#1f2937', font: { family: FONT, size: 12, weight: '500' } } }
+          }
+        }
+      });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(initCharts);
+    } else {
+      window.addEventListener('load', initCharts);
+    }
+
+    function renderTable() {
+      const cp = document.getElementById('fCampus').value;
+      const cl = document.getElementById('fClass').value;
+      const gr = document.getElementById('fGroup').value;
+      const kw = document.getElementById('fKw').value.trim().toLowerCase();
+      const rows = REPORT_DATA.explorer.filter(r => {
+        if (cp !== 'ALL' && r.campus !== cp) return false;
+        if (cl !== 'ALL' && r.className !== cl) return false;
+        if (gr !== 'ALL' && r.group !== gr) return false;
+        if (kw && !(r.text.toLowerCase().includes(kw) || r.code.toLowerCase().includes(kw) || r.className.toLowerCase().includes(kw))) return false;
+        return true;
+      });
+      document.getElementById('expCount').textContent = 'Hiển thị ' + rows.length + ' / ' + REPORT_DATA.explorer.length + ' mục';
+      document.getElementById('expTbody').innerHTML = rows.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="td-strong">${escHtml(r.className)}</td>
+          <td>${escHtml(r.code)}</td>
+          <td><span class="badge b-slate">${escHtml(REPORT_DATA.shortMap[r.group] || r.group)}</span></td>
+          <td>${escHtml(r.text)}</td>
+        </tr>
+      `).join('');
+    }
+    renderTable();
+  </script>
+</body>
+</html>
