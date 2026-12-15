@@ -1,0 +1,50 @@
+name: Rikkei BI Near-Realtime Sync (30m)
+
+on:
+  schedule:
+    # Chạy mỗi 30 phút từ 08:00–18:00 giờ VN (UTC+7 => 01:00–11:00 UTC), Thứ 2 – Thứ 6
+    - cron: '*/30 1-11 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-bi-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v4
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Fetch live LMS (READ-ONLY) & Rebuild Visual BI Suite
+        env:
+          LMS_API_BASE_URL: ${{ secrets.LMS_API_BASE_URL }}
+          LMS_API_KEY: ${{ secrets.LMS_API_KEY }}
+          LMS_MCP_URL: ${{ secrets.LMS_MCP_URL }}
+        run: |
+          if [ -n "$LMS_API_KEY" ] || [ -n "$LMS_MCP_URL" ]; then
+            uv run python -c "from pmo.loops.daily_loop import fetch_live_lms_daily_metrics; from pmo.metrics.ptit_risk import build_ptit_risk_forecast; fetch_live_lms_daily_metrics(); build_ptit_risk_forecast()"
+          else
+            echo "INFO: Chưa cấu hình LMS Secrets trên GitHub — build từ cache mới nhất."
+          fi
+          uv run python projects/01_rikkei_bi/build_bi_suite.py
+
+      - name: Run Harness Gate (BI & Contracts)
+        run: |
+          uv run pytest -q tests/regression/test_architecture_boundaries.py tests/regression/test_contracts_layer.py tests/regression/test_portals_and_forecast_v2.py
+
+      - name: Publish projects/01_rikkei_bi/dist/ to gh-pages (/bi/)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: projects/01_rikkei_bi/dist
+          destination_dir: bi
+          keep_files: true
+          commit_message: "chore(bi): near-realtime sync live_data.json"

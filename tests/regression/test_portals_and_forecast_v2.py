@@ -106,5 +106,14 @@ def test_overview_has_monthly_yearly_trend_and_clean_dist():
     assert "chTrendMonthlyYearly" in ov, "00_Cong_Bao_Cao_QLDT.html phải có biểu đồ xu hướng Tháng/Năm"
     assert 'data-granularity="month"' in ov and 'data-granularity="year"' in ov
     dist = ROOT / "projects" / "01_rikkei_bi" / "dist"
-    for name in ("index.html", "00_Cong_Bao_Cao_QLDT.html", "01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html"):
+    for name in ("index.html", "00_Cong_Bao_Cao_QLDT.html", "01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html", "live_data.json"):
         assert (dist / name).exists(), f"Thiếu file BI sạch trong dist/: {name}"
+    if shutil.which("node"):
+        for name in ("01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html"):
+            c = (dist / name).read_text(encoding="utf-8")
+            scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", c, re.S)
+            js = "\n".join(s for s in scripts if s.strip())
+            tmp = Path(tempfile.gettempdir()) / f"harness_dist_{name}.js"
+            tmp.write_text(js, encoding="utf-8")
+            res = subprocess.run(["node", "--check", str(tmp)], capture_output=True, text=True)
+            assert res.returncode == 0, f"Lỗi cú pháp JS trong dist/{name}:\n{res.stderr}"

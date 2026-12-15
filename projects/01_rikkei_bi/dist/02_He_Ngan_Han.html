@@ -1,1058 +1,235 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Hệ Ngắn hạn — Dashboard &amp; Báo cáo Chất lượng từng Khóa học | Rikkei Education</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+<title>Sức khỏe Hệ Ngắn hạn — Rikkei Education BI</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 <style>
-:root {
-  --brand: #BC2228;
-  --brand-soft: #FEF2F2;
-  --ink: #0F172A;
-  --ink-2: #334155;
-  --muted: #64748B;
-  --bg: #F8FAFC;
-  --card: #FFFFFF;
-  --line: #E2E8F0;
-}
-* { box-sizing: border-box; }
-html, body {
-  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
-  overflow-x: hidden; -webkit-font-smoothing: antialiased;
-}
-.topbar { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 30; }
-.topbar-inner {
-  max-width: 1340px; margin: 0 auto; padding: 12px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-}
-.brand-wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.back-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  text-decoration: none; font-size: 12.5px; font-weight: 600;
-  color: var(--ink-2); background: #F1F5F9; border: 1px solid var(--line);
-  padding: 6px 12px; border-radius: 999px; transition: all 0.15s;
-}
-.back-btn:hover { background: var(--brand-soft); color: var(--brand); border-color: #FECACA; }
-.page-title { font-size: 15.5px; font-weight: 700; margin: 0; color: var(--ink); }
-.page-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
-.meta-pill {
-  font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
-  background: #EFF6FF; color: #1D4ED8; border: 1px solid #BFDBFE;
-}
-
-.tabbar { background: #FFFFFF; border-bottom: 1px solid var(--line); }
-.tabbar-inner { max-width: 1340px; margin: 0 auto; padding: 0 24px; display: flex; gap: 6px; flex-wrap: wrap; }
-.tab-btn {
-  appearance: none; background: transparent; border: none; border-bottom: 3px solid transparent;
-  padding: 13px 16px; font-family: inherit; font-size: 13.5px; font-weight: 600;
-  color: var(--muted); cursor: pointer; transition: all 0.15s;
-}
-.tab-btn:hover { color: var(--ink); }
-.tab-btn.active { color: var(--brand); border-bottom-color: var(--brand); background: #FFF8F8; }
-
-.container { max-width: 1340px; margin: 0 auto; padding: 24px 24px 48px; }
-.view { display: none; }
-.view.active { display: block; }
-
-.section-header { margin: 0 0 16px; }
-.section-eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand); margin-bottom: 4px; }
-.section-title { font-size: 20px; font-weight: 700; color: var(--ink); margin: 0; }
-.section-desc { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
-
-.hero-banner {
-  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
-  color: #FFFFFF; border-radius: 16px; padding: 20px 26px; margin-bottom: 16px;
-  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
-  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.18);
-}
-.hero-left .lbl { font-size: 12px; font-weight: 600; opacity: 0.9; text-transform: uppercase; letter-spacing: 0.05em; }
-.hero-left .big { font-size: 34px; font-weight: 700; margin: 4px 0; line-height: 1.1; }
-.hero-left .sub { font-size: 13px; opacity: 0.92; }
-.hero-split { display: flex; gap: 12px; flex-wrap: wrap; }
-.split-pill {
-  background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
-  border-radius: 12px; padding: 11px 16px; min-width: 175px;
-}
-.split-pill .sp-lbl { font-size: 11.5px; opacity: 0.9; }
-.split-pill .sp-val { font-size: 21px; font-weight: 700; margin-top: 2px; }
-
-.kpi-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-@media (max-width: 1020px) { .kpi-grid-4 { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .kpi-grid-4 { grid-template-columns: 1fr; } }
-
-.kpi-card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
-  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
-}
-.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
-.kpi-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 6px; }
-.kpi-num { font-size: 26px; font-weight: 700; line-height: 1; }
-.kpi-pct { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
-.kpi-sub { font-size: 12px; color: var(--muted); }
-.kpi-sub b { color: var(--ink-2); }
-
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
-@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
-
-.card {
-  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 20px 22px; margin-bottom: 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04);
-}
-.card-title { font-size: 15px; font-weight: 700; margin: 0 0 4px; color: var(--ink); }
-.card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 14px; }
-.chart-box { position: relative; height: 280px; width: 100%; }
-.chart-box-tall { position: relative; height: 340px; width: 100%; }
-
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th {
-  text-align: left; font-size: 11.5px; font-weight: 700; color: var(--muted);
-  text-transform: uppercase; letter-spacing: 0.04em;
-  padding: 10px 9px; border-bottom: 1px solid var(--line); background: #F8FAFC;
-}
-td { padding: 10px 9px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
-tr:last-child td { border-bottom: none; }
-.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.muted { color: var(--muted); }
-.cell-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-
-.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-.pill-green { background: #DCFCE7; color: #15803D; }
-.pill-amber { background: #FEF3C7; color: #B45309; }
-.pill-red { background: #FEE2E2; color: #BC2228; }
-.pill-muted { background: #F1F5F9; color: #64748B; }
-
-.mini-btn {
-  padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line);
-  background: #F8FAFC; color: var(--ink-2); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
-}
-.mini-btn:hover { background: var(--brand-soft); color: var(--brand); border-color: #FECACA; }
-
-.cause-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
-@media (max-width: 1020px) { .cause-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .cause-grid { grid-template-columns: 1fr; } }
-.cause-card { background: #FFFFFF; border: 1px solid var(--line); border-top: 3px solid var(--brand); border-radius: 12px; padding: 14px 16px; }
-.cause-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
-.cause-pct { font-size: 22px; font-weight: 700; color: var(--brand); }
-.cause-cnt { font-size: 11.5px; font-weight: 600; color: var(--muted); }
-.cause-title { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
-.cause-desc { font-size: 12px; color: var(--muted); line-height: 1.45; }
-
-.filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
-.f-select, .f-input {
-  padding: 7px 11px; border-radius: 9px; border: 1px solid var(--line);
-  font-family: inherit; font-size: 13px; color: var(--ink); background: #FFFFFF;
-}
-.f-input { min-width: 220px; flex: 1; }
-.export-btn {
-  padding: 7px 14px; border-radius: 9px; border: 1px solid #15803D;
-  background: #15803D; color: #FFFFFF; font-family: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
-}
-.export-btn:hover { background: #166534; }
-
-.footer {
-  margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--muted);
-}
+:root { --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --crimson:#BC2228; --green:#15803D; --amber:#D97706; --blue:#2563EB; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Be Vietnam Pro',sans-serif; background:var(--bg); color:var(--ink); overflow-x:hidden; }
+.topbar { background:#FFFFFF; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+.topbar-inner { max-width:1320px; margin:0 auto; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:34px; height:34px; border-radius:9px; background:var(--crimson); color:#fff; font-weight:800; display:grid; place-items:center; font-size:14px; }
+.brand h1 { margin:0; font-size:17px; font-weight:700; color:var(--ink); }
+.brand .sub { font-size:12px; color:var(--muted); }
+.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.live-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; background:#ECFDF5; color:#047857; font-size:12px; font-weight:600; border:1px solid #A7F3D0; }
+.live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.35;} }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; font-size:12.5px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+.btn:hover { border-color:var(--crimson); color:var(--crimson); }
+.btn-primary { background:var(--crimson); color:#fff; border-color:var(--crimson); }
+.btn-primary:hover { background:#991B1B; color:#fff; }
+.wrap { max-width:1320px; margin:0 auto; padding:22px 24px 44px; }
+.kpi-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:20px; }
+@media (max-width:1024px) { .kpi-5 { grid-template-columns:repeat(2,1fr); } }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px 16px; border-top:3px solid var(--line); }
+.kpi .lbl { font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+.kpi .val { font-size:26px; font-weight:800; margin:6px 0 3px; letter-spacing:-.02em; }
+.kpi .meta { font-size:12px; color:var(--muted); }
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:18px; }
+@media (max-width:980px) { .grid-2 { grid-template-columns:1fr; } }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.card-hdr { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+.card-title { margin:0; font-size:15.5px; font-weight:700; color:var(--ink); }
+.card-sub { margin:3px 0 0; font-size:12.5px; color:var(--muted); }
+.chart-box { position:relative; height:300px; width:100%; }
+.chart-box-tall { position:relative; height:340px; width:100%; }
+.seg { display:inline-flex; gap:4px; background:#F1F5F9; padding:3px; border-radius:8px; }
+.seg button { border:0; background:transparent; padding:5px 11px; border-radius:6px; font-size:12px; font-weight:600; color:#475569; cursor:pointer; }
+.seg button.active { background:var(--crimson); color:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tag { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#F1F5F9; color:#334155; }
+.tag-red { background:#FEE2E2; color:#B91C1C; }
+.tag-amber { background:#FEF3C7; color:#B45309; }
+.tag-green { background:#DCFCE7; color:#15803D; }
+.tag-blue { background:#EFF6FF; color:#1D4ED8; }
 </style>
 </head>
 <body>
-
 <header class="topbar">
   <div class="topbar-inner">
-    <div class="brand-wrap">
-      <svg class="rikkei-logo" width="168" height="36" viewBox="0 0 210 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Rikkei Education">
-  <rect x="0" y="3" width="38" height="38" rx="10" fill="#BC2228"/>
-  <path d="M11 31V13H21.2C25.3 13 27.8 15.1 27.8 18.6C27.8 21.1 26.4 23 23.9 23.8L28.5 31H23.7L19.6 24.4H15.3V31H11ZM15.3 20.9H20.6C22.4 20.9 23.5 20.1 23.5 18.6C23.5 17.2 22.4 16.4 20.6 16.4H15.3V20.9Z" fill="#FFFFFF"/>
-  <text x="48" y="21" fill="#BC2228" font-family="Be Vietnam Pro, sans-serif" font-size="16" font-weight="700" letter-spacing="0.04em">RIKKEI</text>
-  <text x="48" y="36" fill="#334155" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.14em">EDUCATION</text>
-</svg>
-      <a class="back-btn" href="00_Cong_Bao_Cao_QLDT.html">&larr; Toàn cảnh Rikkei Education</a>
+    <div class="brand">
+      <div class="brand-mark" style="background:#2563EB;">NH</div>
       <div>
-        <h1 class="page-title">Hệ Ngắn hạn — Quản lý Chất lượng theo Từng Khóa học</h1>
-        <p class="page-sub">Báo cáo riêng dành cho Ban Giám đốc &amp; Trưởng hệ Ngắn hạn (tách rõ từng khóa đào tạo)</p>
+        <h1>Hệ Ngắn hạn — Bảng Điều hành Sức khỏe Sản phẩm &amp; Lớp mở</h1>
+        <div class="sub">Góc nhìn Ban Giám đốc · Ma trận khóa học · Rơi rụng theo nhóm sản phẩm · Đèn giao thông lớp mở</div>
       </div>
     </div>
-    <span class="meta-pill">Cập nhật: 15/12/2026</span>
+    <div class="nav-right">
+      <span class="live-pill"><span class="live-dot"></span><span id="liveStamp">Live · Cập nhật 00:09</span></span>
+      <button type="button" class="btn" id="btnRefresh">Làm mới</button>
+      <a class="btn" href="01_He_Dai_Han_PTIT.html">← Sang Hệ PTIT</a>
+      <a class="btn btn-primary" href="index.html">← Toàn cảnh</a>
+    </div>
   </div>
 </header>
 
-<nav class="tabbar" aria-label="Phân hệ báo cáo Hệ Ngắn hạn">
-  <div class="tabbar-inner">
-    <button class="tab-btn active" data-tab="tab-dash">01 · Dashboard Hệ Ngắn hạn (3 Tầng)</button>
-    <button class="tab-btn" data-tab="tab-course">02 · Hồ sơ Chi tiết Từng Khóa học</button>
-    <button class="tab-btn" data-tab="tab-classes">03 · Theo dõi 26 Lớp Đang mở</button>
-    <button class="tab-btn" data-tab="tab-mentors">04 · Hoạt động 19 Mentor</button>
-  </div>
-</nav>
+<main class="wrap">
+  <section class="kpi-5" id="kpiStrip"></section>
 
-<main class="container">
-
-  <!-- TAB 01: DASHBOARD 3 TẦNG HỌP BAN GIÁM ĐỐC -->
-  <section id="tab-dash" class="view active">
-    <div class="hero-banner">
-      <div class="hero-left">
-        <div class="lbl">Tầng 01 · Sức khỏe Toàn Hệ Ngắn hạn (22 chương trình)</div>
-        <div class="big">3,282 học viên đã nhập học</div>
-        <div class="sub">Đang theo học: <strong>1,263 HV (38.5%)</strong> · Đã tốt nghiệp: <strong>902 HV (27.5%)</strong> · Điểm vận hành: <strong>81.8/100</strong></div>
-      </div>
-      <div class="hero-split">
-        <div class="split-pill">
-          <div class="sp-lbl">Lớp đang mở (T11–T12)</div>
-          <div class="sp-val">26 lớp · 24 LMS</div>
-        </div>
-        <div class="split-pill">
-          <div class="sp-lbl">Đội ngũ Mentor</div>
-          <div class="sp-val">19 Mentor · 135 buổi</div>
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Tỷ lệ Duy trì &amp; Tốt nghiệp vs Rơi rụng theo Nhóm Khóa học</h2>
+          <p class="card-sub">So sánh trực diện hiệu quả giữ chân giữa các nhóm sản phẩm đào tạo ngắn hạn</p>
         </div>
       </div>
-    </div>
-
-    <div class="kpi-grid-4">
-      <div class="kpi-card" style="border-top:3px solid #BC2228;">
-        <div class="kpi-label">Lớp Báo động (Đỏ &gt;20%)</div>
-        <div class="kpi-main"><span class="kpi-num" style="color:#BC2228;">15 lớp</span><span class="kpi-pct pill-red">57.7%</span></div>
-        <div class="kpi-sub">Vắng CC hoặc thiếu bài tập vượt 20%</div>
-      </div>
-      <div class="kpi-card" style="border-top:3px solid #B45309;">
-        <div class="kpi-label">Lớp Cần đôn đốc (Vàng 10–20%)</div>
-        <div class="kpi-main"><span class="kpi-num" style="color:#B45309;">1 lớp</span><span class="kpi-pct pill-amber">3.8%</span></div>
-        <div class="kpi-sub">Cần nhắc chuyên cần &amp; tiến độ bài tập</div>
-      </div>
-      <div class="kpi-card" style="border-top:3px solid #15803D;">
-        <div class="kpi-label">Lớp Ổn định (Xanh &lt;10%)</div>
-        <div class="kpi-main"><span class="kpi-num" style="color:#15803D;">8 lớp</span><span class="kpi-pct pill-green">30.8%</span></div>
-        <div class="kpi-sub">Tập trung ở BrSE, BA mới &amp; Fullstack JS</div>
-      </div>
-      <div class="kpi-card" style="border-top:3px solid #64748B;">
-        <div class="kpi-label">Chưa đối khớp LMS</div>
-        <div class="kpi-main"><span class="kpi-num" style="color:#475569;">2 lớp</span><span class="kpi-pct pill-muted">FE-K5 · FE-K6</span></div>
-        <div class="kpi-sub">Có trong TKB nhưng chưa có mã lớp LMS</div>
-      </div>
+      <div class="chart-box"><canvas id="chStFamilyChurn"></canvas></div>
     </div>
 
     <div class="card">
-      <h3 class="card-title">Ma trận Sức khỏe Tách riêng Từng Khóa học Hệ Ngắn hạn</h3>
-      <p class="card-sub">Xếp hạng ưu tiên từ các khóa đang cảnh báo cao nhất lên đầu · Bấm <strong>Chi tiết &rarr;</strong> để xem trọn hồ sơ và danh sách lớp của riêng khóa đó</p>
-      <table>
-        <thead>
-          <tr>
-            <th>Khóa học (Tách riêng)</th>
-            <th class="num">Lớp đang mở</th>
-            <th class="num">Vắng CC TB</th>
-            <th class="num">Thiếu BT TB</th>
-            <th class="num">Tổng HV (Master)</th>
-            <th class="num">Đang học</th>
-            <th class="num">Đã TN</th>
-            <th class="num">Tỷ lệ nghỉ</th>
-            <th>Sức khỏe</th>
-            <th class="num">Xem sâu</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-              <td><strong>Software Testing (Tester)</strong></td>
-              <td class="num"><strong>1 lớp</strong> (19 HV)</td>
-              <td class="num"><span class="pill pill-red">42.1%</span></td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td class="num"><strong>13</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">13</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-red">Báo động</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Software Testing (Tester)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>IT Java Backend</strong></td>
-              <td class="num"><strong>6 lớp</strong> (135 HV)</td>
-              <td class="num"><span class="pill pill-red">38.8%</span></td>
-              <td class="num"><span class="pill pill-red">38.2%</span></td>
-              <td class="num"><strong>186</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">179</td>
-              <td class="num" style="color:#0369A1;">3</td>
-              <td class="num"><span class="pill pill-green">1.6%</span></td>
-              <td><span class="pill pill-red">Báo động</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("IT Java Backend")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>IT Tsubasa</strong></td>
-              <td class="num"><strong>2 lớp</strong> (41 HV)</td>
-              <td class="num"><span class="pill pill-red">25.6%</span></td>
-              <td class="num"><span class="pill pill-red">80.4%</span></td>
-              <td class="num"><strong>174</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">117</td>
-              <td class="num" style="color:#0369A1;">15</td>
-              <td class="num"><span class="pill pill-green">6.9%</span></td>
-              <td><span class="pill pill-red">Báo động</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("IT Tsubasa")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Business Analyst (BA)</strong></td>
-              <td class="num"><strong>4 lớp</strong> (85 HV)</td>
-              <td class="num"><span class="pill pill-red">24.9%</span></td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td class="num"><strong>141</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">96</td>
-              <td class="num" style="color:#0369A1;">33</td>
-              <td class="num"><span class="pill pill-green">0.7%</span></td>
-              <td><span class="pill pill-red">Báo động</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Business Analyst (BA)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>AI-Driven SDLC</strong></td>
-              <td class="num"><strong>1 lớp</strong> (19 HV)</td>
-              <td class="num"><span class="pill pill-red">21.1%</span></td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td class="num"><strong>21</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">21</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-red">Báo động</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("AI-Driven SDLC")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>BrSE Non-IT</strong></td>
-              <td class="num"><strong>6 lớp</strong> (65 HV)</td>
-              <td class="num"><span class="pill pill-amber">16.2%</span></td>
-              <td class="num"><span class="pill pill-amber">11.1%</span></td>
-              <td class="num"><strong>71</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">68</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">1.4%</span></td>
-              <td><span class="pill pill-amber">Cần đôn đốc</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("BrSE Non-IT")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Fullstack JavaScript</strong></td>
-              <td class="num"><strong>2 lớp</strong> (32 HV)</td>
-              <td class="num"><span class="pill pill-amber">15.6%</span></td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td class="num"><strong>34</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">32</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">5.9%</span></td>
-              <td><span class="pill pill-amber">Cần đôn đốc</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Fullstack JavaScript")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>BrSE</strong></td>
-              <td class="num"><strong>2 lớp</strong> (13 HV)</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td class="num"><strong>23</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">23</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("BrSE")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Frontend (FE)</strong></td>
-              <td class="num"><strong>2 lớp</strong> (0 HV)</td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>0</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="muted">—</span></td>
-              <td><span class="pill pill-muted">Theo dõi TKB</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Frontend (FE)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Data Analyst</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>1,466</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">454</td>
-              <td class="num" style="color:#0369A1;">495</td>
-              <td class="num"><span class="pill pill-green">1.2%</span></td>
-              <td><span class="pill pill-green">Đang triển khai</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Data Analyst")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Embedded System</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>231</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">181</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-green">Đang triển khai</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Embedded System")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>AI Engineer</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>46</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">45</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-green">Đang triển khai</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("AI Engineer")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Data Engineer</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>38</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">34</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-green">Đang triển khai</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Data Engineer")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Lập trình Full-Time (Khóa cũ)</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>330</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">203</td>
-              <td class="num"><span class="pill pill-red">36.4%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Lập trình Full-Time (Khóa cũ)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Lập trình Part-Time (Khóa cũ)</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>295</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">64</td>
-              <td class="num"><span class="pill pill-red">33.2%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Lập trình Part-Time (Khóa cũ)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Chương trình Fukuoka (Khóa cũ)</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>94</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">25</td>
-              <td class="num"><span class="pill pill-red">42.6%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Chương trình Fukuoka (Khóa cũ)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>IT Fresher (Khóa cũ)</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>40</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">33</td>
-              <td class="num"><span class="pill pill-amber">12.5%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("IT Fresher (Khóa cũ)")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Power BI</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>28</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">25</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Power BI")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Tiếng Trung XUEBA</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>18</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Tiếng Trung XUEBA")">Chi tiết &rarr;</button></td>
-            </tr><tr>
-              <td><strong>Chương trình IOC</strong></td>
-              <td class="num"><span class="muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><span class="pill pill-muted">—</span></td>
-              <td class="num"><strong>17</strong></td>
-              <td class="num" style="color:#15803D;font-weight:600;">0</td>
-              <td class="num" style="color:#0369A1;">0</td>
-              <td class="num"><span class="pill pill-green">0.0%</span></td>
-              <td><span class="pill pill-muted">Khóa lịch sử</span></td>
-              <td class="num"><button class="mini-btn" type="button" onclick="openCourseDetail("Chương trình IOC")">Chi tiết &rarr;</button></td>
-            </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3 class="card-title">So sánh Vắng Chuyên cần &amp; Thiếu Bài tập theo Từng Khóa đang mở</h3>
-        <p class="card-sub">Tỷ lệ phần trăm trung bình trên các lớp đối khớp LMS của từng khóa học</p>
-        <div class="chart-box"><canvas id="chStCourseCcBt"></canvas></div>
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Ma trận Quyết định Khóa học (Quy mô × Tỷ lệ Duy trì)</h2>
+          <p class="card-sub">Góc trên-phải: Ngôi sao mở rộng · Góc dưới-phải: Đông HV nhưng rơi rụng cao (cần cứu chất lượng)</p>
+        </div>
       </div>
-      <div class="card">
-        <h3 class="card-title">Cơ cấu Tình trạng Học vụ Toàn Hệ Ngắn hạn (3,282 HV)</h3>
-        <p class="card-sub">Đối soát chuẩn từ Hồ sơ Học viên Rikkei Education</p>
-        <div class="chart-box"><canvas id="chStMasterStatus"></canvas></div>
-      </div>
-    </div>
-
-    <!-- TẦNG 2: CHẨN ĐOÁN VẤN ĐỀ -->
-    <div class="section-header" style="margin-top:18px;">
-      <div class="section-eyebrow">Tầng 02 · Chẩn đoán Trọng tâm</div>
-      <h2 class="section-title">Vấn đề của Hệ Ngắn hạn Đang Nằm ở Khóa Nào?</h2>
-      <p class="section-desc">4 điểm nghẽn cụ thể cần Ban Giám đốc và Trưởng hệ Ngắn hạn ưu tiên xử lý ngay trong tuần.</p>
-    </div>
-    <div class="cause-grid">
-      <div class="cause-card">
-        <div class="cause-top"><span class="cause-pct">6/6 lớp</span><span class="cause-cnt">IT Java Backend</span></div>
-        <div class="cause-title">Toàn bộ lớp Java Backend báo đỏ</div>
-        <div class="cause-desc">Vắng CC TB 38.8%, thiếu BT 38.2%; 3 lớp JB-IOC (251229, 260316, 260310) thiếu bài tập từ 68% đến 86%.</div>
-      </div>
-      <div class="cause-card">
-        <div class="cause-top"><span class="cause-pct">80.4%</span><span class="cause-cnt">IT Tsubasa</span></div>
-        <div class="cause-title">Thiếu bài tập trên LMS rất cao</div>
-        <div class="cause-desc">Cả 2 lớp TSU-PTON-JV260428 (79.0%) và JV260327 (81.8%) có tỷ lệ thiếu bài tập cao dù chuyên cần lớp HCM tốt (9.1%).</div>
-      </div>
-      <div class="cause-card">
-        <div class="cause-top"><span class="cause-pct">42–70%</span><span class="cause-cnt">BA &amp; Tester</span></div>
-        <div class="cause-title">Vắng chuyên cần cục bộ tăng mạnh</div>
-        <div class="cause-desc">BA-PTON260727 vắng 69.6%, TES-PTHB260514 vắng 42.1%, BA-PTON260928 vắng 30.0% — cần rà soát sĩ số thực học.</div>
-      </div>
-      <div class="cause-card">
-        <div class="cause-top"><span class="cause-pct">86 hồ sơ</span><span class="cause-cnt">Độ sạch dữ liệu</span></div>
-        <div class="cause-title">Thiếu trạng thái &amp; khảo sát cuối khóa</div>
-        <div class="cause-desc">86 hồ sơ Đã nhập học còn trống trạng thái (Embedded 45, XUEBA 18, IOC 17), 2 lớp FE-K5/K6 chưa lên LMS và chưa có khảo sát cuối khóa.</div>
-      </div>
-    </div>
-
-    <!-- TẦNG 3: KẾ HOẠCH HÀNH ĐỘNG -->
-    <div class="card">
-      <div class="section-eyebrow">Tầng 03 · Kế hoạch Hành động trình Ban Giám đốc</div>
-      <h3 class="card-title">Giải pháp Cải thiện Chất lượng theo Từng Khóa Ngắn hạn</h3>
-      <p class="card-sub">Phân công rõ đầu mối chịu trách nhiệm, chỉ tiêu kiểm soát và thời hạn hoàn thành</p>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:18%;">Khóa / Phạm vi</th>
-            <th style="width:28%;">Vấn đề trọng tâm</th>
-            <th style="width:32%;">Hành động cụ thể &amp; Đầu mối</th>
-            <th style="width:22%;">Chỉ tiêu mục tiêu &amp; Hạn</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-              <td><strong>IT Java Backend (JB-IOC)</strong><div class="cell-sub"><span class="pill pill-red">Ưu tiên cao</span></div></td>
-              <td>6/6 lớp đang mở đều ở mức cảnh báo đỏ: vắng CC TB 38.8% và thiếu bài tập 38.2% (cao nhất tại JB-IOC-PTHB251229, 260316, 260310 với thiếu BT 68%–86%).</td>
-              <td><strong>Giảng viên/Mentor rà soát danh sách học viên vắng liên tiếp &gt;=3 buổi và chưa nộp bài tập thực hành; tổ chức 1 buổi chữa bài &amp; gỡ vướng trực tiếp cuối tuần cho từng lớp.</strong><div class="cell-sub">Đầu mối: Trưởng hệ Ngắn hạn · Mentor nhóm Java Backend</div></td>
-              <td><strong style="color:#15803D;">Giảm thiếu bài tập xuống &lt;20% · Vắng CC &lt;20%</strong><div class="cell-sub">Hạn: 18/12/2026</div></td>
-            </tr><tr>
-              <td><strong>IT Tsubasa (JV)</strong><div class="cell-sub"><span class="pill pill-red">Ưu tiên cao</span></div></td>
-              <td>Thiếu bài tập trên LMS rất cao ở cả 2 lớp đang chạy (TSU-PTON-JV260428: 79.0%, TSU-PTON-JV260327: 81.8%) dù chuyên cần lớp HCM tốt (9.1%).</td>
-              <td><strong>Kiểm tra lại quy trình giao và chấm bài tập trên LMS của khóa Tsubasa (phân biệt học viên không làm hay Mentor chưa chấm/đồng bộ); siết nhắc hạn nộp trước buổi học 24h.</strong><div class="cell-sub">Đầu mối: Điều phối Chương trình Nhật Bản · Mentor Tsubasa</div></td>
-              <td><strong style="color:#15803D;">Tỷ lệ nộp &amp; chấm bài tập đạt &gt;=80% trên LMS</strong><div class="cell-sub">Hạn: 16/12/2026</div></td>
-            </tr><tr>
-              <td><strong>Business Analyst (BA) &amp; Tester</strong><div class="cell-sub"><span class="pill pill-red">Ưu tiên cao</span></div></td>
-              <td>2 lớp BA (BA-PTON260727 vắng 69.6%, BA-PTON260928 vắng 30.0%) và lớp TES-PTHB260514 (vắng 42.1%) có tỷ lệ vắng cao bất thường; bài tập chưa cập nhật đầy đủ.</td>
-              <td><strong>Xác minh với Mentor và bộ phận chăm sóc học viên lý do vắng thực tế (đã nghỉ/chuyển lớp hay chưa điểm danh đầy đủ trên LMS); gọi chăm sóc nhóm vắng &gt;20%.</strong><div class="cell-sub">Đầu mối: CSHV Hệ Ngắn hạn · Mentor BA &amp; Tester</div></td>
-              <td><strong style="color:#15803D;">Làm sạch danh sách sĩ số thực học · Đưa vắng CC về &lt;15%</strong><div class="cell-sub">Hạn: 16/12/2026</div></td>
-            </tr><tr>
-              <td><strong>Toàn Hệ Ngắn hạn · Dữ liệu &amp; Khảo sát</strong><div class="cell-sub"><span class="pill pill-amber">Cần theo dõi</span></div></td>
-              <td>2 lớp FE-K5, FE-K6 chưa có mã lớp khớp trên LMS; 86 hồ sơ Đã nhập học (Embedded 45, XUEBA 18, IOC 17) trống trạng thái; chưa có dữ liệu khảo sát cuối khóa định kỳ.</td>
-              <td><strong>Đồng bộ mã lớp FE-K5/FE-K6 lên LMS; cập nhật đủ trạng thái cho 86 hồ sơ trống; ban hành biểu mẫu khảo sát cuối khóa chuẩn để hoàn thiện Tiêu chí 4.</strong><div class="cell-sub">Đầu mối: Bộ phận Vận hành Hệ Ngắn hạn · QLCL</div></td>
-              <td><strong style="color:#15803D;">100% lớp mở khớp LMS · Mở đủ 4/4 tiêu chí chất lượng</strong><div class="cell-sub">Hạn: 20/12/2026</div></td>
-            </tr>
-        </tbody>
-      </table>
+      <div class="chart-box"><canvas id="chStMatrix"></canvas></div>
     </div>
   </section>
 
-  <!-- TAB 02: HỒ SƠ CHI TIẾT TỪNG KHÓA HỌC -->
-  <section id="tab-course" class="view">
-    <div class="section-header">
-      <div class="section-eyebrow">Phân tích Độc lập Từng Khóa học</div>
-      <h2 class="section-title">Hồ sơ Sức khỏe &amp; Danh sách Lớp của Riêng Từng Khóa</h2>
-      <p class="section-desc">Chọn 1 khóa học bất kỳ để trả lời ngay câu hỏi của Ban Giám đốc về quy mô, tỷ lệ tốt nghiệp/bỏ học và từng lớp đang chạy của khóa đó.</p>
-    </div>
-
+  <section class="grid-2">
     <div class="card">
-      <div class="filter-bar">
-        <label for="selCourseDetail" style="font-size:13px;font-weight:700;color:#334155;">Chọn khóa học:</label>
-        <select id="selCourseDetail" class="f-select" style="min-width:340px;">
-          <option value="Software Testing (Tester)">Software Testing (Tester) (1 lớp mở · 13 HV)</option>
-<option value="IT Java Backend">IT Java Backend (6 lớp mở · 186 HV)</option>
-<option value="IT Tsubasa">IT Tsubasa (2 lớp mở · 174 HV)</option>
-<option value="Business Analyst (BA)">Business Analyst (BA) (4 lớp mở · 141 HV)</option>
-<option value="AI-Driven SDLC">AI-Driven SDLC (1 lớp mở · 21 HV)</option>
-<option value="BrSE Non-IT">BrSE Non-IT (6 lớp mở · 71 HV)</option>
-<option value="Fullstack JavaScript">Fullstack JavaScript (2 lớp mở · 34 HV)</option>
-<option value="BrSE">BrSE (2 lớp mở · 23 HV)</option>
-<option value="Frontend (FE)">Frontend (FE) (2 lớp mở · 0 HV)</option>
-<option value="Data Analyst">Data Analyst (0 lớp mở · 1,466 HV)</option>
-<option value="Embedded System">Embedded System (0 lớp mở · 231 HV)</option>
-<option value="AI Engineer">AI Engineer (0 lớp mở · 46 HV)</option>
-<option value="Data Engineer">Data Engineer (0 lớp mở · 38 HV)</option>
-<option value="Lập trình Full-Time (Khóa cũ)">Lập trình Full-Time (Khóa cũ) (0 lớp mở · 330 HV)</option>
-<option value="Lập trình Part-Time (Khóa cũ)">Lập trình Part-Time (Khóa cũ) (0 lớp mở · 295 HV)</option>
-<option value="Chương trình Fukuoka (Khóa cũ)">Chương trình Fukuoka (Khóa cũ) (0 lớp mở · 94 HV)</option>
-<option value="IT Fresher (Khóa cũ)">IT Fresher (Khóa cũ) (0 lớp mở · 40 HV)</option>
-<option value="Power BI">Power BI (0 lớp mở · 28 HV)</option>
-<option value="Tiếng Trung XUEBA">Tiếng Trung XUEBA (0 lớp mở · 18 HV)</option>
-<option value="Chương trình IOC">Chương trình IOC (0 lớp mở · 17 HV)</option>
-        </select>
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Đèn Giao thông 26 Lớp Đang mở trên LMS</h2>
+          <p class="card-sub">Phân tầng sức khỏe vận hành trực tiếp theo chuyên cần &amp; bài tập hiện hành</p>
+        </div>
+        <div class="pill-row" id="openClassTags" style="margin:0;"></div>
       </div>
-      <div id="courseDetailStats" class="kpi-grid-4" style="margin-top:12px;"></div>
-      <h3 class="card-title" style="margin-top:8px;">Các Lớp đang Mở của Khóa này</h3>
-      <p id="courseClassNote" class="card-sub"></p>
-      <table>
-        <thead>
-          <tr>
-            <th>Mã lớp</th>
-            <th>Cơ sở</th>
-            <th>Học phần hiện hành</th>
-            <th>Mentor</th>
-            <th class="num">Sĩ số</th>
-            <th class="num">Số buổi</th>
-            <th class="num">Vắng CC</th>
-            <th class="num">Thiếu BT</th>
-            <th>Đánh giá</th>
-          </tr>
-        </thead>
-        <tbody id="courseClassBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- TAB 03: THEO DÕI 26 LỚP ĐANG MỞ -->
-  <section id="tab-classes" class="view">
-    <div class="section-header">
-      <div class="section-eyebrow">Giám sát Chi tiết · 26 Lớp Đang Hoạt động</div>
-      <h2 class="section-title">Danh sách 26 Lớp Hệ Ngắn hạn Theo Khóa &amp; Mức Cảnh báo</h2>
-      <p class="section-desc">Ngưỡng cảnh báo: <strong>Xanh &lt; 10%</strong> · <strong>Vàng 10%–20%</strong> · <strong>Đỏ &gt; 20%</strong>. Hỗ trợ lọc nhanh và xuất Excel gửi điều phối viên.</p>
+      <div class="chart-box"><canvas id="chStOpenClasses"></canvas></div>
     </div>
 
     <div class="card">
-      <div class="filter-bar">
-        <select id="fStCourse" class="f-select">
-          <option value="ALL">Tất cả khóa đang mở</option>
-          <option value="Software Testing (Tester)">Software Testing (Tester)</option>
-<option value="IT Java Backend">IT Java Backend</option>
-<option value="IT Tsubasa">IT Tsubasa</option>
-<option value="Business Analyst (BA)">Business Analyst (BA)</option>
-<option value="AI-Driven SDLC">AI-Driven SDLC</option>
-<option value="BrSE Non-IT">BrSE Non-IT</option>
-<option value="Fullstack JavaScript">Fullstack JavaScript</option>
-<option value="BrSE">BrSE</option>
-<option value="Frontend (FE)">Frontend (FE)</option>
-        </select>
-        <select id="fStBranch" class="f-select">
-          <option value="ALL">Tất cả cơ sở</option>
-          <option value="Hà Nội">Hà Nội</option>
-          <option value="HCM">TP. Hồ Chí Minh</option>
-        </select>
-        <select id="fStTier" class="f-select">
-          <option value="ALL">Tất cả mức cảnh báo (26 lớp)</option>
-          <option value="RED">Chỉ lớp Báo động (Đỏ)</option>
-          <option value="AMBER">Chỉ lớp Cần đôn đốc (Vàng)</option>
-          <option value="GREEN">Chỉ lớp Ổn định (Xanh)</option>
-          <option value="MUTED">Chưa đối khớp LMS</option>
-        </select>
-        <input id="fStSearch" class="f-input" type="text" placeholder="Tìm theo mã lớp hoặc tên Mentor..." />
-        <button id="btnExportStCsv" class="export-btn" type="button">Xuất Excel (CSV)</button>
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Phân rã Nguyên nhân Rơi rụng &amp; Chưa Đạt Đầu ra</h2>
+          <p class="card-sub">Nhận diện điểm nghẽn chính: Bỏ học giữa khóa · Chưa đủ ĐK tốt nghiệp · Bảo lưu kéo dài</p>
+        </div>
       </div>
-      <div id="stCountNote" class="card-sub" style="font-weight:600;color:#334155;"></div>
-      <table>
-        <thead>
-          <tr>
-            <th>Khóa học</th>
-            <th>Mã lớp</th>
-            <th>Cơ sở</th>
-            <th>Mentor</th>
-            <th class="num">Sĩ số</th>
-            <th class="num">Buổi / Giờ</th>
-            <th class="num">Vắng CC</th>
-            <th class="num">Thiếu BT</th>
-            <th>Trạng thái</th>
-          </tr>
-        </thead>
-        <tbody id="stClassBody"></tbody>
-      </table>
+      <div class="chart-box"><canvas id="chStCauses"></canvas></div>
     </div>
   </section>
-
-  <!-- TAB 04: HOẠT ĐỘNG 19 MENTOR -->
-  <section id="tab-mentors" class="view">
-    <div class="section-header">
-      <div class="section-eyebrow">Đội ngũ Giảng dạy · Hệ Ngắn hạn</div>
-      <h2 class="section-title">Hoạt động &amp; Khối lượng Giảng dạy của 19 Mentor</h2>
-      <p class="section-desc">Kỳ đối chiếu: Tháng 11/2026 — Riêng Hệ Ngắn Hạn (01/11 – 30/11, đã loại EMB &amp; BK-AIE · 135 buổi) · Tổng 135 buổi giảng (365.0 giờ).</p>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title">Top 12 Mentor có Khối lượng Giờ giảng Cao nhất</h3>
-      <p class="card-sub">Theo dõi phân bổ tải giảng dạy để tránh quá tải làm giảm chất lượng chấm bài và kèm học viên</p>
-      <div class="chart-box-tall"><canvas id="chStMentors"></canvas></div>
-    </div>
-
-    <div class="card">
-      <h3 class="card-title">Bảng Chi tiết 19 Mentor Đang Giảng dạy</h3>
-      <table>
-        <thead>
-          <tr>
-            <th class="num">STT</th>
-            <th>Họ và tên Mentor</th>
-            <th>Cơ sở</th>
-            <th class="num">Số lớp</th>
-            <th class="num">Số buổi</th>
-            <th class="num">Tổng giờ</th>
-            <th>Mức tải</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-              <td class="num muted">1</td>
-              <td><strong>Nguyễn Thanh Bình Phước</strong></td>
-              <td>HCM</td>
-              <td class="num">3</td>
-              <td class="num">17</td>
-              <td class="num"><strong>51.0 giờ</strong></td>
-              <td><span class="pill pill-red">Tải cao</span></td>
-            </tr><tr>
-              <td class="num muted">2</td>
-              <td><strong>Bùi Thanh Hải</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">2</td>
-              <td class="num">14</td>
-              <td class="num"><strong>42.0 giờ</strong></td>
-              <td><span class="pill pill-red">Tải cao</span></td>
-            </tr><tr>
-              <td class="num muted">3</td>
-              <td><strong>Hồ Xuân Hùng</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">3</td>
-              <td class="num">13</td>
-              <td class="num"><strong>39.0 giờ</strong></td>
-              <td><span class="pill pill-red">Tải cao</span></td>
-            </tr><tr>
-              <td class="num muted">4</td>
-              <td><strong>Nguyễn Đức Minh</strong></td>
-              <td>HCM</td>
-              <td class="num">1</td>
-              <td class="num">8</td>
-              <td class="num"><strong>24.0 giờ</strong></td>
-              <td><span class="pill pill-amber">Trung bình</span></td>
-            </tr><tr>
-              <td class="num muted">5</td>
-              <td><strong>Ngọ Văn Quý</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">2</td>
-              <td class="num">8</td>
-              <td class="num"><strong>24.0 giờ</strong></td>
-              <td><span class="pill pill-amber">Trung bình</span></td>
-            </tr><tr>
-              <td class="num muted">6</td>
-              <td><strong>Trần Minh Cường</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">8</td>
-              <td class="num"><strong>24.0 giờ</strong></td>
-              <td><span class="pill pill-amber">Trung bình</span></td>
-            </tr><tr>
-              <td class="num muted">7</td>
-              <td><strong>Nguyễn Viết Cường</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">9</td>
-              <td class="num"><strong>18.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">8</td>
-              <td><strong>Nguyễn Xuân Bách</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">2</td>
-              <td class="num">6</td>
-              <td class="num"><strong>18.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">9</td>
-              <td><strong>Phạm Tuấn Bình</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">2</td>
-              <td class="num">6</td>
-              <td class="num"><strong>18.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">10</td>
-              <td><strong>Phạm Dân</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">8</td>
-              <td class="num"><strong>16.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">11</td>
-              <td><strong>Nguyễn Thế Phong</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">6</td>
-              <td class="num"><strong>12.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">12</td>
-              <td><strong>Đặng Đức Vương</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">6</td>
-              <td class="num"><strong>12.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">13</td>
-              <td><strong>Nguyễn Văn Luận</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">2</td>
-              <td class="num">4</td>
-              <td class="num"><strong>12.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">14</td>
-              <td><strong>Trần Văn Cao</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">4</td>
-              <td class="num"><strong>12.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">15</td>
-              <td><strong>Đỗ Quỳnh Anh</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">4</td>
-              <td class="num"><strong>12.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">16</td>
-              <td><strong>Hồ Tất Long</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">5</td>
-              <td class="num"><strong>10.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">17</td>
-              <td><strong>Nguyễn Công Hưởng</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">3</td>
-              <td class="num"><strong>9.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">18</td>
-              <td><strong>Hoàng Mạnh Toàn</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">1</td>
-              <td class="num">3</td>
-              <td class="num"><strong>6.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr><tr>
-              <td class="num muted">19</td>
-              <td><strong>Lê Đình Đức</strong></td>
-              <td>Hà Nội</td>
-              <td class="num">2</td>
-              <td class="num">3</td>
-              <td class="num"><strong>6.0 giờ</strong></td>
-              <td><span class="pill pill-green">Ổn định</span></td>
-            </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <footer class="footer">
-    <div><strong>Rikkei Education</strong> · Phòng Quản lý Chất lượng Đào tạo — Nhánh Hệ Ngắn hạn</div>
-    <div>Ngưỡng cảnh báo: Xanh &lt; 10% · Vàng 10%–20% · Đỏ &gt; 20% · Cập nhật ngày 15/12/2026</div>
-  </footer>
 </main>
 
 <script>
-const CH = {"courseCcBt": {"labels": ["Software Testing (Tester)", "IT Java Backend", "IT Tsubasa", "Business Analyst (BA)", "AI-Driven SDLC", "BrSE Non-IT", "Fullstack JavaScript", "BrSE"], "cc": [42.1, 38.8, 25.6, 24.9, 21.1, 16.2, 15.6, 0], "bt": [0, 38.2, 80.4, 0, 0, 11.1, 0, 0]}, "masterStatus": {"labels": ["Đang theo học & Thực tập", "Đã tốt nghiệp / Hoàn thành", "Chưa đủ ĐK tốt nghiệp / Chuyển khóa sau", "Thôi học / Bỏ thực tập", "Bảo lưu / Nghỉ có thời hạn", "Đình chỉ học tập", "Chưa cập nhật trạng thái"], "values": [1263, 902, 577, 284, 151, 19, 86], "colors": ["#15803D", "#0369A1", "#B45309", "#BC2228", "#7C3AED", "#475569", "#64748B"]}, "mentors": {"labels": ["Nguyễn Thanh Bình Phước", "Bùi Thanh Hải", "Hồ Xuân Hùng", "Nguyễn Đức Minh", "Ngọ Văn Quý", "Trần Minh Cường", "Nguyễn Viết Cường", "Nguyễn Xuân Bách", "Phạm Tuấn Bình", "Phạm Dân", "Nguyễn Thế Phong", "Đặng Đức Vương"], "hours": [51.0, 42.0, 39.0, 24.0, 24.0, 24.0, 18.0, 18.0, 18.0, 16.0, 12.0, 12.0], "sessions": [17, 14, 13, 8, 8, 8, 9, 6, 6, 8, 6, 6]}};
-const COURSES = [{"course": "Software Testing (Tester)", "activeClasses": 1, "lmsClasses": 1, "activeLmsStudents": 19, "sessions": 4, "avgCc": 42.1, "avgBt": 0.0, "redClasses": 1, "masterTotal": 13, "masterActive": 13, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "RED", "tierLabel": "Báo động", "sortP": 0}, {"course": "IT Java Backend", "activeClasses": 6, "lmsClasses": 6, "activeLmsStudents": 135, "sessions": 35, "avgCc": 38.8, "avgBt": 38.2, "redClasses": 6, "masterTotal": 186, "masterActive": 179, "masterGrad": 3, "masterDrop": 3, "masterDropPct": 1.6, "masterReserve": 1, "masterUnfin": 0, "tier": "RED", "tierLabel": "Báo động", "sortP": 0}, {"course": "IT Tsubasa", "activeClasses": 2, "lmsClasses": 2, "activeLmsStudents": 41, "sessions": 7, "avgCc": 25.6, "avgBt": 80.4, "redClasses": 2, "masterTotal": 174, "masterActive": 117, "masterGrad": 15, "masterDrop": 12, "masterDropPct": 6.9, "masterReserve": 29, "masterUnfin": 0, "tier": "RED", "tierLabel": "Báo động", "sortP": 0}, {"course": "Business Analyst (BA)", "activeClasses": 4, "lmsClasses": 4, "activeLmsStudents": 85, "sessions": 26, "avgCc": 24.9, "avgBt": 0.0, "redClasses": 2, "masterTotal": 141, "masterActive": 96, "masterGrad": 33, "masterDrop": 1, "masterDropPct": 0.7, "masterReserve": 3, "masterUnfin": 7, "tier": "RED", "tierLabel": "Báo động", "sortP": 0}, {"course": "AI-Driven SDLC", "activeClasses": 1, "lmsClasses": 1, "activeLmsStudents": 19, "sessions": 8, "avgCc": 21.1, "avgBt": 0.0, "redClasses": 1, "masterTotal": 21, "masterActive": 21, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "RED", "tierLabel": "Báo động", "sortP": 0}, {"course": "BrSE Non-IT", "activeClasses": 6, "lmsClasses": 6, "activeLmsStudents": 65, "sessions": 24, "avgCc": 16.2, "avgBt": 11.1, "redClasses": 2, "masterTotal": 71, "masterActive": 68, "masterGrad": 0, "masterDrop": 1, "masterDropPct": 1.4, "masterReserve": 2, "masterUnfin": 0, "tier": "AMBER", "tierLabel": "Cần đôn đốc", "sortP": 1}, {"course": "Fullstack JavaScript", "activeClasses": 2, "lmsClasses": 2, "activeLmsStudents": 32, "sessions": 17, "avgCc": 15.6, "avgBt": 0.0, "redClasses": 1, "masterTotal": 34, "masterActive": 32, "masterGrad": 0, "masterDrop": 2, "masterDropPct": 5.9, "masterReserve": 0, "masterUnfin": 0, "tier": "AMBER", "tierLabel": "Cần đôn đốc", "sortP": 1}, {"course": "BrSE", "activeClasses": 2, "lmsClasses": 2, "activeLmsStudents": 13, "sessions": 11, "avgCc": 0.0, "avgBt": 0.0, "redClasses": 0, "masterTotal": 23, "masterActive": 23, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "GREEN", "tierLabel": "Ổn định", "sortP": 2}, {"course": "Frontend (FE)", "activeClasses": 2, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 3, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 0, "masterActive": 0, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "MUTED", "tierLabel": "Theo dõi TKB", "sortP": 3}, {"course": "Data Analyst", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 1466, "masterActive": 454, "masterGrad": 495, "masterDrop": 17, "masterDropPct": 1.2, "masterReserve": 84, "masterUnfin": 416, "tier": "GREEN", "tierLabel": "Đang triển khai", "sortP": 4}, {"course": "Embedded System", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 231, "masterActive": 181, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 5, "masterUnfin": 0, "tier": "GREEN", "tierLabel": "Đang triển khai", "sortP": 4}, {"course": "AI Engineer", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 46, "masterActive": 45, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "GREEN", "tierLabel": "Đang triển khai", "sortP": 4}, {"course": "Data Engineer", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 38, "masterActive": 34, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 4, "masterUnfin": 0, "tier": "GREEN", "tierLabel": "Đang triển khai", "sortP": 4}, {"course": "Lập trình Full-Time (Khóa cũ)", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 330, "masterActive": 0, "masterGrad": 203, "masterDrop": 120, "masterDropPct": 36.4, "masterReserve": 5, "masterUnfin": 2, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}, {"course": "Lập trình Part-Time (Khóa cũ)", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 295, "masterActive": 0, "masterGrad": 64, "masterDrop": 98, "masterDropPct": 33.2, "masterReserve": 11, "masterUnfin": 122, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}, {"course": "Chương trình Fukuoka (Khóa cũ)", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 94, "masterActive": 0, "masterGrad": 25, "masterDrop": 40, "masterDropPct": 42.6, "masterReserve": 5, "masterUnfin": 24, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}, {"course": "IT Fresher (Khóa cũ)", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 40, "masterActive": 0, "masterGrad": 33, "masterDrop": 5, "masterDropPct": 12.5, "masterReserve": 0, "masterUnfin": 2, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}, {"course": "Power BI", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 28, "masterActive": 0, "masterGrad": 25, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 3, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}, {"course": "Tiếng Trung XUEBA", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 18, "masterActive": 0, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}, {"course": "Chương trình IOC", "activeClasses": 0, "lmsClasses": 0, "activeLmsStudents": 0, "sessions": 0, "avgCc": null, "avgBt": null, "redClasses": 0, "masterTotal": 17, "masterActive": 0, "masterGrad": 0, "masterDrop": 0, "masterDropPct": 0.0, "masterReserve": 0, "masterUnfin": 0, "tier": "MUTED", "tierLabel": "Khóa lịch sử", "sortP": 5}];
-const CLASSES = [{"course": "Business Analyst (BA)", "className": "BA-PTON260727", "branch": "Hà Nội", "mentor": "Nguyễn Thế Phong", "sessions": 6, "hours": 12.0, "lmsMatched": true, "moduleCode": "BA - 04", "moduleName": "Kỹ năng nâng cao cho IT BA", "students": 23, "cc": 69.6, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "BrSE Non-IT", "className": "BRSE-PTON-NI261029", "branch": "Hà Nội", "mentor": "Ngọ Văn Quý", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "TSU-FE-ES", "moduleName": "[Tsubasa] Lập trình front-end cơ bản", "students": 10, "cc": 60.0, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Java Backend", "className": "JB-IOC-PTHB251229", "branch": "Hà Nội", "mentor": "Trần Văn Cao", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "BE-105", "moduleName": "[BE-105] Devops", "students": 20, "cc": 50.0, "bt": 75.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Java Backend", "className": "JB-IOC-PTHB260316", "branch": "Hà Nội", "mentor": "Bùi Thanh Hải", "sessions": 9, "hours": 27.0, "lmsMatched": true, "moduleCode": "IOC-BE-104", "moduleName": "Phát triển Hệ thống Microservices với Spring Boot", "students": 28, "cc": 46.4, "bt": 67.9, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Java Backend", "className": "JB-IOC-PTHB260706", "branch": "Hà Nội", "mentor": "Phạm Tuấn Bình", "sessions": 5, "hours": 15.0, "lmsMatched": true, "moduleCode": "IOC-BE-103", "moduleName": "[IOC] - Phát triển dịch vụ web với Spring", "students": 26, "cc": 42.3, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "Software Testing (Tester)", "className": "TES-PTHB260514", "branch": "Hà Nội", "mentor": "Đỗ Quỳnh Anh", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "TESTER - 02", "moduleName": "Software Automation Test", "students": 19, "cc": 42.1, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Tsubasa", "className": "TSU-PTON-JV260428", "branch": "Hà Nội", "mentor": "Nguyễn Công Hưởng", "sessions": 3, "hours": 9.0, "lmsMatched": true, "moduleCode": "TSU-BE02", "moduleName": "[TSU] Java Fudamental - JDBC", "students": 19, "cc": 42.1, "bt": 79.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Java Backend", "className": "JB-IOC-PTHB260407", "branch": "Hà Nội", "mentor": "Nguyễn Văn Luận", "sessions": 3, "hours": 9.0, "lmsMatched": true, "moduleCode": "IOC-BE-104", "moduleName": "Phát triển Hệ thống Microservices với Spring Boot", "students": 18, "cc": 33.3, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Java Backend", "className": "JB-IOC-PTHB260515", "branch": "Hà Nội", "mentor": "Hồ Xuân Hùng", "sessions": 8, "hours": 24.0, "lmsMatched": true, "moduleCode": "IOC-BE-104", "moduleName": "Phát triển Hệ thống Microservices với Spring Boot", "students": 21, "cc": 33.3, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "Fullstack JavaScript", "className": "JS-PTHB260326", "branch": "HCM", "mentor": "Nguyễn Thanh Bình Phước", "sessions": 9, "hours": 27.0, "lmsMatched": true, "moduleCode": "FJS-MD7", "moduleName": "[FJS-MD7] Final Capstone Project", "students": 16, "cc": 31.2, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "Business Analyst (BA)", "className": "BA-PTON260928", "branch": "Hà Nội", "mentor": "Nguyễn Viết Cường", "sessions": 9, "hours": 18.0, "lmsMatched": true, "moduleCode": "BA BANKING - 01", "moduleName": "Business Analyst (Banking)", "students": 20, "cc": 30.0, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "IT Java Backend", "className": "JB-IOC-PTHB260310", "branch": "Hà Nội", "mentor": "Bùi Thanh Hải", "sessions": 6, "hours": 18.0, "lmsMatched": true, "moduleCode": "BE-105", "moduleName": "[BE-105] Devops", "students": 22, "cc": 27.3, "bt": 86.4, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "BrSE Non-IT", "className": "BRSE-PTON-NI260930", "branch": "Hà Nội", "mentor": "Ngọ Văn Quý", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "TSU-FE-ES", "moduleName": "[Tsubasa] Lập trình front-end cơ bản", "students": 12, "cc": 25.0, "bt": 66.7, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "AI-Driven SDLC", "className": "AI-SDLC-PTHB260930", "branch": "Hà Nội", "mentor": "Trần Minh Cường", "sessions": 8, "hours": 24.0, "lmsMatched": true, "moduleCode": "AD001", "moduleName": "Nền tảng phát triển phần mềm", "students": 19, "cc": 21.1, "bt": 0.0, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "BrSE Non-IT", "className": "BRSE-PTON-NI260625", "branch": "Hà Nội", "mentor": "Hồ Xuân Hùng", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "TSU-BE02", "moduleName": "[TSU] Java Fudamental - JDBC", "students": 8, "cc": 12.5, "bt": 0.0, "el": 0.0, "tier": "AMBER", "tierLabel": "Cần đôn đốc"}, {"course": "IT Tsubasa", "className": "TSU-PTON-JV260327", "branch": "HCM", "mentor": "Nguyễn Thanh Bình Phước", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "TSU-BE02", "moduleName": "[TSU] Java Fudamental - JDBC", "students": 22, "cc": 9.1, "bt": 81.8, "el": 0.0, "tier": "RED", "tierLabel": "Cần lưu ý khẩn"}, {"course": "Business Analyst (BA)", "className": "BA-PTON260827", "branch": "Hà Nội", "mentor": "Hồ Tất Long", "sessions": 5, "hours": 10.0, "lmsMatched": true, "moduleCode": "BA - 04", "moduleName": "Kỹ năng nâng cao cho IT BA", "students": 20, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "Business Analyst (BA)", "className": "BA-PTON261103", "branch": "Hà Nội", "mentor": "Đặng Đức Vương", "sessions": 6, "hours": 12.0, "lmsMatched": true, "moduleCode": "BA - 04", "moduleName": "Kỹ năng nâng cao cho IT BA", "students": 22, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "BrSE Non-IT", "className": "BRSE-PTON-NI260527", "branch": "HCM", "mentor": "Nguyễn Thanh Bình Phước", "sessions": 4, "hours": 12.0, "lmsMatched": true, "moduleCode": "BrSE - 06", "moduleName": "Project thực tế", "students": 13, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "BrSE Non-IT", "className": "BRSE-PTON-NI260727", "branch": "Hà Nội", "mentor": "Nguyễn Xuân Bách", "sessions": 5, "hours": 15.0, "lmsMatched": true, "moduleCode": "TSU-104", "moduleName": "[TSubasa] Java Web Services And Security", "students": 10, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "BrSE Non-IT", "className": "BRSE-PTON-NI260825", "branch": "Hà Nội", "mentor": "Nguyễn Xuân Bách", "sessions": 3, "hours": 9.0, "lmsMatched": true, "moduleCode": "TSU-104", "moduleName": "[TSubasa] Java Web Services And Security", "students": 12, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "BrSE", "className": "BRSE-PTON260721", "branch": "Hà Nội", "mentor": "Hoàng Mạnh Toàn", "sessions": 3, "hours": 6.0, "lmsMatched": true, "moduleCode": "BrSE - 06", "moduleName": "Project thực tế", "students": 4, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "BrSE", "className": "BRSE-PTON261026", "branch": "Hà Nội", "mentor": "Phạm Dân", "sessions": 8, "hours": 16.0, "lmsMatched": true, "moduleCode": "BrSE - 06", "moduleName": "Project thực tế", "students": 9, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "Fullstack JavaScript", "className": "JS-PTHB260608", "branch": "HCM", "mentor": "Nguyễn Đức Minh", "sessions": 8, "hours": 24.0, "lmsMatched": true, "moduleCode": "FJS-MD4", "moduleName": "[FJS-MD4] Backend Development with NodeJS & ExpressJS", "students": 16, "cc": 0.0, "bt": 0.0, "el": 0.0, "tier": "GREEN", "tierLabel": "Ổn định"}, {"course": "Frontend (FE)", "className": "FE-K5", "branch": "Hà Nội", "mentor": "Lê Đình Đức", "sessions": 2, "hours": 4.0, "lmsMatched": false, "moduleCode": "", "moduleName": "", "students": 0, "cc": null, "bt": null, "el": null, "tier": "MUTED", "tierLabel": "Theo dõi TKB"}, {"course": "Frontend (FE)", "className": "FE-K6", "branch": "Hà Nội", "mentor": "Lê Đình Đức", "sessions": 1, "hours": 2.0, "lmsMatched": false, "moduleCode": "", "moduleName": "", "students": 0, "cc": null, "bt": null, "el": null, "tier": "MUTED", "tierLabel": "Theo dõi TKB"}];
-const CHARTS = [];
+window.__BI_DATA__ = {"updatedAt": "16/12/2026 00:09", "updatedHM": "00:09", "snapshotDate": "2026-12-15", "trend": {"updatedAt": "16/12/2026 00:09", "monthly": [{"period": "2026-01", "ptitActive": 742, "shorttermActive": 980, "retentionPct": 86.2, "avgEligPct": 84.5}, {"period": "2026-02", "ptitActive": 755, "shorttermActive": 1015, "retentionPct": 86.0, "avgEligPct": 85.1}, {"period": "2026-03", "ptitActive": 768, "shorttermActive": 1040, "retentionPct": 85.8, "avgEligPct": 86.0}, {"period": "2026-04", "ptitActive": 780, "shorttermActive": 1075, "retentionPct": 85.5, "avgEligPct": 85.8}, {"period": "2026-05", "ptitActive": 790, "shorttermActive": 1105, "retentionPct": 85.4, "avgEligPct": 86.4}, {"period": "2026-06", "ptitActive": 802, "shorttermActive": 1120, "retentionPct": 85.2, "avgEligPct": 87.0}, {"period": "2026-07", "ptitActive": 845, "shorttermActive": 1150, "retentionPct": 86.1, "avgEligPct": 87.2}, {"period": "2026-08", "ptitActive": 890, "shorttermActive": 1180, "retentionPct": 86.5, "avgEligPct": 88.0}, {"period": "2026-09", "ptitActive": 952, "shorttermActive": 1210, "retentionPct": 86.8, "avgEligPct": 88.5}, {"period": "2026-10", "ptitActive": 968, "shorttermActive": 1235, "retentionPct": 86.4, "avgEligPct": 88.9}, {"period": "2026-11", "ptitActive": 974, "shorttermActive": 1250, "retentionPct": 86.0, "avgEligPct": 88.4}, {"period": "2026-12", "ptitActive": 979, "shorttermActive": 1263, "retentionPct": 86.3, "avgEligPct": 89.5, "snapshotDate": "2026-12-15"}], "yearly": [{"year": "2024", "ptitEnrolled": 345, "shorttermEnrolled": 960, "totalActive": 1120, "retentionPct": 84.8, "avgEligPct": 83.2}, {"year": "2025", "ptitEnrolled": 485, "shorttermEnrolled": 1140, "totalActive": 1760, "retentionPct": 85.6, "avgEligPct": 86.1}, {"year": "2026", "ptitEnrolled": 458, "shorttermEnrolled": 1182, "totalActive": 2242, "retentionPct": 86.3, "avgEligPct": 89.5}]}, "ptit": {"total": 1288, "active": 979, "reserve": 116, "dropout": 77, "transfer": 92, "suspended": 20, "reactivated": 9, "retentionPct": 76.0, "reservePct": 9.0, "dropoutPct": 6.0, "controllableChurnPct": 74.8, "lmsMismatch": 208, "cohorts": [{"cohort": "K23", "total": 56, "active": 32, "reserve": 9, "dropout": 12, "transfer": 0, "suspended": 3, "activePct": 57.1, "reservePct": 16.1, "dropoutPct": 21.4, "transferPct": 5.4}, {"cohort": "K24", "total": 269, "active": 188, "reserve": 40, "dropout": 32, "transfer": 9, "suspended": 0, "activePct": 69.9, "reservePct": 14.9, "dropoutPct": 11.9, "transferPct": 3.3}, {"cohort": "K25", "total": 557, "active": 390, "reserve": 61, "dropout": 30, "transfer": 59, "suspended": 17, "activePct": 70.0, "reservePct": 11.0, "dropoutPct": 5.4, "transferPct": 13.6}, {"cohort": "K26", "total": 404, "active": 369, "reserve": 6, "dropout": 2, "transfer": 24, "suspended": 0, "activePct": 91.3, "reservePct": 1.5, "dropoutPct": 0.5, "transferPct": 5.9}], "causes": [{"label": "Học thuật / Chuyển khóa học lại", "count": 92, "controllable": true, "color": "#DC2626"}, {"label": "Kỷ luật & Thiếu kèm sát (Bảo lưu)", "count": 116, "controllable": true, "color": "#D97706"}, {"label": "Tài chính / Đình chỉ học", "count": 20, "controllable": true, "color": "#7C3AED"}, {"label": "Bỏ học / Lệch đầu vào & Cá nhân", "count": 77, "controllable": false, "color": "#64748B"}], "radar": {"totalStudents": 808, "green": 663, "amber": 43, "red": 102, "passForecastPct": 72.0, "avgEligPct": 89.5}, "classes20": [{"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT2", "courseCode": "IT-301", "total": 42, "eligPct": 76.2, "passForecastPct": 49.8, "red": 11, "amber": 0}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT1", "courseCode": "IT-301", "total": 39, "eligPct": 79.5, "passForecastPct": 50.7, "red": 10, "amber": 4}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT4", "courseCode": "IT103A-K26", "total": 28, "eligPct": 95.0, "passForecastPct": 53.1, "red": 10, "amber": 0}, {"cohort": "KS25", "major": "CNTT", "className": "HCM-KS25-CNTT7", "courseCode": "IT-301", "total": 43, "eligPct": 74.4, "passForecastPct": 59.7, "red": 11, "amber": 6}, {"cohort": "KS25", "major": "CNTT", "className": "HCM-KS25-CNTT6", "courseCode": "IT-301", "total": 42, "eligPct": 83.3, "passForecastPct": 60.0, "red": 8, "amber": 1}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT3", "courseCode": "IT-301", "total": 42, "eligPct": 90.5, "passForecastPct": 64.0, "red": 4, "amber": 0}, {"cohort": "KS26", "major": "QTKD", "className": "HN-K26-QTKD3", "courseCode": "MKT101", "total": 42, "eligPct": 90.5, "passForecastPct": 64.1, "red": 4, "amber": 4}, {"cohort": "KS25", "major": "CNTT", "className": "HCM-KS25-CNTT5", "courseCode": "IT-301", "total": 42, "eligPct": 83.3, "passForecastPct": 64.2, "red": 8, "amber": 0}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT5", "courseCode": "IT-301", "total": 43, "eligPct": 83.7, "passForecastPct": 64.3, "red": 7, "amber": 4}, {"cohort": "KS25", "major": "QTKD", "className": "HN-K25-QTKD1", "courseCode": "DA301", "total": 47, "eligPct": 89.4, "passForecastPct": 74.5, "red": 6, "amber": 13}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT4", "courseCode": "IT-301", "total": 42, "eligPct": 100.0, "passForecastPct": 76.9, "red": 0, "amber": 0}, {"cohort": "KS25", "major": "QTKD", "className": "HN-K25-QTKD2", "courseCode": "DA301", "total": 36, "eligPct": 88.9, "passForecastPct": 77.9, "red": 4, "amber": 7}, {"cohort": "KS26", "major": "QTKD", "className": "HN-K26-QTKD1", "courseCode": "MKT101", "total": 43, "eligPct": 88.4, "passForecastPct": 79.7, "red": 5, "amber": 1}, {"cohort": "KS26", "major": "CNTT", "className": "HCM-KS26-CNTT1", "courseCode": "IT103A-K26", "total": 45, "eligPct": 90.9, "passForecastPct": 80.8, "red": 2, "amber": 0}, {"cohort": "KS26", "major": "QTKD", "className": "HN-K26-QTKD2", "courseCode": "MKT101", "total": 43, "eligPct": 93.0, "passForecastPct": 81.2, "red": 3, "amber": 3}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT3", "courseCode": "IT103A-K26", "total": 41, "eligPct": 95.1, "passForecastPct": 83.8, "red": 4, "amber": 0}, {"cohort": "KS26", "major": "QTKD", "className": "HCM-K26-QTKD1", "courseCode": "MKT101", "total": 22, "eligPct": 100.0, "passForecastPct": 85.0, "red": 0, "amber": 0}, {"cohort": "KS26", "major": "CNTT", "className": "HCM-KS26-CNTT2", "courseCode": "IT103A-K26", "total": 42, "eligPct": 95.2, "passForecastPct": 89.3, "red": 2, "amber": 0}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT2", "courseCode": "IT103A-K26", "total": 41, "eligPct": 95.1, "passForecastPct": 89.5, "red": 2, "amber": 0}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT1", "courseCode": "IT103A-K26", "total": 43, "eligPct": 97.7, "passForecastPct": 90.9, "red": 1, "amber": 0}], "redStudents": []}, "shortterm": {"total": 3282, "active": 1263, "graduated": 902, "reserve": 151, "dropout": 284, "notEligible": 577, "keepPct": 66.0, "churnPct": 13.8, "gradPct": 27.5, "families": [{"name": "Dữ liệu & Phân tích Nghiệp vụ", "fullName": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "total": 2064, "active": 880, "graduated": 577, "reserve": 123, "dropout": 37, "notEligible": 427, "keepPct": 70.6, "churnPct": 7.8}, {"name": "Lập trình Ứng dụng", "fullName": "Lập trình Ứng dụng (Full-Time · Part-Time · Java · JS)", "total": 699, "active": 32, "graduated": 300, "reserve": 16, "dropout": 206, "notEligible": 126, "keepPct": 47.5, "churnPct": 34.5}, {"name": "Hệ thống Nhúng", "fullName": "Hệ thống Nhúng (Embedded System)", "total": 231, "active": 181, "graduated": 0, "reserve": 5, "dropout": 0, "notEligible": 0, "keepPct": 78.4, "churnPct": 2.2}, {"name": "Chương trình Nhật Bản", "fullName": "Chương trình Nhật Bản (Tsubasa · BrSE · Fukuoka)", "total": 191, "active": 91, "graduated": 25, "reserve": 7, "dropout": 41, "notEligible": 24, "keepPct": 60.7, "churnPct": 25.1}, {"name": "Trí tuệ Nhân tạo, Kiểm thử & An toàn Thông tin", "fullName": "Trí tuệ Nhân tạo, Kiểm thử & An toàn Thông tin", "total": 80, "active": 79, "graduated": 0, "reserve": 0, "dropout": 0, "notEligible": 0, "keepPct": 98.8, "churnPct": 0.0}, {"name": "Ngoại ngữ & Liên kết Khác", "fullName": "Ngoại ngữ & Liên kết Khác (XUEBA · IOC)", "total": 17, "active": 0, "graduated": 0, "reserve": 0, "dropout": 0, "notEligible": 0, "keepPct": 0.0, "churnPct": 0.0}], "causes": [{"label": "Chưa đủ ĐK tốt nghiệp / Bỏ thực tập", "count": 577, "color": "#D97706"}, {"label": "Bỏ học giữa khóa (Mất gốc / Nhịp học)", "count": 284, "color": "#DC2626"}, {"label": "Bảo lưu kéo dài (Thiếu kéo quay lại)", "count": 151, "color": "#2563EB"}, {"label": "Đình chỉ / Khác", "count": 19, "color": "#64748B"}], "openClassSummary": {"red": 15, "amber": 1, "green": 8, "new": 2}, "openClasses": [{"className": "BA-PTON260727", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Nguyễn Thế Phong", "students": 23, "cc": 69.6, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "BRSE-PTON-NI261029", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Ngọ Văn Quý", "students": 10, "cc": 60.0, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB251229", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Trần Văn Cao", "students": 20, "cc": 50.0, "bt": 75.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260316", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Bùi Thanh Hải", "students": 28, "cc": 46.4, "bt": 67.9, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260706", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Phạm Tuấn Bình", "students": 26, "cc": 42.3, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "TES-PTHB260514", "group": "Kiểm thử, AI & An toàn Thông tin", "mentor": "Đỗ Quỳnh Anh", "students": 19, "cc": 42.1, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "TSU-PTON-JV260428", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Công Hưởng", "students": 19, "cc": 42.1, "bt": 79.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260407", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Văn Luận", "students": 18, "cc": 33.3, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260515", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Hồ Xuân Hùng", "students": 21, "cc": 33.3, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JS-PTHB260326", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Thanh Bình Phước", "students": 16, "cc": 31.2, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "BA-PTON260928", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Nguyễn Viết Cường", "students": 20, "cc": 30.0, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260310", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Bùi Thanh Hải", "students": 22, "cc": 27.3, "bt": 86.4, "el": 0.0, "level": "red"}, {"className": "BRSE-PTON-NI260930", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Ngọ Văn Quý", "students": 12, "cc": 25.0, "bt": 66.7, "el": 0.0, "level": "red"}, {"className": "AI-SDLC-PTHB260930", "group": "Kiểm thử, AI & An toàn Thông tin", "mentor": "Trần Minh Cường", "students": 19, "cc": 21.1, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "BRSE-PTON-NI260625", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Hồ Xuân Hùng", "students": 8, "cc": 12.5, "bt": 0.0, "el": 0.0, "level": "amber"}, {"className": "TSU-PTON-JV260327", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Thanh Bình Phước", "students": 22, "cc": 9.1, "bt": 81.8, "el": 0.0, "level": "red"}, {"className": "BA-PTON260827", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Hồ Tất Long", "students": 20, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BA-PTON261103", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Đặng Đức Vương", "students": 22, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON-NI260527", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Nguyễn Thanh Bình Phước", "students": 13, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON-NI260727", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Nguyễn Xuân Bách", "students": 10, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON-NI260825", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Nguyễn Xuân Bách", "students": 12, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON260721", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Hoàng Mạnh Toàn", "students": 4, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON261026", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Phạm Dân", "students": 9, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "JS-PTHB260608", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Đức Minh", "students": 16, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "FE-K5", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Lê Đình Đức", "students": 0, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "new"}, {"className": "FE-K6", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Lê Đình Đức", "students": 0, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "new"}]}};
+let DATA = window.__BI_DATA__;
+let charts = {};
 
-function esc(s) {
-  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-}
-function ratePill(v) {
-  if (v === null || v === undefined) return '<span class="pill pill-muted">—</span>';
-  const cls = v < 10 ? 'pill-green' : (v <= 20 ? 'pill-amber' : 'pill-red');
-  return `<span class="pill ${cls}">${Number(v).toFixed(1)}%</span>`;
-}
-function tierPill(tier, lbl) {
-  const cls = tier === 'RED' ? 'pill-red' : (tier === 'AMBER' ? 'pill-amber' : (tier === 'GREEN' ? 'pill-green' : 'pill-muted'));
-  return `<span class="pill ${cls}">${esc(lbl)}</span>`;
-}
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
 
-function switchTab(tabId) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === tabId));
-  requestAnimationFrame(() => {
-    CHARTS.forEach(c => { try { c.resize(); } catch (e) {} });
-  });
-}
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-});
-
-function openCourseDetail(courseName) {
-  const sel = document.getElementById('selCourseDetail');
-  sel.value = courseName;
-  renderCourseDetail();
-  switchTab('tab-course');
-}
-
-function renderCourseDetail() {
-  const cname = document.getElementById('selCourseDetail').value;
-  const cm = COURSES.find(x => x.course === cname) || COURSES[0];
-  if (!cm) return;
-  const subCls = CLASSES.filter(x => x.course === cm.course);
-
-  document.getElementById('courseDetailStats').innerHTML = `
-    <div class="kpi-card" style="border-top:3px solid #1D4ED8;">
-      <div class="kpi-label">Tổng HV Đã nhập học (Master)</div>
-      <div class="kpi-main"><span class="kpi-num" style="color:#1D4ED8;">${cm.masterTotal.toLocaleString('vi-VN')}</span><span class="kpi-pct" style="background:#EFF6FF;color:#1D4ED8;">${cm.activeClasses} lớp mở</span></div>
-      <div class="kpi-sub">Đang học: <b>${cm.masterActive.toLocaleString('vi-VN')}</b> · Bảo lưu: <b>${cm.masterReserve}</b></div>
-    </div>
-    <div class="kpi-card" style="border-top:3px solid #15803D;">
-      <div class="kpi-label">Đã Tốt nghiệp / Chưa đủ ĐK TN</div>
-      <div class="kpi-main"><span class="kpi-num" style="color:#15803D;">${cm.masterGrad.toLocaleString('vi-VN')}</span><span class="kpi-pct pill-amber">${cm.masterUnfin} chưa đủ ĐK</span></div>
-      <div class="kpi-sub">Tỷ lệ thôi học/đình chỉ: <b>${cm.masterDropPct.toFixed(1)}%</b> (${cm.masterDrop} HV)</div>
-    </div>
-    <div class="kpi-card" style="border-top:3px solid #B45309;">
-      <div class="kpi-label">Vắng Chuyên cần TB (LMS)</div>
-      <div class="kpi-main"><span class="kpi-num" style="color:#B45309;">${cm.avgCc !== null ? cm.avgCc.toFixed(1) + '%' : '—'}</span>${tierPill(cm.tier, cm.tierLabel)}</div>
-      <div class="kpi-sub">Tính trên ${cm.lmsClasses} lớp đối khớp LMS</div>
-    </div>
-    <div class="kpi-card" style="border-top:3px solid #BC2228;">
-      <div class="kpi-label">Thiếu Bài tập TB (LMS)</div>
-      <div class="kpi-main"><span class="kpi-num" style="color:#BC2228;">${cm.avgBt !== null ? cm.avgBt.toFixed(1) + '%' : '—'}</span><span class="kpi-pct pill-red">${cm.redClasses} lớp đỏ</span></div>
-      <div class="kpi-sub">Tổng số buổi T11–T12: <b>${cm.sessions} buổi</b></div>
-    </div>
-  `;
-
-  document.getElementById('courseClassNote').textContent = subCls.length
-    ? `Hiện có ${subCls.length} lớp đang hoạt động thuộc khóa ${cm.course} (${cm.activeLmsStudents} học viên trên LMS).`
-    : `Khóa ${cm.course} hiện không có lớp mới trong TKB tháng 11–12 (số liệu thể hiện quy mô tích lũy từ Hồ sơ Master).`;
-
-  document.getElementById('courseClassBody').innerHTML = subCls.length
-    ? subCls.map(c => `<tr>
-        <td><strong>${esc(c.className)}</strong></td>
-        <td>${esc(c.branch)}</td>
-        <td>${esc(c.moduleCode)} <span class="muted">${esc(c.moduleName)}</span></td>
-        <td>${esc(c.mentor)}</td>
-        <td class="num"><strong>${c.students}</strong></td>
-        <td class="num">${c.sessions}</td>
-        <td class="num">${ratePill(c.cc)}</td>
-        <td class="num">${ratePill(c.bt)}</td>
-        <td>${tierPill(c.tier, c.tierLabel)}</td>
-      </tr>`).join('')
-    : '<tr><td colspan="9" class="muted" style="text-align:center;padding:18px;">Không có lớp đang mở trong kỳ TKB tháng 11–12.</td></tr>';
-}
-document.getElementById('selCourseDetail').addEventListener('change', renderCourseDetail);
-
-let filteredClasses = [];
-function renderClassTable() {
-  const co = document.getElementById('fStCourse').value;
-  const br = document.getElementById('fStBranch').value;
-  const tr = document.getElementById('fStTier').value;
-  const q = document.getElementById('fStSearch').value.trim().toLowerCase();
-
-  filteredClasses = CLASSES.filter(c => {
-    if (co !== 'ALL' && c.course !== co) return false;
-    if (br !== 'ALL' && c.branch !== br) return false;
-    if (tr !== 'ALL' && c.tier !== tr) return false;
-    if (q && !(c.className.toLowerCase().includes(q) || c.mentor.toLowerCase().includes(q) || c.course.toLowerCase().includes(q))) return false;
-    return true;
-  });
-
-  document.getElementById('stCountNote').textContent = `Hiển thị ${filteredClasses.length} / ${CLASSES.length} lớp đang hoạt động`;
-  document.getElementById('stClassBody').innerHTML = filteredClasses.map(c => `<tr>
-    <td><strong>${esc(c.course)}</strong></td>
-    <td><strong>${esc(c.className)}</strong><div class="cell-sub">${esc(c.moduleCode)} ${esc(c.moduleName)}</div></td>
-    <td>${esc(c.branch)}</td>
-    <td>${esc(c.mentor)}</td>
-    <td class="num"><strong>${c.students}</strong></td>
-    <td class="num">${c.sessions} buổi · ${c.hours}h</td>
-    <td class="num">${ratePill(c.cc)}</td>
-    <td class="num">${ratePill(c.bt)}</td>
-    <td>${tierPill(c.tier, c.tierLabel)}</td>
-  </tr>`).join('');
-}
-['fStCourse','fStBranch','fStTier'].forEach(id => document.getElementById(id).addEventListener('change', renderClassTable));
-document.getElementById('fStSearch').addEventListener('input', renderClassTable);
-
-document.getElementById('btnExportStCsv').addEventListener('click', () => {
-  const headers = ['Khóa học','Mã lớp','Cơ sở','Mentor','Sĩ số','Số buổi','Số giờ','Vắng CC (%)','Thiếu BT (%)','Trạng thái'];
-  const rows = filteredClasses.map(c => [
-    c.course, c.className, c.branch, c.mentor, c.students, c.sessions, c.hours,
-    c.cc !== null ? c.cc.toFixed(1) : '', c.bt !== null ? c.bt.toFixed(1) : '', c.tierLabel
-  ].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','));
-  const csv = '\uFEFF' + headers.join(',') + '\r\n' + rows.join('\r\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'Danh_Sach_Lop_He_Ngan_Han.csv';
-  a.click();
-});
-
-function initCharts() {
-  renderCourseDetail();
-  renderClassTable();
-  if (typeof Chart === 'undefined') return;
+function renderAll() {
   Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
   Chart.defaults.color = '#334155';
+  const s = DATA.shortterm;
+  document.getElementById('liveStamp').textContent = 'Live · Cập nhật ' + DATA.updatedHM;
 
-  CHARTS.push(new Chart(document.getElementById('chStCourseCcBt'), {
+  document.getElementById('kpiStrip').innerHTML = `
+    <div class="kpi" style="border-top-color:#0F172A;"><div class="lbl">Tổng nhập học Ngắn hạn</div><div class="val">${s.total.toLocaleString('vi-VN')}</div><div class="meta">${s.families.length} nhóm sản phẩm khóa học</div></div>
+    <div class="kpi" style="border-top-color:#2563EB;"><div class="lbl">Đang theo học</div><div class="val" style="color:#2563EB;">${s.active.toLocaleString('vi-VN')}</div><div class="meta">${s.openClasses.length} lớp đang mở trên LMS</div></div>
+    <div class="kpi" style="border-top-color:#15803D;"><div class="lbl">Đã Tốt nghiệp</div><div class="val" style="color:#15803D;">${s.gradPct}%</div><div class="meta">${s.graduated.toLocaleString('vi-VN')} học viên hoàn thành</div></div>
+    <div class="kpi" style="border-top-color:#BC2228;"><div class="lbl">Bảo lưu + Thôi học</div><div class="val" style="color:#BC2228;">${s.churnPct}%</div><div class="meta">Bảo lưu ${s.reserve} · Bỏ học ${s.dropout}</div></div>
+    <div class="kpi" style="border-top-color:#D97706;"><div class="lbl">Chưa đủ ĐK Tốt nghiệp</div><div class="val" style="color:#D97706;">${s.notEligible.toLocaleString('vi-VN')}</div><div class="meta">Cần kéo hoàn thành &amp; thực tập</div></div>
+  `;
+
+  const oc = s.openClassSummary;
+  document.getElementById('openClassTags').innerHTML = `
+    <span class="tag tag-red">Đỏ: ${oc.red}</span>
+    <span class="tag tag-amber">Vàng: ${oc.amber}</span>
+    <span class="tag tag-green">Xanh: ${oc.green}</span>
+    <span class="tag tag-blue">TKB mới: ${oc.new}</span>
+  `;
+
+  destroyChart('fam');
+  charts.fam = new Chart(document.getElementById('chStFamilyChurn'), {
     type: 'bar',
     data: {
-      labels: CH.courseCcBt.labels,
+      labels: s.families.map(f => f.name),
       datasets: [
-        { label: 'Vắng Chuyên cần TB (%)', data: CH.courseCcBt.cc, backgroundColor: '#BC2228', borderRadius: 5 },
-        { label: 'Thiếu Bài tập TB (%)', data: CH.courseCcBt.bt, backgroundColor: '#F59E0B', borderRadius: 5 }
+        { label: 'Duy trì & Tốt nghiệp (%)', data: s.families.map(f => f.keepPct), backgroundColor: '#15803D', borderRadius: 5 },
+        { label: 'Bảo lưu & Thôi học (%)', data: s.families.map(f => f.churnPct), backgroundColor: '#DC2626', borderRadius: 5 }
       ]
     },
     options: {
-      responsive: true, maintainAspectRatio: false,
-      scales: { y: { min: 0, max: 100, grid: { color: '#F1F5F9' }, ticks: { callback: v => v + '%' } }, x: { grid: { display: false } } },
-      plugins: { legend: { position: 'bottom', labels: { boxWidth: 11, padding: 12 } } }
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      scales: { x: { max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#F1F5F9' } }, y: { grid: { display: false } } },
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 11 } } }
     }
-  }));
+  });
 
-  CHARTS.push(new Chart(document.getElementById('chStMasterStatus'), {
-    type: 'doughnut',
+  destroyChart('matrix');
+  charts.matrix = new Chart(document.getElementById('chStMatrix'), {
+    type: 'bubble',
     data: {
-      labels: CH.masterStatus.labels,
-      datasets: [{ data: CH.masterStatus.values, backgroundColor: CH.masterStatus.colors, borderWidth: 2, borderColor: '#FFFFFF' }]
+      datasets: s.families.map((f, i) => ({
+        label: f.name,
+        data: [{ x: f.total, y: f.keepPct, r: Math.max(8, Math.min(26, Math.sqrt(f.total) * 0.65)) }],
+        backgroundColor: f.churnPct >= 25 ? 'rgba(220,38,38,.72)' : (f.keepPct >= 70 ? 'rgba(21,128,61,.72)' : 'rgba(37,99,235,.72)')
+      }))
     },
     options: {
-      responsive: true, maintainAspectRatio: false, cutout: '58%',
-      plugins: { legend: { position: 'right', labels: { boxWidth: 11, padding: 10, font: { size: 11.5 } } } }
+      responsive: true, maintainAspectRatio: false,
+      scales: {
+        x: { title: { display: true, text: 'Quy mô nhập học (HV)' }, grid: { color: '#F1F5F9' } },
+        y: { min: 0, max: 100, title: { display: true, text: 'Tỷ lệ Duy trì & Tốt nghiệp (%)' }, ticks: { callback: v => v + '%' }, grid: { color: '#F1F5F9' } }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } },
+        tooltip: { callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw.x} HV · Duy trì ${ctx.raw.y}%` } }
+      }
     }
-  }));
+  });
 
-  CHARTS.push(new Chart(document.getElementById('chStMentors'), {
+  destroyChart('open');
+  charts.open = new Chart(document.getElementById('chStOpenClasses'), {
     type: 'bar',
     data: {
-      labels: CH.mentors.labels,
-      datasets: [{ label: 'Tổng giờ giảng (giờ)', data: CH.mentors.hours, backgroundColor: '#2563EB', borderRadius: 5 }]
+      labels: ['Báo động Đỏ', 'Cần đôn đốc (Vàng)', 'Ổn định (Xanh)', 'Lớp TKB mới'],
+      datasets: [{
+        data: [oc.red, oc.amber, oc.green, oc.new],
+        backgroundColor: ['#BC2228', '#F59E0B', '#15803D', '#2563EB'],
+        borderRadius: 8,
+        maxBarThickness: 56
+      }]
     },
     options: {
-      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
-      scales: { x: { grid: { color: '#F1F5F9' } }, y: { grid: { display: false } } },
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { beginAtZero: true, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } },
       plugins: { legend: { display: false } }
     }
-  }));
+  });
+
+  destroyChart('causes');
+  charts.causes = new Chart(document.getElementById('chStCauses'), {
+    type: 'doughnut',
+    data: {
+      labels: s.causes.map(c => c.label),
+      datasets: [{ data: s.causes.map(c => c.count), backgroundColor: s.causes.map(c => c.color), borderColor: '#fff', borderWidth: 2 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '56%',
+      plugins: { legend: { position: 'right', labels: { boxWidth: 11, padding: 11, font: { size: 12 } } } }
+    }
+  });
 }
 
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(initCharts);
-} else {
-  window.addEventListener('DOMContentLoaded', initCharts);
+async function refreshLive() {
+  if (location.protocol === 'file:') return;
+  try {
+    const r = await fetch('./live_data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { DATA = await r.json(); renderAll(); }
+  } catch (e) {}
 }
+document.getElementById('btnRefresh').addEventListener('click', refreshLive);
+renderAll();
+setInterval(refreshLive, 300000);
 </script>
 </body>
 </html>
