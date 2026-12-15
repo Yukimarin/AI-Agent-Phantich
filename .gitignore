@@ -26,6 +26,8 @@ data/processed/*.log
 # PMO Data Hub: secrets & kho dữ liệu theo kỳ
 .env
 data/warehouse/
+data/crm/
+student_lookup_app/data/
 .pytest_cache/
 
 
@@ -61,3 +63,12 @@ data/inputs/tech_job_market/
 # Test caches
 .pytest_cache/
 tests/__pycache__/
+
+# === HARNESS-LOOP-GRAPH PRIVACY BOUNDARIES (15/12/2026) ===
+projects/02_qldt_ops/outputs/
+data/01_raw_inputs/
+docs/plans/*luong*
+legacy/archive_*/
+legacy/superseded_reports/
+data/processed/staff_evaluation_master.json
+data/processed/jaxtina_attendance_full.json

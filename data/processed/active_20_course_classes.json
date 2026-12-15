@@ -1,0 +1,202 @@
+[
+  {
+    "cohort": "KS26",
+    "block": "QTKD",
+    "className": "HCM-K26-QTKD1",
+    "classId": "6aac917e6fde2b6e692ed504",
+    "courseCode": "MKT101",
+    "courseName": "Digital Marketing",
+    "courseClassId": "6b175f07b19b53833e93b735",
+    "lecturer": "Lê Nhựt Mi"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HCM-KS25-CNTT5",
+    "classId": "6adf03b8826ee105b02f51f2",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b0301446d46a400127ef924",
+    "lecturer": "Nguyễn Đức Minh"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HCM-KS25-CNTT6",
+    "classId": "6adf03c4826ee105b02f5347",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b0301886d46a400127f1307",
+    "lecturer": "Nguyễn Đức Minh"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HCM-KS25-CNTT7",
+    "classId": "6adf03cc826ee105b02f56e1",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b03024a6d46a400127f3888",
+    "lecturer": "Nguyễn Bá Minh Đạo"
+  },
+  {
+    "cohort": "KS26",
+    "block": "CNTT",
+    "className": "HCM-KS26-CNTT1",
+    "classId": "6aac91736fde2b6e692ed4f8",
+    "courseCode": "IT103A-K26",
+    "courseName": "Phát triển giao diện web",
+    "courseClassId": "6b1b3a2b2420b32e78a1c891",
+    "lecturer": "Lê Hà Thanh Sang"
+  },
+  {
+    "cohort": "KS26",
+    "block": "CNTT",
+    "className": "HCM-KS26-CNTT2",
+    "classId": "6aac91786fde2b6e692ed4fd",
+    "courseCode": "IT103A-K26",
+    "courseName": "Phát triển giao diện web",
+    "courseClassId": "6b1b3a452420b32e78a23aaa",
+    "lecturer": "Lê Hà Thanh Sang"
+  },
+  {
+    "cohort": "KS25",
+    "block": "QTKD",
+    "className": "HN-K25-QTKD1",
+    "classId": "6adf0426826ee105b02f7b1d",
+    "courseCode": "DA301",
+    "courseName": "[DA301] Kỹ năng phân tích dữ liệu cùng AI Agent",
+    "courseClassId": "6b038f306d46a400129a4ff7",
+    "lecturer": "Nguyễn Ngọc Vân Khanh"
+  },
+  {
+    "cohort": "KS25",
+    "block": "QTKD",
+    "className": "HN-K25-QTKD2",
+    "classId": "6adf042d826ee105b02f8397",
+    "courseCode": "DA301",
+    "courseName": "[DA301] Kỹ năng phân tích dữ liệu cùng AI Agent",
+    "courseClassId": "6b038f9b6d46a400129a86ac",
+    "lecturer": "Nguyễn Ngọc Vân Khanh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "QTKD",
+    "className": "HN-K26-QTKD1",
+    "classId": "6aac915d6fde2b6e692ed4de",
+    "courseCode": "MKT101",
+    "courseName": "Digital Marketing",
+    "courseClassId": "6aafabf0a7defdd54c03d74f",
+    "lecturer": "Hoàng Thị Kim Oanh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "QTKD",
+    "className": "HN-K26-QTKD2",
+    "classId": "6aac91686fde2b6e692ed4eb",
+    "courseCode": "MKT101",
+    "courseName": "Digital Marketing",
+    "courseClassId": "6b1703cdb19b53833e672e53",
+    "lecturer": "Hoàng Thị Kim Oanh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "QTKD",
+    "className": "HN-K26-QTKD3",
+    "classId": "6aac916e6fde2b6e692ed4f1",
+    "courseCode": "MKT101",
+    "courseName": "Digital Marketing",
+    "courseClassId": "6b1703f1b19b53833e673631",
+    "lecturer": "Hoàng Thị Kim Oanh"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HN-KS25-CNTT1",
+    "classId": "6adf03f3826ee105b02f687d",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b02f98ec1bd06b7c33bc2fe",
+    "lecturer": "Bùi Thanh Hải"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HN-KS25-CNTT2",
+    "classId": "6adf03fc826ee105b02f6ae3",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b02fc11c1bd06b7c33d2f84",
+    "lecturer": "Bùi Thanh Hải"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HN-KS25-CNTT3",
+    "classId": "6adf0404826ee105b02f6f31",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b02fe0a6d46a400127e3960",
+    "lecturer": "Trịnh Quốc Hai"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HN-KS25-CNTT4",
+    "classId": "6adf040a826ee105b02f70ba",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b02ff126d46a400127e6a6d",
+    "lecturer": "Trịnh Quốc Hai"
+  },
+  {
+    "cohort": "KS25",
+    "block": "CNTT",
+    "className": "HN-KS25-CNTT5",
+    "classId": "6adf0410826ee105b02f72d8",
+    "courseCode": "IT-301",
+    "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+    "courseClassId": "6b02ff546d46a400127e7767",
+    "lecturer": "Bùi Thanh Hải"
+  },
+  {
+    "cohort": "KS26",
+    "block": "CNTT",
+    "className": "HN-KS26-CNTT1",
+    "classId": "6aac91216fde2b6e692ed2d2",
+    "courseCode": "IT103A-K26",
+    "courseName": "Phát triển giao diện web",
+    "courseClassId": "6b1b39a82420b32e78a1ac9a",
+    "lecturer": "Lương Quốc Tuấn"
+  },
+  {
+    "cohort": "KS26",
+    "block": "CNTT",
+    "className": "HN-KS26-CNTT2",
+    "classId": "6aac91436fde2b6e692ed446",
+    "courseCode": "IT103A-K26",
+    "courseName": "Phát triển giao diện web",
+    "courseClassId": "6b1b39e92420b32e78a1b77d",
+    "lecturer": "Lương Quốc Tuấn"
+  },
+  {
+    "cohort": "KS26",
+    "block": "CNTT",
+    "className": "HN-KS26-CNTT3",
+    "classId": "6aac914b6fde2b6e692ed45a",
+    "courseCode": "IT103A-K26",
+    "courseName": "Phát triển giao diện web",
+    "courseClassId": "6b1b39cc2420b32e78a1b295",
+    "lecturer": "Hồ Xuân Hùng"
+  },
+  {
+    "cohort": "KS26",
+    "block": "CNTT",
+    "className": "HN-KS26-CNTT4",
+    "classId": "6aac91536fde2b6e692ed461",
+    "courseCode": "IT103A-K26",
+    "courseName": "Phát triển giao diện web",
+    "courseClassId": "6b1b3a032420b32e78a1c07d",
+    "lecturer": "Hồ Xuân Hùng"
+  }
+]

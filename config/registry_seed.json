@@ -57,6 +57,12 @@
           "courseName": "Kỹ năng bán hàng thực chiến",
           "courseCode": "SEL101",
           "teacherName": "Lê Nhựt Mi"
+        },
+        {
+          "courseClassId": "6b175f07b19b53833e93b735",
+          "courseCode": "MKT101",
+          "courseName": "Digital Marketing",
+          "teacherName": "Lê Nhựt Mi"
         }
       ]
     },
@@ -285,6 +291,12 @@
           "courseName": "Kỹ năng bán hàng thực chiến",
           "courseCode": "SEL101",
           "teacherName": "Đặng Quỳnh Trang"
+        },
+        {
+          "courseClassId": "6b1703cdb19b53833e672e53",
+          "courseCode": "MKT101",
+          "courseName": "Digital Marketing",
+          "teacherName": "Hoàng Thị Kim Oanh"
         }
       ]
     },
@@ -341,6 +353,12 @@
           "courseId": "6aad0965f00919310d3f11b7",
           "courseName": "Kỹ năng bán hàng thực chiến",
           "courseCode": "SEL101",
+          "teacherName": "Hoàng Thị Kim Oanh"
+        },
+        {
+          "courseClassId": "6b1703f1b19b53833e673631",
+          "courseCode": "MKT101",
+          "courseName": "Digital Marketing",
           "teacherName": "Hoàng Thị Kim Oanh"
         }
       ]

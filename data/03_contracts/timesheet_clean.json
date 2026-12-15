@@ -1,0 +1,36 @@
+{
+  "totalMentors": 2,
+  "externalMentors": 1,
+  "totalSessions": 2,
+  "totalHours": 4.5,
+  "duplicatesRemoved": 0,
+  "mentors": [
+    {
+      "mentor": "Nguyễn Văn Mẫu (Nội bộ)",
+      "email": "mau.nv@rikkei.edu.vn",
+      "role": "Giảng viên chính",
+      "type": "GV / Mentor nội bộ",
+      "sessions": 1,
+      "hours": 2.0,
+      "classes": [
+        "FE-K5"
+      ]
+    },
+    {
+      "mentor": "Trần Mentor Ngoài",
+      "email": "mentor.ngoai@gmail.com",
+      "role": "Mentor ngoài",
+      "type": "Mentor ngoài",
+      "sessions": 1,
+      "hours": 2.5,
+      "classes": [
+        "DATA-K3"
+      ]
+    }
+  ],
+  "sourceFiles": [
+    "Mau_TKB_Tong_He_Ngan_Han.xlsx"
+  ],
+  "usingTemplate": true,
+  "month": "12/2026"
+}

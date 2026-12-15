@@ -1,16 +1,16 @@
 {
-    "generated_at": "2026-11-18T21:40:45.128763",
+    "generated_at": "2026-12-07T17:29:00.507035",
     "instructors": {
         "Bùi Thanh Hải": {
             "name": "Bùi Thanh Hải",
             "role": "GV",
             "classes": [
-                "HN-K24-CNTT1(30) (KS24_DevOps)",
                 "HN-K24-CNTT1(35-31) (KS24_AI_Microservice)",
-                "HN-K24-CNTT2(39) (KS24_DevOps)",
-                "HN-K24-CNTT4(32-31) (KS24_AI_Microservice)",
                 "HN-K24-CNTT2(39) (KS24_AI_Microservice)",
-                "HN-K24-CNTT4(31) (KS24_DevOps)"
+                "HN-K24-CNTT4(32-31) (KS24_AI_Microservice)",
+                "HN-K24-CNTT2(39) (KS24_DevOps)",
+                "HN-K24-CNTT4(31) (KS24_DevOps)",
+                "HN-K24-CNTT1(30) (KS24_DevOps)"
             ],
             "avg_violation_rate": 11.17,
             "student_discipline_score": 88.8
@@ -19,10 +19,10 @@
             "name": "Hoàng Thị Hậu",
             "role": "GV",
             "classes": [
-                "HN-KS26-CNTT1(43) (KS26_KN_Lamviecnhom)",
-                "HN-KS26-CNTT2(40) (KS26_KN_Lamviecnhom)",
                 "HN-K26-QTKD3(44) (KS26_SKL_Chudong)",
-                "HN-K26-QTKD1(44) (KS26_SKL_Chudong)"
+                "HN-KS26-CNTT2(40) (KS26_KN_Lamviecnhom)",
+                "HN-K26-QTKD1(44) (KS26_SKL_Chudong)",
+                "HN-KS26-CNTT1(43) (KS26_KN_Lamviecnhom)"
             ],
             "avg_violation_rate": 13.73,
             "student_discipline_score": 86.3
@@ -31,8 +31,8 @@
             "name": "Hoàng Thị Kim Oanh",
             "role": "GV",
             "classes": [
-                "HN-K26-QTKD2(44) (KS26_SKL_Chudong)",
-                "HN-K25-QTKD1(46) (KS25_QTKD_BI)"
+                "HN-K25-QTKD1(46) (KS25_QTKD_BI)",
+                "HN-K26-QTKD2(44) (KS26_SKL_Chudong)"
             ],
             "avg_violation_rate": 24.96,
             "student_discipline_score": 75.0
@@ -51,9 +51,9 @@
             "name": "Hồ Xuân Hùng",
             "role": "GV",
             "classes": [
-                "HN-K26-CNTT2(42) (KS26_SKL_Chudong)",
+                "HN-K24-CNTT3(40) (KS24_DevOps)",
                 "HN-K24-CNTT3(42-39) (KS24_AI_Microservice)",
-                "HN-K24-CNTT3(40) (KS24_DevOps)"
+                "HN-K26-CNTT2(42) (KS26_SKL_Chudong)"
             ],
             "avg_violation_rate": 16.02,
             "student_discipline_score": 84.0
@@ -62,8 +62,8 @@
             "name": "Lê Hà Thanh Sang",
             "role": "GV",
             "classes": [
-                "HCM-KS26-CNTT1(46) (KS26_Nhapmon_CNTT)",
                 "HCM-KS26-CNTT2(45) (KS26_Nhapmon_CNTT)",
+                "HCM-KS26-CNTT1(46) (KS26_Nhapmon_CNTT)",
                 "HCM-K26-QTKD1(23) (KS26_QTKD_Tinhocungdung)"
             ],
             "avg_violation_rate": 3.65,
@@ -82,9 +82,9 @@
             "name": "Lê Thành Ngọc",
             "role": "GV",
             "classes": [
+                "HN-K25-QTKD2(40) (KS25_QTKD_BI)",
                 "HN-K25-QTKD1(46) (KS25_QTKD_AI_Agent)",
-                "HN-K25-QTKD2(40) (KS25_QTKD_AI_Agent)",
-                "HN-K25-QTKD2(40) (KS25_QTKD_BI)"
+                "HN-K25-QTKD2(40) (KS25_QTKD_AI_Agent)"
             ],
             "avg_violation_rate": 17.85,
             "student_discipline_score": 82.2
@@ -102,8 +102,8 @@
             "name": "Lương Quốc Tuấn",
             "role": "GV",
             "classes": [
-                "HN-KS26-CNTT3(42) (KS26_Nhapmon_CNTT)",
-                "HN-KS26-CNTT4(27) (KS26_Nhapmon_CNTT)"
+                "HN-KS26-CNTT4(27) (KS26_Nhapmon_CNTT)",
+                "HN-KS26-CNTT3(42) (KS26_Nhapmon_CNTT)"
             ],
             "avg_violation_rate": 3.7,
             "student_discipline_score": 96.3
@@ -112,9 +112,9 @@
             "name": "Nguyễn Bá Minh Đạo",
             "role": "GV",
             "classes": [
+                "HCM-K24-CNTT1(43) (KS24_AI_Microservice)",
                 "HCM-KS26-CNTT2(45) (KS26_SKL_Chudong)",
                 "HCM-K24-CNTT1(43) (KS24_DevOps)",
-                "HCM-K24-CNTT1(43) (KS24_AI_Microservice)",
                 "HCM-KS26-CNTT1(47) (KS26_SKL_Chudong)"
             ],
             "avg_violation_rate": 28.73,
@@ -151,12 +151,12 @@
             "name": "Nguyễn Quảng An",
             "role": "GV",
             "classes": [
-                "HN-K25-CNTT2(43) (KS25_Agile)",
-                "HN-K25-CNTT1(41-39-40-38) (KS25_Phantichthietkehethong)",
                 "HN-K25-CNTT5(41-45) (KS25_Phantichthietkehethong)",
-                "HN-K25-CNTT5(43) (KS25_Agile)",
+                "HN-K25-CNTT1(39) (KS25_Agile)",
                 "HN-K25-CNTT2(41-45-44-43) (KS25_Phantichthietkehethong)",
-                "HN-K25-CNTT1(39) (KS25_Agile)"
+                "HN-K25-CNTT5(43) (KS25_Agile)",
+                "HN-K25-CNTT2(43) (KS25_Agile)",
+                "HN-K25-CNTT1(41-39-40-38) (KS25_Phantichthietkehethong)"
             ],
             "avg_violation_rate": 17.1,
             "student_discipline_score": 82.9
@@ -184,8 +184,8 @@
             "name": "Nguyễn Đức Minh",
             "role": "GV",
             "classes": [
-                "HCM-K25-CNTT6(41-42-43) (KS25_Agile)",
-                "HCM-K25-CNTT7(45) (KS25_Agile)"
+                "HCM-K25-CNTT7(45) (KS25_Agile)",
+                "HCM-K25-CNTT6(41-42-43) (KS25_Agile)"
             ],
             "avg_violation_rate": 12.12,
             "student_discipline_score": 87.9
@@ -194,10 +194,10 @@
             "name": "Phạm Tuấn Bình",
             "role": "GV",
             "classes": [
+                "HN-K25-CNTT3(43-42-43) (KS25_Phantichthietkehethong)",
                 "HN-K25-CNTT4(40) (KS25_Agile)",
                 "HN-K25-CNTT3(42) (KS25_Agile)",
-                "HN-K25-CNTT4(38-42) (KS25_Phantichthietkehethong)",
-                "HN-K25-CNTT3(43-42-43) (KS25_Phantichthietkehethong)"
+                "HN-K25-CNTT4(38-42) (KS25_Phantichthietkehethong)"
             ],
             "avg_violation_rate": 9.31,
             "student_discipline_score": 90.7
@@ -233,8 +233,8 @@
             "name": "Đặng Quỳnh Trang",
             "role": "GV",
             "classes": [
-                "HN-K25-QTKD2(42) (KS25_QTKD_MAN107)",
-                "HN-K25-QTKD1(46) (KS25_QTKD_MAN107)"
+                "HN-K25-QTKD1(46) (KS25_QTKD_MAN107)",
+                "HN-K25-QTKD2(42) (KS25_QTKD_MAN107)"
             ],
             "avg_violation_rate": 25.7,
             "student_discipline_score": 74.3

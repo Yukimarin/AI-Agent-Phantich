@@ -1,0 +1,111 @@
+{
+  "version": "2026-12-08",
+  "theme": "Modern Clean Light-Mode (Be Vietnam Pro, UTF-8 BOM, SVG icons)",
+  "regular_dir": "output/01_Bao_Cao_Su_Dung_Thuong_Xuyen/HTML_Dashboards",
+  "adhoc_dir": "output/02_Thong_Ke_Dot_Xuat_Theo_Task/HTML_Chuyen_De_Le",
+  "hub": {
+    "file": "00_Cong_Bao_Cao_QLDT.html",
+    "title": "Cổng Báo cáo Điều hành QLĐT (PTIT x Rikkei)",
+    "purpose": "Điểm truy cập duy nhất cho toàn bộ báo cáo định kỳ và chuyên đề đang hoạt động"
+  },
+  "regular_reports": [
+    {
+      "code": "BC-01",
+      "file": "01_GiaoBan_Tuan_Toan_Khoi.html",
+      "legacy_sources": ["01_Bao_Cao_Giao_Ban_Dao_Tao_Tuan.html", "output/dashboards/management/weekly_director_report.html"],
+      "group": "Giao ban & Lãnh đạo",
+      "title": "Báo cáo Giao ban Tuần Toàn khối Đào tạo",
+      "purpose": "Tổng hợp nhanh tình hình học vụ KS26/KS25/KS24, rủi ro nổi bật và hành động tuần cho Ban Lãnh đạo",
+      "cadence": "Hàng tuần",
+      "refresh_cmd": "uv run python -m pmo pipeline --refresh"
+    },
+    {
+      "code": "BC-02",
+      "file": "02_HocVu_ChiSo_Va_DieuKien_Thi_K24_K25_K26.html",
+      "legacy_sources": ["10_Bao_Cao_Chi_So_Hoc_Tap_Va_Dieu_Kien_Thi.html"],
+      "group": "Học vụ Sinh viên",
+      "title": "Chỉ số Học tập (CC/BT/EL) & Điều kiện Dự thi K24–K25–K26",
+      "purpose": "Theo dõi chuyên cần, bài tập về nhà, E-Learning và tỷ lệ đủ điều kiện dự thi theo từng lớp-môn",
+      "cadence": "Hàng ngày / Tuần",
+      "refresh_cmd": "uv run python scripts/build_4_ai_qldt_reports.py"
+    },
+    {
+      "code": "BC-03",
+      "file": "03_HocVu_DuBao_QuaMon_Va_NguyCo_KS25_KS26.html",
+      "legacy_sources": ["11_Bao_Cao_Du_Bao_Ty_Le_Qua_Mon_KS25_KS26.html"],
+      "group": "Học vụ Sinh viên",
+      "title": "Dự báo Tỷ lệ Qua môn & Danh sách Sinh viên Nguy cơ KS25–KS26",
+      "purpose": "Cảnh báo sớm sinh viên có nguy cơ cấm thi/trượt môn để CVHT và Giảng viên bộ môn can thiệp kịp thời",
+      "cadence": "Hàng tuần",
+      "refresh_cmd": "uv run python scripts/build_4_ai_qldt_reports.py"
+    },
+    {
+      "code": "BC-04",
+      "file": "04_HocVu_ToanCanh_Va_ThucTap_K24.html",
+      "legacy_sources": ["09_Bao_Cao_Toan_Canh_Hoc_Vu_Va_Nang_Luc_K24.html"],
+      "group": "Học vụ Sinh viên",
+      "title": "Toàn cảnh Học vụ, Năng lực 4 Tracks & Thực tập Cuối khóa K24",
+      "purpose": "Theo dõi phân luồng 342 SV K24, kết quả đánh giá năng lực 4 Tracks (Figma) và tiến độ thực tập OJT cuối khóa",
+      "cadence": "Theo chặng OJT",
+      "refresh_cmd": "uv run python -m pmo.modules.k24_dashboard_builder"
+    },
+    {
+      "code": "BC-05",
+      "file": "05_NhanSu_KPI_Worklane_Va_KyLuat_GV_TG.html",
+      "legacy_sources": ["12_Quan_Ly_Hieu_Suat_Va_Danh_Gia_KPI_Thang.html"],
+      "group": "Nhân sự & Vận hành",
+      "title": "Hiệu suất Nhân sự Worklane, KPI Tháng & Kỷ luật Tác nghiệp GV/TG",
+      "purpose": "Hợp nhất đánh giá công suất Worklane, tỷ lệ nộp báo cáo ngày, lỗi điểm danh/chấm bài GV/TG và xếp hạng KPI tháng",
+      "cadence": "Hàng tuần / Tháng",
+      "refresh_cmd": "uv run python scripts/build_4_ai_qldt_reports.py"
+    },
+    {
+      "code": "BC-06",
+      "file": "06_TaiChinh_ChamCong_Mentor_He_Ngan_Han.html",
+      "legacy_sources": ["13_Bao_Cao_Cham_Cong_Mentor_He_Ngan_Han.html"],
+      "group": "Nhân sự & Vận hành",
+      "title": "Chấm công & Đối soát Thù lao Mentor Hệ ngắn hạn",
+      "purpose": "Kiểm soát số buổi giảng, giờ công và đối soát chi phí thù lao Mentor hệ ngắn hạn theo tháng",
+      "cadence": "Hàng tháng",
+      "refresh_cmd": "uv run python scripts/build_4_ai_qldt_reports.py"
+    }
+  ],
+  "adhoc_reports": [
+    {
+      "code": "CD-01",
+      "file": "ChuyenDe_01_BieuDo_DieuKien_Thi_KS26_CNTT_QTKD.html",
+      "legacy_sources": ["Bieu_Do_Ty_Le_Du_Dieu_Kien_Thi_Tung_Mon_KS26_CNTT_QTKD.html"],
+      "group": "Chuyên đề Tuần 50",
+      "title": "Biểu đồ Tỷ lệ Đủ Điều kiện Thi từng môn — KS26 CNTT & QTKD",
+      "purpose": "So sánh xu hướng đủ điều kiện thi qua các học phần (IT216 UI/UX, SEL101...) phục vụ chụp ảnh giao ban",
+      "cadence": "Đột xuất (W50)"
+    },
+    {
+      "code": "CD-02",
+      "file": "ChuyenDe_02_KhaoSat_DinhKy_KhoKhan_SV_KS26_W50.html",
+      "legacy_sources": ["Bao_Cao_Khao_Sat_Dinh_Ky_Sinh_Vien_KS26_W50.html"],
+      "group": "Chuyên đề Tuần 50",
+      "title": "Khảo sát Định kỳ Sinh viên KS26 — 7 Nhóm Khó khăn & Phiếu Đối phó",
+      "purpose": "Nhận diện 7 điểm nghẽn thực tế của 343 SV KS26 (LMS, Wifi, Ổ điện P.2E34, Lịch 7h) và bóc tách 34 SV spam",
+      "cadence": "Theo đợt khảo sát"
+    },
+    {
+      "code": "CD-03",
+      "file": "ChuyenDe_03_KhaoSat_ThucTap_OJT_KhoKhan_SV_KS25_W50.html",
+      "legacy_sources": ["Bao_Cao_Khao_Sat_Thuc_Tap_OJT_Sinh_Vien_KS25_W50.html"],
+      "group": "Chuyên đề Tuần 50",
+      "title": "Khảo sát Kỳ Thực tập OJT Sinh viên KS25 — 6 Trở ngại & Định hướng",
+      "purpose": "Tổng hợp khó khăn thực chiến của 321 phiếu KS25 CNTT (Gánh team, Ghép FE–BE, Git, Định hướng nghề nghiệp)",
+      "cadence": "Theo kỳ OJT"
+    },
+    {
+      "code": "CD-04",
+      "file": "ChuyenDe_04_DeXuat_MoHinh_VanHanh_QLCL_Gambaru.html",
+      "legacy_sources": ["De_Xuat_Mo_Hinh_Van_Hanh_Va_QLCL_Gambaru.html"],
+      "group": "Tư vấn & Mô hình",
+      "title": "Đề xuất Mô hình Vận hành & QLCL 5 Hộp Vị trí — Hệ Gambaru",
+      "purpose": "Mô hình vận hành chuẩn hóa quy trình, cảnh báo sớm chất lượng và nâng cấp công nghệ cho hệ Gambaru",
+      "cadence": "Tư vấn chiến lược"
+    }
+  ]
+}

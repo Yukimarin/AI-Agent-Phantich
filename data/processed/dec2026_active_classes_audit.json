@@ -1,0 +1,752 @@
+{
+  "month": "2026-12",
+  "ptitCoreCount": 21,
+  "ptitCoreStudentsSum": 792,
+  "ptitCoreStudentsUnique": 778,
+  "ptitJaxtinaCount": 12,
+  "ptitJaxtinaStudentsSum": 329,
+  "ptitRetakeCount": 1,
+  "ptitRetakeStudentsSum": 12,
+  "shorttermCount": 4,
+  "shorttermStudentsSum": 76,
+  "shorttermStudentsUnique": 76,
+  "ptitCore": [
+    {
+      "classId": "6aac917e6fde2b6e692ed504",
+      "classCode": "HCM-K26-QTKD1",
+      "systems": [
+        "PTIT-QTKD-K26"
+      ],
+      "courseCode": "ENG105-K26",
+      "courseName": "Basic Speaking",
+      "campuses": [
+        "Cơ sở Quận 9"
+      ],
+      "teachers": [
+        "Huỳnh Thị Kim Khánh",
+        "Lê Nhựt Mi"
+      ],
+      "decSessions": 30,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 22
+    },
+    {
+      "classId": "6adf03b8826ee105b02f51f2",
+      "classCode": "HCM-KS25-CNTT5",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Nguyễn Đức Minh"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 44
+    },
+    {
+      "classId": "6adf03c4826ee105b02f5347",
+      "classCode": "HCM-KS25-CNTT6",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Nguyễn Đức Minh"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 43
+    },
+    {
+      "classId": "6adf03cc826ee105b02f56e1",
+      "classCode": "HCM-KS25-CNTT7",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Nguyễn Bá Minh Đạo"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 44
+    },
+    {
+      "classId": "6aac91736fde2b6e692ed4f8",
+      "classCode": "HCM-KS26-CNTT1",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "ENG105-K26",
+      "courseName": "Basic Speaking",
+      "campuses": [
+        "Cơ sở Quận 9"
+      ],
+      "teachers": [
+        "Huỳnh Thị Kim Khánh",
+        "Lê Hà Thanh Sang"
+      ],
+      "decSessions": 33,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 36
+    },
+    {
+      "classId": "6aac91786fde2b6e692ed4fd",
+      "classCode": "HCM-KS26-CNTT2",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "ENG105-K26",
+      "courseName": "Basic Speaking",
+      "campuses": [
+        "Cơ sở Quận 9"
+      ],
+      "teachers": [
+        "Huỳnh Thị Kim Khánh",
+        "Lê Hà Thanh Sang"
+      ],
+      "decSessions": 33,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 37
+    },
+    {
+      "classId": "6adf0426826ee105b02f7b1d",
+      "classCode": "HN-K25-QTKD1",
+      "systems": [
+        "PTIT-QTKD-K25"
+      ],
+      "courseCode": "DA301",
+      "courseName": "[DA301] Kỹ năng phân tích dữ liệu cùng AI Agent",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Hoàng Thị Hậu",
+        "Nguyễn Ngọc Vân Khanh"
+      ],
+      "decSessions": 19,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-25",
+      "activeStudents": 47
+    },
+    {
+      "classId": "6adf042d826ee105b02f8397",
+      "classCode": "HN-K25-QTKD2",
+      "systems": [
+        "PTIT-QTKD-K25"
+      ],
+      "courseCode": "DA301",
+      "courseName": "[DA301] Kỹ năng phân tích dữ liệu cùng AI Agent",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Hoàng Thị Hậu",
+        "Nguyễn Ngọc Vân Khanh"
+      ],
+      "decSessions": 19,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-25",
+      "activeStudents": 36
+    },
+    {
+      "classId": "6aac915d6fde2b6e692ed4de",
+      "classCode": "HN-K26-QTKD1",
+      "systems": [
+        "PTIT-QTKD-K26"
+      ],
+      "courseCode": "SEL101",
+      "courseName": "Kỹ năng bán hàng thực chiến",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hoàng Thị Hậu",
+        "Hoàng Thị Kim Oanh",
+        "Lò Thị Ngọc Anh"
+      ],
+      "decSessions": 27,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-29",
+      "activeStudents": 43
+    },
+    {
+      "classId": "6aac91686fde2b6e692ed4eb",
+      "classCode": "HN-K26-QTKD2",
+      "systems": [
+        "PTIT-QTKD-K26"
+      ],
+      "courseCode": "ENG105-K26",
+      "courseName": "Basic Speaking",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hoàng Thị Kim Oanh",
+        "Nguyễn Hồng Nhung",
+        "Đặng Quỳnh Trang"
+      ],
+      "decSessions": 29,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 38
+    },
+    {
+      "classId": "6aac916e6fde2b6e692ed4f1",
+      "classCode": "HN-K26-QTKD3",
+      "systems": [
+        "PTIT-QTKD-K26"
+      ],
+      "courseCode": "SEL101",
+      "courseName": "Kỹ năng bán hàng thực chiến",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hoàng Thị Kim Oanh",
+        "Nguyễn Hồng Nhung",
+        "Đặng Quỳnh Trang"
+      ],
+      "decSessions": 27,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-30",
+      "activeStudents": 38
+    },
+    {
+      "classId": "6adf03f3826ee105b02f687d",
+      "classCode": "HN-KS25-CNTT1",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Bùi Thanh Hải"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 39
+    },
+    {
+      "classId": "6adf03fc826ee105b02f6ae3",
+      "classCode": "HN-KS25-CNTT2",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Bùi Thanh Hải"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 42
+    },
+    {
+      "classId": "6adf0404826ee105b02f6f31",
+      "classCode": "HN-KS25-CNTT3",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Trịnh Quốc Hai"
+      ],
+      "decSessions": 21,
+      "firstDate": "2026-12-03",
+      "lastDate": "2026-12-31",
+      "activeStudents": 42
+    },
+    {
+      "classId": "6adf040a826ee105b02f70ba",
+      "classCode": "HN-KS25-CNTT4",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Trịnh Quốc Hai"
+      ],
+      "decSessions": 20,
+      "firstDate": "2026-12-04",
+      "lastDate": "2026-12-31",
+      "activeStudents": 42
+    },
+    {
+      "classId": "6adf0410826ee105b02f72d8",
+      "classCode": "HN-KS25-CNTT5",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "IT-301",
+      "courseName": "[IT301A-KS25]Cấu trúc dữ liệu & giải thuật",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Bùi Thanh Hải"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 43
+    },
+    {
+      "classId": "6b18af35204843272ce6c4fc",
+      "classCode": "HN-KS25-JPN-RL",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "JPN105-RL",
+      "courseName": "Tiếng Nhật cơ sở 1-RL",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Nguyễn Thu Uyên"
+      ],
+      "decSessions": 8,
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-31",
+      "activeStudents": 15
+    },
+    {
+      "classId": "6aac91216fde2b6e692ed2d2",
+      "classCode": "HN-KS26-CNTT1",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "JPN105-K26",
+      "courseName": "Tiếng Nhật cơ sở 1",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hồ Xuân Hùng",
+        "Lương Quốc Tuấn",
+        "Nguyễn Thu Uyên"
+      ],
+      "decSessions": 37,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 42
+    },
+    {
+      "classId": "6aac91436fde2b6e692ed446",
+      "classCode": "HN-KS26-CNTT2",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "ENG105-K26",
+      "courseName": "Basic Speaking",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hồ Xuân Hùng",
+        "Lương Quốc Tuấn",
+        "Nguyễn Hồng Nhung"
+      ],
+      "decSessions": 32,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 40
+    },
+    {
+      "classId": "6aac914b6fde2b6e692ed45a",
+      "classCode": "HN-KS26-CNTT3",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "IT216-K26",
+      "courseName": "Thiết kế giao diện Web",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hồ Xuân Hùng",
+        "Lò Thị Ngọc Anh",
+        "Lương Quốc Tuấn"
+      ],
+      "decSessions": 31,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 40
+    },
+    {
+      "classId": "6aac91536fde2b6e692ed461",
+      "classCode": "HN-KS26-CNTT4",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "IT216-K26",
+      "courseName": "Thiết kế giao diện Web",
+      "campuses": [
+        "Cơ sở Ngọc Trục"
+      ],
+      "teachers": [
+        "Hoàng Thị Hậu",
+        "Hồ Xuân Hùng",
+        "Lương Quốc Tuấn"
+      ],
+      "decSessions": 23,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 19
+    }
+  ],
+  "ptitJaxtina": [
+    {
+      "classId": "6b190a320ddf5ae600f58ed1",
+      "classCode": "HCM-K25-ENG-LV2.5-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG205-JX",
+      "courseName": "Rikkei Level 2 – Elementary",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Hoàng Huy"
+      ],
+      "decSessions": 5,
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-29",
+      "activeStudents": 24
+    },
+    {
+      "classId": "6b190a690ddf5ae600f5acb5",
+      "classCode": "HCM-K25-ENG-LV3.3-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG305-JX",
+      "courseName": "Rikkei Level 3 – Pre-Intermediate",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Bảo Thái"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-14",
+      "lastDate": "2026-12-30",
+      "activeStudents": 32
+    },
+    {
+      "classId": "6b190a760ddf5ae600f5b185",
+      "classCode": "HCM-K25-ENG-LV3.4-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG305-JX",
+      "courseName": "Rikkei Level 3 – Pre-Intermediate",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Hoàng Huy"
+      ],
+      "decSessions": 5,
+      "firstDate": "2026-12-16",
+      "lastDate": "2026-12-30",
+      "activeStudents": 29
+    },
+    {
+      "classId": "6b190ab40ddf5ae600f5d082",
+      "classCode": "HCM-K25-ENG-LV4.1-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG405-JX",
+      "courseName": "Rikkei Level 4 – Intermediate",
+      "campuses": [
+        "CS Q1"
+      ],
+      "teachers": [
+        "Bảo Thái"
+      ],
+      "decSessions": 5,
+      "firstDate": "2026-12-16",
+      "lastDate": "2026-12-30",
+      "activeStudents": 23
+    },
+    {
+      "classId": "6b1909e40ddf5ae600f56776",
+      "classCode": "HN-K25-ENG-LV1.7-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG105-JX",
+      "courseName": "Rikkei Level 1 – Foundation",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Phạm Huyền"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-14",
+      "lastDate": "2026-12-30",
+      "activeStudents": 24
+    },
+    {
+      "classId": "6b1909f80ddf5ae600f57251",
+      "classCode": "HN-K25-ENG-LV2.7-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG205-JX",
+      "courseName": "Rikkei Level 2 – Elementary",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Lê Hương Ly"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-14",
+      "lastDate": "2026-12-30",
+      "activeStudents": 34
+    },
+    {
+      "classId": "6b190a070ddf5ae600f5789d",
+      "classCode": "HN-K25-ENG-LV2.8-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG205-JX",
+      "courseName": "Rikkei Level 2 – Elementary",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Quang Nhật"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-14",
+      "lastDate": "2026-12-30",
+      "activeStudents": 26
+    },
+    {
+      "classId": "6b190a260ddf5ae600f58824",
+      "classCode": "HN-K25-ENG-LV2.9-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG205-JX",
+      "courseName": "Rikkei Level 2 – Elementary",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Phạm Thị Hoa"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-31",
+      "activeStudents": 32
+    },
+    {
+      "classId": "6b190a860ddf5ae600f5bace",
+      "classCode": "HN-K25-ENG-LV3.4-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG305-JX",
+      "courseName": "Rikkei Level 3 – Pre-Intermediate",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Quang Nhật"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-14",
+      "lastDate": "2026-12-30",
+      "activeStudents": 32
+    },
+    {
+      "classId": "6b190a950ddf5ae600f5c0b5",
+      "classCode": "HN-K25-ENG-LV3.5-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG305-JX",
+      "courseName": "Rikkei Level 3 – Pre-Intermediate",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Phạm Huyền"
+      ],
+      "decSessions": 5,
+      "firstDate": "2026-12-14",
+      "lastDate": "2026-12-28",
+      "activeStudents": 27
+    },
+    {
+      "classId": "6b190a9f0ddf5ae600f5c705",
+      "classCode": "HN-K25-ENG-LV3.6-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG305-JX",
+      "courseName": "Rikkei Level 3 – Pre-Intermediate",
+      "campuses": [
+        "Cơ sở The Pride"
+      ],
+      "teachers": [
+        "Lê Hương Ly"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-31",
+      "activeStudents": 31
+    },
+    {
+      "classId": "6b190ac20ddf5ae600f5d6e0",
+      "classCode": "HN-K25-ENG-LV4.1-Jaxtina",
+      "systems": [
+        "PTIT-CNTT-K25"
+      ],
+      "courseCode": "ENG405-JX",
+      "courseName": "Rikkei Level 4 – Intermediate",
+      "campuses": [
+        "Cơ sở HPC"
+      ],
+      "teachers": [
+        "Lê Hương Ly"
+      ],
+      "decSessions": 6,
+      "firstDate": "2026-12-15",
+      "lastDate": "2026-12-31",
+      "activeStudents": 15
+    }
+  ],
+  "ptitRetake": [
+    {
+      "classId": "6af3e399250d144c0f57b6f8",
+      "classCode": "SSK101-RL-KS26",
+      "systems": [
+        "PTIT-CNTT-K26"
+      ],
+      "courseCode": "SSK101",
+      "courseName": "Kỹ năng Học tập chủ động & Phát triển bản thân",
+      "campuses": [],
+      "teachers": [
+        "Hoàng Thị Hậu"
+      ],
+      "decSessions": 2,
+      "firstDate": "2026-12-05",
+      "lastDate": "2026-12-12",
+      "activeStudents": 12
+    }
+  ],
+  "shortterm": [
+    {
+      "classId": "6ae7632097652adaaab98c77",
+      "classCode": "BRSE-PTON-NI260527",
+      "systems": [
+        "BRSE NI"
+      ],
+      "courseCode": "TSU-104",
+      "courseName": "[TSubasa] Java Web Services And Security",
+      "campuses": [],
+      "teachers": [
+        "Nguyễn Thanh Bình Phước"
+      ],
+      "decSessions": 5,
+      "firstDate": "2026-12-02",
+      "lastDate": "2026-12-30",
+      "activeStudents": 13
+    },
+    {
+      "classId": "6aac0c159e7467a3c90fe181",
+      "classCode": "SC-TEST-01",
+      "systems": [],
+      "courseCode": "IT108-K26",
+      "courseName": "Nhập Môn Công Nghệ Thông Tin",
+      "campuses": [],
+      "teachers": [
+        "Trần Minh Cường"
+      ],
+      "decSessions": 31,
+      "firstDate": "2026-12-01",
+      "lastDate": "2026-12-31",
+      "activeStudents": 30
+    },
+    {
+      "classId": "6b1f6a81fb0a91a841ec4550",
+      "classCode": "XUEBA-171226-H13",
+      "systems": [
+        "XUEBA"
+      ],
+      "courseCode": "XUEBA-01",
+      "courseName": "HSK 0-3",
+      "campuses": [
+        "Onlline"
+      ],
+      "teachers": [
+        "Nguyễn Quốc Tư"
+      ],
+      "decSessions": 7,
+      "firstDate": "2026-12-17",
+      "lastDate": "2026-12-31",
+      "activeStudents": 15
+    },
+    {
+      "classId": "6ae8424adf4821d481cba8ed",
+      "classCode": "XUEBA-251126-H13",
+      "systems": [
+        "XUEBA"
+      ],
+      "courseCode": "XUEBA-01",
+      "courseName": "HSK 0-3",
+      "campuses": [],
+      "teachers": [
+        "Nguyễn Quốc Tư"
+      ],
+      "decSessions": 13,
+      "firstDate": "2026-12-02",
+      "lastDate": "2026-12-30",
+      "activeStudents": 18
+    }
+  ]
+}

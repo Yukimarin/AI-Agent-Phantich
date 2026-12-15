@@ -1,0 +1,182 @@
+{
+  "HCM-KS25-CNTT5|IT-301": {
+    "cohort": "KS25",
+    "className": "HCM-KS25-CNTT5",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 64.2,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HCM-KS25-CNTT6|IT-301": {
+    "cohort": "KS25",
+    "className": "HCM-KS25-CNTT6",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 60.0,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HCM-KS25-CNTT7|IT-301": {
+    "cohort": "KS25",
+    "className": "HCM-KS25-CNTT7",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 59.7,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS25-CNTT1|IT-301": {
+    "cohort": "KS25",
+    "className": "HN-KS25-CNTT1",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 50.7,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS25-CNTT2|IT-301": {
+    "cohort": "KS25",
+    "className": "HN-KS25-CNTT2",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 49.8,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS25-CNTT3|IT-301": {
+    "cohort": "KS25",
+    "className": "HN-KS25-CNTT3",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 64.0,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS25-CNTT4|IT-301": {
+    "cohort": "KS25",
+    "className": "HN-KS25-CNTT4",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 76.9,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS25-CNTT5|IT-301": {
+    "cohort": "KS25",
+    "className": "HN-KS25-CNTT5",
+    "courseCode": "IT-301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 64.3,
+    "coursePriorPct": 74.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-K25-QTKD1|DA301": {
+    "cohort": "KS25",
+    "className": "HN-K25-QTKD1",
+    "courseCode": "DA301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 74.5,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-K25-QTKD2|DA301": {
+    "cohort": "KS25",
+    "className": "HN-K25-QTKD2",
+    "courseCode": "DA301",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 77.9,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HCM-KS26-CNTT1|IT103A-K26": {
+    "cohort": "KS26",
+    "className": "HCM-KS26-CNTT1",
+    "courseCode": "IT103A-K26",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 80.8,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HCM-KS26-CNTT2|IT103A-K26": {
+    "cohort": "KS26",
+    "className": "HCM-KS26-CNTT2",
+    "courseCode": "IT103A-K26",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 89.3,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS26-CNTT1|IT103A-K26": {
+    "cohort": "KS26",
+    "className": "HN-KS26-CNTT1",
+    "courseCode": "IT103A-K26",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 90.9,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS26-CNTT2|IT103A-K26": {
+    "cohort": "KS26",
+    "className": "HN-KS26-CNTT2",
+    "courseCode": "IT103A-K26",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 89.5,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS26-CNTT3|IT103A-K26": {
+    "cohort": "KS26",
+    "className": "HN-KS26-CNTT3",
+    "courseCode": "IT103A-K26",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 83.8,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-KS26-CNTT4|IT103A-K26": {
+    "cohort": "KS26",
+    "className": "HN-KS26-CNTT4",
+    "courseCode": "IT103A-K26",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 53.1,
+    "coursePriorPct": 89.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HCM-K26-QTKD1|MKT101": {
+    "cohort": "KS26",
+    "className": "HCM-K26-QTKD1",
+    "courseCode": "MKT101",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 85.0,
+    "coursePriorPct": 94.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-K26-QTKD1|MKT101": {
+    "cohort": "KS26",
+    "className": "HN-K26-QTKD1",
+    "courseCode": "MKT101",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 79.7,
+    "coursePriorPct": 94.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-K26-QTKD2|MKT101": {
+    "cohort": "KS26",
+    "className": "HN-K26-QTKD2",
+    "courseCode": "MKT101",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 81.2,
+    "coursePriorPct": 94.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  },
+  "HN-K26-QTKD3|MKT101": {
+    "cohort": "KS26",
+    "className": "HN-K26-QTKD3",
+    "courseCode": "MKT101",
+    "lockedDate": "2026-12-15",
+    "lockedPassForecastPct": 64.1,
+    "coursePriorPct": 94.0,
+    "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
+  }
+}

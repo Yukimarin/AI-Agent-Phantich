@@ -1,0 +1,175 @@
+{
+  "period": "2026-W41",
+  "asOf": "2026-10-05",
+  "confirmedBy": "User (05/10/2026)",
+  "items": [
+    {
+      "className": "HN-K26-QTKD3",
+      "courseCode": "SSK102",
+      "cc_count": 12,
+      "bt_count": 37,
+      "el_count": 8
+    },
+    {
+      "className": "HN-KS26-CNTT2",
+      "courseCode": "SKL01",
+      "cc_count": 15,
+      "bt_count": 5,
+      "el_count": 2
+    },
+    {
+      "className": "HN-KS26-CNTT1",
+      "courseCode": "SKL01",
+      "cc_count": 10,
+      "bt_count": 4,
+      "el_count": 9
+    },
+    {
+      "className": "HN-K26-QTKD3",
+      "courseCode": "SSK103",
+      "cc_count": 9,
+      "bt_count": 3,
+      "el_count": 9
+    },
+    {
+      "className": "HCM-KS26-CNTT2",
+      "courseCode": "SKL01",
+      "cc_count": 6,
+      "bt_count": 5,
+      "el_count": 9
+    },
+    {
+      "className": "HN-K26-QTKD2",
+      "courseCode": "SSK103",
+      "cc_count": 7,
+      "bt_count": 6,
+      "el_count": 5
+    },
+    {
+      "className": "HN-K26-QTKD1",
+      "courseCode": "SSK103",
+      "cc_count": 10,
+      "bt_count": 3,
+      "el_count": 3
+    },
+    {
+      "className": "HCM-KS26-CNTT1",
+      "courseCode": "IT108-K26",
+      "cc_count": 2,
+      "bt_count": 0,
+      "el_count": 26
+    },
+    {
+      "className": "HN-K26-QTKD2",
+      "courseCode": "SSK102",
+      "cc_count": 5,
+      "bt_count": 4,
+      "el_count": 10
+    },
+    {
+      "className": "HN-K26-QTKD3",
+      "courseCode": "ENG105-K26",
+      "cc_count": 8,
+      "bt_count": 0,
+      "el_count": 10
+    },
+    {
+      "className": "HN-K26-QTKD2",
+      "courseCode": "ENG105-K26",
+      "cc_count": 6,
+      "bt_count": 0,
+      "el_count": 13
+    },
+    {
+      "className": "HCM-KS26-CNTT1",
+      "courseCode": "SKL01",
+      "cc_count": 7,
+      "bt_count": 2,
+      "el_count": 6
+    },
+    {
+      "className": "HCM-KS26-CNTT2",
+      "courseCode": "IT108-K26",
+      "cc_count": 2,
+      "bt_count": 0,
+      "el_count": 14
+    },
+    {
+      "className": "HN-K26-QTKD1",
+      "courseCode": "SSK102",
+      "cc_count": 3,
+      "bt_count": 4,
+      "el_count": 3
+    },
+    {
+      "className": "HCM-KS26-CNTT2",
+      "courseCode": "ENG105-K26",
+      "cc_count": 3,
+      "bt_count": 0,
+      "el_count": 9
+    },
+    {
+      "className": "HN-KS26-CNTT3",
+      "courseCode": "SKL01",
+      "cc_count": 3,
+      "bt_count": 1,
+      "el_count": 3
+    },
+    {
+      "className": "HN-KS26-CNTT1",
+      "courseCode": "IT108-K26",
+      "cc_count": 2,
+      "bt_count": 0,
+      "el_count": 5
+    },
+    {
+      "className": "HN-K26-QTKD1",
+      "courseCode": "ENG105-K26",
+      "cc_count": 0,
+      "bt_count": 0,
+      "el_count": 6
+    },
+    {
+      "className": "HN-KS26-CNTT3",
+      "courseCode": "ENG105-K26",
+      "cc_count": 1,
+      "bt_count": 0,
+      "el_count": 3
+    },
+    {
+      "className": "HCM-KS26-CNTT1",
+      "courseCode": "ENG105-K26",
+      "cc_count": 0,
+      "bt_count": 0,
+      "el_count": 5
+    },
+    {
+      "className": "HN-KS26-CNTT1",
+      "courseCode": "JPN105-K26",
+      "cc_count": 0,
+      "bt_count": 0,
+      "el_count": 4
+    },
+    {
+      "className": "HN-KS26-CNTT2",
+      "courseCode": "IT108-K26",
+      "cc_count": 0,
+      "bt_count": 0,
+      "el_count": 2
+    },
+    {
+      "className": "HN-KS26-CNTT3",
+      "courseCode": "IT108-K26",
+      "cc_count": 0,
+      "bt_count": 0,
+      "el_count": 2
+    },
+    {
+      "className": "HN-KS26-CNTT2",
+      "courseCode": "ENG105-K26",
+      "cc_count": 0,
+      "bt_count": 0,
+      "el_count": 1
+    }
+  ]
+}

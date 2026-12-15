@@ -137,6 +137,40 @@ def cmd_daily(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_crm(args: argparse.Namespace) -> int:
+    from pmo.crm import server, student_builder
+
+    if args.build_only:
+        payload = student_builder.build_all()
+        st = payload["stats"]
+        print(f"✅ Đã build Student 360°: {st['total']} SV | Theo khóa: {st['byCohort']} | Rủi ro: {st['byRisk']}")
+        for w in payload.get("warnings", []):
+            print(f"⚠️ {w}")
+        return 0
+
+    server.run_server(
+        port=args.port,
+        open_browser=not args.no_browser,
+        rebuild=args.rebuild,
+    )
+    return 0
+
+
+def cmd_lookup(args: argparse.Namespace) -> int:
+    from pmo.lookup import run_lookup
+
+    print(run_lookup(args.query, export_excel=args.excel, limit=args.limit))
+    return 0
+
+
+def cmd_theme_sync(args: argparse.Namespace) -> int:
+    from pmo.ui_theme import run_cleanup_and_theme_sync
+
+    res = run_cleanup_and_theme_sync()
+    print(f"✅ Đã dọn dẹp & đồng bộ giao diện hiện đại: đổi tên={res['renamed']} · lưu trữ cũ={res['archived']} · đồng bộ UI={res['themed']} · Hub={res['hub']}")
+    return 0
+
+
 def cmd_pipeline(args: argparse.Namespace) -> int:
     rc = cmd_run(args)
     if rc != 0:
@@ -152,6 +186,8 @@ def cmd_pipeline(args: argparse.Namespace) -> int:
     digest.build_digest(period)
     publisher.organize_adhoc_and_mixed_files()
     publisher.publish_regular_reports(period)
+    from pmo.ui_theme import run_cleanup_and_theme_sync
+    run_cleanup_and_theme_sync()
     retention.enforce_retention(keep_recent=2)
     return 0
 
@@ -186,6 +222,19 @@ def main(argv: list[str] | None = None) -> int:
     pl.add_argument("--skip-tests", action="store_true")
     pl.add_argument("--fast", action="store_true", help="Chế độ nhanh (tái sử dụng cache Worklane)")
     pl.set_defaults(func=cmd_pipeline)
+    crm = sub.add_parser("crm", help="Mở Cổng Tra cứu Học tập Sinh viên (Tư vấn viên)")
+    crm.add_argument("--build-only", action="store_true", help="Chỉ tổng hợp data/crm/students_360.json rồi thoát")
+    crm.add_argument("--rebuild", action="store_true", help="Đồng bộ lại dữ liệu trước khi mở web")
+    crm.add_argument("--port", type=int, default=8765, help="Cổng web CRM (mặc định: 8765)")
+    crm.add_argument("--no-browser", action="store_true", help="Không tự động mở trình duyệt")
+    crm.set_defaults(func=cmd_crm)
+    lk = sub.add_parser("lookup", help="Tra cứu nhanh 0-scan SV / Lớp / Giảng viên / Worklane (tiết kiệm token)")
+    lk.add_argument("query", help="Tên SV, Mã SV, Mã lớp hoặc Tên giảng viên")
+    lk.add_argument("--excel", action="store_true", help="Xuất ngay file Excel hồ sơ học vụ 11 cột nếu khớp SV")
+    lk.add_argument("--limit", type=int, default=5, help="Số kết quả tối đa (mặc định: 5)")
+    lk.set_defaults(func=cmd_lookup)
+    ts = sub.add_parser("theme-sync", help="Dọn rác, chuẩn hóa tên file báo cáo & đồng bộ giao diện sáng hiện đại (0 token)")
+    ts.set_defaults(func=cmd_theme_sync)
     args = p.parse_args(argv)
     return args.func(args)
 

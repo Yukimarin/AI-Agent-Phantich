@@ -1,0 +1,9 @@
+name = "rikkei-ptit-lms-proxy"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "*"
+
+# Cài LMS_TOKEN bằng lệnh bí mật (KHÔNG ghi token vào file này):
+# npx wrangler secret put LMS_TOKEN

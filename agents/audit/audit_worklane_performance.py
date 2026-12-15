@@ -68,8 +68,38 @@ WORKDAYS_OCT_01_27 = [
     "2026-10-26", "2026-10-27"
 ]
 
+WORKDAYS_NOV_FULL = [
+    "2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06",
+    "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13",
+    "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20",
+    "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27",
+    "2026-11-30"
+]
+
+ALL_DATES_NOV = [f"2026-11-{d:02d}" for d in range(1, 31)]
+
+WORKDAYS_NOV_01_23 = [d for d in WORKDAYS_NOV_FULL if d <= "2026-11-23"]
+
 # Các kỳ tuần / lũy kế (chuẩn 8h/ngày): key -> (cache, ngày làm việc, tiêu đề, ngày chốt, loại NS nghỉ trước ngày)
 WEEKLY_PERIODS = {
+    "nov_full": (r"data/processed/daily_reports_raw_cache.json",
+                 WORKDAYS_NOV_FULL,
+                 "Toàn bộ Tháng 11/2026: 01/11 - 30/11/2026 (21 ngày làm việc - Chuẩn 168h)", "2026-11-30", "2026-11-01"),
+    "nov_01_23": (r"data/processed/daily_reports_raw_cache.json",
+                  WORKDAYS_NOV_01_23,
+                  "Kỳ 01/11 - 23/11/2026 (16 ngày làm việc đầu tháng - Chuẩn 128h)", "2026-11-23", "2026-11-01"),
+    "week_23_27_nov": (r"data/processed/daily_reports_raw_cache.json",
+                       ["2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27"],
+                       "Tuần 23/11 - 27/11/2026 (5 ngày - Hiệu suất 40h/tuần)", "2026-11-27", "2026-11-23"),
+    "week_16_20_nov": (r"data/processed/daily_reports_raw_cache.json",
+                       ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"],
+                       "Tuần 16/11 - 20/11/2026 (5 ngày - Hiệu suất 40h/tuần)", "2026-11-20", "2026-11-16"),
+    "week_09_13_nov": (r"data/processed/daily_reports_raw_cache.json",
+                       ["2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13"],
+                       "Tuần 09/11 - 13/11/2026 (5 ngày - Hiệu suất 40h/tuần)", "2026-11-13", "2026-11-09"),
+    "week_02_06_nov": (r"data/processed/daily_reports_raw_cache.json",
+                       ["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06"],
+                       "Tuần 02/11 - 06/11/2026 (5 ngày - Hiệu suất 40h/tuần)", "2026-11-06", "2026-11-02"),
     "oct_01_27": (r"data/processed/daily_reports_raw_cache.json",
                   WORKDAYS_OCT_01_27,
                   "Kỳ 01/10 - 27/10/2026 (15 ngày làm việc - Đã trừ tuần nghỉ du lịch 20/10-23/10)", "2026-10-27", "2026-10-01"),
@@ -525,9 +555,14 @@ def audit_period_data(period_name="week_14_18"):
     is_weekly = period_name in WEEKLY_PERIODS
     if is_weekly:
         cache_path, effective_workdays, period_title, audit_date_str, drop_before = WEEKLY_PERIODS[period_name]
-        all_dates_to_scan = effective_workdays
-        excess_hours_threshold = 15.0 if len(effective_workdays) >= 10 else 8.0
-        free_tasks_threshold = 4 if len(effective_workdays) >= 10 else 3
+        if period_name == "nov_full":
+            all_dates_to_scan = ALL_DATES_NOV
+        elif period_name == "nov_01_23":
+            all_dates_to_scan = [d for d in ALL_DATES_NOV if d <= "2026-11-23"]
+        else:
+            all_dates_to_scan = effective_workdays
+        excess_hours_threshold = 20.0 if len(effective_workdays) >= 16 else (15.0 if len(effective_workdays) >= 10 else 8.0)
+        free_tasks_threshold = 5 if len(effective_workdays) >= 16 else (4 if len(effective_workdays) >= 10 else 3)
     elif period_name == "sept_01_08":
         cache_path = r"data/processed/daily_reports_sept_01_08.json"
         effective_workdays = WORKDAYS_SEPT
@@ -893,11 +928,29 @@ def audit_all_staff_v2():
         json.dump(payload_oct_01_27, f, indent=2, ensure_ascii=False)
     print(f"✓ Đã xuất kiểm toán Kỳ 01/10 - 27/10/2026 (15 ngày) vào: {oct_file}")
 
+    # 3.10 Kiểm toán các kỳ Tháng 11/2026 (Toàn tháng 01/11-30/11, 01/11-23/11 & các tuần T11)
+    nov_periods = {}
+    for nk in ("nov_full", "nov_01_23", "week_23_27_nov", "week_16_20_nov", "week_09_13_nov", "week_02_06_nov"):
+        p_nov = audit_period_data(nk)
+        nov_periods[nk] = p_nov
+        nf = f"data/processed/worklane_audit_{nk}.json"
+        with open(nf, "w", encoding="utf-8") as f:
+            json.dump(p_nov, f, indent=2, ensure_ascii=False)
+        print(f"✓ Đã xuất kiểm toán {nk} vào: {nf}")
+
+    payload_nov_full = nov_periods["nov_full"]
+
     # 4. Xuất file tổng hợp tương thích (Combined Detailed)
-    # Mặc định summary và staff_details là kỳ 01/10 - 27/10/2026 (oct_01_27)
+    # Mặc định summary và staff_details là kỳ Toàn bộ Tháng 11/2026 (nov_full)
     combined_payload = {
-        **payload_oct_01_27,
+        **payload_nov_full,
         "periods": {
+            "nov_full": payload_nov_full,
+            "nov_01_23": nov_periods["nov_01_23"],
+            "week_23_27_nov": nov_periods["week_23_27_nov"],
+            "week_16_20_nov": nov_periods["week_16_20_nov"],
+            "week_09_13_nov": nov_periods["week_09_13_nov"],
+            "week_02_06_nov": nov_periods["week_02_06_nov"],
             "oct_01_27": payload_oct_01_27,
             "week_12_16": payload_w42,
             "week_05_09": payload_w41,
@@ -912,12 +965,16 @@ def audit_all_staff_v2():
     out_file = r"data/processed/worklane_audit_detailed.json"
     with open(out_file, "w", encoding="utf-8") as f:
         json.dump(combined_payload, f, indent=2, ensure_ascii=False)
-    print(f"✓ Đã cập nhật worklane_audit_detailed.json các kỳ (Mặc định: Kỳ 01/10 - 27/10/2026, 15 ngày làm việc).")
+    print(f"✓ Đã cập nhật worklane_audit_detailed.json các kỳ (Mặc định: Toàn bộ Tháng 11/2026, 21 ngày làm việc).")
 
-    print("\n--- TỔNG KẾT KỲ 01/10 - 27/10/2026 (15 NGÀY LÀM VIỆC, ĐÃ TRỪ NGHỈ DU LỊCH 20-23/10) ---")
-    s_oct = payload_oct_01_27['summary']
-    print(f"- Tổng nhân sự: {s_oct['total_staff']} | Nộp báo cáo: {s_oct['overall_compliance_rate']}% | Khai: {s_oct['total_declared_hours']}h | Chuẩn Master: {s_oct['total_standard_hours']}h | Dôi dư: +{s_oct['total_excess_hours']}h")
-    print(f"- Chưa đạt chuẩn giờ: {s_oct['count_under_40h']} | Bỏ trống: {s_oct['count_missing']} | Chuẩn mực: {s_oct['count_compliant']} | Có task ngoài Master: {s_oct['count_free_tasks_staff']}")
+    print("\n--- TỔNG KẾT THÁNG 11/2026 (01/11 - 30/11/2026, 21 NGÀY LÀM VIỆC - CHUẨN 168H) ---")
+    s_nov = payload_nov_full['summary']
+    print(f"- Tổng nhân sự: {s_nov['total_staff']} | Nộp báo cáo: {s_nov['overall_compliance_rate']}% | Khai: {s_nov['total_declared_hours']}h | Chuẩn Master: {s_nov['total_standard_hours']}h | Dôi dư: +{s_nov['total_excess_hours']}h")
+    print(f"- Chưa đạt chuẩn giờ: {s_nov['count_under_40h']} | Bỏ trống: {s_nov['count_missing']} | Chuẩn mực: {s_nov['count_compliant']} | Có task ngoài Master: {s_nov['count_free_tasks_staff']}")
+
+    print("\n--- TỔNG KẾT KỲ 01/11 - 23/11/2026 (16 NGÀY ĐẦU THÁNG - CHUẨN 128H) ---")
+    s_n23 = nov_periods['nov_01_23']['summary']
+    print(f"- Tổng nhân sự: {s_n23['total_staff']} | Nộp báo cáo: {s_n23['overall_compliance_rate']}% | Khai: {s_n23['total_declared_hours']}h | Chuẩn Master: {s_n23['total_standard_hours']}h | Dôi dư: +{s_n23['total_excess_hours']}h")
 
     print("\n--- TỔNG KẾT KỲ TUẦN 05/10 - 09/10/2026 (40H/TUẦN) ---")
     s = payload_w41['summary']

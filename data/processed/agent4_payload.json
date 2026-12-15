@@ -45,11 +45,11 @@
       "hours": 32.5,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Chuẩn bị giảng dạy KN học tập chủ động và PTBT SS3' chưa định dạng (gán tạm 30 phút)",
         "Task 'Giảng dạy lý lý thuyết KN học tập chủ động và PTBT SS3' chưa định dạng (gán tạm 30 phút)",
         "Task 'Hỗ trợ sinh viên: giải đáp thắc mắc, giao BTVN, check điểm danh, lỗi LMS, nhắc nhở chung' chưa định dạng (gán tạm 30 phút)",
         "Task 'Nghỉ phép 0,5 ngày' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Xây dựng Tiêu chuẩn bài tập thực hành môn KNM' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chấm thi cuối môn MAN107' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Xây dựng Tiêu chuẩn bài tập thực hành môn KNM' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [
         "2026-09-24"
@@ -112,11 +112,11 @@
       "hours": 40.0,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Giảng dạy lý thuyết ss 3 môn kỹ năng HT chủ động và pt bản thân k26qtkd1' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Giảng dạy lý thuyết ss 3 môn kỹ năng HT chủ động và pt bản thân k26qtkd3' chưa định dạng (gán tạm 30 phút)",
         "Task 'Kiểm tra BTVN ss 2 K26qtkd1' chưa định dạng (gán tạm 30 phút)",
         "Task 'Kiểm tra BTVN ss 2 K26qtkd3' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chăm sóc sinh viên k26qtkd1' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chăm sóc sinh viên k26qtkd3' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Kiểm tra BTVN ss 3 K26qtkd1' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Chăm sóc sinh viên k26qtkd1' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": [
@@ -141,11 +141,11 @@
       "hours": 41.0,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Chuẩn bị giảng dạy MAN107 - SS11' chưa định dạng (gán tạm 30 phút)",
         "Task 'Giảng dạy QTKDS MAN107 QTKD1 SS11' chưa định dạng (gán tạm 30 phút)",
         "Task 'Giảng dạy QTKDS MAN107 QTKD2 SS11' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Cập nhật thông tin, gửi yêu cầu hoạt động, kiểm tra thực hành trên lớp, liên hệ nhắc nhở về tình hình chỉ số sinh viên' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Kiểm tra tình trạng điểm danh và hoàn thiện điểm danh, đơn phép' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Giảng dạy QTKDS MAN107 QTKD1 SS12' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Hỗ trợ sinh viên về các vấn đề học tập, chỉ số, nhắn tin trao đổi cùng Trợ giảng và CVHT để trao đổi tình hình lớp học' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Cập nhật thông tin, gửi yêu cầu hoạt động, kiểm tra thực hành trên lớp, liên hệ nhắc nhở về tình hình chỉ số sinh viên' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": []
@@ -157,11 +157,11 @@
       "hours": 39.5,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Chuẩn bị giảng dạy HCM QTKD1' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Giảng dạy lý thuyết HCM QTKD1' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Kiểm tra BTVN: Môn KNM không có trợ giảng, không có chấm AI' chưa định dạng (gán tạm 30 phút)",
         "Task 'Hỗ trợ sinh viên HCM QTKD1: duyệt đơn 2 sinh viên vắng có phép, hướng dẫn dùng LMS AI, bổ sung BTVN' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Nghiên cứu nội dung thực hành Session 4 và viết hướng dẫn sinh viên định hướng nghề nghiệp - SSK101' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Nghiên cứu nội dung Kỹ năng làm việc nhóm: Session 1' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Nghiên cứu nội dung Kỹ năng làm việc nhóm: Session 2' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Sự kiện: OPEN DAY & MÃ ĐÁO – RÙA VÀNG THÁNG 9' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Nghiên cứu nội dung thực hành Session 4 và viết hướng dẫn sinh viên định hướng nghề nghiệp - SSK101' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": [
@@ -193,10 +193,10 @@
       "completion_rate": 100.0,
       "warning_flags": [
         "Task 'Học tập bồi dưỡng: Hoàn tất nghiên cứu nội dung môn Quản trị học đã triển khai k25' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Nghiên cứu cập nhật kiến thức học phần mới: Hoàn thiện kịch bản, slide Session 1 Tư duy phân tích chuẩn bị test hệ thống' chưa định dạng (gán tạm 30 phút)",
         "Task 'Cố vấn học tập: Tham gia hỗ trợ bộ phận QLĐT Chương trình Định hướng cho K26 - QTKD' chưa định dạng (gán tạm 30 phút)",
         "Task 'Báo cáo kết quả ngày và lên kế hoạch công việc cho ngày tiếp theo' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Nghỉ phép nửa ngày (Đã xin Leader)' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Cố vấn học tập: Sinh hoạt lớp, bầu lớp trưởng, bí thư lắng nghe tâm tư SV' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Nghỉ phép nửa ngày (Đã xin Leader)' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": []
@@ -231,11 +231,11 @@
       "hours": 40.0,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Nghiên cứu học liệu môn MAN107 SS01 chuẩn bị chấm thi vấn đáp' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Nghiên cứu học liệu môn MAN107 SS02 chuẩn bị chấm thi vấn đáp' chưa định dạng (gán tạm 30 phút)",
         "Task 'Nghỉ phép buổi sáng' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Nghỉ phép sáng' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Giảng dạy Session 01 SSK102 lớp QTKD1' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Giảng dạy Session 01 SSK102 lớp QTKD3' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Trao đổi công việc học tập của lớp với các cô CVHT, TG lớp' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Nghiên cứu học liệu môn MAN107 SS04 chuẩn bị chấm thi vấn đáp' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Nghiên cứu học liệu môn MAN107 SS06 chuẩn bị chấm thi vấn đáp' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": []
@@ -311,6 +311,12 @@
       ],
       "assigned_projects": [
         {
+          "name": "[PTIT-K24] Sản xuất tài nguyên môn Microservice in Action",
+          "pic": "Hồ Xuân Hùng",
+          "health": "ON_TRACK",
+          "status": "COMPLETED"
+        },
+        {
           "name": "[PTIT-K24] Triển khai giảng dạy K24 môn AI Application in Action",
           "pic": "Hồ Xuân Hùng",
           "health": "ON_TRACK",
@@ -321,12 +327,6 @@
           "pic": "Hồ Xuân Hùng",
           "health": "OFF_TRACK",
           "status": "ACTIVE"
-        },
-        {
-          "name": "[PTIT-K24] Sản xuất tài nguyên môn Microservice in Action",
-          "pic": "Hồ Xuân Hùng",
-          "health": "ON_TRACK",
-          "status": "COMPLETED"
         }
       ]
     },
@@ -338,10 +338,10 @@
       "completion_rate": 100.0,
       "warning_flags": [
         "Task 'xin nghỉ có phép' chưa định dạng (gán tạm 30 phút)",
+        "Task 'review mindmap session 08' chưa định dạng (gán tạm 30 phút)",
+        "Task 'review bài tập về nhà session 09' chưa định dạng (gán tạm 30 phút)",
         "Task 'trông thi hackathon K25-CNTT3' chưa định dạng (gán tạm 30 phút)",
-        "Task 'họp giao ban' chưa định dạng (gán tạm 30 phút)",
-        "Task 'giảng dạy lớp K26-CNTT1' chưa định dạng (gán tạm 30 phút)",
-        "Task 'chăm sóc sinh viên' chưa định dạng (gán tạm 30 phút)"
+        "Task 'review video session 10 lesson 1' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": [
@@ -443,11 +443,11 @@
       "hours": 41.0,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Chuẩn bị bài giảng' chưa định dạng (gán tạm 30 phút)",
         "Task 'Vào lớp hướng dẫn bài tập CNTT3' chưa định dạng (gán tạm 30 phút)",
         "Task 'Vào lớp hướng dẫn bài tập CNTT4' chưa định dạng (gán tạm 30 phút)",
         "Task 'Check bài tập CNTT4' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Check Bài tâp CNTT3' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chăm sóc Sinh viên' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Check Bài tâp CNTT3' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [
         "2026-09-24"
@@ -513,11 +513,11 @@
       "hours": 40.0,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Review mindmap Session 14 (Đã gửi Feedback cho thầy Kiên)' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review mindmap Session 16 (Đã gửi Feedback cho thầy Kiên)' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review Quiz Lesson SS10 (4 Lesson) (Đã Gửi Feedback cho thầy Lâm)' chưa định dạng (gán tạm 30 phút)",
         "Task 'Sửa lại (edit + đẩy lại) Video SS8 , một số từ ngữ dùng chưa đúng' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Sửa lại (edit + đẩy lại) Video SS10 , một số từ ngữ dùng chưa đúng' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chấm Thi Hackthon nhập môn công nghệ thông tin' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Sửa lại (edit + đẩy lại) Video SS12 , một số từ ngữ dùng chưa đúng' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Trông Thi hackthon lớp CNTT1' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Sửa lại (edit + đẩy lại) Video SS10 , một số từ ngữ dùng chưa đúng' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": [
@@ -619,11 +619,11 @@
       "hours": 40.0,
       "completion_rate": 100.0,
       "warning_flags": [
-        "Task 'Lên kịch bản giảng dạy Chương 1 môn Nhập môn CNTT' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Lên kịch bản giảng dạy Chương 2 môn Nhập môn CNTT' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Lên kịch bản giảng dạy Chương 3 môn Nhập môn CNTT' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Lên kịch bản giảng dạy Chương 5 môn Nhập môn CNTT' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Tham gia khai giảng K26' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Review Quiz Lesson - Môn Nhập môn CNTT Session 01 Lesson 01' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review Quiz Lesson - Môn Nhập môn CNTT Session 01 Lesson 02' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review Quiz Lesson - Môn Nhập môn CNTT Session 01 Lesson 03' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review Quiz Lesson - Môn Nhập môn CNTT Session 01 Lesson 04' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review Quiz Lesson - Môn Nhập môn CNTT Session 01 Lesson 05' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": [
@@ -660,9 +660,9 @@
       "warning_flags": [
         "Task 'Triển khai buổi thực hành Session 16 lớp K25 CNTT5' chưa định dạng (gán tạm 30 phút)",
         "Task 'Triển khai buổi thực hành Session 16 lớp K25 CNTT7' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chăm sóc sinh viên nghỉ học không phép' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Giảng dạy buổi lý thuyết K25 CNTT7' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Giảng dạy buổi lý thuyết K25 CNTT5' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Review slide bài học Lesson 1 Session 17 môn PTTKHT' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review slide bài học Lesson 2 Session 17 môn PTTKHT' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review slide bài học Lesson 3 Session 17 môn PTTKHT' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [
         "2026-09-28"
@@ -692,11 +692,11 @@
       "hours": 32.0,
       "completion_rate": 100.0,
       "warning_flags": [
-        "Task 'IT105-Session21- Quiz 100 câu cuối môn: Hỗ trợ điều chỉnh học liệu sau feedback - (Đã báo cáo thầy Lê Hà Thanh Sang)' chưa định dạng (gán tạm 30 phút)",
-        "Task 'HCM-KS25-CNTT6-IT105 -Session 16: Chăm sóc sinh viên (Rà soát nhắc nhở sinh viên đang có điểm Rpoint thấp tranh thủ kiếm thêm điểm Rpoint khi phát biểu vì còn vài buổi nữa sẽ kết thúc môn)' chưa định dạng (gán tạm 30 phút)",
-        "Task 'HCM-KS24-CNTT1-IT214 -Session 15: Chăm sóc sinh viên. (Rà soát nhắc nhở sinh viên đang có điểm Rpoint thấp tranh thủ kiếm thêm điểm Rpoint khi phát biểu vì còn vài buổi nữa sẽ kết thúc môn)' chưa định dạng (gán tạm 30 phút)",
-        "Task 'HCM-KS25-CNTT6-IT105 -Session 17: Chăm sóc sinh viên' chưa định dạng (gán tạm 30 phút)",
-        "Task 'HCM-KS25-CNTT6-IT105 -Session 18: Chăm sóc sinh viên' chưa định dạng (gán tạm 30 phút)"
+        "Task 'HCM-KS25-CNTT6-IT105 -Session 15: Chấm bài tập về nhà. (Đã báo cáo Giảng viên)' chưa định dạng (gán tạm 30 phút)",
+        "Task 'HCM-KS24-CNTT1-IT214 -Session 14: Chấm bài tập về nhà.(Đã báo cáo Giảng viên)' chưa định dạng (gán tạm 30 phút)",
+        "Task 'HCM-KS24-CNTT1-IT214 -Session 14: Kiểm tra hoạt động nhóm (Đã báo cáo Giảng viên)' chưa định dạng (gán tạm 30 phút)",
+        "Task 'HCM-KS25-CNTT6-IT105 -Session15: Kiểm tra hoạt động nhóm (Đã báo cáo Giảng viên)' chưa định dạng (gán tạm 30 phút)",
+        "Task 'IT105-Session21- Quiz 100 câu cuối môn: Hỗ trợ điều chỉnh học liệu sau feedback - (Đã báo cáo thầy Lê Hà Thanh Sang)' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": []
@@ -708,11 +708,11 @@
       "hours": 33.0,
       "completion_rate": 100.0,
       "warning_flags": [
+        "Task 'Giảng dạy lý thuyết ca buổi 16 3 tiếng' chưa định dạng (gán tạm 30 phút)",
         "Task 'Chăm sóc sinh viên' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Chuẩn bị giảng dạy lý thuyết buổi 17' chưa định dạng (gán tạm 30 phút)",
         "Task 'Feedback hệ thống LMS AI admin' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chăm sóc sinh viên' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Chấm thi Hackathon lớp HN-CNTT5 (20 bạn)' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Giảng dạy buổi thực hành lớp CNTT6 - ca 2 tiếng' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Giảng dạy lý thuyết ca 2 tiếng' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": [
@@ -816,13 +816,13 @@
           "status": "ACTIVE"
         },
         {
-          "name": "🔵 [RE x PREP/JAXTINA] CHƯƠNG TRÌNH TIẾNG ANH K24 & K25",
+          "name": "🔵 [RExPTIT] ENGLISH PROGRAM FOR K26",
           "pic": "Lò Thị Ngọc Anh",
           "health": "ON_TRACK",
           "status": "ACTIVE"
         },
         {
-          "name": "🔵 [RExPTIT] ENGLISH PROGRAM FOR K26",
+          "name": "🔵 [RE x PREP/JAXTINA] CHƯƠNG TRÌNH TIẾNG ANH K24 & K25",
           "pic": "Lò Thị Ngọc Anh",
           "health": "ON_TRACK",
           "status": "ACTIVE"
@@ -904,10 +904,10 @@
       "completion_rate": 100.0,
       "warning_flags": [
         "Task 'Chỉnh sửa slides ENG105' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Làm slide [ENG105] Course Review - Lesson 23' chưa định dạng (gán tạm 30 phút)",
+        "Task 'Review kế hoạch Mid-course Test & Final Test với cô Nhung' chưa định dạng (gán tạm 30 phút)",
         "Task 'Training sử dụng LMS' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Check LMS ENG105' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Xem lại video LMS: [RE] TRAINING SỬ DỤNG LMS CHO GV & TG' chưa định dạng (gán tạm 30 phút)",
-        "Task 'Xem video hướng dẫn dùng base' chưa định dạng (gán tạm 30 phút)"
+        "Task 'Review Quy trình/quy định vận hành với trợ giảng' chưa định dạng (gán tạm 30 phút)"
       ],
       "miss_days": [],
       "assigned_projects": []
@@ -996,13 +996,13 @@
       "miss_days": [],
       "assigned_projects": [
         {
-          "name": "[QLĐT] - Xây dựng cổng hành chính 1 cửa trên HT LMS AI",
+          "name": "[QLĐT] - Soạn thảo bộ Quy định đào tạo (hê PTIT)",
           "pic": "Trần Thị Mỹ Phước",
           "health": "ON_TRACK",
           "status": "ACTIVE"
         },
         {
-          "name": "[QLĐT] - Soạn thảo bộ Quy định đào tạo (hê PTIT)",
+          "name": "[QLĐT] - Xây dựng cổng hành chính 1 cửa trên HT LMS AI",
           "pic": "Trần Thị Mỹ Phước",
           "health": "ON_TRACK",
           "status": "ACTIVE"
@@ -1024,14 +1024,14 @@
       "status": "COMPLETED"
     },
     {
-      "name": "[HN-KS25-CNTT]Sản xuất tài nguyên Python Web",
-      "pic": "Trịnh Quốc Hai",
+      "name": "🔵 [RE] ENGLISH EXAMINATION",
+      "pic": "Lò Thị Ngọc Anh",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
     {
-      "name": "🔵 [RE] ENGLISH EXAMINATION",
-      "pic": "Lò Thị Ngọc Anh",
+      "name": "[QTKDS] Câu lạc bộ chuyên môn BCC",
+      "pic": "Nguyễn Thị Như Quỳnh",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1048,8 +1048,14 @@
       "status": "COMPLETED"
     },
     {
-      "name": "🔵 [RE x PREP/JAXTINA] CHƯƠNG TRÌNH TIẾNG ANH K24 & K25",
+      "name": "🔵 [RExPTIT] ENGLISH PROGRAM FOR K26",
       "pic": "Lò Thị Ngọc Anh",
+      "health": "ON_TRACK",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "[HN-KS25-CNTT]Sản xuất tài nguyên Python Web",
+      "pic": "Trịnh Quốc Hai",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1060,20 +1066,14 @@
       "status": "COMPLETED"
     },
     {
+      "name": "🔵 [RE x PREP/JAXTINA] CHƯƠNG TRÌNH TIẾNG ANH K24 & K25",
+      "pic": "Lò Thị Ngọc Anh",
+      "health": "ON_TRACK",
+      "status": "ACTIVE"
+    },
+    {
       "name": "🇯🇵 [PTIT-JPN] Quản lý chất lượng bộ môn Tiếng Nhật KS24, KS25",
       "pic": "Giáp Thị Minh Hằng",
-      "health": "ON_TRACK",
-      "status": "ACTIVE"
-    },
-    {
-      "name": "[QLĐT] - Xây dựng cổng hành chính 1 cửa trên HT LMS AI",
-      "pic": "Trần Thị Mỹ Phước",
-      "health": "ON_TRACK",
-      "status": "ACTIVE"
-    },
-    {
-      "name": "[QLĐT] - Xây dựng bộ tiêu chuẩn QLĐT",
-      "pic": "Nguyễn Thị Tươi",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1084,8 +1084,20 @@
       "status": "ACTIVE"
     },
     {
-      "name": "🔵 [RExPTIT] ENGLISH PROGRAM FOR K26",
-      "pic": "Lò Thị Ngọc Anh",
+      "name": "[QLĐT] - Xây dựng bộ tiêu chuẩn QLĐT",
+      "pic": "Nguyễn Thị Tươi",
+      "health": "ON_TRACK",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "[QLĐT] - Soạn thảo bộ Quy định đào tạo (hê PTIT)",
+      "pic": "Trần Thị Mỹ Phước",
+      "health": "ON_TRACK",
+      "status": "ACTIVE"
+    },
+    {
+      "name": "[QLĐT] - Xây dựng cổng hành chính 1 cửa trên HT LMS AI",
+      "pic": "Trần Thị Mỹ Phước",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1096,10 +1108,16 @@
       "status": "ACTIVE"
     },
     {
-      "name": "[QLĐT] - Soạn thảo bộ Quy định đào tạo (hê PTIT)",
-      "pic": "Trần Thị Mỹ Phước",
+      "name": "[QTKD] Nghiên cứu ứng dụng AI Agent hỗ trợ công việc của GV/TG",
+      "pic": "Hoàng Thị Kim Oanh",
       "health": "ON_TRACK",
-      "status": "ACTIVE"
+      "status": "COMPLETED"
+    },
+    {
+      "name": "[PTIT-K24] Sản xuất tài nguyên môn Microservice in Action",
+      "pic": "Hồ Xuân Hùng",
+      "health": "ON_TRACK",
+      "status": "COMPLETED"
     },
     {
       "name": "[PTIT-K24] Triển khai giảng dạy K24 môn AI Application in Action",
@@ -1114,10 +1132,10 @@
       "status": "COMPLETED"
     },
     {
-      "name": "[QTKD] Nghiên cứu ứng dụng AI Agent hỗ trợ công việc của GV/TG",
+      "name": "[QTKDS] CÔNG VIỆC CHUNG",
       "pic": "Hoàng Thị Kim Oanh",
       "health": "ON_TRACK",
-      "status": "COMPLETED"
+      "status": "ACTIVE"
     },
     {
       "name": "Triển khai môn Dự án K24",
@@ -1138,26 +1156,14 @@
       "status": "ACTIVE"
     },
     {
-      "name": "[QTKDS] CÔNG VIỆC CHUNG",
-      "pic": "Hoàng Thị Kim Oanh",
-      "health": "ON_TRACK",
-      "status": "ACTIVE"
-    },
-    {
       "name": "[RExPTIT] Đánh giá năng lực tổng hợp KNM cho sinh viên CNTT và QTKDS Hà Nội",
       "pic": "Ngô Quang Huấn",
       "health": "ON_TRACK",
       "status": "COMPLETED"
     },
     {
-      "name": "[PTIT-K24] Sản xuất tài nguyên môn Microservice in Action",
-      "pic": "Hồ Xuân Hùng",
-      "health": "ON_TRACK",
-      "status": "COMPLETED"
-    },
-    {
-      "name": "[KS26]_IT101_Nhập môn CNTT",
-      "pic": "Lương Quốc Tuấn",
+      "name": "[QTKDS] CỐ VẤN HỌC TẬP",
+      "pic": "Hoàng Thị Kim Oanh",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1168,8 +1174,8 @@
       "status": "ACTIVE"
     },
     {
-      "name": "[QTKDS] CỐ VẤN HỌC TẬP",
-      "pic": "Hoàng Thị Kim Oanh",
+      "name": "[KS26]_IT101_Nhập môn CNTT",
+      "pic": "Lương Quốc Tuấn",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1180,14 +1186,14 @@
       "status": "ACTIVE"
     },
     {
-      "name": "[KS25]_IT303_Phân tích thiết kế hệ thống",
-      "pic": "Lê Hà Thanh Sang",
+      "name": "[KS24]_IT213_AI Intergration_v2",
+      "pic": "Nguyễn Bá Minh Đạo",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
     {
-      "name": "[KS24]_IT213_AI Intergration_v2",
-      "pic": "Nguyễn Bá Minh Đạo",
+      "name": "[KS25]_IT303_Phân tích thiết kế hệ thống",
+      "pic": "Lê Hà Thanh Sang",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1198,14 +1204,14 @@
       "status": "ACTIVE"
     },
     {
-      "name": "[QTKDS] ĐÀO TẠO, BỒI DƯỠNG NHÂN SỰ",
-      "pic": "Lê Nhựt Mi",
+      "name": "[KS24]_IT212_Microservice_v2",
+      "pic": "Phạm Tuấn Bình",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
     {
-      "name": "[KS24]_IT212_Microservice_v2",
-      "pic": "Phạm Tuấn Bình",
+      "name": "[QTKDS] ĐÀO TẠO, BỒI DƯỠNG NHÂN SỰ",
+      "pic": "Lê Nhựt Mi",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1216,20 +1222,8 @@
       "status": "COMPLETED"
     },
     {
-      "name": "[QTKDS] Câu lạc bộ chuyên môn BCC",
-      "pic": "Nguyễn Thị Như Quỳnh",
-      "health": "ON_TRACK",
-      "status": "ACTIVE"
-    },
-    {
       "name": "🇯🇵 [PTIT-JPN] Sản xuất tài nguyên học kỳ 1 môn JPN101",
       "pic": "Giáp Thị Minh Hằng",
-      "health": "ON_TRACK",
-      "status": "COMPLETED"
-    },
-    {
-      "name": "[QTKDS] Quy trình sản xuất học liệu video",
-      "pic": "Hoàng Thị Hậu",
       "health": "ON_TRACK",
       "status": "COMPLETED"
     },
@@ -1246,10 +1240,10 @@
       "status": "ACTIVE"
     },
     {
-      "name": "🇯🇵 [PTIT-JPN] JPN Talent 01 Project",
-      "pic": "Nguyễn Thu Uyên",
+      "name": "[QTKDS] Quy trình sản xuất học liệu video",
+      "pic": "Hoàng Thị Hậu",
       "health": "ON_TRACK",
-      "status": "ACTIVE"
+      "status": "COMPLETED"
     },
     {
       "name": "[QTKDS] SXTN K25 - Điều chỉnh MAN107",
@@ -1258,8 +1252,8 @@
       "status": "COMPLETED"
     },
     {
-      "name": "[PTIT-JPN] Orientation Week 2026",
-      "pic": "Giáp Thị Minh Hằng",
+      "name": "🇯🇵 [PTIT-JPN] JPN Talent 01 Project",
+      "pic": "Nguyễn Thu Uyên",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1270,14 +1264,14 @@
       "status": "COMPLETED"
     },
     {
-      "name": "[QTKDS] VERIFY HỌC LIỆU K26, 25 - học kỳ 1",
-      "pic": "Hoàng Thị Kim Oanh",
+      "name": "[PTIT-JPN] Orientation Week 2026",
+      "pic": "Giáp Thị Minh Hằng",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
     {
-      "name": "[QTKDS] Nghiên cứu cập nhật kiến thức chuyên môn",
-      "pic": "Nguyễn Ngọc Vân Khanh",
+      "name": "[QTKDS] VERIFY HỌC LIỆU K26, 25 - học kỳ 1",
+      "pic": "Hoàng Thị Kim Oanh",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
@@ -1286,6 +1280,12 @@
       "pic": "Giáp Thị Minh Hằng",
       "health": "ON_TRACK",
       "status": "COMPLETED"
+    },
+    {
+      "name": "[QTKDS] Nghiên cứu cập nhật kiến thức chuyên môn",
+      "pic": "Nguyễn Ngọc Vân Khanh",
+      "health": "ON_TRACK",
+      "status": "ACTIVE"
     },
     {
       "name": "HN-KS26-CNTT1 - JPN105 - Tiếng Nhật cơ sở 1",
@@ -1300,14 +1300,14 @@
       "status": "ACTIVE"
     },
     {
-      "name": "JPN205-RL -  Sản xuất tài nguyên",
-      "pic": "Giáp Thị Minh Hằng",
+      "name": "JPN105-RL - Tiếng Nhật cơ sở 1",
+      "pic": "Nguyễn Thu Uyên",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     },
     {
-      "name": "JPN105-RL - Tiếng Nhật cơ sở 1",
-      "pic": "Nguyễn Thu Uyên",
+      "name": "JPN205-RL -  Sản xuất tài nguyên",
+      "pic": "Giáp Thị Minh Hằng",
       "health": "ON_TRACK",
       "status": "ACTIVE"
     }

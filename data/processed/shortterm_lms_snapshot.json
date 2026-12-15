@@ -1,0 +1,2623 @@
+{
+  "fetchedAt": "2026-12-09T14:22:44.071293+00:00",
+  "periodLabel": "Tháng 11/2026 — Riêng Hệ Ngắn Hạn (01/11 – 30/11, đã loại EMB & BK-AIE · 135 buổi)",
+  "totalActiveClasses": 26,
+  "lmsMatchedClasses": 24,
+  "totalStudents": 409,
+  "uniqueStudents": 400,
+  "studentStatusCounts": {
+    "ĐANG HỌC": 398,
+    "BỎ HỌC": 1,
+    "BẢO LƯU": 1
+  },
+  "totalMentors": 19,
+  "totalSessions": 135,
+  "totalHours": 365.0,
+  "totalOffSessions": 16,
+  "groupSummary": [
+    {
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)",
+      "classCount": 12,
+      "lmsMatchedCount": 10,
+      "studentCount": 208,
+      "sessions": 62,
+      "hours": 183.0,
+      "avgCc": 31.5,
+      "avgBt": 39.0,
+      "avgEl": 0.0,
+      "redClasses": 9
+    },
+    {
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)",
+      "classCount": 8,
+      "lmsMatchedCount": 8,
+      "studentCount": 78,
+      "sessions": 35,
+      "hours": 94.0,
+      "avgCc": 12.2,
+      "avgBt": 8.3,
+      "avgEl": 0.0,
+      "redClasses": 2
+    },
+    {
+      "programGroup": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)",
+      "classCount": 4,
+      "lmsMatchedCount": 4,
+      "studentCount": 85,
+      "sessions": 26,
+      "hours": 52.0,
+      "avgCc": 24.9,
+      "avgBt": 0.0,
+      "avgEl": 0.0,
+      "redClasses": 2
+    },
+    {
+      "programGroup": "Kiểm thử, AI & An toàn Thông tin",
+      "classCount": 2,
+      "lmsMatchedCount": 2,
+      "studentCount": 38,
+      "sessions": 12,
+      "hours": 36.0,
+      "avgCc": 31.6,
+      "avgBt": 0.0,
+      "avgEl": 0.0,
+      "redClasses": 2
+    }
+  ],
+  "classes": [
+    {
+      "className": "BA-PTON260727",
+      "mentorName": "Nguyễn Thế Phong",
+      "allMentors": "Nguyễn Thế Phong",
+      "branch": "Hà Nội",
+      "sessions": 6,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "BA - 04",
+      "courseName": "Kỹ năng nâng cao cho IT BA",
+      "totalStudents": 23,
+      "cc": {
+        "count": 16,
+        "total": 23,
+        "percent": 69.57,
+        "details": [
+          {
+            "code": "BA - 29",
+            "name": "Dương Khởi Nguyên",
+            "absRate": 20.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 49",
+            "name": "Trịnh Thị Phương Linh",
+            "absRate": 20.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 50",
+            "name": "Nguyễn Thị Thắm",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 51",
+            "name": "Hà Phương Thảo",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 52",
+            "name": "Nguyễn Kha Duy",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 54",
+            "name": "Ngô Việt Anh",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 56",
+            "name": "Bùi Gia Linh",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 58",
+            "name": "Nguyễn Thị Thu",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 59",
+            "name": "Hà Thị Khánh Linh",
+            "absRate": 20.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 62",
+            "name": "Nguyễn Minh Thúy",
+            "absRate": 20.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 64",
+            "name": "Nguyễn Mạnh Tiệp",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 65",
+            "name": "Huỳnh Duy Khanh",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 69",
+            "name": "Dương Thị Minh Thảo",
+            "absRate": 20.0,
+            "absentSessions": 2,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 70",
+            "name": "Trần Mai Bình",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 71",
+            "name": "Lê Bảo Quốc",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 72",
+            "name": "Đặng Thị Phương Liên",
+            "absRate": 60.0,
+            "absentSessions": 3,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 23,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 23,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)"
+    },
+    {
+      "className": "BRSE-PTON-NI261029",
+      "mentorName": "Ngọ Văn Quý",
+      "allMentors": "Ngọ Văn Quý",
+      "branch": "Hà Nội",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-FE-ES",
+      "courseName": "[Tsubasa] Lập trình front-end cơ bản",
+      "totalStudents": 10,
+      "cc": {
+        "count": 6,
+        "total": 10,
+        "percent": 60.0,
+        "details": [
+          {
+            "code": "BrSE NI - 26",
+            "name": "Phan Hiếu Đễ",
+            "absRate": 33.33,
+            "absentSessions": 1,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 56",
+            "name": "Đinh Văn Triệu",
+            "absRate": 33.33,
+            "absentSessions": 1,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 57",
+            "name": "Trương Hồ Hoài Thương",
+            "absRate": 33.33,
+            "absentSessions": 0,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 58",
+            "name": "Trần Thị Anh Phương",
+            "absRate": 33.33,
+            "absentSessions": 1,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 62",
+            "name": "Huỳnh Duy Quý",
+            "absRate": 16.67,
+            "absentSessions": 0,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 64",
+            "name": "Trương Thị Kiều Nhi",
+            "absRate": 16.67,
+            "absentSessions": 0,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 10,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 10,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "JB-IOC-PTHB251229",
+      "mentorName": "Trần Văn Cao",
+      "allMentors": "Trần Văn Cao",
+      "branch": "Hà Nội",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "BE-105",
+      "courseName": "[BE-105] Devops",
+      "totalStudents": 20,
+      "cc": {
+        "count": 10,
+        "total": 20,
+        "percent": 50.0,
+        "details": [
+          {
+            "code": "JB IOC - 41",
+            "name": "Thạch Quốc Điền",
+            "absRate": 11.11,
+            "absentSessions": 2,
+            "attendedSessions": 8,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 63",
+            "name": "Nguyễn Thái Hảo",
+            "absRate": 55.56,
+            "absentSessions": 10,
+            "attendedSessions": 0,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 65",
+            "name": "Lê Xuân Bảo",
+            "absRate": 11.11,
+            "absentSessions": 2,
+            "attendedSessions": 8,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 70",
+            "name": "Nguyễn Khánh Duy",
+            "absRate": 33.33,
+            "absentSessions": 6,
+            "attendedSessions": 4,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 72",
+            "name": "Huỳnh Vũ Minh Hiếu",
+            "absRate": 50.0,
+            "absentSessions": 9,
+            "attendedSessions": 1,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 78",
+            "name": "Nguyễn Trí Dũng",
+            "absRate": 33.33,
+            "absentSessions": 6,
+            "attendedSessions": 4,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 79",
+            "name": "Mai Thanh Lâm",
+            "absRate": 50.0,
+            "absentSessions": 9,
+            "attendedSessions": 1,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 80",
+            "name": "Vũ Phúc Quang Vinh",
+            "absRate": 44.44,
+            "absentSessions": 8,
+            "attendedSessions": 2,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 83",
+            "name": "Mai Việt Khánh",
+            "absRate": 50.0,
+            "absentSessions": 9,
+            "attendedSessions": 1,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 84",
+            "name": "Nguyễn Quốc Huy",
+            "absRate": 50.0,
+            "absentSessions": 9,
+            "attendedSessions": 1,
+            "plannedSessions": 18
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 15,
+        "total": 20,
+        "percent": 75.0,
+        "details": [
+          {
+            "code": "JB IOC - 41",
+            "name": "Thạch Quốc Điền",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 61",
+            "name": "Nguyễn Phạm Thành Công",
+            "done": 7,
+            "hwTotal": 18,
+            "missingRate": 61.11
+          },
+          {
+            "code": "JB IOC - 62",
+            "name": "Vũ Đức Mạnh",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 63",
+            "name": "Nguyễn Thái Hảo",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 64",
+            "name": "Nguyễn Đức Bình",
+            "done": 6,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 65",
+            "name": "Lê Xuân Bảo",
+            "done": 9,
+            "hwTotal": 18,
+            "missingRate": 50.0
+          },
+          {
+            "code": "JB IOC - 70",
+            "name": "Nguyễn Khánh Duy",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 72",
+            "name": "Huỳnh Vũ Minh Hiếu",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 74",
+            "name": "Phạm Bảo Châu",
+            "done": 13,
+            "hwTotal": 18,
+            "missingRate": 27.78
+          },
+          {
+            "code": "JB IOC - 78",
+            "name": "Nguyễn Trí Dũng",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 79",
+            "name": "Mai Thanh Lâm",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 80",
+            "name": "Vũ Phúc Quang Vinh",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 81",
+            "name": "Nguyễn Trọng Bảo",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 83",
+            "name": "Mai Việt Khánh",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 84",
+            "name": "Nguyễn Quốc Huy",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 100.0
+          }
+        ],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 20,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "JB-IOC-PTHB260316",
+      "mentorName": "Bùi Thanh Hải",
+      "allMentors": "Bùi Thanh Hải, Hồ Xuân Hùng",
+      "branch": "Hà Nội",
+      "sessions": 9,
+      "hours": 27.0,
+      "lmsMatched": true,
+      "courseCode": "IOC-BE-104",
+      "courseName": "Phát triển Hệ thống Microservices với Spring Boot",
+      "totalStudents": 28,
+      "cc": {
+        "count": 13,
+        "total": 28,
+        "percent": 46.43,
+        "details": [
+          {
+            "code": "DA - 114",
+            "name": "Nguyễn Thanh Toàn",
+            "absRate": 73.33,
+            "absentSessions": 11,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "DA - 127",
+            "name": "Phạm Hoàng Long",
+            "absRate": 73.33,
+            "absentSessions": 11,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 100",
+            "name": "Nguyễn Trung Tuấn",
+            "absRate": 40.0,
+            "absentSessions": 6,
+            "attendedSessions": 5,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 112",
+            "name": "Đỗ Hoàng Thái Duy",
+            "absRate": 13.33,
+            "absentSessions": 2,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 121",
+            "name": "Nguyễn Thế Phong",
+            "absRate": 73.33,
+            "absentSessions": 11,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 135",
+            "name": "Nguyễn Đặng Minh Tâm",
+            "absRate": 73.33,
+            "absentSessions": 11,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 142",
+            "name": "Vũ Dương Nhật Minh",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 193",
+            "name": "Nguyễn Phú Tài",
+            "absRate": 13.33,
+            "absentSessions": 2,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 88",
+            "name": "Huỳnh Gia Phúc",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 92",
+            "name": "Lê Bùi Mạnh Phúc",
+            "absRate": 16.67,
+            "absentSessions": 2,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 93",
+            "name": "Lê Doãn Quốc An",
+            "absRate": 73.33,
+            "absentSessions": 11,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "QLDT2132",
+            "name": "Trần Hoàng Hà",
+            "absRate": 26.67,
+            "absentSessions": 4,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "QLDT2133",
+            "name": "Vũ Văn An",
+            "absRate": 13.33,
+            "absentSessions": 2,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 19,
+        "total": 28,
+        "percent": 67.86,
+        "details": [
+          {
+            "code": "DA - 114",
+            "name": "Nguyễn Thanh Toàn",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "DA - 127",
+            "name": "Phạm Hoàng Long",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 100",
+            "name": "Nguyễn Trung Tuấn",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 108",
+            "name": "Vũ Đình Anh Vũ",
+            "done": 9,
+            "hwTotal": 15,
+            "missingRate": 40.0
+          },
+          {
+            "code": "JB IOC - 121",
+            "name": "Nguyễn Thế Phong",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 123",
+            "name": "Nguyễn Huy Dũng",
+            "done": 13,
+            "hwTotal": 15,
+            "missingRate": 13.33
+          },
+          {
+            "code": "JB IOC - 135",
+            "name": "Nguyễn Đặng Minh Tâm",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 137",
+            "name": "Trần Bách Thành Tài",
+            "done": 12,
+            "hwTotal": 15,
+            "missingRate": 20.0
+          },
+          {
+            "code": "JB IOC - 139",
+            "name": "Bùi Đức Việt",
+            "done": 5,
+            "hwTotal": 15,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 140",
+            "name": "Trương Văn Phương",
+            "done": 13,
+            "hwTotal": 15,
+            "missingRate": 13.33
+          },
+          {
+            "code": "JB IOC - 141",
+            "name": "Nguyễn Quế Phong",
+            "done": 7,
+            "hwTotal": 15,
+            "missingRate": 53.33
+          },
+          {
+            "code": "JB IOC - 142",
+            "name": "Vũ Dương Nhật Minh",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 193",
+            "name": "Nguyễn Phú Tài",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 77",
+            "name": "Vũ Công Tiến",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 86",
+            "name": "Hoàng Gia Bảo",
+            "done": 13,
+            "hwTotal": 15,
+            "missingRate": 13.33
+          },
+          {
+            "code": "JB IOC - 87",
+            "name": "Hoàng Văn Độ",
+            "done": 3,
+            "hwTotal": 15,
+            "missingRate": 80.0
+          },
+          {
+            "code": "JB IOC - 92",
+            "name": "Lê Bùi Mạnh Phúc",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "JB IOC - 93",
+            "name": "Lê Doãn Quốc An",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "QLDT2132",
+            "name": "Trần Hoàng Hà",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 26.67
+          }
+        ],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 28,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "JB-IOC-PTHB260706",
+      "mentorName": "Phạm Tuấn Bình",
+      "allMentors": "Phạm Tuấn Bình",
+      "branch": "Hà Nội",
+      "sessions": 5,
+      "hours": 15.0,
+      "lmsMatched": true,
+      "courseCode": "IOC-BE-103",
+      "courseName": "[IOC] - Phát triển dịch vụ web với Spring",
+      "totalStudents": 26,
+      "cc": {
+        "count": 11,
+        "total": 26,
+        "percent": 42.31,
+        "details": [
+          {
+            "code": "JB IOC - 122",
+            "name": "Huỳnh Đông Khoa",
+            "absRate": 10.0,
+            "absentSessions": 0,
+            "attendedSessions": 10,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 124",
+            "name": "Nguyễn Duy Hưng",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 185",
+            "name": "Bùi Trọng Nghĩa",
+            "absRate": 100.0,
+            "absentSessions": 10,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 186",
+            "name": "Mai Ngọc Tuấn",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 196",
+            "name": "Nguyễn Hữu Ninh",
+            "absRate": 15.0,
+            "absentSessions": 2,
+            "attendedSessions": 8,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 199",
+            "name": "Nguyễn Đình Hưởng",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 8,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 202",
+            "name": "Bùi Hùng Sơn",
+            "absRate": 100.0,
+            "absentSessions": 10,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 207",
+            "name": "Ngô Võ Gia Minh",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 208",
+            "name": "Nguyễn Khánh Ngọc",
+            "absRate": 100.0,
+            "absentSessions": 10,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 57",
+            "name": "Quán Đức Nam",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 6,
+            "plannedSessions": 0
+          },
+          {
+            "code": "QLDT2131",
+            "name": "Trần Duy Hiếu",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 26,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 26,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "TES-PTHB260514",
+      "mentorName": "Đỗ Quỳnh Anh",
+      "allMentors": "Đỗ Quỳnh Anh",
+      "branch": "Hà Nội",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "TESTER - 02",
+      "courseName": "Software Automation Test",
+      "totalStudents": 19,
+      "cc": {
+        "count": 8,
+        "total": 19,
+        "percent": 42.11,
+        "details": [
+          {
+            "code": "QLDT2615",
+            "name": "Nguyễn Đình Văn",
+            "absRate": 13.33,
+            "absentSessions": 3,
+            "attendedSessions": 5,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - 05",
+            "name": "Nguyễn Thị Thu Hằng",
+            "absRate": 36.67,
+            "absentSessions": 6,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - 09",
+            "name": "Nguyễn Thị Thu Quỳnh",
+            "absRate": 16.67,
+            "absentSessions": 3,
+            "attendedSessions": 5,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - 10",
+            "name": "Hà Huyền Trang",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 6,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - 12",
+            "name": "Trần Tuyết Như",
+            "absRate": 13.33,
+            "absentSessions": 3,
+            "attendedSessions": 5,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - AUTO 03",
+            "name": "Nguyễn Khánh Linh",
+            "absRate": 23.33,
+            "absentSessions": 4,
+            "attendedSessions": 4,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - AUTO 06",
+            "name": "Đào Ngọc Tuấn Anh",
+            "absRate": 13.33,
+            "absentSessions": 2,
+            "attendedSessions": 6,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TES - AUTO 07",
+            "name": "Thái Ngọc Anh",
+            "absRate": 10.0,
+            "absentSessions": 1,
+            "attendedSessions": 7,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 19,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 19,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Kiểm thử, AI & An toàn Thông tin"
+    },
+    {
+      "className": "TSU-PTON-JV260428",
+      "mentorName": "Nguyễn Công Hưởng",
+      "allMentors": "Nguyễn Công Hưởng",
+      "branch": "Hà Nội",
+      "sessions": 3,
+      "hours": 9.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-BE02",
+      "courseName": "[TSU] Java Fudamental - JDBC",
+      "totalStudents": 19,
+      "cc": {
+        "count": 8,
+        "total": 19,
+        "percent": 42.11,
+        "details": [
+          {
+            "code": "QLDT2085",
+            "name": "Hoàng Ngọc Đình Vũ",
+            "absRate": 33.33,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 171",
+            "name": "Huỳnh Trọng Vĩ",
+            "absRate": 23.33,
+            "absentSessions": 4,
+            "attendedSessions": 1,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 174",
+            "name": "Đoàn Thế Hậu",
+            "absRate": 26.67,
+            "absentSessions": 4,
+            "attendedSessions": 1,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 177",
+            "name": "Nguyễn Minh Đức",
+            "absRate": 33.33,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 178",
+            "name": "Nguyễn Xuân Tiến",
+            "absRate": 26.67,
+            "absentSessions": 4,
+            "attendedSessions": 1,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 179",
+            "name": "Phạm Minh Trí",
+            "absRate": 20.0,
+            "absentSessions": 3,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 180",
+            "name": "Trần Ngọc Thạch",
+            "absRate": 13.33,
+            "absentSessions": 2,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 182",
+            "name": "Nguyễn Tiến Dũng",
+            "absRate": 33.33,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 15,
+        "total": 19,
+        "percent": 78.95,
+        "details": [
+          {
+            "code": "QLDT2085",
+            "name": "Hoàng Ngọc Đình Vũ",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "QLDT2088",
+            "name": "Nguyễn Tâm Phương Vũ",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "QLDT2092",
+            "name": "Đỗ Trần Trung\t",
+            "done": 5,
+            "hwTotal": 15,
+            "missingRate": 66.67
+          },
+          {
+            "code": "TSU K01 - 103",
+            "name": "Trần Thị Yến",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 164",
+            "name": "Sầm Thị Thủy",
+            "done": 10,
+            "hwTotal": 15,
+            "missingRate": 33.33
+          },
+          {
+            "code": "TSU K01 - 167",
+            "name": "Nguyễn Nhật Phương",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 171",
+            "name": "Huỳnh Trọng Vĩ",
+            "done": 14,
+            "hwTotal": 15,
+            "missingRate": 13.33
+          },
+          {
+            "code": "TSU K01 - 174",
+            "name": "Đoàn Thế Hậu",
+            "done": 5,
+            "hwTotal": 15,
+            "missingRate": 66.67
+          },
+          {
+            "code": "TSU K01 - 175",
+            "name": "Phan Anh Vũ",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 177",
+            "name": "Nguyễn Minh Đức",
+            "done": 6,
+            "hwTotal": 15,
+            "missingRate": 60.0
+          },
+          {
+            "code": "TSU K01 - 178",
+            "name": "Nguyễn Xuân Tiến",
+            "done": 2,
+            "hwTotal": 15,
+            "missingRate": 86.67
+          },
+          {
+            "code": "TSU K01 - 179",
+            "name": "Phạm Minh Trí",
+            "done": 6,
+            "hwTotal": 15,
+            "missingRate": 60.0
+          },
+          {
+            "code": "TSU K01 - 180",
+            "name": "Trần Ngọc Thạch",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 73.33
+          },
+          {
+            "code": "TSU K01 - 181",
+            "name": "Trần Thị Thùy Linh",
+            "done": 13,
+            "hwTotal": 15,
+            "missingRate": 13.33
+          },
+          {
+            "code": "TSU K01 - 182",
+            "name": "Nguyễn Tiến Dũng",
+            "done": 7,
+            "hwTotal": 15,
+            "missingRate": 53.33
+          }
+        ],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 19,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "JB-IOC-PTHB260407",
+      "mentorName": "Nguyễn Văn Luận",
+      "allMentors": "Nguyễn Văn Luận",
+      "branch": "Hà Nội",
+      "sessions": 3,
+      "hours": 9.0,
+      "lmsMatched": true,
+      "courseCode": "IOC-BE-104",
+      "courseName": "Phát triển Hệ thống Microservices với Spring Boot",
+      "totalStudents": 18,
+      "cc": {
+        "count": 6,
+        "total": 18,
+        "percent": 33.33,
+        "details": [
+          {
+            "code": "JB IOC - 143",
+            "name": "Nguyễn Tiến Hùng",
+            "absRate": 50.0,
+            "absentSessions": 6,
+            "attendedSessions": 6,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 144",
+            "name": "Vũ Đức Cương",
+            "absRate": 75.0,
+            "absentSessions": 9,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 147",
+            "name": "Bùi Minh Thư",
+            "absRate": 83.33,
+            "absentSessions": 10,
+            "attendedSessions": 2,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 152",
+            "name": "Nguyễn Tùng Dương",
+            "absRate": 12.5,
+            "absentSessions": 2,
+            "attendedSessions": 10,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 163",
+            "name": "Nguyễn Trần Quang Vinh",
+            "absRate": 95.83,
+            "absentSessions": 12,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 164",
+            "name": "Đỗ Phúc Danh",
+            "absRate": 91.67,
+            "absentSessions": 11,
+            "attendedSessions": 1,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 18,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 18,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "JB-IOC-PTHB260515",
+      "mentorName": "Hồ Xuân Hùng",
+      "allMentors": "Hồ Xuân Hùng",
+      "branch": "Hà Nội",
+      "sessions": 8,
+      "hours": 24.0,
+      "lmsMatched": true,
+      "courseCode": "IOC-BE-104",
+      "courseName": "Phát triển Hệ thống Microservices với Spring Boot",
+      "totalStudents": 21,
+      "cc": {
+        "count": 7,
+        "total": 21,
+        "percent": 33.33,
+        "details": [
+          {
+            "code": "JB IOC - 173",
+            "name": "Bùi Công Sơn",
+            "absRate": 11.11,
+            "absentSessions": 1,
+            "attendedSessions": 8,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 176",
+            "name": "Đinh Trọng Hòa",
+            "absRate": 88.89,
+            "absentSessions": 8,
+            "attendedSessions": 1,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 184",
+            "name": "Đinh Quang Hưng",
+            "absRate": 88.89,
+            "absentSessions": 8,
+            "attendedSessions": 1,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 188",
+            "name": "Nguyễn Mạnh Thắng",
+            "absRate": 11.11,
+            "absentSessions": 1,
+            "attendedSessions": 8,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 191",
+            "name": "Phan Trần Việt Anh",
+            "absRate": 100.0,
+            "absentSessions": 9,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 192",
+            "name": "Ngô Ngọc Gia Hân",
+            "absRate": 100.0,
+            "absentSessions": 9,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JB IOC - 37",
+            "name": "Nguyễn Phú Quí",
+            "absRate": 100.0,
+            "absentSessions": 9,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 21,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 21,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "JS-PTHB260326",
+      "mentorName": "Nguyễn Thanh Bình Phước",
+      "allMentors": "Nguyễn Thanh Bình Phước",
+      "branch": "HCM",
+      "sessions": 9,
+      "hours": 27.0,
+      "lmsMatched": true,
+      "courseCode": "FJS-MD7",
+      "courseName": "[FJS-MD7] Final Capstone Project",
+      "totalStudents": 16,
+      "cc": {
+        "count": 5,
+        "total": 16,
+        "percent": 31.25,
+        "details": [
+          {
+            "code": "JS - 01",
+            "name": "Nguyễn Minh Thắng",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JS - 03",
+            "name": "Nguyễn Hải Yến",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JS - 08",
+            "name": "Phạm Công Hoàng Anh",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JS - 12",
+            "name": "Châu Gia Linh",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "JS - 16",
+            "name": "Nguyễn Thị Hải Yến",
+            "absRate": 100.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 16,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 16,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "BA-PTON260928",
+      "mentorName": "Nguyễn Viết Cường",
+      "allMentors": "Nguyễn Viết Cường",
+      "branch": "Hà Nội",
+      "sessions": 9,
+      "hours": 18.0,
+      "lmsMatched": true,
+      "courseCode": "BA BANKING - 01",
+      "courseName": "Business Analyst (Banking)",
+      "totalStudents": 20,
+      "cc": {
+        "count": 6,
+        "total": 20,
+        "percent": 30.0,
+        "details": [
+          {
+            "code": "BA - 106",
+            "name": "Mai Trúc Phương",
+            "absRate": 17.65,
+            "absentSessions": 3,
+            "attendedSessions": 14,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 108",
+            "name": "Đinh Nguyễn Phương Anh",
+            "absRate": 47.06,
+            "absentSessions": 12,
+            "attendedSessions": 5,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 112",
+            "name": "Phùng Thị Hương",
+            "absRate": 11.76,
+            "absentSessions": 3,
+            "attendedSessions": 14,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 115",
+            "name": "Nguyễn Thu Hồng",
+            "absRate": 11.76,
+            "absentSessions": 3,
+            "attendedSessions": 14,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 30",
+            "name": "Nguyễn Thị Xướng",
+            "absRate": 20.59,
+            "absentSessions": 4,
+            "attendedSessions": 9,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BA - 98",
+            "name": "Nguyễn Thùy Linh",
+            "absRate": 11.76,
+            "absentSessions": 3,
+            "attendedSessions": 7,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 20,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 20,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)"
+    },
+    {
+      "className": "JB-IOC-PTHB260310",
+      "mentorName": "Bùi Thanh Hải",
+      "allMentors": "Bùi Thanh Hải",
+      "branch": "Hà Nội",
+      "sessions": 6,
+      "hours": 18.0,
+      "lmsMatched": true,
+      "courseCode": "BE-105",
+      "courseName": "[BE-105] Devops",
+      "totalStudents": 22,
+      "cc": {
+        "count": 6,
+        "total": 22,
+        "percent": 27.27,
+        "details": [
+          {
+            "code": "JB IOC - 102",
+            "name": "Phan Khánh Hoàng",
+            "absRate": 38.89,
+            "absentSessions": 7,
+            "attendedSessions": 0,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 115",
+            "name": "Nguyễn Thanh Liêm",
+            "absRate": 38.89,
+            "absentSessions": 7,
+            "attendedSessions": 0,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 120",
+            "name": "Lê Nguyễn Hải Đăng",
+            "absRate": 38.89,
+            "absentSessions": 7,
+            "attendedSessions": 0,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 131",
+            "name": "Nguyễn Tuấn Anh",
+            "absRate": 22.22,
+            "absentSessions": 4,
+            "attendedSessions": 3,
+            "plannedSessions": 18
+          },
+          {
+            "code": "JB IOC - 98",
+            "name": "Nguyễn Minh Thắng",
+            "absRate": 22.22,
+            "absentSessions": 4,
+            "attendedSessions": 3,
+            "plannedSessions": 18
+          },
+          {
+            "code": "QLDT2130",
+            "name": "Hương Quý Hướng",
+            "absRate": 38.89,
+            "absentSessions": 7,
+            "attendedSessions": 0,
+            "plannedSessions": 18
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 19,
+        "total": 22,
+        "percent": 86.36,
+        "details": [
+          {
+            "code": "JB IOC - 102",
+            "name": "Phan Khánh Hoàng",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 105",
+            "name": "Trần Quân",
+            "done": 10,
+            "hwTotal": 18,
+            "missingRate": 11.11
+          },
+          {
+            "code": "JB IOC - 106",
+            "name": "Văn Trường Nguyên",
+            "done": 9,
+            "hwTotal": 18,
+            "missingRate": 16.67
+          },
+          {
+            "code": "JB IOC - 107",
+            "name": "Vũ Nhật Minh",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 109",
+            "name": "Đinh Quốc Huy",
+            "done": 6,
+            "hwTotal": 18,
+            "missingRate": 33.33
+          },
+          {
+            "code": "JB IOC - 110",
+            "name": "Đinh Quốc Nguyên",
+            "done": 8,
+            "hwTotal": 18,
+            "missingRate": 22.22
+          },
+          {
+            "code": "JB IOC - 111",
+            "name": "Đào Quang Minh",
+            "done": 9,
+            "hwTotal": 18,
+            "missingRate": 16.67
+          },
+          {
+            "code": "JB IOC - 115",
+            "name": "Nguyễn Thanh Liêm",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 120",
+            "name": "Lê Nguyễn Hải Đăng",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 126",
+            "name": "Đào Mình khôi",
+            "done": 8,
+            "hwTotal": 18,
+            "missingRate": 22.22
+          },
+          {
+            "code": "JB IOC - 131",
+            "name": "Nguyễn Tuấn Anh",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 134",
+            "name": "Đình Đức Sang",
+            "done": 9,
+            "hwTotal": 18,
+            "missingRate": 16.67
+          },
+          {
+            "code": "JB IOC - 136",
+            "name": "Ngô Xuân Trường",
+            "done": 9,
+            "hwTotal": 18,
+            "missingRate": 16.67
+          },
+          {
+            "code": "JB IOC - 85",
+            "name": "Bùi Văn Hoà",
+            "done": 7,
+            "hwTotal": 18,
+            "missingRate": 27.78
+          },
+          {
+            "code": "JB IOC - 91",
+            "name": "Lâm Trần Thế Hiển",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 95",
+            "name": "Lê Việt Ân",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 98",
+            "name": "Nguyễn Minh Thắng",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          },
+          {
+            "code": "JB IOC - 99",
+            "name": "Nguyễn Quốc Tịnh",
+            "done": 10,
+            "hwTotal": 18,
+            "missingRate": 11.11
+          },
+          {
+            "code": "QLDT2130",
+            "name": "Hương Quý Hướng",
+            "done": 0,
+            "hwTotal": 18,
+            "missingRate": 66.67
+          }
+        ],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 22,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "BRSE-PTON-NI260930",
+      "mentorName": "Ngọ Văn Quý",
+      "allMentors": "Ngọ Văn Quý",
+      "branch": "Hà Nội",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-FE-ES",
+      "courseName": "[Tsubasa] Lập trình front-end cơ bản",
+      "totalStudents": 12,
+      "cc": {
+        "count": 3,
+        "total": 12,
+        "percent": 25.0,
+        "details": [
+          {
+            "code": "BRSE - NI - 12",
+            "name": "Trần Thị Bích Thảo",
+            "absRate": 15.79,
+            "absentSessions": 4,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 48",
+            "name": "Đinh Hoàng Minh Quân",
+            "absRate": 13.16,
+            "absentSessions": 1,
+            "attendedSessions": 6,
+            "plannedSessions": 0
+          },
+          {
+            "code": "BrSE NI - 49",
+            "name": "Thạch Thị Minh Quí",
+            "absRate": 18.42,
+            "absentSessions": 1,
+            "attendedSessions": 6,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 8,
+        "total": 12,
+        "percent": 66.67,
+        "details": [
+          {
+            "code": "BRSE - NI - 12",
+            "name": "Trần Thị Bích Thảo",
+            "done": 0,
+            "hwTotal": 19,
+            "missingRate": 95.0
+          },
+          {
+            "code": "BrSE NI - 47",
+            "name": "Lương Thu Phương",
+            "done": 16,
+            "hwTotal": 19,
+            "missingRate": 15.0
+          },
+          {
+            "code": "BrSE NI - 48",
+            "name": "Đinh Hoàng Minh Quân",
+            "done": 5,
+            "hwTotal": 19,
+            "missingRate": 70.0
+          },
+          {
+            "code": "BrSE NI - 49",
+            "name": "Thạch Thị Minh Quí",
+            "done": 0,
+            "hwTotal": 19,
+            "missingRate": 95.0
+          },
+          {
+            "code": "BrSE NI - 51",
+            "name": "Nguyễn Thị Ánh Hoa",
+            "done": 7,
+            "hwTotal": 19,
+            "missingRate": 60.0
+          },
+          {
+            "code": "BrSE NI - 52",
+            "name": "Nguyễn Đức Hoàn",
+            "done": 5,
+            "hwTotal": 19,
+            "missingRate": 70.0
+          },
+          {
+            "code": "BrSE NI - 55",
+            "name": "Nguyễn Lê An Khang",
+            "done": 5,
+            "hwTotal": 19,
+            "missingRate": 70.0
+          },
+          {
+            "code": "BRSE- 12",
+            "name": "Nguyễn Nhật Hảo",
+            "done": 0,
+            "hwTotal": 19,
+            "missingRate": 95.0
+          }
+        ],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 12,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "AI-SDLC-PTHB260930",
+      "mentorName": "Trần Minh Cường",
+      "allMentors": "Trần Minh Cường",
+      "branch": "Hà Nội",
+      "sessions": 8,
+      "hours": 24.0,
+      "lmsMatched": true,
+      "courseCode": "AD001",
+      "courseName": "Nền tảng phát triển phần mềm",
+      "totalStudents": 19,
+      "cc": {
+        "count": 4,
+        "total": 19,
+        "percent": 21.05,
+        "details": [
+          {
+            "code": "AID - 02",
+            "name": "Nguyễn Lê Ái Hương",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 4,
+            "plannedSessions": 20
+          },
+          {
+            "code": "AID - 03",
+            "name": "Lâm Viết Đạt",
+            "absRate": 20.0,
+            "absentSessions": 4,
+            "attendedSessions": 2,
+            "plannedSessions": 20
+          },
+          {
+            "code": "AID - 04",
+            "name": "Vũ Minh Triết",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 4,
+            "plannedSessions": 20
+          },
+          {
+            "code": "AID - 10",
+            "name": "Hoàng Đức Mạnh",
+            "absRate": 20.0,
+            "absentSessions": 4,
+            "attendedSessions": 2,
+            "plannedSessions": 20
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 19,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 19,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Kiểm thử, AI & An toàn Thông tin"
+    },
+    {
+      "className": "BRSE-PTON-NI260625",
+      "mentorName": "Hồ Xuân Hùng",
+      "allMentors": "Hồ Xuân Hùng",
+      "branch": "Hà Nội",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-BE02",
+      "courseName": "[TSU] Java Fudamental - JDBC",
+      "totalStudents": 8,
+      "cc": {
+        "count": 1,
+        "total": 8,
+        "percent": 12.5,
+        "details": [
+          {
+            "code": "BRSE - NI - 16",
+            "name": "Nguyễn Ngọc Đoan",
+            "absRate": 10.0,
+            "absentSessions": 2,
+            "attendedSessions": 3,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 8,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 8,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Đôn đốc",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "TSU-PTON-JV260327",
+      "mentorName": "Nguyễn Thanh Bình Phước",
+      "allMentors": "Nguyễn Thanh Bình Phước",
+      "branch": "HCM",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-BE02",
+      "courseName": "[TSU] Java Fudamental - JDBC",
+      "totalStudents": 22,
+      "cc": {
+        "count": 2,
+        "total": 22,
+        "percent": 9.09,
+        "details": [
+          {
+            "code": "TSU K01 - 102",
+            "name": "Lê Thị Bích Chi",
+            "absRate": 33.33,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          },
+          {
+            "code": "TSU K01 - 119",
+            "name": "Nguyễn Hoàng Tú",
+            "absRate": 20.0,
+            "absentSessions": 5,
+            "attendedSessions": 0,
+            "plannedSessions": 0
+          }
+        ],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 18,
+        "total": 22,
+        "percent": 81.82,
+        "details": [
+          {
+            "code": "QLDT2334",
+            "name": "Nguyễn Hoàng Minh",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "QLDT2353",
+            "name": "Trần Thanh Hải",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "QLDT2360",
+            "name": "Nguyễn Thị Thủy Tiên",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 102",
+            "name": "Lê Thị Bích Chi",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 103",
+            "name": "Trần Thị Yến",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 119",
+            "name": "Nguyễn Hoàng Tú",
+            "done": 9,
+            "hwTotal": 15,
+            "missingRate": 40.0
+          },
+          {
+            "code": "TSU K01 - 150",
+            "name": "Nguyễn Thị Thu Hồng",
+            "done": 2,
+            "hwTotal": 15,
+            "missingRate": 86.67
+          },
+          {
+            "code": "TSU K01 - 151",
+            "name": "Nguyễn Thành Lợi",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 154",
+            "name": "Nguyễn Đàm Ngọc Như",
+            "done": 11,
+            "hwTotal": 15,
+            "missingRate": 26.67
+          },
+          {
+            "code": "TSU K01 - 155",
+            "name": "Đinh Ngọc Ánh",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 156",
+            "name": "Nguyễn Thanh Hoài",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 157",
+            "name": "Đinh Minh Đức",
+            "done": 8,
+            "hwTotal": 15,
+            "missingRate": 46.67
+          },
+          {
+            "code": "TSU K01 - 160",
+            "name": "Vũ Anh",
+            "done": 1,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 162",
+            "name": "Tăng Thanh Tùng",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 165",
+            "name": "Hoàng Duy Bảo",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 166",
+            "name": "Huỳnh Thị Ánh Xuân",
+            "done": 4,
+            "hwTotal": 15,
+            "missingRate": 73.33
+          },
+          {
+            "code": "TSU K01 - 167",
+            "name": "Nguyễn Nhật Phương",
+            "done": 0,
+            "hwTotal": 15,
+            "missingRate": 100.0
+          },
+          {
+            "code": "TSU K01 - 168",
+            "name": "Bùi Tử Kiện",
+            "done": 12,
+            "hwTotal": 15,
+            "missingRate": 20.0
+          }
+        ],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 22,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Báo động",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "BA-PTON260827",
+      "mentorName": "Hồ Tất Long",
+      "allMentors": "Hồ Tất Long",
+      "branch": "Hà Nội",
+      "sessions": 5,
+      "hours": 10.0,
+      "lmsMatched": true,
+      "courseCode": "BA - 04",
+      "courseName": "Kỹ năng nâng cao cho IT BA",
+      "totalStudents": 20,
+      "cc": {
+        "count": 0,
+        "total": 20,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 20,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 20,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)"
+    },
+    {
+      "className": "BA-PTON261103",
+      "mentorName": "Đặng Đức Vương",
+      "allMentors": "Đặng Đức Vương",
+      "branch": "Hà Nội",
+      "sessions": 6,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "BA - 04",
+      "courseName": "Kỹ năng nâng cao cho IT BA",
+      "totalStudents": 22,
+      "cc": {
+        "count": 0,
+        "total": 22,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 22,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 22,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)"
+    },
+    {
+      "className": "BRSE-PTON-NI260527",
+      "mentorName": "Nguyễn Thanh Bình Phước",
+      "allMentors": "Nguyễn Thanh Bình Phước",
+      "branch": "HCM",
+      "sessions": 4,
+      "hours": 12.0,
+      "lmsMatched": true,
+      "courseCode": "BrSE - 06",
+      "courseName": "Project thực tế",
+      "totalStudents": 13,
+      "cc": {
+        "count": 0,
+        "total": 13,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 13,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 13,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "BRSE-PTON-NI260727",
+      "mentorName": "Nguyễn Xuân Bách",
+      "allMentors": "Nguyễn Xuân Bách, Nguyễn Văn Luận, Phạm Tuấn Bình",
+      "branch": "Hà Nội",
+      "sessions": 5,
+      "hours": 15.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-104",
+      "courseName": "[TSubasa] Java Web Services And Security",
+      "totalStudents": 10,
+      "cc": {
+        "count": 0,
+        "total": 10,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 10,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 10,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "BRSE-PTON-NI260825",
+      "mentorName": "Nguyễn Xuân Bách",
+      "allMentors": "Nguyễn Xuân Bách",
+      "branch": "Hà Nội",
+      "sessions": 3,
+      "hours": 9.0,
+      "lmsMatched": true,
+      "courseCode": "TSU-104",
+      "courseName": "[TSubasa] Java Web Services And Security",
+      "totalStudents": 12,
+      "cc": {
+        "count": 0,
+        "total": 12,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 12,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 12,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "BRSE-PTON260721",
+      "mentorName": "Hoàng Mạnh Toàn",
+      "allMentors": "Hoàng Mạnh Toàn",
+      "branch": "Hà Nội",
+      "sessions": 3,
+      "hours": 6.0,
+      "lmsMatched": true,
+      "courseCode": "BrSE - 06",
+      "courseName": "Project thực tế",
+      "totalStudents": 4,
+      "cc": {
+        "count": 0,
+        "total": 4,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 4,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 4,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "BRSE-PTON261026",
+      "mentorName": "Phạm Dân",
+      "allMentors": "Phạm Dân",
+      "branch": "Hà Nội",
+      "sessions": 8,
+      "hours": 16.0,
+      "lmsMatched": true,
+      "courseCode": "BrSE - 06",
+      "courseName": "Project thực tế",
+      "totalStudents": 9,
+      "cc": {
+        "count": 0,
+        "total": 9,
+        "percent": 0.0,
+        "details": []
+      },
+      "bt": {
+        "count": 0,
+        "total": 9,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 9,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Chương trình Nhật Bản (Tsubasa · BrSE)"
+    },
+    {
+      "className": "JS-PTHB260608",
+      "mentorName": "Nguyễn Đức Minh",
+      "allMentors": "Nguyễn Đức Minh",
+      "branch": "HCM",
+      "sessions": 8,
+      "hours": 24.0,
+      "lmsMatched": true,
+      "courseCode": "FJS-MD4",
+      "courseName": "[FJS-MD4] Backend Development with NodeJS & ExpressJS",
+      "totalStudents": 16,
+      "cc": {
+        "count": 0,
+        "total": 16,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.absenceRate>=10"
+      },
+      "bt": {
+        "count": 0,
+        "total": 16,
+        "percent": 0.0,
+        "details": [],
+        "source": "learning.homeworkMissingRate>=10"
+      },
+      "el": {
+        "count": 0,
+        "total": 16,
+        "percent": 0.0,
+        "details": []
+      },
+      "badge": "Chuẩn mực",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "FE-K5",
+      "mentorName": "Lê Đình Đức",
+      "allMentors": "Lê Đình Đức",
+      "branch": "Hà Nội",
+      "sessions": 2,
+      "hours": 4.0,
+      "lmsMatched": false,
+      "courseCode": "",
+      "courseName": "",
+      "totalStudents": 0,
+      "cc": null,
+      "bt": null,
+      "el": null,
+      "badge": "Theo dõi TKB",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    },
+    {
+      "className": "FE-K6",
+      "mentorName": "Lê Đình Đức",
+      "allMentors": "Lê Đình Đức",
+      "branch": "Hà Nội",
+      "sessions": 1,
+      "hours": 2.0,
+      "lmsMatched": false,
+      "courseCode": "",
+      "courseName": "",
+      "totalStudents": 0,
+      "cc": null,
+      "bt": null,
+      "el": null,
+      "badge": "Theo dõi TKB",
+      "programGroup": "Lập trình Ứng dụng (Fullstack · Backend · Java)"
+    }
+  ],
+  "mentors": [
+    {
+      "name": "Nguyễn Thanh Bình Phước",
+      "branch": "HCM",
+      "classCount": 3,
+      "sessions": 17,
+      "hours": 51.0
+    },
+    {
+      "name": "Bùi Thanh Hải",
+      "branch": "Hà Nội",
+      "classCount": 2,
+      "sessions": 14,
+      "hours": 42.0
+    },
+    {
+      "name": "Hồ Xuân Hùng",
+      "branch": "Hà Nội",
+      "classCount": 3,
+      "sessions": 13,
+      "hours": 39.0
+    },
+    {
+      "name": "Nguyễn Đức Minh",
+      "branch": "HCM",
+      "classCount": 1,
+      "sessions": 8,
+      "hours": 24.0
+    },
+    {
+      "name": "Ngọ Văn Quý",
+      "branch": "Hà Nội",
+      "classCount": 2,
+      "sessions": 8,
+      "hours": 24.0
+    },
+    {
+      "name": "Trần Minh Cường",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 8,
+      "hours": 24.0
+    },
+    {
+      "name": "Nguyễn Viết Cường",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 9,
+      "hours": 18.0
+    },
+    {
+      "name": "Nguyễn Xuân Bách",
+      "branch": "Hà Nội",
+      "classCount": 2,
+      "sessions": 6,
+      "hours": 18.0
+    },
+    {
+      "name": "Phạm Tuấn Bình",
+      "branch": "Hà Nội",
+      "classCount": 2,
+      "sessions": 6,
+      "hours": 18.0
+    },
+    {
+      "name": "Phạm Dân",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 8,
+      "hours": 16.0
+    },
+    {
+      "name": "Nguyễn Thế Phong",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 6,
+      "hours": 12.0
+    },
+    {
+      "name": "Đặng Đức Vương",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 6,
+      "hours": 12.0
+    },
+    {
+      "name": "Nguyễn Văn Luận",
+      "branch": "Hà Nội",
+      "classCount": 2,
+      "sessions": 4,
+      "hours": 12.0
+    },
+    {
+      "name": "Trần Văn Cao",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 4,
+      "hours": 12.0
+    },
+    {
+      "name": "Đỗ Quỳnh Anh",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 4,
+      "hours": 12.0
+    },
+    {
+      "name": "Hồ Tất Long",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 5,
+      "hours": 10.0
+    },
+    {
+      "name": "Nguyễn Công Hưởng",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 3,
+      "hours": 9.0
+    },
+    {
+      "name": "Hoàng Mạnh Toàn",
+      "branch": "Hà Nội",
+      "classCount": 1,
+      "sessions": 3,
+      "hours": 6.0
+    },
+    {
+      "name": "Lê Đình Đức",
+      "branch": "Hà Nội",
+      "classCount": 2,
+      "sessions": 3,
+      "hours": 6.0
+    }
+  ]
+}

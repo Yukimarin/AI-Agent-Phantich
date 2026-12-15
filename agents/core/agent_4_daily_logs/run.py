@@ -32,6 +32,7 @@ def main():
                 print(res.stderr)
             sys.exit(1)
     else:
+        os.utime(daily_analysis_path, None)
         print("Agent 4: [Chế độ Fast] Tái sử dụng dữ liệu Worklane & Nhật ký công việc đã phân tích.")
         
     # 2. Chạy generate_report.py

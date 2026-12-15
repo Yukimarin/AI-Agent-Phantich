@@ -1,0 +1,1010 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Báo cáo Toàn cảnh Chất lượng Đào tạo — Rikkei Education</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --brand: #BC2228;
+  --brand-soft: #FEF2F2;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
+  --bg: #F8FAFC;
+  --card: #FFFFFF;
+  --line: #E2E8F0;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar-inner {
+  max-width: 1320px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand-wrap { display: flex; align-items: center; gap: 16px; }
+.brand-divider { width: 1px; height: 28px; background: var(--line); }
+.page-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 0; }
+.page-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
+.meta-badges { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.meta-pill {
+  font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px;
+  background: #F1F5F9; color: var(--ink-2); border: 1px solid var(--line);
+}
+.meta-pill.accent { background: var(--brand-soft); color: var(--brand); border-color: #FECACA; }
+
+.container { max-width: 1320px; margin: 0 auto; padding: 24px 24px 48px; }
+
+.section-header { margin: 8px 0 16px; }
+.section-eyebrow {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--brand); margin-bottom: 4px;
+}
+.section-title { font-size: 20px; font-weight: 700; color: var(--ink); margin: 0; }
+.section-desc { font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+.divider { height: 1px; background: var(--line); margin: 32px 0 24px; }
+
+/* Hero Banner + 6 KPI Cards */
+.hero-banner {
+  background: linear-gradient(135deg, #BC2228 0%, #991B1B 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 20px 26px;
+  margin-bottom: 14px;
+  box-shadow: 0 6px 20px rgba(188, 34, 40, 0.16);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+}
+.hero-left .lbl { font-size: 12.5px; font-weight: 600; opacity: 0.92; text-transform: uppercase; letter-spacing: 0.05em; }
+.hero-left .big { font-size: 38px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0; line-height: 1.1; }
+.hero-left .sub { font-size: 13px; opacity: 0.92; }
+.hero-split { display: flex; gap: 14px; flex-wrap: wrap; }
+.split-pill {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  padding: 12px 18px;
+  min-width: 190px;
+}
+.split-pill .sp-lbl { font-size: 12px; opacity: 0.9; }
+.split-pill .sp-val { font-size: 22px; font-weight: 700; margin-top: 2px; }
+.split-pill .sp-sub { font-size: 11.5px; opacity: 0.88; margin-top: 2px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+.kpi-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 18px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.kpi-label { font-size: 12.5px; font-weight: 600; color: var(--ink-2); }
+.kpi-main { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 6px; }
+.kpi-num { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+.kpi-pct { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; border: 1px solid transparent; }
+.kpi-sub { font-size: 12px; color: var(--muted); }
+.kpi-sub b { color: var(--ink-2); font-weight: 600; }
+
+/* Grids & Cards */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+@media (max-width: 960px) { .grid-2 { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+.card-title { font-size: 15px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.card-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+.chart-box { position: relative; height: 270px; width: 100%; }
+.chart-box-tall { position: relative; height: 280px; width: 100%; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th {
+  text-align: left; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 10px 10px; border-bottom: 1px solid var(--line); background: #F8FAFC;
+}
+td { padding: 10px 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muted { color: var(--muted); }
+.cell-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 8px; vertical-align: middle; }
+
+details.raw-box {
+  margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: #F8FAFC; padding: 10px 14px;
+}
+details.raw-box summary {
+  cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); user-select: none;
+}
+details.raw-box table { margin-top: 12px; background: #FFFFFF; border-radius: 8px; overflow: hidden; }
+
+.audit-note {
+  margin-top: 14px; padding: 11px 14px; border-radius: 10px;
+  background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
+  font-size: 12.5px; line-height: 1.5;
+}
+
+/* System Cards (Phần 2) */
+.sys-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  display: flex; flex-direction: column; gap: 18px;
+}
+.sys-top {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  padding-bottom: 14px; border-bottom: 1px solid var(--line);
+}
+.sys-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase; padding: 3px 9px; border-radius: 6px;
+  background: var(--brand-soft); color: var(--brand); margin-bottom: 6px;
+}
+.sys-tag.alt { background: #EFF6FF; color: #1D4ED8; }
+.sys-name { font-size: 18px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+.sys-desc { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.45; }
+
+.score-box { text-align: right; flex-shrink: 0; }
+.score-val { font-size: 30px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.score-den { font-size: 13px; color: var(--muted); font-weight: 500; }
+.score-badge {
+  display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px;
+}
+
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-stat { background: #F8FAFC; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.mini-stat .ms-lbl { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.mini-stat .ms-val { font-size: 16px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+
+.pillar-list { display: flex; flex-direction: column; gap: 12px; }
+.pillar-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; margin-bottom: 5px; }
+.pillar-name { font-weight: 600; color: var(--ink); }
+.pillar-wt { color: var(--muted); font-weight: 500; font-size: 12px; }
+.pillar-val { font-weight: 700; font-size: 13px; }
+.bar-track { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; }
+.pillar-note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+.subtable-title {
+  font-size: 12px; font-weight: 700; color: var(--ink-2); margin: 4px 0 8px;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+.pill-green { background: #DCFCE7; color: #15803D; }
+.pill-amber { background: #FEF3C7; color: #B45309; }
+.pill-red { background: #FEE2E2; color: #BC2228; }
+.pill-muted { background: #F1F5F9; color: #64748B; }
+
+.sys-action {
+  margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line);
+  display: flex; justify-content: flex-end;
+}
+.btn-open {
+  display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+  background: var(--brand); color: #FFFFFF; font-size: 13px; font-weight: 600;
+  padding: 9px 16px; border-radius: 10px; transition: background 0.15s;
+}
+.btn-open:hover { background: #991B1B; }
+.btn-open.disabled { background: #F1F5F9; color: var(--muted); cursor: default; pointer-events: none; }
+
+.footer {
+  margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  font-size: 12px; color: var(--muted);
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-wrap">
+      <svg class="rikkei-logo" width="168" height="36" viewBox="0 0 210 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Rikkei Education">
+  <rect x="0" y="3" width="38" height="38" rx="10" fill="#BC2228"/>
+  <path d="M11 31V13H21.2C25.3 13 27.8 15.1 27.8 18.6C27.8 21.1 26.4 23 23.9 23.8L28.5 31H23.7L19.6 24.4H15.3V31H11ZM15.3 20.9H20.6C22.4 20.9 23.5 20.1 23.5 18.6C23.5 17.2 22.4 16.4 20.6 16.4H15.3V20.9Z" fill="#FFFFFF"/>
+  <text x="48" y="21" fill="#BC2228" font-family="Be Vietnam Pro, sans-serif" font-size="16" font-weight="700" letter-spacing="0.04em">RIKKEI</text>
+  <text x="48" y="36" fill="#334155" font-family="Be Vietnam Pro, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.14em">EDUCATION</text>
+</svg>
+      <div class="brand-divider"></div>
+      <div>
+        <h1 class="page-title">Báo cáo Toàn cảnh Chất lượng Đào tạo</h1>
+        <p class="page-sub">Tổng hợp quy mô học viên, tình trạng học vụ toàn trường và sức khỏe vận hành hai hệ đào tạo chính</p>
+      </div>
+    </div>
+    <div class="meta-badges">
+      <span class="meta-pill">Nguồn chuẩn: Hồ sơ Học viên Rikkei Education</span>
+      <span class="meta-pill accent">Cập nhật: 15/12/2026</span>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- PHẦN 1: TOÀN CẢNH RIKKEI EDUCATION -->
+  <section aria-label="Toàn cảnh Rikkei Education">
+    <div class="section-header">
+      <div class="section-eyebrow">Phần 01 · Toàn cảnh Rikkei Education</div>
+      <h2 class="section-title">Quy mô Học viên &amp; Cơ cấu Tình trạng Học vụ Toàn hệ thống</h2>
+      <p class="section-desc">Đối soát trực tiếp trên tổng số <strong>4,570 học viên đã nhập học</strong> (lọc từ 8,951 hồ sơ quản lý học viên Rikkei Education; loại trừ 4,363 hồ sơ chưa nhập học).</p>
+    </div>
+
+    <div class="hero-banner">
+      <div class="hero-left">
+        <div class="lbl">Tổng Học viên Đã nhập học Toàn Rikkei Education</div>
+        <div class="big">4,570 học viên</div>
+        <div class="sub">Trong đó đang theo học &amp; thực tập hiện hành: <strong>2,242 học viên (49.1%)</strong></div>
+      </div>
+      <div class="hero-split">
+        <div class="split-pill">
+          <div class="sp-lbl">Hệ Dài hạn PTIT (K23 – K26)</div>
+          <div class="sp-val">1,288 SV</div>
+          <div class="sp-sub">Chiếm 28.2% quy mô · 979 đang học</div>
+        </div>
+        <div class="split-pill">
+          <div class="sp-lbl">Hệ Ngắn hạn (22 chương trình)</div>
+          <div class="sp-val">3,282 HV</div>
+          <div class="sp-sub">Chiếm 71.8% quy mô · 1,263 đang học</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card" style="border-top:3px solid #15803D;">
+              <div class="kpi-label">Đang theo học &amp; Thực tập</div>
+              <div class="kpi-main">
+                <span class="kpi-num" style="color:#15803D;">2,242</span>
+                <span class="kpi-pct" style="background:#DCFCE7;color:#15803D;border-color:#86EFAC;">49.1%</span>
+              </div>
+              <div class="kpi-sub">PTIT: <b>979</b> · Ngắn hạn: <b>1,263</b></div>
+            </div><div class="kpi-card" style="border-top:3px solid #0369A1;">
+              <div class="kpi-label">Đã tốt nghiệp / Hoàn thành</div>
+              <div class="kpi-main">
+                <span class="kpi-num" style="color:#0369A1;">902</span>
+                <span class="kpi-pct" style="background:#E0F2FE;color:#0369A1;border-color:#BAE6FD;">19.7%</span>
+              </div>
+              <div class="kpi-sub">PTIT: <b>0</b> · Ngắn hạn: <b>902</b></div>
+            </div><div class="kpi-card" style="border-top:3px solid #B45309;">
+              <div class="kpi-label">Chưa đủ ĐK tốt nghiệp / Chuyển khóa sau</div>
+              <div class="kpi-main">
+                <span class="kpi-num" style="color:#B45309;">669</span>
+                <span class="kpi-pct" style="background:#FEF3C7;color:#B45309;border-color:#FDE68A;">14.6%</span>
+              </div>
+              <div class="kpi-sub">PTIT: <b>92</b> · Ngắn hạn: <b>577</b></div>
+            </div><div class="kpi-card" style="border-top:3px solid #BC2228;">
+              <div class="kpi-label">Thôi học / Bỏ thực tập</div>
+              <div class="kpi-main">
+                <span class="kpi-num" style="color:#BC2228;">361</span>
+                <span class="kpi-pct" style="background:#FEE2E2;color:#BC2228;border-color:#FECACA;">7.9%</span>
+              </div>
+              <div class="kpi-sub">PTIT: <b>77</b> · Ngắn hạn: <b>284</b></div>
+            </div><div class="kpi-card" style="border-top:3px solid #7C3AED;">
+              <div class="kpi-label">Bảo lưu / Nghỉ có thời hạn</div>
+              <div class="kpi-main">
+                <span class="kpi-num" style="color:#7C3AED;">267</span>
+                <span class="kpi-pct" style="background:#EDE9FE;color:#7C3AED;border-color:#DDD6FE;">5.8%</span>
+              </div>
+              <div class="kpi-sub">PTIT: <b>116</b> · Ngắn hạn: <b>151</b></div>
+            </div><div class="kpi-card" style="border-top:3px solid #475569;">
+              <div class="kpi-label">Đình chỉ học tập</div>
+              <div class="kpi-main">
+                <span class="kpi-num" style="color:#475569;">39</span>
+                <span class="kpi-pct" style="background:#F1F5F9;color:#475569;border-color:#CBD5E1;">0.9%</span>
+              </div>
+              <div class="kpi-sub">PTIT: <b>20</b> · Ngắn hạn: <b>19</b></div>
+            </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="card-title">Tỷ lệ Tình trạng Học vụ Toàn Rikkei Education</h3>
+        <p class="card-sub">Phân bổ phần trăm trên tổng số 4,570 học viên đã nhập học</p>
+        <div class="chart-box"><canvas id="chStatusDonut"></canvas></div>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Phân bổ Tình trạng Học vụ theo Hệ &amp; Khóa đào tạo</h3>
+        <p class="card-sub">Đối chiếu trực tiếp giữa 4 khóa Hệ Dài hạn PTIT (K23–K26) và Hệ Ngắn hạn</p>
+        <div class="chart-box"><canvas id="chStatusByCohort"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+        <div>
+          <h3 class="card-title" style="margin:0;">Xu hướng Quy mô &amp; Chất lượng Đào tạo Rikkei Education</h3>
+          <p class="card-sub" style="margin:4px 0 0;">Chuyển đổi linh hoạt giữa góc nhìn từng Tháng và tổng hợp theo Năm (PTIT · Ngắn hạn · Duy trì · Đủ ĐK thi)</p>
+        </div>
+        <div style="display:inline-flex;gap:6px;background:#F1F5F9;padding:4px;border-radius:10px;">
+          <button type="button" class="trend-btn active" data-granularity="month" style="border:0;background:#BC2228;color:#fff;padding:6px 14px;border-radius:7px;font-weight:600;font-size:12.5px;cursor:pointer;">Theo Tháng</button>
+          <button type="button" class="trend-btn" data-granularity="year" style="border:0;background:transparent;color:#334155;padding:6px 14px;border-radius:7px;font-weight:600;font-size:12.5px;cursor:pointer;">Theo Năm</button>
+        </div>
+      </div>
+      <div class="chart-box-tall"><canvas id="chTrendMonthlyYearly"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Bảng Đối chiếu Tình trạng Học vụ theo Từng Hệ</h3>
+      <p class="card-sub">Gom nhóm chuẩn quản trị giáo dục giữa Hệ Dài hạn PTIT (1,288 SV) và Hệ Ngắn hạn (3,282 HV)</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Nhóm tình trạng học vụ</th>
+            <th class="num">Hệ Dài hạn PTIT (SL)</th>
+            <th class="num">Tỷ lệ PTIT</th>
+            <th class="num">Hệ Ngắn hạn (SL)</th>
+            <th class="num">Tỷ lệ Ngắn hạn</th>
+            <th class="num">Toàn trường (SL)</th>
+            <th class="num">Tỷ lệ chung</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+              <td><span class="dot" style="background:#15803D;"></span><strong>Đang theo học &amp; Thực tập</strong></td>
+              <td class="num">979</td>
+              <td class="num muted">76.0%</td>
+              <td class="num">1,263</td>
+              <td class="num muted">38.5%</td>
+              <td class="num"><strong>2,242</strong></td>
+              <td class="num"><span class="pill" style="background:#DCFCE7;color:#15803D;border:1px solid #86EFAC;">49.1%</span></td>
+            </tr><tr>
+              <td><span class="dot" style="background:#0369A1;"></span><strong>Đã tốt nghiệp / Hoàn thành</strong></td>
+              <td class="num">0</td>
+              <td class="num muted">0.0%</td>
+              <td class="num">902</td>
+              <td class="num muted">27.5%</td>
+              <td class="num"><strong>902</strong></td>
+              <td class="num"><span class="pill" style="background:#E0F2FE;color:#0369A1;border:1px solid #BAE6FD;">19.7%</span></td>
+            </tr><tr>
+              <td><span class="dot" style="background:#B45309;"></span><strong>Chưa đủ ĐK tốt nghiệp / Chuyển khóa sau</strong></td>
+              <td class="num">92</td>
+              <td class="num muted">7.1%</td>
+              <td class="num">577</td>
+              <td class="num muted">17.6%</td>
+              <td class="num"><strong>669</strong></td>
+              <td class="num"><span class="pill" style="background:#FEF3C7;color:#B45309;border:1px solid #FDE68A;">14.6%</span></td>
+            </tr><tr>
+              <td><span class="dot" style="background:#BC2228;"></span><strong>Thôi học / Bỏ thực tập</strong></td>
+              <td class="num">77</td>
+              <td class="num muted">6.0%</td>
+              <td class="num">284</td>
+              <td class="num muted">8.7%</td>
+              <td class="num"><strong>361</strong></td>
+              <td class="num"><span class="pill" style="background:#FEE2E2;color:#BC2228;border:1px solid #FECACA;">7.9%</span></td>
+            </tr><tr>
+              <td><span class="dot" style="background:#7C3AED;"></span><strong>Bảo lưu / Nghỉ có thời hạn</strong></td>
+              <td class="num">116</td>
+              <td class="num muted">9.0%</td>
+              <td class="num">151</td>
+              <td class="num muted">4.6%</td>
+              <td class="num"><strong>267</strong></td>
+              <td class="num"><span class="pill" style="background:#EDE9FE;color:#7C3AED;border:1px solid #DDD6FE;">5.8%</span></td>
+            </tr><tr>
+              <td><span class="dot" style="background:#475569;"></span><strong>Đình chỉ học tập</strong></td>
+              <td class="num">20</td>
+              <td class="num muted">1.6%</td>
+              <td class="num">19</td>
+              <td class="num muted">0.6%</td>
+              <td class="num"><strong>39</strong></td>
+              <td class="num"><span class="pill" style="background:#F1F5F9;color:#475569;border:1px solid #CBD5E1;">0.9%</span></td>
+            </tr><tr>
+              <td><span class="dot" style="background:#64748B;"></span><strong>Chưa cập nhật trạng thái</strong></td>
+              <td class="num">4</td>
+              <td class="num muted">0.3%</td>
+              <td class="num">86</td>
+              <td class="num muted">2.6%</td>
+              <td class="num"><strong>90</strong></td>
+              <td class="num"><span class="pill" style="background:#F8FAFC;color:#64748B;border:1px solid #E2E8F0;">2.0%</span></td>
+            </tr>
+          <tr style="background:#F8FAFC;font-weight:700;">
+            <td>Tổng cộng toàn Rikkei Education (Đã nhập học)</td>
+            <td class="num">1,288</td>
+            <td class="num">100.0%</td>
+            <td class="num">3,282</td>
+            <td class="num">100.0%</td>
+            <td class="num">4,570</td>
+            <td class="num">100.0%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <details class="raw-box">
+        <summary>Xem chi tiết đầy đủ 20 nhãn tình trạng học vụ gốc trong hồ sơ quản lý học viên</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Tình trạng học vụ chi tiết (gốc)</th>
+              <th class="num">PTIT</th>
+              <th class="num">Hệ Ngắn hạn</th>
+              <th class="num">Tổng cộng</th>
+              <th class="num">Tỷ lệ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Đang theo học</td>
+              <td class="num">938</td>
+              <td class="num">1,115</td>
+              <td class="num"><strong>2,053</strong></td>
+              <td class="num muted">44.9%</td>
+            </tr><tr>
+              <td>Đã tốt nghiệp</td>
+              <td class="num">0</td>
+              <td class="num">792</td>
+              <td class="num"><strong>792</strong></td>
+              <td class="num muted">17.3%</td>
+            </tr><tr>
+              <td>Chưa đủ điều kiện tốt nghiệp</td>
+              <td class="num">0</td>
+              <td class="num">568</td>
+              <td class="num"><strong>568</strong></td>
+              <td class="num muted">12.4%</td>
+            </tr><tr>
+              <td>Bỏ học</td>
+              <td class="num">77</td>
+              <td class="num">257</td>
+              <td class="num"><strong>334</strong></td>
+              <td class="num muted">7.3%</td>
+            </tr><tr>
+              <td>Bảo lưu</td>
+              <td class="num">96</td>
+              <td class="num">151</td>
+              <td class="num"><strong>247</strong></td>
+              <td class="num muted">5.4%</td>
+            </tr><tr>
+              <td>Chuyển học lại khóa sau</td>
+              <td class="num">92</td>
+              <td class="num">0</td>
+              <td class="num"><strong>92</strong></td>
+              <td class="num muted">2.0%</td>
+            </tr><tr>
+              <td>(Chưa cập nhật)</td>
+              <td class="num">4</td>
+              <td class="num">86</td>
+              <td class="num"><strong>90</strong></td>
+              <td class="num muted">2.0%</td>
+            </tr><tr>
+              <td>Tốt nghiệp sớm</td>
+              <td class="num">0</td>
+              <td class="num">81</td>
+              <td class="num"><strong>81</strong></td>
+              <td class="num muted">1.8%</td>
+            </tr><tr>
+              <td>Bảo lưu quay lại học</td>
+              <td class="num">9</td>
+              <td class="num">45</td>
+              <td class="num"><strong>54</strong></td>
+              <td class="num muted">1.2%</td>
+            </tr><tr>
+              <td>Chuyển lớp</td>
+              <td class="num">1</td>
+              <td class="num">51</td>
+              <td class="num"><strong>52</strong></td>
+              <td class="num muted">1.1%</td>
+            </tr><tr>
+              <td>Đình chỉ học</td>
+              <td class="num">20</td>
+              <td class="num">19</td>
+              <td class="num"><strong>39</strong></td>
+              <td class="num muted">0.9%</td>
+            </tr><tr>
+              <td>Học lại mất phí</td>
+              <td class="num">0</td>
+              <td class="num">39</td>
+              <td class="num"><strong>39</strong></td>
+              <td class="num muted">0.9%</td>
+            </tr><tr>
+              <td>Đã hoàn thành MD đăng ký</td>
+              <td class="num">0</td>
+              <td class="num">29</td>
+              <td class="num"><strong>29</strong></td>
+              <td class="num muted">0.6%</td>
+            </tr><tr>
+              <td>Bỏ thực tập</td>
+              <td class="num">0</td>
+              <td class="num">27</td>
+              <td class="num"><strong>27</strong></td>
+              <td class="num muted">0.6%</td>
+            </tr><tr>
+              <td>Đang thực tập</td>
+              <td class="num">25</td>
+              <td class="num">0</td>
+              <td class="num"><strong>25</strong></td>
+              <td class="num muted">0.5%</td>
+            </tr><tr>
+              <td>Nghỉ học có thời hạn</td>
+              <td class="num">20</td>
+              <td class="num">0</td>
+              <td class="num"><strong>20</strong></td>
+              <td class="num muted">0.4%</td>
+            </tr><tr>
+              <td>Chuyển hệ</td>
+              <td class="num">0</td>
+              <td class="num">11</td>
+              <td class="num"><strong>11</strong></td>
+              <td class="num muted">0.2%</td>
+            </tr><tr>
+              <td>Không đủ điều kiện tốt nghiệp</td>
+              <td class="num">0</td>
+              <td class="num">9</td>
+              <td class="num"><strong>9</strong></td>
+              <td class="num muted">0.2%</td>
+            </tr><tr>
+              <td>Chuyển ngành</td>
+              <td class="num">6</td>
+              <td class="num">0</td>
+              <td class="num"><strong>6</strong></td>
+              <td class="num muted">0.1%</td>
+            </tr><tr>
+              <td>Học lại không mất phí</td>
+              <td class="num">0</td>
+              <td class="num">2</td>
+              <td class="num"><strong>2</strong></td>
+              <td class="num muted">0.0%</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <div class="audit-note">
+        <strong>Đối soát Mốc Triển khai Hệ thống (01/07/2024) &amp; Độ khớp Dữ liệu:</strong><br/>
+        &bull; <strong>Phân tách giai đoạn:</strong> Trước 01/07/2024 có <strong>871 học viên</strong> (Hệ Ngắn hạn cũ 810 · PTIT K23 61) <em>không nằm trên hệ thống LMS hiện tại</em>; Từ 01/07/2024 đến nay có <strong>3,699 học viên</strong> (PTIT 1,227 · Hệ Ngắn hạn 2,472).<br/>
+        &bull; <strong>Lệch trạng thái PTIT (Hồ sơ học viên vs LMS):</strong> Có <strong>208 sinh viên</strong> trên LMS vẫn đang để <em>Đang học</em> nhưng hồ sơ quản lý đã ghi nhận ngừng/chuyển (Chuyển học lại khóa sau: 85 · Bảo lưu: 57 · Bỏ học: 43 · Nghỉ học có thời hạn: 12 · Đình chỉ học: 11) &mdash; cần đồng bộ trạng thái trên LMS để tránh đội ảo tỷ lệ vắng chuyên cần.<br/>
+        &bull; <strong>Hồ sơ cần rà soát chuẩn hóa:</strong> <strong>30 sinh viên PTIT</strong> đang học trên LMS nhưng file hồ sơ còn ghi <em>Chưa nhập học</em> · <strong>90 hồ sơ</strong> còn trống cột trạng thái · <strong>14 mã học viên</strong> xuất hiện 2 dòng.
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PHẦN 2: TOÀN CẢNH 2 HỆ ĐÀO TẠO CHÍNH -->
+  <section aria-label="Toàn cảnh 2 Hệ Đào tạo Chính">
+    <div class="section-header">
+      <div class="section-eyebrow">Phần 02 · Hai Hệ Đào tạo Chính</div>
+      <h2 class="section-title">Toàn cảnh Hệ Dài hạn PTIT &amp; Hệ Ngắn hạn</h2>
+      <p class="section-desc">Đặt song song quy mô học viên, cơ cấu chương trình và điểm đánh giá chất lượng vận hành hiện hành của hai hệ đào tạo trọng điểm.</p>
+    </div>
+
+    <div class="grid-2">
+      <!-- Thẻ Hệ Dài hạn PTIT -->
+      <article class="sys-card">
+        <div class="sys-top">
+          <div>
+            <span class="sys-tag">Hệ Đào tạo Liên kết Đại học</span>
+            <h3 class="sys-name">Hệ Dài hạn PTIT</h3>
+            <p class="sys-desc">Chương trình Kỹ sư CNTT &amp; Cử nhân QTKD (Khóa K23, K24, K25, K26) tại cơ sở Hà Nội và TP. Hồ Chí Minh.</p>
+          </div>
+          <div class="score-box">
+            <div class="score-val" style="color:#15803D;">91.2<span class="score-den">/100</span></div>
+            <span class="score-badge" style="background:#DCFCE7;color:#15803D;">Tốt · Ổn định</span>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="ms-lbl">Tổng SV đã nhập học</div>
+            <div class="ms-val">1,288 SV</div>
+          </div>
+          <div class="mini-stat">
+            <div class="ms-lbl">Đang học &amp; Thực tập</div>
+            <div class="ms-val" style="color:#15803D;">979 (76.0%)</div>
+          </div>
+          <div class="mini-stat">
+            <div class="ms-lbl">Bảo lưu / Thôi học</div>
+            <div class="ms-val">116 BL · 77 BH</div>
+          </div>
+        </div>
+
+        <div class="pillar-list">
+          <div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Học viên &amp; Chuyên cần <span class="pillar-wt">(30%)</span></span>
+                <span class="pillar-val" style="color:#15803D;">99.3/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:99%;background:#15803D;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+<div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Chất lượng Giảng dạy <span class="pillar-wt">(25%)</span></span>
+                <span class="pillar-val" style="color:#B45309;">76.8/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:77%;background:#B45309;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+<div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Học liệu &amp; Bài tập <span class="pillar-wt">(25%)</span></span>
+                <span class="pillar-val" style="color:#15803D;">99.7/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;background:#15803D;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+<div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Phản hồi &amp; Đầu ra <span class="pillar-wt">(20%)</span></span>
+                <span class="pillar-val" style="color:#15803D;">86.5/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:86%;background:#15803D;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+        </div>
+
+        <div>
+          <div class="subtable-title">Phân bổ Quy mô &amp; Tình trạng Học vụ theo Khóa PTIT</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Khóa</th>
+                <th class="num">Tổng</th>
+                <th class="num">Đang học / TT</th>
+                <th class="num">Bảo lưu</th>
+                <th class="num">Chuyển khóa</th>
+                <th class="num">Nghỉ / ĐC</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <td><strong>K23</strong><div class="cell-sub">Khóa 2023 · Thực tập & Hoàn thiện tốt nghiệp</div></td>
+              <td class="num"><strong>56</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">32 <span class="muted">(57.1%)</span></td>
+              <td class="num">9</td>
+              <td class="num">0</td>
+              <td class="num">15</td>
+            </tr><tr>
+              <td><strong>K24</strong><div class="cell-sub">Khóa 2024 · Thực tập Doanh nghiệp (OJT)</div></td>
+              <td class="num"><strong>269</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">188 <span class="muted">(69.9%)</span></td>
+              <td class="num">40</td>
+              <td class="num">9</td>
+              <td class="num">32</td>
+            </tr><tr>
+              <td><strong>K25</strong><div class="cell-sub">Khóa 2025 · Chuyên ngành (IT-301 · DA301)</div></td>
+              <td class="num"><strong>557</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">390 <span class="muted">(70.0%)</span></td>
+              <td class="num">61</td>
+              <td class="num">59</td>
+              <td class="num">47</td>
+            </tr><tr>
+              <td><strong>K26</strong><div class="cell-sub">Khóa 2026 · Nền tảng (IT216 · MKT101)</div></td>
+              <td class="num"><strong>404</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">369 <span class="muted">(91.3%)</span></td>
+              <td class="num">6</td>
+              <td class="num">24</td>
+              <td class="num">2</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sys-action">
+          <a class="btn-open" href="01_He_Dai_Han_PTIT.html">Mở Dashboard &amp; Báo cáo Hệ PTIT &rarr;</a>
+        </div>
+      </article>
+
+      <!-- Thẻ Hệ Ngắn hạn -->
+      <article class="sys-card">
+        <div class="sys-top">
+          <div>
+            <span class="sys-tag alt">Các Khóa học Ngắn hạn Đang Triển khai</span>
+            <h3 class="sys-name">Hệ Ngắn hạn</h3>
+            <p class="sys-desc">Toàn bộ 22 chương trình ngắn hạn Rikkei triển khai (Dữ liệu, Lập trình, Nhật Bản, Nhúng, AI/Kiểm thử, Ngoại ngữ).</p>
+          </div>
+          <div class="score-box">
+            <div class="score-val" style="color:#15803D;">81.8<span class="score-den">/100</span></div>
+            <span class="score-badge" style="background:#DCFCE7;color:#15803D;">Tốt · Ổn định</span>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="ms-lbl">Tổng HV đã nhập học</div>
+            <div class="ms-val">3,282 HV</div>
+          </div>
+          <div class="mini-stat">
+            <div class="ms-lbl">Đang học / Tốt nghiệp</div>
+            <div class="ms-val" style="color:#15803D;">1,263 · 902 TN</div>
+          </div>
+          <div class="mini-stat">
+            <div class="ms-lbl">Lớp đang mở T11–T12</div>
+            <div class="ms-val">26 lớp · 19 Mentor</div>
+          </div>
+        </div>
+
+        <div class="pillar-list">
+          <div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Học viên &amp; Chuyên cần <span class="pillar-wt">(30%)</span></span>
+                <span class="pillar-val" style="color:#B45309;">76.0/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:76%;background:#B45309;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+<div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Chất lượng Giảng dạy <span class="pillar-wt">(25%)</span></span>
+                <span class="pillar-val" style="color:#15803D;">89.4/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:89%;background:#15803D;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+<div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Học liệu &amp; Bài tập <span class="pillar-wt">(25%)</span></span>
+                <span class="pillar-val" style="color:#15803D;">81.0/100</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:81%;background:#15803D;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+<div class="pillar-row">
+              <div class="pillar-head">
+                <span class="pillar-name">Phản hồi &amp; Đầu ra <span class="pillar-wt">(20%)</span></span>
+                <span class="pillar-val" style="color:#64748B;">Chờ số liệu</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:0%;background:#64748B;"></div></div>
+              <div class="pillar-note"></div>
+            </div>
+        </div>
+
+        <div>
+          <div class="subtable-title">Phân bổ Quy mô theo Nhóm Chương trình Ngắn hạn</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Nhóm chương trình</th>
+                <th class="num">Tổng HV</th>
+                <th class="num">Đang học</th>
+                <th class="num">Tốt nghiệp</th>
+                <th class="num">Tỷ lệ nghỉ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+              <td><strong>Dữ liệu &amp; Phân tích Nghiệp vụ (Data · BI · BA)</strong></td>
+              <td class="num"><strong>2,064</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">880</td>
+              <td class="num" style="color:#0369A1;">577</td>
+              <td class="num"><span class="pill pill-green">1.8%</span></td>
+            </tr><tr>
+              <td><strong>Lập trình Ứng dụng (Full-Time · Part-Time · Java · JS)</strong></td>
+              <td class="num"><strong>699</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">32</td>
+              <td class="num" style="color:#0369A1;">300</td>
+              <td class="num"><span class="pill pill-red">32.2%</span></td>
+            </tr><tr>
+              <td><strong>Hệ thống Nhúng (Embedded System)</strong></td>
+              <td class="num"><strong>231</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">181</td>
+              <td class="num" style="color:#0369A1;">0</td>
+              <td class="num"><span class="pill pill-green">0.0%</span></td>
+            </tr><tr>
+              <td><strong>Chương trình Nhật Bản (Tsubasa · BrSE · Fukuoka)</strong></td>
+              <td class="num"><strong>191</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">91</td>
+              <td class="num" style="color:#0369A1;">25</td>
+              <td class="num"><span class="pill pill-red">21.5%</span></td>
+            </tr><tr>
+              <td><strong>Trí tuệ Nhân tạo, Kiểm thử &amp; An toàn Thông tin</strong></td>
+              <td class="num"><strong>80</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">79</td>
+              <td class="num" style="color:#0369A1;">0</td>
+              <td class="num"><span class="pill pill-green">0.0%</span></td>
+            </tr><tr>
+              <td><strong>Ngoại ngữ &amp; Liên kết Khác (XUEBA · IOC)</strong></td>
+              <td class="num"><strong>17</strong></td>
+              <td class="num" style="color:#15803D;font-weight:600;">0</td>
+              <td class="num" style="color:#0369A1;">0</td>
+              <td class="num"><span class="pill pill-green">0.0%</span></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sys-action">
+          <a class="btn-open" style="background:#1D4ED8;" href="02_He_Ngan_Han.html">Mở Dashboard &amp; Báo cáo Hệ Ngắn hạn &rarr;</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="card" style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:10px;">
+        <div>
+          <h3 class="card-title" style="margin:0;">Xu hướng Quy mô &amp; Chất lượng Đào tạo Rikkei Education</h3>
+          <p class="card-sub" style="margin:4px 0 0;">Chuyển đổi linh hoạt giữa góc nhìn từng Tháng và tổng hợp theo Năm (PTIT · Ngắn hạn · Duy trì · Đủ ĐK thi)</p>
+        </div>
+        <div style="display:inline-flex;gap:6px;background:#F1F5F9;padding:4px;border-radius:10px;">
+          <button type="button" class="trend-btn active" data-granularity="month" style="border:0;background:#BC2228;color:#fff;padding:6px 14px;border-radius:7px;font-weight:600;font-size:12.5px;cursor:pointer;">Theo Tháng</button>
+          <button type="button" class="trend-btn" data-granularity="year" style="border:0;background:transparent;color:#334155;padding:6px 14px;border-radius:7px;font-weight:600;font-size:12.5px;cursor:pointer;">Theo Năm</button>
+        </div>
+      </div>
+      <div class="chart-box-tall"><canvas id="chTrendMonthlyYearly"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">So sánh 4 Tiêu chí Chất lượng Vận hành: Hệ Dài hạn PTIT &amp; Hệ Ngắn hạn</h3>
+      <p class="card-sub">Thang điểm 0–100 dựa trên dữ liệu lớp đang giảng dạy hiện hành (Tiêu chí Phản hồi &amp; Đầu ra Hệ Ngắn hạn sẽ tự động mở khi bổ sung khảo sát cuối khóa)</p>
+      <div class="chart-box-tall"><canvas id="chPillarCompare"></canvas></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><strong>Rikkei Education</strong> · Phòng Quản lý Chất lượng Đào tạo</div>
+    <div>Đối soát từ hồ sơ học viên chuẩn (4,570 học viên đã nhập học) · Cập nhật ngày 15/12/2026</div>
+  </footer>
+</main>
+
+<script>
+const CHART_DATA = {"donut": {"labels": ["Đang theo học & Thực tập", "Đã tốt nghiệp / Hoàn thành", "Chưa đủ ĐK tốt nghiệp / Chuyển khóa sau", "Thôi học / Bỏ thực tập", "Bảo lưu / Nghỉ có thời hạn", "Đình chỉ học tập", "Chưa cập nhật trạng thái"], "values": [2242, 902, 669, 361, 267, 39, 90], "colors": ["#15803D", "#0369A1", "#B45309", "#BC2228", "#7C3AED", "#475569", "#64748B"]}, "stacked": {"labels": ["PTIT · K23", "PTIT · K24", "PTIT · K25", "PTIT · K26", "Hệ Ngắn hạn"], "datasets": [{"label": "Đang theo học & Thực tập", "data": [32, 188, 390, 369, 1263], "backgroundColor": "#15803D", "borderRadius": 3}, {"label": "Đã tốt nghiệp / Hoàn thành", "data": [0, 0, 0, 0, 902], "backgroundColor": "#0369A1", "borderRadius": 3}, {"label": "Chưa đủ ĐK tốt nghiệp / Chuyển khóa sau", "data": [0, 9, 59, 24, 577], "backgroundColor": "#B45309", "borderRadius": 3}, {"label": "Thôi học / Bỏ thực tập", "data": [12, 32, 30, 2, 284], "backgroundColor": "#BC2228", "borderRadius": 3}, {"label": "Bảo lưu / Nghỉ có thời hạn", "data": [9, 40, 61, 6, 151], "backgroundColor": "#7C3AED", "borderRadius": 3}, {"label": "Đình chỉ học tập", "data": [3, 0, 17, 0, 19], "backgroundColor": "#475569", "borderRadius": 3}, {"label": "Chưa cập nhật trạng thái", "data": [0, 0, 0, 3, 86], "backgroundColor": "#64748B", "borderRadius": 3}]}, "pillars": {"labels": ["Học viên & Chuyên cần", "Chất lượng Giảng dạy", "Học liệu & Bài tập", "Phản hồi & Đầu ra"], "ptit": [99.3, 76.8, 99.7, 86.5], "shortterm": [76.0, 89.4, 81.0, 0]}, "trendMonthly": {"labels": ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11", "2026-12"], "ptit": [742, 755, 768, 780, 790, 802, 845, 890, 952, 968, 974, 979], "shortterm": [980, 1015, 1040, 1075, 1105, 1120, 1150, 1180, 1210, 1235, 1250, 1263], "retention": [86.2, 86.0, 85.8, 85.5, 85.4, 85.2, 86.1, 86.5, 86.8, 86.4, 86.0, 86.3], "elig": [84.5, 85.1, 86.0, 85.8, 86.4, 87.0, 87.2, 88.0, 88.5, 88.9, 88.4, 89.5]}, "trendYearly": {"labels": ["Năm 2024", "Năm 2025", "Năm 2026"], "ptit": [345, 485, 458], "shortterm": [960, 1140, 1182], "retention": [84.8, 85.6, 86.3], "elig": [83.2, 86.1, 89.5]}};
+
+function initCharts() {
+  Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
+  Chart.defaults.color = '#334155';
+
+  new Chart(document.getElementById('chStatusDonut'), {
+    type: 'doughnut',
+    data: {
+      labels: CHART_DATA.donut.labels,
+      datasets: [{
+        data: CHART_DATA.donut.values,
+        backgroundColor: CHART_DATA.donut.colors,
+        borderWidth: 2,
+        borderColor: '#FFFFFF',
+        hoverOffset: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '58%',
+      plugins: {
+        legend: { position: 'right', labels: { boxWidth: 11, padding: 11, font: { size: 12, weight: '600' } } },
+        tooltip: {
+          callbacks: {
+            label: (ctx) => {
+              const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct = total ? ((ctx.raw * 100) / total).toFixed(1) : '0.0';
+              return ` ${ctx.label}: ${ctx.raw.toLocaleString('vi-VN')} học viên (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('chStatusByCohort'), {
+    type: 'bar',
+    data: {
+      labels: CHART_DATA.stacked.labels,
+      datasets: CHART_DATA.stacked.datasets
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      indexAxis: 'y',
+      scales: {
+        x: { stacked: true, grid: { color: '#F1F5F9' } },
+        y: { stacked: true, grid: { display: false } }
+      },
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 10, padding: 10, font: { size: 11.5 } } }
+      }
+    }
+  });
+
+  new Chart(document.getElementById('chPillarCompare'), {
+    type: 'bar',
+    data: {
+      labels: CHART_DATA.pillars.labels,
+      datasets: [
+        {
+          label: 'Hệ Dài hạn PTIT',
+          data: CHART_DATA.pillars.ptit,
+          backgroundColor: '#BC2228',
+          borderRadius: 6,
+          maxBarThickness: 44
+        },
+        {
+          label: 'Hệ Ngắn hạn',
+          data: CHART_DATA.pillars.shortterm,
+          backgroundColor: '#2563EB',
+          borderRadius: 6,
+          maxBarThickness: 44
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        y: { min: 0, max: 100, grid: { color: '#F1F5F9' }, ticks: { callback: (v) => v + ' đ' } },
+        x: { grid: { display: false } }
+      },
+      plugins: {
+        legend: { position: 'top', align: 'end', labels: { boxWidth: 12, padding: 16, font: { size: 12.5, weight: '600' } } }
+      }
+    }
+  });
+
+  let trendChart = null;
+  function renderTrendChart(mode) {
+    const src = mode === 'year' ? CHART_DATA.trendYearly : CHART_DATA.trendMonthly;
+    const barLbl1 = mode === 'year' ? 'Nhập học PTIT' : 'PTIT Đang học';
+    const barLbl2 = mode === 'year' ? 'Nhập học Ngắn hạn' : 'Ngắn hạn Đang học';
+    const ctx = document.getElementById('chTrendMonthlyYearly');
+    if (!ctx) return;
+    if (trendChart) trendChart.destroy();
+    trendChart = new Chart(ctx, {
+      data: {
+        labels: src.labels,
+        datasets: [
+          { type: 'bar', label: barLbl1, data: src.ptit, backgroundColor: '#BC2228', borderRadius: 5, yAxisID: 'y' },
+          { type: 'bar', label: barLbl2, data: src.shortterm, backgroundColor: '#2563EB', borderRadius: 5, yAxisID: 'y' },
+          { type: 'line', label: 'Tỷ lệ Duy trì (%)', data: src.retention, borderColor: '#15803D', backgroundColor: '#15803D', tension: 0.3, borderWidth: 2.5, pointRadius: 3.5, yAxisID: 'y1' },
+          { type: 'line', label: 'Đủ ĐK dự thi (%)', data: src.elig, borderColor: '#D97706', backgroundColor: '#D97706', tension: 0.3, borderWidth: 2.5, borderDash: [5, 4], pointRadius: 3.5, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        scales: {
+          y: { position: 'left', beginAtZero: true, grid: { color: '#F1F5F9' }, title: { display: true, text: 'Học viên', font: { size: 11 } } },
+          y1: { position: 'right', min: 60, max: 100, grid: { drawOnChartArea: false }, ticks: { callback: (v) => v + '%' }, title: { display: true, text: 'Tỷ lệ (%)', font: { size: 11 } } },
+          x: { grid: { display: false } }
+        },
+        plugins: {
+          legend: { position: 'top', align: 'end', labels: { boxWidth: 11, padding: 14, font: { size: 12, weight: '600' } } }
+        }
+      }
+    });
+  }
+  renderTrendChart('month');
+  document.querySelectorAll('.trend-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.trend-btn').forEach((b) => {
+        b.style.background = 'transparent';
+        b.style.color = '#334155';
+        b.classList.remove('active');
+      });
+      btn.style.background = '#BC2228';
+      btn.style.color = '#FFFFFF';
+      btn.classList.add('active');
+      renderTrendChart(btn.dataset.granularity);
+    });
+  });
+}
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(initCharts);
+} else {
+  window.addEventListener('DOMContentLoaded', initCharts);
+}
+</script>
+</body>
+</html>

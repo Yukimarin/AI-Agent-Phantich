@@ -1,0 +1,356 @@
+{
+  "_comment": "Nguồn sự thật duy nhất (Single Source of Truth) về nhân sự, phòng ban, lịch nghỉ lễ và kỳ kiểm toán Worklane.",
+  "updatedAt": "2026-12-03",
+  "defaultPeriod": "nov_full",
+  "companyHolidays": [
+    "2026-08-31",
+    "2026-09-01",
+    "2026-09-02",
+    "2026-10-20",
+    "2026-10-21",
+    "2026-10-22",
+    "2026-10-23"
+  ],
+  "excludedStaff": [
+    "đinh thành nam",
+    "nguyễn huyền trang",
+    "ngô quang huấn",
+    "lê thị đỏ",
+    "nguyễn thị tươi",
+    "nguyễn thị hồng minh"
+  ],
+  "staffRoster": {
+    "hồ xuân hùng": {
+      "name": "Hồ Xuân Hùng",
+      "role": "Leader",
+      "rank": 5,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "lương quốc tuấn": {
+      "name": "Lương Quốc Tuấn",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "nguyễn quảng an": {
+      "name": "Nguyễn Quảng An",
+      "role": "Giảng viên",
+      "rank": 4,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "lâm tùng dương": {
+      "name": "Lâm Tùng Dương",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "ngọ văn quý": {
+      "name": "Ngọ Văn Quý",
+      "role": "Giảng viên",
+      "rank": 4,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "lại trung lâm": {
+      "name": "Lại Trung Lâm",
+      "role": "Trợ giảng",
+      "rank": 2,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "phạm ngọc kiên": {
+      "name": "Phạm Ngọc Kiên",
+      "role": "Trợ giảng",
+      "rank": 2,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "bùi thanh hải": {
+      "name": "Bùi Thanh Hải",
+      "role": "Giảng viên",
+      "rank": 5,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "trịnh quốc hai": {
+      "name": "Trịnh Quốc Hai",
+      "role": "Giảng viên",
+      "rank": 4,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "nguyễn công hưởng": {
+      "name": "Nguyễn Công Hưởng",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "phạm tuấn bình": {
+      "name": "Phạm Tuấn Bình",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối CNTT Hà Nội",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Hồ Xuân Hùng"
+    },
+    "hoàng thị kim oanh": {
+      "name": "Hoàng Thị Kim Oanh",
+      "role": "Leader",
+      "rank": 5,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "hoàng thị hậu": {
+      "name": "Hoàng Thị Hậu",
+      "role": "Giảng viên",
+      "rank": 5,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "đặng quỳnh trang": {
+      "name": "Đặng Quỳnh Trang",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "nguyễn ngọc vân khanh": {
+      "name": "Nguyễn Ngọc Vân Khanh",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "nguyễn thị như quỳnh": {
+      "name": "Nguyễn Thị Như Quỳnh",
+      "role": "Trợ giảng",
+      "rank": 1,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "triệu thị thanh tâm": {
+      "name": "Triệu Thị Thanh Tâm",
+      "role": "Trợ giảng",
+      "rank": 1,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hà Nội - Ngọc Trục",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "lê nhựt mi": {
+      "name": "Lê Nhựt Mi",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "lê thị bảo yến": {
+      "name": "Lê Thị Bảo Yến",
+      "role": "Trợ giảng",
+      "rank": 2,
+      "group": "Khối Quản trị Kinh doanh",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Hoàng Thị Kim Oanh"
+    },
+    "giáp thị minh hằng": {
+      "name": "Giáp Thị Minh Hằng",
+      "role": "Leader",
+      "rank": 5,
+      "group": "Khối Ngoại ngữ và KNM",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Giáp Thị Minh Hằng"
+    },
+    "lò thị ngọc anh": {
+      "name": "Lò Thị Ngọc Anh",
+      "role": "Giảng viên",
+      "rank": 5,
+      "group": "Khối Ngoại ngữ và KNM",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Giáp Thị Minh Hằng"
+    },
+    "đỗ hà khanh": {
+      "name": "Đỗ Hà Khanh",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Ngoại ngữ và KNM",
+      "subject": "Tiếng Anh",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Giáp Thị Minh Hằng",
+      "start_date": "2026-09-08"
+    },
+    "võ thị ngọc giàu": {
+      "name": "Võ Thị Ngọc Giàu",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Ngoại ngữ và KNM",
+      "subject": "Tiếng Anh",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Giáp Thị Minh Hằng",
+      "start_date": "2026-09-22"
+    },
+    "huỳnh thị kim khánh": {
+      "name": "Huỳnh Thị Kim Khánh",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Ngoại ngữ và KNM",
+      "subject": "Tiếng Anh",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Giáp Thị Minh Hằng",
+      "start_date": "2026-09-15"
+    },
+    "nguyễn hồng nhung": {
+      "name": "Nguyễn Hồng Nhung",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Ngoại ngữ và KNM",
+      "subject": "Tiếng Anh",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Giáp Thị Minh Hằng",
+      "start_date": "2026-09-18"
+    },
+    "nguyễn thu uyên": {
+      "name": "Nguyễn Thu Uyên",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối Ngoại ngữ và KNM",
+      "subject": "Tiếng Nhật",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Giáp Thị Minh Hằng",
+      "start_date": "2026-10-05"
+    },
+    "trần thị mỹ phước": {
+      "name": "Trần Thị Mỹ Phước",
+      "role": "Giáo vụ",
+      "rank": 2,
+      "group": "Khối QLCLĐT Hà Nội",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Phòng QLĐT"
+    },
+    "nguyễn xuân bách": {
+      "name": "Nguyễn Xuân Bách",
+      "role": "Giảng viên",
+      "rank": 4,
+      "group": "Khối QLCLĐT Hà Nội",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Phòng QLĐT"
+    },
+    "mai xuân chinh": {
+      "name": "Mai Xuân Chinh",
+      "role": "Giáo vụ",
+      "rank": 2,
+      "group": "Khối QLCLĐT Hà Nội",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Phòng QLĐT"
+    },
+    "nguyễn bá minh đạo": {
+      "name": "Nguyễn Bá Minh Đạo",
+      "role": "Leader",
+      "rank": 5,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "lê hà thanh sang": {
+      "name": "Lê Hà Thanh Sang",
+      "role": "Giảng viên",
+      "rank": 4,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "lưu hoàng xuân nguyên": {
+      "name": "Lưu Hoàng Xuân Nguyên",
+      "role": "Trợ giảng",
+      "rank": 2,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "phạm viết hùng": {
+      "name": "Phạm Viết Hùng",
+      "role": "Trợ giảng",
+      "rank": 2,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "trần quốc tuấn": {
+      "name": "Trần Quốc Tuấn",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "đặng minh luân": {
+      "name": "Đặng Minh Luân",
+      "role": "Trợ giảng thử việc",
+      "rank": 1,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo",
+      "end_date": "2026-09-14"
+    },
+    "nguyễn đức minh": {
+      "name": "Nguyễn Đức Minh",
+      "role": "Giảng viên",
+      "rank": 4,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "nguyễn ngọc sơn": {
+      "name": "Nguyễn Ngọc Sơn",
+      "role": "Trợ giảng thử việc",
+      "rank": 1,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo",
+      "end_date": "2026-09-14"
+    },
+    "phan ngọc tài": {
+      "name": "Phan Ngọc Tài",
+      "role": "Trợ giảng thử việc",
+      "rank": 1,
+      "group": "Khối CNTT HCM",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Nguyễn Bá Minh Đạo"
+    },
+    "trần minh cường": {
+      "name": "Trần Minh Cường",
+      "role": "Leader",
+      "rank": 5,
+      "group": "LMS AI",
+      "campus": "Cơ sở Hà Nội - HPC",
+      "leader": "Trần Minh Cường"
+    },
+    "lê thành ngọc": {
+      "name": "Lê Thành Ngọc",
+      "role": "Giảng viên",
+      "rank": 3,
+      "group": "LMS AI",
+      "campus": "Cơ sở Hồ Chí Minh",
+      "leader": "Trần Minh Cường"
+    }
+  }
+}

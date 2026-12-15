@@ -1,0 +1,212 @@
+{
+  "sourceFile": "Quan_ly_hoc_vien_Rikkei_Education.xlsx",
+  "builtAt": "09/12/2026 21:40",
+  "totalRecords": 8951,
+  "enrolledTotal": 4570,
+  "notEnrolledTotal": 4363,
+  "duplicateCodeCount": 14,
+  "ptitTotal": 1288,
+  "shorttermTotal": 3282,
+  "shorttermProgramCount": 22,
+  "eraSplit": {
+    "beforeJul2024": {
+      "ptit": 61,
+      "shortterm": 810
+    },
+    "fromJul2024": {
+      "ptit": 1227,
+      "shortterm": 2472
+    }
+  },
+  "lmsReconcile": {
+    "lmsTotal": 1340,
+    "matched": 1190,
+    "lmsActiveMasterInactive": 208,
+    "mismatchBreakdown": {
+      "Chuyển học lại khóa sau": 85,
+      "Bảo lưu": 57,
+      "Bỏ học": 43,
+      "Nghỉ học có thời hạn": 12,
+      "Đình chỉ học": 11
+    },
+    "lmsMarkedNotEnrolled": 30,
+    "lmsMissingInMaster": 5
+  },
+  "groupCounts": {
+    "all": {
+      "BO_HOC": 361,
+      "CHUA_DU_DK": 669,
+      "TOT_NGHIEP": 902,
+      "BAO_LUU": 267,
+      "DANG_HOC": 2242,
+      "DINH_CHI": 39,
+      "CHUA_CAP_NHAT": 90
+    },
+    "ptit": {
+      "BAO_LUU": 116,
+      "DINH_CHI": 20,
+      "BO_HOC": 77,
+      "CHUA_DU_DK": 92,
+      "DANG_HOC": 979,
+      "CHUA_CAP_NHAT": 4
+    },
+    "shortterm": {
+      "BO_HOC": 284,
+      "CHUA_DU_DK": 577,
+      "TOT_NGHIEP": 902,
+      "BAO_LUU": 151,
+      "DANG_HOC": 1263,
+      "DINH_CHI": 19,
+      "CHUA_CAP_NHAT": 86
+    }
+  },
+  "rawStatusCounts": {
+    "all": {
+      "Đang theo học": 2053,
+      "Đã tốt nghiệp": 792,
+      "Chưa đủ điều kiện tốt nghiệp": 568,
+      "Bỏ học": 334,
+      "Bảo lưu": 247,
+      "Chuyển học lại khóa sau": 92,
+      "(Chưa cập nhật)": 90,
+      "Tốt nghiệp sớm": 81,
+      "Bảo lưu quay lại học": 54,
+      "Chuyển lớp": 52,
+      "Đình chỉ học": 39,
+      "Học lại mất phí": 39,
+      "Đã hoàn thành MD đăng ký": 29,
+      "Bỏ thực tập": 27,
+      "Đang thực tập": 25,
+      "Nghỉ học có thời hạn": 20,
+      "Chuyển hệ": 11,
+      "Không đủ điều kiện tốt nghiệp": 9,
+      "Chuyển ngành": 6,
+      "Học lại không mất phí": 2
+    },
+    "ptit": {
+      "Bảo lưu": 96,
+      "Đình chỉ học": 20,
+      "Bỏ học": 77,
+      "Chuyển học lại khóa sau": 92,
+      "Đang theo học": 938,
+      "Nghỉ học có thời hạn": 20,
+      "Đang thực tập": 25,
+      "Chuyển lớp": 1,
+      "Bảo lưu quay lại học": 9,
+      "(Chưa cập nhật)": 4,
+      "Chuyển ngành": 6
+    },
+    "shortterm": {
+      "Bỏ thực tập": 27,
+      "Chưa đủ điều kiện tốt nghiệp": 568,
+      "Bỏ học": 257,
+      "Đã tốt nghiệp": 792,
+      "Tốt nghiệp sớm": 81,
+      "Bảo lưu": 151,
+      "Đang theo học": 1115,
+      "Chuyển hệ": 11,
+      "Chuyển lớp": 51,
+      "Đã hoàn thành MD đăng ký": 29,
+      "Học lại mất phí": 39,
+      "Học lại không mất phí": 2,
+      "Bảo lưu quay lại học": 45,
+      "Đình chỉ học": 19,
+      "Không đủ điều kiện tốt nghiệp": 9,
+      "(Chưa cập nhật)": 86
+    }
+  },
+  "ptitCohorts": {
+    "Chưa rõ khóa": {
+      "BO_HOC": 1,
+      "CHUA_CAP_NHAT": 1
+    },
+    "K23": {
+      "DINH_CHI": 3,
+      "BO_HOC": 12,
+      "BAO_LUU": 9,
+      "DANG_HOC": 32
+    },
+    "K24": {
+      "BAO_LUU": 40,
+      "BO_HOC": 32,
+      "CHUA_DU_DK": 9,
+      "DANG_HOC": 188
+    },
+    "K25": {
+      "BO_HOC": 30,
+      "CHUA_DU_DK": 59,
+      "DINH_CHI": 17,
+      "BAO_LUU": 61,
+      "DANG_HOC": 390
+    },
+    "K26": {
+      "DANG_HOC": 369,
+      "CHUA_CAP_NHAT": 3,
+      "BO_HOC": 2,
+      "CHUA_DU_DK": 24,
+      "BAO_LUU": 6
+    }
+  },
+  "shorttermFamilies": [
+    {
+      "family": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)",
+      "total": 2064,
+      "counts": {
+        "DANG_HOC": 880,
+        "TOT_NGHIEP": 577,
+        "BAO_LUU": 123,
+        "BO_HOC": 37,
+        "CHUA_DU_DK": 427,
+        "CHUA_CAP_NHAT": 20
+      }
+    },
+    {
+      "family": "Lập trình Ứng dụng (Full-Time · Part-Time · Java · JS)",
+      "total": 699,
+      "counts": {
+        "CHUA_DU_DK": 126,
+        "TOT_NGHIEP": 300,
+        "BAO_LUU": 16,
+        "BO_HOC": 206,
+        "DANG_HOC": 32,
+        "DINH_CHI": 19
+      }
+    },
+    {
+      "family": "Hệ thống Nhúng (Embedded System)",
+      "total": 231,
+      "counts": {
+        "DANG_HOC": 181,
+        "BAO_LUU": 5,
+        "CHUA_CAP_NHAT": 45
+      }
+    },
+    {
+      "family": "Chương trình Nhật Bản (Tsubasa · BrSE · Fukuoka)",
+      "total": 191,
+      "counts": {
+        "BO_HOC": 41,
+        "CHUA_DU_DK": 24,
+        "TOT_NGHIEP": 25,
+        "BAO_LUU": 7,
+        "DANG_HOC": 91,
+        "CHUA_CAP_NHAT": 3
+      }
+    },
+    {
+      "family": "Trí tuệ Nhân tạo, Kiểm thử & An toàn Thông tin",
+      "total": 80,
+      "counts": {
+        "DANG_HOC": 79,
+        "CHUA_CAP_NHAT": 1
+      }
+    },
+    {
+      "family": "Ngoại ngữ & Liên kết Khác (XUEBA · IOC)",
+      "total": 17,
+      "counts": {
+        "CHUA_CAP_NHAT": 17
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import re
 import sys
 
 # Các kỳ kiểm toán Worklane — key trùng với <option value> của dropdown trong worklane_staff_audit.html
-AUDIT_PERIODS = ["oct_01_27", "week_12_16", "week_05_09", "week_28_02", "week_14_18", "sept_01_08", "sept_full", "august"]
+AUDIT_PERIODS = ["nov_full", "nov_01_23", "week_23_27_nov", "week_16_20_nov", "week_09_13_nov", "week_02_06_nov", "oct_01_27", "week_12_16", "week_05_09", "week_28_02", "week_14_18", "sept_01_08", "sept_full", "august"]
 
 if sys.platform == "win32":
     try:

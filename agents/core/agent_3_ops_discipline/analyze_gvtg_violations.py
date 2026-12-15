@@ -722,7 +722,7 @@ def main():
             'TKB_Teachers': 'LT: Nguyễn Quảng An'
         })
 
-    # Gán tuần/tháng
+    # Gán tuần/tháng cho dữ liệu lịch sử
     for v in violations:
         try:
             dt = datetime.strptime(v['Date'], '%Y-%m-%d')
@@ -736,6 +736,19 @@ def main():
             v['week_monday'] = 'N/A'
             v['week_label'] = 'Không xác định'
             v['month_label'] = 'Không xác định'
+
+    # Tích hợp toàn bộ vi phạm Tháng 11/2026 đã kiểm toán trực tiếp từ LMS MCP & Worklane PM
+    nov_v_path = "data/processed/november_2026_gvtg_violations.json"
+    if os.path.exists(nov_v_path):
+        try:
+            with open(nov_v_path, "r", encoding="utf-8") as f_nov:
+                nov_v_list = json.load(f_nov)
+            # Tránh trùng lặp với bất kỳ bản ghi 2026-11 nào có sẵn
+            violations = [v for v in violations if not str(v.get("Date", "")).startswith("2026-11-")]
+            violations.extend(nov_v_list)
+            print(f"✓ Đã tích hợp {len(nov_v_list)} bản ghi vi phạm Tháng 11/2026 (LMS + Worklane) vào Agent 3.")
+        except Exception as e_nov:
+            print("Warning loading november_2026_gvtg_violations.json:", e_nov)
 
     # Xuất báo cáo vi phạm ra JSON
     output_json_path = "data/processed/agent3_output.json"
@@ -778,7 +791,18 @@ def main():
     json_payload = json.dumps(violations, ensure_ascii=False, indent=2)
     with open(tmp_json_path, "w", encoding="utf-8") as f:
         f.write(json_payload)
-    os.replace(tmp_json_path, output_json_path)
+    for _attempt in range(5):
+        try:
+            os.replace(tmp_json_path, output_json_path)
+            break
+        except PermissionError:
+            if _attempt == 4:
+                with open(output_json_path, "w", encoding="utf-8") as f:
+                    f.write(json_payload)
+                if os.path.exists(tmp_json_path):
+                    os.remove(tmp_json_path)
+            else:
+                time.sleep(0.35)
     print(f"Đã lưu kết quả JSON tại: {output_json_path}")
     
     # Ghi Markdown

@@ -13,7 +13,7 @@ GOLDEN_DIR = ROOT / "tests" / "golden"
 LMS_API_URL = "https://lmsapi.rikkeiedu.com/v1/mcp/analytics"
 
 # Môn đang theo dõi (Orientation, SSK101, SKL01, SSK102, SSK103 đã kết thúc) — đồng bộ với scripts/fetch_ks26_live.js
-TRACKED_COURSES = ["IT108-K26", "MAN101", "ENG105-K26", "JPN105-K26", "IT206-K26", "SSK101", "SEL101"]
+TRACKED_COURSES = ["IT108-K26", "MAN101", "ENG105-K26", "JPN105-K26", "IT206-K26", "IT216-K26", "SSK101", "SEL101"]
 
 # Dữ liệu cũ hơn số giờ này bị Gate 1 coi là quá hạn
 MAX_DATA_AGE_HOURS = 24 * 7

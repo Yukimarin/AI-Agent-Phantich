@@ -1,0 +1,706 @@
+{
+  "missing_info_count": 40,
+  "missing_info": [
+    {
+      "row": 158,
+      "date": "2026-10-12",
+      "class": "HN-KS26-CNTT1",
+      "subject": "SKL01",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 159,
+      "date": "2026-10-12",
+      "class": "HN-KS26-CNTT2",
+      "subject": "SKL01",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 183,
+      "date": "2026-10-13",
+      "class": "HN-K26-QTKD1",
+      "subject": "SSK103",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 184,
+      "date": "2026-10-13",
+      "class": "HN-K26-QTKD2",
+      "subject": "SSK103",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 185,
+      "date": "2026-10-13",
+      "class": "HN-K26-QTKD3",
+      "subject": "SSK103",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 206,
+      "date": "2026-10-15",
+      "class": "HN-KS26-CNTT4",
+      "subject": "IT108-K26",
+      "progress": "Buổi 14",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 207,
+      "date": "2026-10-15",
+      "class": "HCM-KS26-CNTT1",
+      "subject": "SKL01",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 208,
+      "date": "2026-10-15",
+      "class": "HCM-KS26-CNTT2",
+      "subject": "SKL01",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 209,
+      "date": "2026-10-15",
+      "class": "HCM-K26-QTKD1",
+      "subject": "SSK103",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 223,
+      "date": "2026-10-16",
+      "class": "HCM-K26-QTKD1",
+      "subject": "SSK102",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 224,
+      "date": "2026-10-16",
+      "class": "HN-K26-QTKD1",
+      "subject": "SSK102",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 225,
+      "date": "2026-10-16",
+      "class": "HN-K26-QTKD2",
+      "subject": "SSK102",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 226,
+      "date": "2026-10-16",
+      "class": "HN-K26-QTKD3",
+      "subject": "SSK102",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 419,
+      "date": "2026-11-10",
+      "class": "HN-K26-QTKD1",
+      "subject": "MAN101",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 420,
+      "date": "2026-11-10",
+      "class": "HN-K26-QTKD2",
+      "subject": "MAN101",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 421,
+      "date": "2026-11-10",
+      "class": "HN-K26-QTKD3",
+      "subject": "MAN101",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)"
+      ]
+    },
+    {
+      "row": 425,
+      "date": "2026-11-10",
+      "class": "HCM-K26-QTKD1",
+      "subject": "MAN101",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 431,
+      "date": "2026-11-11",
+      "class": "HN-KS26-CNTT1",
+      "subject": "IT108-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 432,
+      "date": "2026-11-11",
+      "class": "HN-KS26-CNTT2",
+      "subject": "IT108-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 433,
+      "date": "2026-11-11",
+      "class": "HN-KS26-CNTT3",
+      "subject": "IT108-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 434,
+      "date": "2026-11-11",
+      "class": "HCM-KS26-CNTT2",
+      "subject": "IT108-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 440,
+      "date": "2026-11-11",
+      "class": "HCM-KS26-CNTT1",
+      "subject": "IT108-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 510,
+      "date": "2026-11-18",
+      "class": "HN-KS26-CNTT4",
+      "subject": "IT206-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 576,
+      "date": "2026-11-25",
+      "class": "HN-K26-QTKD3",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 603,
+      "date": "2026-11-27",
+      "class": "HN-KS26-CNTT1",
+      "subject": "IT206-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 604,
+      "date": "2026-11-27",
+      "class": "HN-KS26-CNTT2",
+      "subject": "IT206-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 605,
+      "date": "2026-11-27",
+      "class": "HN-KS26-CNTT3",
+      "subject": "IT206-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 609,
+      "date": "2026-11-27",
+      "class": "HCM-KS26-CNTT1",
+      "subject": "IT206-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 610,
+      "date": "2026-11-27",
+      "class": "HCM-KS26-CNTT2",
+      "subject": "IT206-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 620,
+      "date": "2026-12-01",
+      "class": "HN-KS26-CNTT3",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 630,
+      "date": "2026-12-02",
+      "class": "HN-KS26-CNTT2",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 632,
+      "date": "2026-12-02",
+      "class": "HN-K26-QTKD2",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 637,
+      "date": "2026-12-03",
+      "class": "HCM-KS26-CNTT2",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)"
+      ]
+    },
+    {
+      "row": 638,
+      "date": "2026-12-03",
+      "class": "HCM-K26-QTKD1",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 639,
+      "date": "2026-12-03",
+      "class": "HN-K26-QTKD1",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng"
+      ]
+    },
+    {
+      "row": 644,
+      "date": "2026-12-04",
+      "class": "HCM-KS26-CNTT1",
+      "subject": "ENG105-K26",
+      "progress": "Thi kết thúc học phần",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 649,
+      "date": "2026-12-07",
+      "class": "HN-K26-QTKD1",
+      "subject": "SEL101",
+      "progress": "",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 650,
+      "date": "2026-12-07",
+      "class": "HN-K26-QTKD2",
+      "subject": "SEL101",
+      "progress": "",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 651,
+      "date": "2026-12-07",
+      "class": "HN-K26-QTKD3",
+      "subject": "SEL101",
+      "progress": "",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    },
+    {
+      "row": 652,
+      "date": "2026-12-07",
+      "class": "HCM-K26-QTKD1",
+      "subject": "SEL101",
+      "progress": "",
+      "type": "Lịch thi",
+      "issues": [
+        "Thiếu giờ (None-None)",
+        "Thiếu phòng",
+        "Thiếu giảng viên"
+      ]
+    }
+  ],
+  "room_conflicts": [],
+  "teacher_conflicts": [
+    {
+      "date": "2026-11-11",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 437,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "801",
+        "prog": "Buổi 01"
+      },
+      "r2": {
+        "row": 438,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "805",
+        "prog": "Buổi 01"
+      }
+    },
+    {
+      "date": "2026-11-13",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 467,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Buổi 03"
+      },
+      "r2": {
+        "row": 468,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "804",
+        "prog": "Buổi 03"
+      }
+    },
+    {
+      "date": "2026-11-16",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 482,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Buổi 04"
+      },
+      "r2": {
+        "row": 483,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "802",
+        "prog": "Buổi 04"
+      }
+    },
+    {
+      "date": "2026-11-18",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 515,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "801",
+        "prog": "Buổi 06"
+      },
+      "r2": {
+        "row": 516,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "805",
+        "prog": "Buổi 06"
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 544,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Nghỉ"
+      },
+      "r2": {
+        "row": 545,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "804",
+        "prog": "Nghỉ"
+      }
+    },
+    {
+      "date": "2026-11-23",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 557,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Buổi 08"
+      },
+      "r2": {
+        "row": 558,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "802",
+        "prog": "Buổi 08"
+      }
+    },
+    {
+      "date": "2026-11-25",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 580,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "801",
+        "prog": "Buổi 09"
+      },
+      "r2": {
+        "row": 581,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "805",
+        "prog": "Buổi 09"
+      }
+    },
+    {
+      "date": "2026-11-27",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 606,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Buổi 11"
+      },
+      "r2": {
+        "row": 607,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "804",
+        "prog": "Buổi 11"
+      }
+    },
+    {
+      "date": "2026-11-30",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 615,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Buổi 12"
+      },
+      "r2": {
+        "row": 616,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "802",
+        "prog": "Buổi 12"
+      }
+    },
+    {
+      "date": "2026-12-04",
+      "teacher": "Nguyễn Ngọc Vân Khanh",
+      "r1": {
+        "row": 645,
+        "class": "HN-K26-QTKD1",
+        "subject": "SEL101",
+        "time": "13:00-16:00",
+        "room": "801",
+        "prog": "Buổi 16"
+      },
+      "r2": {
+        "row": 646,
+        "class": "HN-K26-QTKD2",
+        "subject": "SEL101",
+        "time": "13:00-15:00",
+        "room": "804",
+        "prog": "Buổi 16"
+      }
+    }
+  ],
+  "class_conflicts": []
+}

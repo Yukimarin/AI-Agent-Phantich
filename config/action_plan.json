@@ -1,0 +1,79 @@
+{
+  "updatedAt": "10/12/2026",
+  "ptit": [
+    {
+      "scope": "KS24 · OJT & ĐGNL",
+      "issue": "Tỷ lệ hạ bậc sau phỏng vấn trực tiếp cao (HN 67.9% · HCM 100% Junior xuống Fresher); 87.3% SV hổng kiến thức nền và 42.4% phụ thuộc công cụ tự động.",
+      "action": "Bắt buộc kiểm tra nền tảng độc lập (không dùng công cụ hỗ trợ) tại buổi 10 (18/12); mở lớp phụ đạo DevOps & SQL/BE cho nhóm Fresher/Intern; duy trì luyện phỏng vấn 1–1 hằng tuần.",
+      "owner": "Trưởng hệ PTIT · Giảng viên bộ môn K24",
+      "kpi": ">65% đạt nền tảng độc lập · Giảm hạ bậc PV xuống <25%",
+      "deadline": "18/12/2026",
+      "priority": "HIGH"
+    },
+    {
+      "scope": "KS25 · IT-301 & DA301",
+      "issue": "Vắng chuyên cần tăng mạnh tại HCM-KS25-CNTT7 (27.3%, +9.1%) và HN-K25-QTKD1 (29.8%, +2.1%); nhóm nguy cơ cao chiếm 300 SV (gồm 192 SV chuyển trạng thái học vụ).",
+      "action": "CVHT liên hệ trực tiếp phụ huynh/sinh viên nhóm vắng >20% ngay trong tuần; tổ chức buổi kèm bài tập trọng điểm cho nhóm Vàng (140 SV) trước kỳ chốt điều kiện dự thi.",
+      "owner": "CVHT khối KS25 · Giảng viên bộ môn IT-301/DA301",
+      "kpi": "Giảm vắng CC dưới 15% tại CNTT7 & QTKD1 · Nâng tỷ lệ đủ ĐK thi >92%",
+      "deadline": "15/12/2026",
+      "priority": "HIGH"
+    },
+    {
+      "scope": "KS26 · IT216 & MKT101",
+      "issue": "3 lớp CNTT (HN-CNTT1 40.5%, HCM-CNTT1 32.6%, HN-CNTT2 28.9%) có tỷ lệ vắng CC cao; HN-K26-QTKD3 mới phát sinh tăng thiếu BTVN (+7.1%) khiến ĐK thi tụt còn 85.7%.",
+      "action": "Chốt khóa điểm R-Point lớp HCM-CNTT2; siết điểm danh và nhắc nộp bài tập ngay đầu môn mới IT104; giữ phong độ chuẩn mực 4 lớp MKT101.",
+      "owner": "CVHT khối KS26 · Giảng viên bộ môn IT104/MKT101",
+      "kpi": "Đủ ĐK thi toàn khối KS26 duy trì >=95% · Không lớp nào thiếu BT >10%",
+      "deadline": "16/12/2026",
+      "priority": "MEDIUM"
+    },
+    {
+      "scope": "Toàn Hệ PTIT · Dữ liệu Học vụ",
+      "issue": "208 sinh viên bị lệch trạng thái (LMS vẫn để Đang học nhưng Hồ sơ Master đã ghi Chuyển khóa sau/Bảo lưu/Bỏ học) và 30 SV chưa chuyển Đã nhập học, làm đội ảo tỷ lệ vắng CC.",
+      "action": "Đối soát và khóa trạng thái đồng bộ trên LMS theo Hồ sơ Master; chuẩn hóa quy trình cập nhật 2 chiều khi phát sinh đơn bảo lưu/chuyển lớp.",
+      "owner": "Phòng Giáo vụ · Bộ phận Vận hành LMS",
+      "kpi": "Độ khớp trạng thái LMS vs Hồ sơ đạt >=98%",
+      "deadline": "17/12/2026",
+      "priority": "HIGH"
+    }
+  ],
+  "shortterm": [
+    {
+      "scope": "IT Java Backend (JB-IOC)",
+      "issue": "6/6 lớp đang mở đều ở mức cảnh báo đỏ: vắng CC TB 38.8% và thiếu bài tập 38.2% (cao nhất tại JB-IOC-PTHB251229, 260316, 260310 với thiếu BT 68%–86%).",
+      "action": "Giảng viên/Mentor rà soát danh sách học viên vắng liên tiếp >=3 buổi và chưa nộp bài tập thực hành; tổ chức 1 buổi chữa bài & gỡ vướng trực tiếp cuối tuần cho từng lớp.",
+      "owner": "Trưởng hệ Ngắn hạn · Mentor nhóm Java Backend",
+      "kpi": "Giảm thiếu bài tập xuống <20% · Vắng CC <20%",
+      "deadline": "18/12/2026",
+      "priority": "HIGH"
+    },
+    {
+      "scope": "IT Tsubasa (JV)",
+      "issue": "Thiếu bài tập trên LMS rất cao ở cả 2 lớp đang chạy (TSU-PTON-JV260428: 79.0%, TSU-PTON-JV260327: 81.8%) dù chuyên cần lớp HCM tốt (9.1%).",
+      "action": "Kiểm tra lại quy trình giao và chấm bài tập trên LMS của khóa Tsubasa (phân biệt học viên không làm hay Mentor chưa chấm/đồng bộ); siết nhắc hạn nộp trước buổi học 24h.",
+      "owner": "Điều phối Chương trình Nhật Bản · Mentor Tsubasa",
+      "kpi": "Tỷ lệ nộp & chấm bài tập đạt >=80% trên LMS",
+      "deadline": "16/12/2026",
+      "priority": "HIGH"
+    },
+    {
+      "scope": "Business Analyst (BA) & Tester",
+      "issue": "2 lớp BA (BA-PTON260727 vắng 69.6%, BA-PTON260928 vắng 30.0%) và lớp TES-PTHB260514 (vắng 42.1%) có tỷ lệ vắng cao bất thường; bài tập chưa cập nhật đầy đủ.",
+      "action": "Xác minh với Mentor và bộ phận chăm sóc học viên lý do vắng thực tế (đã nghỉ/chuyển lớp hay chưa điểm danh đầy đủ trên LMS); gọi chăm sóc nhóm vắng >20%.",
+      "owner": "CSHV Hệ Ngắn hạn · Mentor BA & Tester",
+      "kpi": "Làm sạch danh sách sĩ số thực học · Đưa vắng CC về <15%",
+      "deadline": "16/12/2026",
+      "priority": "HIGH"
+    },
+    {
+      "scope": "Toàn Hệ Ngắn hạn · Dữ liệu & Khảo sát",
+      "issue": "2 lớp FE-K5, FE-K6 chưa có mã lớp khớp trên LMS; 86 hồ sơ Đã nhập học (Embedded 45, XUEBA 18, IOC 17) trống trạng thái; chưa có dữ liệu khảo sát cuối khóa định kỳ.",
+      "action": "Đồng bộ mã lớp FE-K5/FE-K6 lên LMS; cập nhật đủ trạng thái cho 86 hồ sơ trống; ban hành biểu mẫu khảo sát cuối khóa chuẩn để hoàn thiện Tiêu chí 4.",
+      "owner": "Bộ phận Vận hành Hệ Ngắn hạn · QLCL",
+      "kpi": "100% lớp mở khớp LMS · Mở đủ 4/4 tiêu chí chất lượng",
+      "deadline": "20/12/2026",
+      "priority": "MEDIUM"
+    }
+  ]
+}

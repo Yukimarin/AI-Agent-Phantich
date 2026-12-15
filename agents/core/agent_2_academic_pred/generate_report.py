@@ -269,8 +269,10 @@ def build_unified_prediction_dashboard(data, output_path):
                 score_str = f" {score_val:.0f}đ" if score_val else ""
                 excellent_tag = f" <span class='excellent-pill' style='color:#a855f7;background:rgba(168,85,247,0.1);padding:2px 6px;border-radius:4px;font-size:0.7rem;margin-left:5px;border:1px solid rgba(168,85,247,0.2);font-weight:normal;display:inline-block;' title='Học lực giỏi nhưng bị cấm thi'><i class='fas fa-bolt'></i>{score_str}</span>"
                 
+            reasons_txt = "; ".join(s.get('reasons', [])) or "Cần theo dõi tiến độ"
+            course_txt = s.get('course_name', '')
             student_rows += f"""
-            <tr>
+            <tr data-class="{s['class_name']}">
                 <td class="font-mono">{s['batch']}</td>
                 <td class="font-mono font-bold">{s['class_name']}</td>
                 <td class="font-bold">{s['full_name']}{excellent_tag} <span style="color:var(--text-muted);font-size:0.75rem;">({s['student_id']})</span></td>
@@ -279,6 +281,10 @@ def build_unified_prediction_dashboard(data, output_path):
                 <td class="text-center font-mono">{hw_debt:.1f}%</td>
                 <td class="text-center font-mono">{s['el']:.0f}</td>
                 <td><span class="{badge_cls}">{s['risk_level']}</span></td>
+                <td style="font-size:0.78rem;color:#e2e8f0;max-width:340px;">
+                    <div style="font-weight:700;color:#93c5fd;">{course_txt}</div>
+                    <div>{reasons_txt}</div>
+                </td>
             </tr>"""
 
         solution_preview = gdata['solution'][:75] + ('...' if len(gdata['solution']) > 75 else '')
@@ -287,12 +293,12 @@ def build_unified_prediction_dashboard(data, output_path):
             <div class="ig-header" onclick="toggleGroup('{gkey}')">
                 <div class="ig-title-row">
                     <span class="ig-title">{gdata['title']}</span>
-                    <span class="ig-count">{count} học viên</span>
+                    <span class="ig-count" id="ig-cnt-{gkey}">{count} học viên</span>
                 </div>
                 <div class="ig-solution-preview">{solution_preview}</div>
                 <i class="fas fa-chevron-down ig-chevron" id="chev-{gkey}"></i>
             </div>
-            <div class="ig-body" id="igbody-{gkey}" style="display:none;">
+            <div class="ig-body" id="igbody-{gkey}" style="display:block;">
                 <div class="ig-context-box">
                     <i class="fas fa-info-circle" style="flex-shrink:0;"></i>
                     <span>{gdata['context']}</span>
@@ -306,7 +312,7 @@ def build_unified_prediction_dashboard(data, output_path):
                             <th>Khóa</th><th>Lớp</th><th>Học viên</th>
                             <th class="text-center">XS đỗ%</th><th class="text-center">Vắng%</th>
                             <th class="text-center">Nợ bài%</th><th class="text-center">EL vi phạm</th>
-                            <th>Mức độ</th>
+                            <th>Mức độ</th><th>Môn học &amp; Lý do chi tiết</th>
                         </tr></thead>
                         <tbody class="ig-rows" data-group="{gkey}">{student_rows}</tbody>
                     </table>
@@ -368,6 +374,7 @@ def build_unified_prediction_dashboard(data, output_path):
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <style>
         :root {{
             --bg-main: #090d16;
@@ -963,6 +970,9 @@ def build_unified_prediction_dashboard(data, output_path):
                 <div class="meta-info">Giám sát nề nếp học tập, đánh giá điều kiện dự thi và phân loại tình trạng học vụ cho 16 lớp chính quy PTIT</div>
             </div>
             <div class="header-actions">
+                <button onclick="exportCareListExcelByClass()" class="btn-action-tool" style="background: rgba(16, 185, 129, 0.18); border-color: #10b981; color: #34d399;">
+                    <i class="fas fa-file-excel"></i> <span>Xuất Excel SV Nguy Cơ Theo Lớp (.xlsx)</span>
+                </button>
                 <button onclick="togglePresentationMode()" class="btn-action-tool" id="btn-toggle-pres">
                     <i class="fas fa-camera"></i> <span>Chế độ Trích Xuất Báo Cáo</span>
                 </button>
@@ -1298,14 +1308,22 @@ def build_unified_prediction_dashboard(data, output_path):
 
         <!-- TAB 3: SỔ TAY THEO DÕI HỌC VIÊN DIỆN CẢNH BÁO HỌC VỤ -->
         <div id="tab-care-list" class="tab-content">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
                 <div>
-                    <h2 style="font-size: 1.1rem; font-weight: 800;">Sổ tay Theo dõi Học viên Diện Cảnh báo Học vụ</h2>
-                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Phân loại theo diện vấn đề học vụ — nhấn vào từng nhóm để xem hồ sơ và biện pháp hỗ trợ chi tiết</p>
+                    <h2 style="font-size: 1.1rem; font-weight: 800;">Sổ tay Theo dõi Học viên Diện Cảnh báo Học vụ (Phân Loại Rõ Ràng Theo Lớp &amp; Lý Do)</h2>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Phân loại theo 4 diện vấn đề học vụ kèm lý do chi tiết và giải pháp đề xuất — hỗ trợ lọc theo từng lớp và xuất file Excel đa Sheet</p>
                 </div>
-                <button onclick="exportCareListCSV()" class="btn-risk" style="background: var(--primary-light); color: var(--primary); padding: 10px 18px; font-size: 0.82rem;">
-                    <i class="fas fa-file-csv"></i> Xuất CSV Báo Cáo
-                </button>
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <select id="care-class-filter" onchange="filterCareListByClass()" style="background: #0f172a; color: #f3f4f6; border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; font-size: 0.82rem; font-weight: 700;">
+                        <option value="ALL">-- Tất cả các lớp --</option>
+                    </select>
+                    <button onclick="exportCareListExcelByClass()" class="btn-risk" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); padding: 10px 18px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border-radius: 10px;">
+                        <i class="fas fa-file-excel"></i> Xuất Excel Theo Từng Lớp (.xlsx)
+                    </button>
+                    <button onclick="exportCareListCSV()" class="btn-risk" style="background: var(--primary-light); color: var(--primary); border: 1px solid rgba(59, 130, 246, 0.3); padding: 10px 16px; font-size: 0.82rem; font-weight: 700; cursor: pointer; border-radius: 10px;">
+                        <i class="fas fa-file-csv"></i> Xuất CSV Đang Lọc
+                    </button>
+                </div>
             </div>
             {accordion_html}
         </div>
@@ -1380,7 +1398,12 @@ def build_unified_prediction_dashboard(data, output_path):
 
             // Học viên nguy cơ
             if (students.length > 0) {{
-                let stHtml = `<div class="drawer-section-title" style="margin-top:4px;">👥 Học viên cần hỗ trợ (${{students.length}} SV)</div>
+                let stHtml = `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;margin-bottom:8px;">
+                    <div class="drawer-section-title" style="margin:0;">👥 Học viên cần hỗ trợ (${{students.length}} SV)</div>
+                    <button onclick="exportSingleClassCareExcel('${{className}}')" style="background:rgba(16,185,129,0.2);color:#34d399;border:1px solid rgba(16,185,129,0.4);padding:5px 10px;border-radius:7px;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                        <i class="fas fa-file-excel"></i> Xuất Excel Lớp ${{className}}
+                    </button>
+                </div>
                 <div style="display:flex;flex-direction:column;gap:10px;">`;
                 students.forEach(s => {{
                     const borderClass = s.risk_level === 'RED' ? 'red-border' : 'yellow-border';
@@ -1425,19 +1448,309 @@ def build_unified_prediction_dashboard(data, output_path):
             document.getElementById('drawer-backdrop').style.display = 'none';
         }}
 
+        // ── Khởi tạo bộ lọc Lớp ở Tab 3 & Xuất Excel đa Sheet theo Lớp ────────
+        function classifyStudentGroupJs(s) {{
+            const anomalies = s.anomalies || [];
+            if (s.att > 20.0 || s.el >= 2) return 'ban_thi';
+            if (anomalies.includes('discipline_paradox')) return 'paradox';
+            if (anomalies.includes('copy_suspect') || anomalies.includes('passive_learner')) return 'bat_thuong';
+            return 'hoc_luc';
+        }}
+
+        function initCareClassFilter() {{
+            const sel = document.getElementById('care-class-filter');
+            if (!sel) return;
+            const clsCounts = {{}};
+            rawAllCareList.forEach(s => {{
+                clsCounts[s.class_name] = (clsCounts[s.class_name] || 0) + 1;
+            }});
+            Object.keys(clsCounts).sort().forEach(cn => {{
+                const opt = document.createElement('option');
+                opt.value = cn;
+                opt.textContent = `${{cn}} (${{clsCounts[cn]}} SV nguy cơ)`;
+                sel.appendChild(opt);
+            }});
+        }}
+        initCareClassFilter();
+
+        function filterCareListByClass() {{
+            const clsVal = (document.getElementById('care-class-filter') || {{}}).value || 'ALL';
+            document.querySelectorAll('.ig-rows').forEach(tbody => {{
+                const gkey = tbody.dataset.group;
+                let visible = 0;
+                tbody.querySelectorAll('tr').forEach(row => {{
+                    const rCls = row.getAttribute('data-class') || '';
+                    const show = (clsVal === 'ALL' || rCls === clsVal);
+                    row.style.display = show ? '' : 'none';
+                    if (show) visible++;
+                }});
+                const cntEl = document.getElementById('ig-cnt-' + gkey);
+                if (cntEl) cntEl.textContent = `${{visible}} học viên`;
+            }});
+        }}
+
+        const CARE_HEADERS = [
+            'STT', 'Khóa', 'Mã Lớp', 'Mã HV', 'Họ và Tên Học Viên',
+            'Mức Độ Cảnh Báo', 'Phân Loại Nhóm Nguy Cơ',
+            'Dự Báo Đỗ (%)', 'Vắng CC (%)', 'Nợ BTVN (%)', 'Trễ EL',
+            'Môn Học & Lý Do Chi Tiết',
+            'Giải Pháp & Hành Động Đề Xuất (GV/TG/CVHT)'
+        ];
+        const CARE_WIDTHS = [6, 9, 17, 10, 24, 22, 26, 13, 12, 12, 10, 48, 44];
+
+        function buildExecutiveCareSheet(title, subtitle, stuList, groupByClass) {{
+            const ncols = CARE_HEADERS.length;
+            const thinBorder = {{
+                top: {{ style: 'thin', color: {{ rgb: 'CBD5E1' }} }},
+                bottom: {{ style: 'thin', color: {{ rgb: 'CBD5E1' }} }},
+                left: {{ style: 'thin', color: {{ rgb: 'CBD5E1' }} }},
+                right: {{ style: 'thin', color: {{ rgb: 'CBD5E1' }} }}
+            }};
+            const thBorder = {{
+                top: {{ style: 'medium', color: {{ rgb: '1E3A8A' }} }},
+                bottom: {{ style: 'medium', color: {{ rgb: '1E3A8A' }} }},
+                left: {{ style: 'thin', color: {{ rgb: 'CBD5E1' }} }},
+                right: {{ style: 'thin', color: {{ rgb: 'CBD5E1' }} }}
+            }};
+            const badgePalette = {{
+                RED:    {{ fill: 'FEE2E2', font: '991B1B' }},
+                YELLOW: {{ fill: 'FEF3C7', font: '92400E' }},
+                GREEN:  {{ fill: 'DCFCE7', font: '166534' }}
+            }};
+
+            const aoa = [];
+            const rowHeights = [];
+            const merges = [
+                {{ s: {{ r: 0, c: 0 }}, e: {{ r: 0, c: ncols - 1 }} }},
+                {{ s: {{ r: 1, c: 0 }}, e: {{ r: 1, c: ncols - 1 }} }}
+            ];
+
+            const r0 = new Array(ncols).fill(''); r0[0] = title; aoa.push(r0); rowHeights.push({{ hpt: 34 }});
+            const r1 = new Array(ncols).fill(''); r1[0] = subtitle; aoa.push(r1); rowHeights.push({{ hpt: 22 }});
+            aoa.push(new Array(ncols).fill('')); rowHeights.push({{ hpt: 8 }});
+            aoa.push(CARE_HEADERS); rowHeights.push({{ hpt: 30 }});
+
+            const bannerRows = {{}};
+            const rowBadge = {{}};
+
+            function pushStudent(s, idx) {{
+                const gkey = classifyStudentGroupJs(s);
+                const ginfo = groupMeta[gkey] || {{}};
+                const hwDebt = Math.max(0, 100 - (s.hw || 0));
+                const bKey = s.risk_level === 'RED' ? 'RED' : (s.risk_level === 'YELLOW' ? 'YELLOW' : 'YELLOW');
+                const lvlText = s.risk_level === 'RED' ? 'NGUY CƠ ĐỎ (Cấm thi / Trượt cao)' : 'NGUY CƠ VÀNG (Cần đôn đốc)';
+                const catClean = (ginfo.title || gkey).replace(/^[^\\wÀ-ỹ]+\\s*/, '');
+                const reasonFull = `[${{s.course_name || ''}}] ${{(s.reasons || []).join('; ')}}`;
+                const solFull = ginfo.solution || '';
+
+                const curR = aoa.length;
+                const arr = [
+                    idx,
+                    s.batch || '',
+                    s.class_name || '',
+                    s.student_id || '',
+                    s.full_name || '',
+                    lvlText,
+                    catClean,
+                    Number((s.p_final || 0).toFixed(1)),
+                    Number((s.att || 0).toFixed(1)),
+                    Number(hwDebt.toFixed(1)),
+                    s.el || 0,
+                    reasonFull,
+                    solFull
+                ];
+                aoa.push(arr);
+                rowBadge[curR] = bKey;
+                const maxLines = Math.max(
+                    1,
+                    Math.ceil(reasonFull.length / 45),
+                    Math.ceil(solFull.length / 41)
+                );
+                rowHeights.push({{ hpt: Math.max(28, Math.min(68, maxLines * 15 + 10)) }});
+            }}
+
+            let idxCounter = 1;
+            if (groupByClass) {{
+                const byCls = {{}};
+                stuList.forEach(s => {{ (byCls[s.class_name] = byCls[s.class_name] || []).push(s); }});
+                Object.keys(byCls).sort().forEach(cn => {{
+                    const arr = byCls[cn];
+                    const curR = aoa.length;
+                    const br = new Array(ncols).fill('');
+                    br[0] = `■ LỚP ${{cn}} — ${{arr.length}} HỌC VIÊN THUỘC DIỆN CẢNH BÁO CẦN CAN THIỆP`;
+                    aoa.push(br);
+                    merges.push({{ s: {{ r: curR, c: 0 }}, e: {{ r: curR, c: ncols - 1 }} }});
+                    bannerRows[curR] = true;
+                    rowHeights.push({{ hpt: 26 }});
+                    arr.forEach(s => pushStudent(s, idxCounter++));
+                }});
+            }} else {{
+                stuList.forEach(s => pushStudent(s, idxCounter++));
+            }}
+
+            const ws = XLSX.utils.aoa_to_sheet(aoa);
+            ws['!merges'] = merges;
+            ws['!cols'] = CARE_WIDTHS.map(w => ({{ wch: w }}));
+            ws['!rows'] = rowHeights;
+
+            let dataIdx = 0;
+            for (let r = 0; r < aoa.length; r++) {{
+                for (let c = 0; c < ncols; c++) {{
+                    const addr = XLSX.utils.encode_cell({{ r, c }});
+                    if (!ws[addr]) ws[addr] = {{ t: 's', v: '' }};
+                    const cell = ws[addr];
+                    if (r === 0) {{
+                        cell.s = {{
+                            fill: {{ fgColor: {{ rgb: '0F172A' }} }},
+                            font: {{ name: 'Segoe UI', sz: 13, bold: true, color: {{ rgb: 'FFFFFF' }} }},
+                            alignment: {{ horizontal: 'center', vertical: 'center', wrapText: true }}
+                        }};
+                    }} else if (r === 1) {{
+                        cell.s = {{
+                            fill: {{ fgColor: {{ rgb: 'E2E8F0' }} }},
+                            font: {{ name: 'Segoe UI', sz: 9.5, bold: true, color: {{ rgb: '1E293B' }} }},
+                            alignment: {{ horizontal: 'center', vertical: 'center', wrapText: true }}
+                        }};
+                    }} else if (r === 2) {{
+                        cell.s = {{}};
+                    }} else if (r === 3) {{
+                        cell.s = {{
+                            fill: {{ fgColor: {{ rgb: '1E3A8A' }} }},
+                            font: {{ name: 'Segoe UI', sz: 10, bold: true, color: {{ rgb: 'FFFFFF' }} }},
+                            alignment: {{ horizontal: 'center', vertical: 'center', wrapText: true }},
+                            border: thBorder
+                        }};
+                    }} else if (bannerRows[r]) {{
+                        cell.s = {{
+                            fill: {{ fgColor: {{ rgb: 'DBEAFE' }} }},
+                            font: {{ name: 'Segoe UI', sz: 10.5, bold: true, color: {{ rgb: '1E3A8A' }} }},
+                            alignment: {{ horizontal: 'left', vertical: 'center', wrapText: true }},
+                            border: thinBorder
+                        }};
+                    }} else {{
+                        if (c === 0) dataIdx++;
+                        const isEven = dataIdx % 2 === 0;
+                        let fg = isEven ? 'F8FAFC' : 'FFFFFF';
+                        let fColor = '0F172A';
+                        let isBold = [2, 4, 6].includes(c);
+                        const isLeft = [4, 6, 11, 12].includes(c);
+                        if (c === 2) fColor = '1E3A8A';
+                        const bKey = rowBadge[r];
+                        if ((c === 5 || c === 7) && bKey && badgePalette[bKey]) {{
+                            fg = badgePalette[bKey].fill;
+                            fColor = badgePalette[bKey].font;
+                            isBold = true;
+                        }}
+                        cell.s = {{
+                            fill: {{ fgColor: {{ rgb: fg }} }},
+                            font: {{ name: 'Segoe UI', sz: 10, bold: isBold, color: {{ rgb: fColor }} }},
+                            alignment: {{ horizontal: isLeft ? 'left' : 'center', vertical: 'center', wrapText: true }},
+                            border: thinBorder
+                        }};
+                    }}
+                }}
+            }}
+            return ws;
+        }}
+
+        function exportSingleClassCareExcel(className) {{
+            if (typeof XLSX === 'undefined') {{
+                exportCareListCSV();
+                return;
+            }}
+            const wb = XLSX.utils.book_new();
+            const list = (rawClassRisks[className] || []).slice();
+            list.sort((a, b) => (a.p_final || 0) - (b.p_final || 0));
+            const ws = buildExecutiveCareSheet(
+                `PHIẾU RÀ SOÁT & CAN THIỆP HỌC VIÊN NGUY CƠ — LỚP ${{className}} (${{list.length}} HỌC VIÊN)`,
+                'Đơn vị: Khối Đào tạo PTIT x Rikkei  |  Phân loại chi tiết theo nguyên nhân kèm lý do & giải pháp đề xuất',
+                list,
+                false
+            );
+            XLSX.utils.book_append_sheet(wb, ws, className.slice(0, 31));
+            XLSX.writeFile(wb, `Phieu_Ra_Soat_SV_Nguy_Co_${{className}}.xlsx`);
+        }}
+
+        function exportCareListExcelByClass() {{
+            if (typeof XLSX === 'undefined') {{
+                exportCareListCSV();
+                return;
+            }}
+            const clsVal = (document.getElementById('care-class-filter') || {{}}).value || 'ALL';
+            const wb = XLSX.utils.book_new();
+
+            const filtered = rawAllCareList.filter(s => clsVal === 'ALL' || s.class_name === clsVal);
+            filtered.sort((a, b) => (a.class_name || '').localeCompare(b.class_name || '') || (a.p_final || 0) - (b.p_final || 0));
+
+            // Sheet 1: Danh sách tổng hợp gộp theo Banner Lớp
+            XLSX.utils.book_append_sheet(
+                wb,
+                buildExecutiveCareSheet(
+                    `DANH SÁCH HỌC VIÊN DIỆN CẢNH BÁO HỌC VỤ THEO TỪNG LỚP (${{filtered.length}} HỌC VIÊN)`,
+                    'Đơn vị: Khối Đào tạo PTIT x Rikkei  |  Phân loại theo 4 nhóm nguyên nhân kèm lý do chi tiết và giải pháp hỗ trợ',
+                    filtered,
+                    true
+                ),
+                '00_TAT_CA_SV_NGUY_CO'
+            );
+
+            // Sheet theo từng phân loại nhóm can thiệp
+            Object.keys(groupMeta).forEach((gkey, gIdx) => {{
+                const grpStudents = filtered.filter(s => classifyStudentGroupJs(s) === gkey);
+                if (!grpStudents.length) return;
+                const gTitle = (groupMeta[gkey] || {{}}).title || gkey;
+                const sName = `0${{gIdx + 1}}_${{gkey}}`.slice(0, 31);
+                XLSX.utils.book_append_sheet(
+                    wb,
+                    buildExecutiveCareSheet(
+                        `NHÓM CAN THIỆP: ${{gTitle.toUpperCase()}} (${{grpStudents.length}} HỌC VIÊN)`,
+                        (groupMeta[gkey] || {{}}).solution || '',
+                        grpStudents,
+                        true
+                    ),
+                    sName
+                );
+            }});
+
+            // Sheet riêng từng lớp
+            const byCls = {{}};
+            filtered.forEach(s => {{
+                (byCls[s.class_name] = byCls[s.class_name] || []).push(s);
+            }});
+            Object.keys(byCls).sort().forEach(cn => {{
+                const arr = byCls[cn];
+                arr.sort((a, b) => (a.p_final || 0) - (b.p_final || 0));
+                XLSX.utils.book_append_sheet(
+                    wb,
+                    buildExecutiveCareSheet(
+                        `PHIẾU RÀ SOÁT & CAN THIỆP HỌC VIÊN NGUY CƠ — LỚP ${{cn}} (${{arr.length}} HỌC VIÊN)`,
+                        'Phân loại chi tiết theo nguyên nhân kèm lý do từng môn học & giải pháp đề xuất',
+                        arr,
+                        false
+                    ),
+                    cn.slice(0, 31)
+                );
+            }});
+
+            const tag = clsVal === 'ALL' ? 'TatCaLop' : clsVal;
+            XLSX.writeFile(wb, `Care_List_SV_Nguy_Co_Theo_Lop_${{tag}}.xlsx`);
+        }}
+
         // ── Export CSV với cột Nhóm can thiệp & Giải pháp ─────────────────────
         function exportCareListCSV() {{
-            let csv = '\\ufeffKhóa,Lớp,Học viên,XS đỗ%,Vắng%,Nợ bài%,EL vi phạm,Mức độ,Nhóm can thiệp,Giải pháp đề xuất\\n';
+            let csv = '\\ufeffKhóa,Lớp,Học viên,XS đỗ%,Vắng%,Nợ bài%,EL vi phạm,Mức độ,Môn học & Lý do chi tiết,Nhóm can thiệp,Giải pháp đề xuất\\n';
             document.querySelectorAll('.ig-rows').forEach(tbody => {{
                 const gkey = tbody.dataset.group;
                 const title = (groupMeta[gkey] || {{}}).title || gkey;
                 const sol   = ((groupMeta[gkey] || {{}}).solution || '').replace(/"/g, '""');
                 tbody.querySelectorAll('tr').forEach(row => {{
+                    if (row.style.display === 'none') return;
                     const cols = row.querySelectorAll('td');
                     if (cols.length < 8) return;
+                    const reasonCol = cols[8] ? cols[8].innerText.replace(/\\s+/g, ' ').replace(/"/g, '""') : '';
                     csv += `"${{cols[0].innerText}}","${{cols[1].innerText}}","${{cols[2].innerText.replace(/"/g,'""')}}",`;
-                    csv += `"${{cols[3].innerText}}","${{cols[4].innerText}}","${{cols[5].innerText}}","${{cols[6].innerText}}","${{cols[7].innerText}}",`;
-                    csv += `"${{title}}","${{sol}}"\\n`;
+                    csv += `"${{cols[3].innerText.replace(/\\s+/g, ' ')}}","${{cols[4].innerText}}","${{cols[5].innerText}}","${{cols[6].innerText}}","${{cols[7].innerText}}",`;
+                    csv += `"${{reasonCol}}","${{title}}","${{sol}}"\\n`;
                 }});
             }});
             const blob = new Blob([csv], {{type:'text/csv;charset=utf-8;'}});

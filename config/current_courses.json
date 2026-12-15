@@ -1,0 +1,102 @@
+{
+  "updatedAt": "2026-11-16",
+  "cohorts": {
+    "KS24": {
+      "name": "Khóa KS24 (Năm 3)",
+      "totalStudents": 181,
+      "currentCourses": [
+        {
+          "courseCode": "IT214_DEVOPS",
+          "courseName": "DevOps & Tự Động Hóa Triển Khai",
+          "source": "excel",
+          "excelSheet": "KS24_DevOps",
+          "status": "ongoing"
+        }
+      ]
+    },
+    "KS25_CNTT": {
+      "name": "Khóa KS25 CNTT (Năm 2)",
+      "currentCourses": [
+        {
+          "campus": "HN",
+          "courseCode": "IT105_PTTKHT",
+          "courseName": "Phân Tích Thiết Kế Hệ Thống",
+          "source": "excel",
+          "excelSheet": "KS25_Phantichthietkehethong",
+          "status": "ongoing"
+        },
+        {
+          "campus": "HCM",
+          "courseCode": "IT105_AGILE",
+          "courseName": "Quản Trị Dự Án Phần Mềm Agile Scrum",
+          "source": "excel",
+          "excelSheet": "KS25_Agile",
+          "status": "ongoing"
+        }
+      ]
+    },
+    "KS25_QTKD": {
+      "name": "Khóa KS25 QTKD (Năm 2)",
+      "totalStudents": 86,
+      "currentCourses": [
+        {
+          "courseCode": "MAN108_AI_AGENT",
+          "courseName": "Ứng Dụng AI Agent Trong Kinh Doanh",
+          "source": "excel",
+          "excelSheet": "KS25_QTKD_AI_Agent",
+          "lecturer": "Lê Thành Ngọc",
+          "assistant": "Nguyễn Thị Như Quỳnh",
+          "status": "ongoing"
+        }
+      ]
+    },
+    "KS26": {
+      "name": "Khóa KS26 Tân Sinh Viên",
+      "totalStudents": 396,
+      "totalClasses": 10,
+      "currentCourses": [
+        {
+          "major": "QTKD",
+          "courseCode": "SEL101",
+          "courseName": "Kỹ Năng Bán Hàng Thực Chiến",
+          "source": "lms",
+          "status": "ongoing",
+          "notes": "Môn trọng tâm giai đoạn 2 khối QTKD"
+        },
+        {
+          "major": "CNTT",
+          "courseCode": "IT206-K26",
+          "aliases": ["IT206"],
+          "courseName": "Kỹ Năng Prompting Với AI",
+          "source": "lms",
+          "status": "ongoing",
+          "notes": "Môn trọng tâm giai đoạn 2 khối CNTT"
+        },
+        {
+          "major": "ALL",
+          "courseCode": "SSK101",
+          "courseName": "Kỹ Năng Học Tập Chủ Động & Phát Triển Bản Thân",
+          "source": "lms",
+          "status": "final_sprint",
+          "notes": "Môn chung toàn khóa, đang ở giai đoạn nước rút nộp bài tập"
+        },
+        {
+          "major": "ALL",
+          "courseCode": "ENG105-K26",
+          "aliases": ["JPN105-K26"],
+          "courseName": "Ngoại Ngữ (Tiếng Anh / Tiếng Nhật Cơ Sở 1)",
+          "source": "lms",
+          "status": "ongoing"
+        }
+      ],
+      "completedCourses": [
+        {
+          "courseCode": "IT108-K26",
+          "courseName": "Nhập Môn CNTT",
+          "status": "completed",
+          "examDate": "2026-11-11"
+        }
+      ]
+    }
+  }
+}

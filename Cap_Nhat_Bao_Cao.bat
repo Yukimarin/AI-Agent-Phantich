@@ -1,31 +1,33 @@
 @echo off
 chcp 65001 > nul
-title CẬP NHẬT TỰ ĐỘNG BÁO CÁO ĐÀO TẠO & KIỂM TOÁN (PMO AI AGENT)
+title CẬP NHẬT TỰ ĐỘNG 03 CỔNG BÁO CÁO QLCL — RIKKEI EDUCATION
 color 0B
 
 echo ===============================================================================
-echo        HỆ THỐNG CẬP NHẬT TỰ ĐỘNG BÁO CÁO & DASHBOARD ĐÀO TẠO (AI PMO)
+echo    HỆ THỐNG CẬP NHẬT TỰ ĐỘNG 03 CỔNG BÁO CÁO QLCL (HYBRID HARNESS-LOOP)
 echo ===============================================================================
 echo.
-echo  Đang chạy đường ống hợp nhất (PMO Data Hub + Gates + Dashboards + Chuẩn hóa tên file)...
+echo  Đang chạy vòng lặp: Dự báo v2 + 03 Cổng HTML + Executive Brief + Harness Gate...
+echo  (Mặc định chạy offline nhanh từ dữ liệu mới nhất; thêm tham số --live để kéo LMS)
 echo.
 
 cd /d "%~dp0"
-uv run python -m pmo pipeline --fast
+if "%1"=="--live" (
+  uv run python -m pmo.loops.daily_loop
+) else (
+  uv run python -m pmo.loops.daily_loop --offline
+)
 
 echo.
 echo ===============================================================================
-echo  HOÀN TẤT CẬP NHẬT! MỞ BÁO CÁO SỬ DỤNG THƯỜNG XUYÊN TẠI:
-echo   [Thư mục chính]: output\01_Bao_Cao_Su_Dung_Thuong_Xuyen\HTML_Dashboards\
-echo    - 00_Cong_Tong_Hop_Toan_Vien.html
-echo    - 01_Bao_Cao_Giao_Ban_Dao_Tao_Tuan.html
-echo    - 02_Kiem_Toan_Hieu_Suat_Nhan_Su_Worklane.html
-echo    - 03_Bang_Dieu_Khien_Giam_Doc_Dao_Tao.html
-echo    - 04_Theo_Doi_Ne_Nep_Hoc_Tap_Sinh_Vien.html
-echo    - 05_Du_Bao_Ket_Qua_Hoc_Tap_Va_Nguy_Co.html
-echo    - 06_Kiem_Toan_Ky_Luat_Tac_Nghiep_GV_TG.html
-echo    - 07_Phan_Tich_Nhat_Ky_Bao_Cao_Ngay.html
-echo    - 08_Chuyen_Sau_Hoc_Vu_Theo_Khoa\
+echo  HOÀN TẤT! MỞ BÁO CÁO TẠI: output\01_Bao_Cao_Su_Dung_Thuong_Xuyen\HTML_Dashboards\
+echo    - 00_Cong_Bao_Cao_QLDT.html   (Toàn cảnh Rikkei Education)
+echo    - 01_He_Dai_Han_PTIT.html     (Hệ Dài hạn PTIT · 4 Tab)
+echo    - 02_He_Ngan_Han.html         (Hệ Ngắn hạn · 4 Tab)
+echo  Bản tóm tắt 0-scan cho AI: data\processed\executive_brief.md
 echo ===============================================================================
 echo.
 pause
+chcp 65001 >nul
+cd /d "c:\Users\DELL\Desktop\AI-Agent\AI_PhantichchisoDT"
+uv run python -m pmo.loops.daily_loop %*

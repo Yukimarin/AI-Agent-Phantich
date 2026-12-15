@@ -92,6 +92,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <div class="flex items-center bg-slate-800/90 rounded-xl border border-slate-700/80 shadow-inner px-2 py-1">
                 <i class="fa-solid fa-clock-rotate-left text-indigo-400 mr-2"></i>
                 <select id="periodSelect" onchange="switchPeriod(this.value)" class="bg-transparent text-slate-200 text-xs font-semibold focus:outline-none focus:ring-0 cursor-pointer border-none py-1.5 pr-2 outline-none">
+                    <option value="nov_full" class="bg-slate-800 text-slate-200 font-medium">Toàn bộ Tháng 11/2026: 01/11 - 30/11 (21 ngày làm việc - 168h)</option>
+                    <option value="nov_01_23" class="bg-slate-800 text-slate-200 font-medium">Kỳ 01/11 - 23/11/2026 (16 ngày đầu tháng - 128h)</option>
+                    <option value="week_23_27_nov" class="bg-slate-800 text-slate-200 font-medium">Tuần 23/11 - 27/11 (5 ngày - 40h)</option>
+                    <option value="week_16_20_nov" class="bg-slate-800 text-slate-200 font-medium">Tuần 16/11 - 20/11 (5 ngày - 40h)</option>
+                    <option value="week_09_13_nov" class="bg-slate-800 text-slate-200 font-medium">Tuần 09/11 - 13/11 (5 ngày - 40h)</option>
+                    <option value="week_02_06_nov" class="bg-slate-800 text-slate-200 font-medium">Tuần 02/11 - 06/11 (5 ngày - 40h)</option>
                     <option value="oct_01_27" class="bg-slate-800 text-slate-200 font-medium">Kỳ 01/10 - 27/10/2026 (15 ngày làm việc - Trừ nghỉ du lịch 20-23/10)</option>
                     <option value="week_12_16" class="bg-slate-800 text-slate-200 font-medium">Tuần 12/10 - 16/10 (5 ngày - 40h)</option>
                     <option value="week_05_09" class="bg-slate-800 text-slate-200 font-medium">Tuần 05/10 - 09/10 (5 ngày - 40h)</option>
@@ -105,7 +111,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
             <div class="bg-slate-800/80 border border-slate-700/80 rounded-lg px-3 py-1.5 flex items-center space-x-2 text-slate-300">
                 <i class="fa-regular fa-calendar text-indigo-400"></i>
-                <span id="lblPeriodDates">Kỳ 01/10 - 27/10/2026 (15 ngày làm việc - Trừ nghỉ du lịch 20/10-23/10)</span>
+                <span id="lblPeriodDates">Toàn bộ Tháng 11/2026: 01/11 - 30/11/2026 (21 ngày làm việc - 168h)</span>
             </div>
             <button onclick="window.print()" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition flex items-center space-x-1.5">
                 <i class="fa-solid fa-print"></i>

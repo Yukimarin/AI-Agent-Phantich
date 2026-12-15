@@ -104,10 +104,10 @@ def main():
 
         <!-- Quick Switch Tab Switcher (Tuần vs Tháng) -->
         <div class="flex items-center gap-4 mb-6 bg-white/5 p-2 rounded-2xl border border-white/5 max-w-md">
-            <button id="tabWeek" onclick="switchCycleTab('weekly')" class="flex-1 py-3 text-center rounded-xl font-bold transition-all text-sm bg-rose-600 text-white shadow-lg">
+            <button id="tabWeek" onclick="switchCycleTab('weekly')" class="flex-1 py-3 text-center rounded-xl font-bold transition-all text-sm text-slate-400 hover:text-slate-200">
                 <i class="fa-solid fa-calendar-week mr-2"></i> Xem theo Tuần
             </button>
-            <button id="tabMonth" onclick="switchCycleTab('monthly')" class="flex-1 py-3 text-center rounded-xl font-bold transition-all text-sm text-slate-400 hover:text-slate-200">
+            <button id="tabMonth" onclick="switchCycleTab('monthly')" class="flex-1 py-3 text-center rounded-xl font-bold transition-all text-sm bg-rose-600 text-white shadow-lg">
                 <i class="fa-solid fa-calendar-days mr-2"></i> Xem theo Tháng
             </button>
         </div>
@@ -117,8 +117,8 @@ def main():
             <div>
                 <label class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Loại Chu kỳ</label>
                 <select id="cycleType" onchange="onCycleTypeChange()" class="w-full bg-[#1e293b]/60 border border-white/10 rounded-xl px-4 py-3 font-semibold text-slate-200 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <option value="monthly" selected>Xem theo Tháng</option>
                     <option value="weekly">Xem theo Tuần</option>
-                    <option value="monthly">Xem theo Tháng</option>
                     <option value="all">Xem tất cả</option>
                 </select>
             </div>
@@ -159,7 +159,7 @@ def main():
                     <option value="CNTT_HPC">Khối CNTT - HPC (CC Thầy Hai)</option>
                     <option value="QTKD">Khối QTKD (CC Cô Oanh)</option>
                     <option value="NGOAI_NGU">Khối Ngoại ngữ (CC Cô Hằng)</option>
-                    <option value="QLCLDT">Khối QLCLĐT (CC Cô Tươi)</option>
+                    <option value="QLCLDT">Khối QLCLĐT (Phòng QLĐT)</option>
                 </select>
                 <button onclick="openGroupEmailModal()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-2xl transition-all flex items-center gap-2 text-sm border border-white/5 shadow-lg">
                     <i class="fa-solid fa-envelope-open-text"></i> Soạn Email toàn khối (Bản tin chung)
@@ -469,7 +469,7 @@ def main():
             if (teacherCcMap[teacherName]) {{
                 return teacherCcMap[teacherName];
             }}
-            if (groupName === "Khối QLCLĐT" || groupName === "Khối QLCDT") return "tuoint@rikkei.edu.vn";
+            if (groupName === "Khối QLCLĐT" || groupName === "Khối QLCDT") return "bachnx@rikkei.edu.vn";
             if (groupName === "Khối Ngoại ngữ tiếng Nhật") return "hanggtm@rikkeieducation.com";
             if (groupName === "Khối Ngoại ngữ tiếng Anh") return "anhltn1@rikkeiacademy.net";
             if (groupName === "Khối QTKD") return "oanhhtk@rikkeieducation.top";
@@ -622,7 +622,7 @@ def main():
                 }} else if (v.Error === 'WL-DAILY-LOG-MISSING') {{
                     s.missCount += 1;
                     s.missList.push(v);
-                }} else if (v.Error === 'WL-TASK-OVERDUE') {{
+                }} else if (v.Error === 'WL-TASK-OVERDUE' || v.Error === 'WL-OVER-BAREM') {{
                     s.overdueCount += 1;
                     s.overdueList.push(v);
                 }}
@@ -726,9 +726,9 @@ def main():
                 }},
                 {{
                     key: "QLCLDT",
-                    title: "6. Khối QLCLĐT",
-                    leader: "Cô Nguyễn Thị Tươi",
-                    matchFn: (g) => g.includes("QLCL") || g.includes("QLCDT")
+                    title: "6. Khối QLCLĐT & LMS AI",
+                    leader: "Phòng QLĐT & LMS AI",
+                    matchFn: (g) => g.includes("QLCL") || g.includes("QLCDT") || g.includes("LMS") || g.includes("Thỉnh giảng") || g.includes("Đào tạo")
                 }}
             ];
 

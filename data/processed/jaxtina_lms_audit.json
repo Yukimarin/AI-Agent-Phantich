@@ -1,0 +1,4254 @@
+{
+  "excel": {
+    "HN - LEVEL 1 - Lớp 1": {
+      "stt": 1,
+      "campus": "Hà Nội",
+      "label": "LEVEL 1 - Lớp 1",
+      "sheet": "HN - LEVEL 1 - Lớp 1",
+      "excelCode": "RIKKEI-HN-ENG-LV1.7",
+      "teacher": "Phạm Huyền",
+      "countSummary": 19,
+      "startDate": "07/12/2026 (Thứ 2)",
+      "schedule": "Thứ 2 & Thứ 4 (16:10 - 18:10)",
+      "room": "HN - HPC Phòng Hợp tác (46 chỗ)",
+      "students": [
+        {
+          "code": "SV1800",
+          "name": "Lê Thị Thanh Vân",
+          "phone": "0936405055",
+          "email": "lkhavan2203@gmail.com"
+        },
+        {
+          "code": "B25DTQT029",
+          "name": "Lê Vũ Hoàng",
+          "phone": "0963452956",
+          "email": "hoanglee1605@gmail.com"
+        },
+        {
+          "code": "B25DTQT110",
+          "name": "Lưu Anh Tuấn",
+          "phone": "0327450344",
+          "email": "luuanhtuan0907@gmail.com"
+        },
+        {
+          "code": "B25DTQT035",
+          "name": "Phan Viết Khánh",
+          "phone": "0347030097",
+          "email": "phanvietkhanh20071@gmail.com"
+        },
+        {
+          "code": "B25DTQT098",
+          "name": "Đỗ Viết Hào",
+          "phone": "0345092527",
+          "email": "haodo0539@gmail.com"
+        },
+        {
+          "code": "B25DTQ067",
+          "name": "Hoàng Quốc Trung",
+          "phone": "0936220307",
+          "email": "mingheng176@gmail.com"
+        },
+        {
+          "code": "B25DTQT043",
+          "name": "Nguyễn Đức Mạnh 4",
+          "phone": "0377916973",
+          "email": "nmanh7891@gmail.com"
+        },
+        {
+          "code": "B25DTQT045",
+          "name": "Phạm Lê",
+          "phone": "0378008828",
+          "email": "Leephm060107@gmail.com"
+        },
+        {
+          "code": "B25DTQT061",
+          "name": "Trần Võ Huy Thành",
+          "phone": "0354578309",
+          "email": "tranvohuythanh439@gmail.com"
+        },
+        {
+          "code": "B25DTQT056",
+          "name": "Lê Nam Phong",
+          "phone": "0968029371",
+          "email": "phonglenam072003@gmail.com"
+        },
+        {
+          "code": "B25DTQT027",
+          "name": "Nguyễn Minh Hiếu 7",
+          "phone": "0823360580",
+          "email": "Nguyetquehg@gmail.com"
+        },
+        {
+          "code": "SV1724",
+          "name": "Nguyễn Thị Yến Linh",
+          "phone": "0349179386",
+          "email": "yenl71181@gmail.com"
+        },
+        {
+          "code": "B25DTQT058",
+          "name": "Đặng Trần Quang",
+          "phone": "0337127907",
+          "email": "quangdangbee@gmail.com"
+        },
+        {
+          "code": "PTIT-HN-072",
+          "name": "Nguyễn Văn Kiên",
+          "phone": "0346746521",
+          "email": "Vankien.200406@gmail.com"
+        },
+        {
+          "code": "PTIT-HN-255",
+          "name": "Đặng Thanh Bình",
+          "phone": "0372987662",
+          "email": "binhbadboy2810@gmail.com"
+        },
+        {
+          "code": "PTIT-HN-250",
+          "name": "Nguyễn Hoàng Long",
+          "phone": "0976380901",
+          "email": "Longlongokok2@gmail.com"
+        },
+        {
+          "code": "K25DT",
+          "name": "Trần Trung Dũng 2",
+          "phone": "0915029073",
+          "email": "dugtrug172@gmail.com"
+        },
+        {
+          "code": "B25DTCN255",
+          "name": "Tăng Việt Nhật",
+          "phone": "0374245328",
+          "email": "vietnhat17032007@gmail.com"
+        },
+        {
+          "code": "B25DTCN190",
+          "name": "Bùi Nhật Minh",
+          "phone": "0394249207",
+          "email": "camvanbui01@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 2 - Lớp 1": {
+      "stt": 2,
+      "campus": "Hà Nội",
+      "label": "LEVEL 2 - Lớp 1",
+      "sheet": "HN - LEVEL 2 - Lớp 1",
+      "excelCode": "RIKKEI-HN-ENG-LV2.7",
+      "teacher": "Lê Hương Ly",
+      "countSummary": 31,
+      "startDate": "07/12/2026 (Thứ 2)",
+      "schedule": "Thứ 2 & Thứ 4 (10:35 - 12:35)",
+      "room": "HN - HPC Phòng Hợp tác (46 chỗ)",
+      "students": [
+        {
+          "code": "SV1734",
+          "name": "Bùi Hà Uyên",
+          "phone": "0816710189",
+          "email": "buihauyen121007@gmail.com"
+        },
+        {
+          "code": "B25DTQT103",
+          "name": "Hoàng Diệu Linh",
+          "phone": "0862430189",
+          "email": "Dieulinhhoang03122007@gmail.com"
+        },
+        {
+          "code": "B25DTQT107",
+          "name": "Lãnh Thái Ngọc",
+          "phone": "0799776936",
+          "email": "hlinhngoc74@gmail.com"
+        },
+        {
+          "code": "B25DTQT048",
+          "name": "Lê Minh Ngọc 2",
+          "phone": "0363651407",
+          "email": "minhngoc2612207@gmail.com"
+        },
+        {
+          "code": "B25DTQT016",
+          "name": "Lê Minh Đức Anh",
+          "phone": "0972155207",
+          "email": "leminhducanh17@gmail.com"
+        },
+        {
+          "code": "B25DTQT054",
+          "name": "Lê Yến Như",
+          "phone": "0974610738",
+          "email": "Yennhu1404365@gmail.com"
+        },
+        {
+          "code": "B25DTQT025",
+          "name": "Mai Thị Dương",
+          "phone": "0968119815",
+          "email": "maithiduong02022007@gmail.com"
+        },
+        {
+          "code": "B25DTQT047",
+          "name": "Nguyễn Bảo Ngọc 3",
+          "phone": "0362848956",
+          "email": "baongocnguyen686827@gmail.com"
+        },
+        {
+          "code": "B25DTQT096",
+          "name": "Nguyễn Lê Kiều Châm",
+          "phone": "0387021523",
+          "email": "Nguyencham1408@gmail.com"
+        },
+        {
+          "code": "B25DTQT075",
+          "name": "Nguyễn Nhật Anh",
+          "phone": "0867660067",
+          "email": "nhatmitliza@gmail.com"
+        },
+        {
+          "code": "B25DTQT097",
+          "name": "Nguyễn Thị Hồng Hạnh",
+          "phone": "0375987562",
+          "email": "hanh02022007@gmail.com"
+        },
+        {
+          "code": "B25DTQT073",
+          "name": "Nguyễn Đức Anh 13",
+          "phone": "0987238959",
+          "email": "aduc4910@gmail.com"
+        },
+        {
+          "code": "B25DTQT050",
+          "name": "Ngô Minh Nhật",
+          "phone": "0982909659",
+          "email": "nhatngo37810@gmail.com"
+        },
+        {
+          "code": "B25DTQT066",
+          "name": "Phạm Thùy Trang",
+          "phone": "0348037644",
+          "email": "trangphamtp2k6@gmail.com"
+        },
+        {
+          "code": "SV1707",
+          "name": "Trần Khánh An 2",
+          "phone": "0838102007",
+          "email": "khanhantran2k7@gmail.com"
+        },
+        {
+          "code": "B25DTQT070",
+          "name": "Trần Thu Uyên",
+          "phone": "0968677016",
+          "email": "tranthuuyen19052007@gmail.com"
+        },
+        {
+          "code": "B25DTQT044",
+          "name": "Trần Đức Minh",
+          "phone": "0824740333",
+          "email": "tranducminh1357@gmail.com"
+        },
+        {
+          "code": "304077862",
+          "name": "Trịnh Bảo Châu",
+          "phone": "0354912356",
+          "email": "tbchau1505@gmail.com"
+        },
+        {
+          "code": "D25DTQT088",
+          "name": "Vũ Thanh Thảo",
+          "phone": "0337375626",
+          "email": "thao191207@gmail.com"
+        },
+        {
+          "code": "SV1774",
+          "name": "Vũ Thị Bảo Ngọc",
+          "phone": "0358583365",
+          "email": "vuthibaongocg@gmail.com"
+        },
+        {
+          "code": "B25DTQT060",
+          "name": "Đinh Công Thắng",
+          "phone": "0347623390",
+          "email": "dinhthang15tui@gmail.com"
+        },
+        {
+          "code": "B25DTQT023",
+          "name": "Đinh Ngọc Đỉnh",
+          "phone": "0335802466",
+          "email": "dn677523@gmail.com"
+        },
+        {
+          "code": "B25DTQT064",
+          "name": "Đào Quỳnh Trang",
+          "phone": "0832468963",
+          "email": "quynhtrang08106@gmail.com"
+        },
+        {
+          "code": "B25DTQT039",
+          "name": "Đỗ Thùy Linh",
+          "phone": "0866595507",
+          "email": "linhhdoo07@gmail.com"
+        },
+        {
+          "code": "B25DTQT091",
+          "name": "Nguyễn Nhật Vy",
+          "phone": "0332026855",
+          "email": "nnhatvyy0412207@gmail.com"
+        },
+        {
+          "code": "B25DTQT042",
+          "name": "Vũ Khánh Linh 2",
+          "phone": "0766000907",
+          "email": "vulinh10098@gmail.com"
+        },
+        {
+          "code": "B25DTCN128",
+          "name": "Hà Duy Thành",
+          "phone": "0336530369",
+          "email": "duythanhcute11@gmail.com"
+        },
+        {
+          "code": "B25DTCN130",
+          "name": "Lê Tiến Thịnh",
+          "phone": "0876432623",
+          "email": "thinh531240958@gmail.com"
+        },
+        {
+          "code": "B25DTCN192",
+          "name": "Nguyễn Duy Minh 3",
+          "phone": "0363575926",
+          "email": "duym5412@gmail.com"
+        },
+        {
+          "code": "B25DTCN274",
+          "name": "Nguyễn Tuấn Dũng 2",
+          "phone": "0384139596",
+          "email": "trgnguyen001@gmail.com"
+        },
+        {
+          "code": "B25DTCN177",
+          "name": "Nguyễn Việt Hưng 5",
+          "phone": "0917883474",
+          "email": "nguyenhung2540206@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 2 - Lớp 2": {
+      "stt": 3,
+      "campus": "Hà Nội",
+      "label": "LEVEL 2 - Lớp 2",
+      "sheet": "HN - LEVEL 2 - Lớp 2",
+      "excelCode": "RIKKEI-HN-ENG-LV2.8",
+      "teacher": "Quang Nhật",
+      "countSummary": 26,
+      "startDate": "07/12/2026 (Thứ 2)",
+      "schedule": "Thứ 2 & Thứ 4 (16:15 - 18:15)",
+      "room": "HN - HPC Phòng Sáng tạo (36 chỗ)",
+      "students": [
+        {
+          "code": "PTIT-HN-232",
+          "name": "Nguyễn Thế Kiên",
+          "phone": "0984178465",
+          "email": "thekien780@gmail.com"
+        },
+        {
+          "code": "B25DTCN203",
+          "name": "Nguyễn Xuân Sơn 2",
+          "phone": "0362546495",
+          "email": "nguyenxuanson01012007@gmail.com"
+        },
+        {
+          "code": "B25DTCN158",
+          "name": "Nguyễn Đình Đức",
+          "phone": "0374902607",
+          "email": "ducdocma@gmail.com"
+        },
+        {
+          "code": "B25DTCN114",
+          "name": "Phạm Thị Na Na",
+          "phone": "0896984566",
+          "email": "nana22022007@gmail.com"
+        },
+        {
+          "code": "B25DTCN314",
+          "name": "Trần Đức Thành 2",
+          "phone": "0354301299",
+          "email": "tranthanh27022007@gmail.com"
+        },
+        {
+          "code": "B25DTCN156",
+          "name": "Đồng Nguyễn Tiến Đạt",
+          "phone": "0917147046",
+          "email": "tiendatdong7b2@gmail.com"
+        },
+        {
+          "code": "B25DTCN105",
+          "name": "Bùi Trung Kiên",
+          "phone": "0969177125",
+          "email": "kienhangbui@gmail.com"
+        },
+        {
+          "code": "B25DTCN256",
+          "name": "Lê Nguyễn Hữu Quốc",
+          "phone": "0825087288",
+          "email": "lenhuquynhd1qt@gmail.com"
+        },
+        {
+          "code": "B25DTCN277",
+          "name": "Lê Thị Ngọc Lê",
+          "phone": "0963805319",
+          "email": "ngoclee280907@gmail.com"
+        },
+        {
+          "code": "STUB25DTCN290",
+          "name": "Lê Văn Gia Huy",
+          "phone": "0325200081",
+          "email": "giahuylevan1807@gmail.com"
+        },
+        {
+          "code": "1758474008611",
+          "name": "Nguyễn Hồng Minh",
+          "phone": "0865791322",
+          "email": "nguyenhongminh6d@gmail.com"
+        },
+        {
+          "code": "B25DTCN205",
+          "name": "Nguyễn Minh Tân",
+          "phone": "0869348155",
+          "email": "minhtannguyen173@gmail.com"
+        },
+        {
+          "code": "B25DTCN259",
+          "name": "Nguyễn Phú Tài",
+          "phone": "0839646207",
+          "email": "taitinh12342@gmail.com"
+        },
+        {
+          "code": "B25DTCN110",
+          "name": "Nguyễn Quang Minh 7",
+          "phone": "0336918898",
+          "email": "nqm220807@gmail.com"
+        },
+        {
+          "code": "B25DTCN286",
+          "name": "Nguyễn Thành Đạt 2",
+          "phone": "0388063051",
+          "email": "ngdat2808@gmail.com"
+        },
+        {
+          "code": "B25DTCN261",
+          "name": "Nguyễn Văn Thi",
+          "phone": "0373661201",
+          "email": "tz3579344@gmail.com"
+        },
+        {
+          "code": "B25DTCN155",
+          "name": "Phùng Duy Đạt",
+          "phone": "0867912208",
+          "email": "datphung1801@gmail.com"
+        },
+        {
+          "code": "PTIT - K25",
+          "name": "Lăng Hồng Phúc",
+          "phone": "0528234820",
+          "email": "binhkt.thcsnamnghia@gmail.com"
+        },
+        {
+          "code": "1671",
+          "name": "Nguyễn Phúc Minh Duy",
+          "phone": "0961974084",
+          "email": "nguyenduy246808642@gmail.com"
+        },
+        {
+          "code": "B25DTCN294",
+          "name": "Nguyễn Tiến Đạt 6",
+          "phone": "0835095818",
+          "email": "dothithuhak115b@gmail.com"
+        },
+        {
+          "code": "B25DTCN313",
+          "name": "Ngô Xuân Tài",
+          "phone": "0393026024",
+          "email": "ngoxuantai1705@gmail.com"
+        },
+        {
+          "code": "B25DTCN229",
+          "name": "Phạm Thành Đạt 2",
+          "phone": "0337288537",
+          "email": "phdat369@gmail.com"
+        },
+        {
+          "code": "B25DTCN141",
+          "name": "Trần Tuấn Anh 2",
+          "phone": "0333374472",
+          "email": "tuananh270407@gmail.com"
+        },
+        {
+          "code": "B25DTCN088",
+          "name": "Tạ Phúc Minh Hiếu",
+          "phone": "0828146555",
+          "email": "hta85055@gmail.com"
+        },
+        {
+          "code": "B25DTCN326",
+          "name": "Vũ Quốc Khánh",
+          "phone": "0844282838",
+          "email": "darkuu2007@gmail.com"
+        },
+        {
+          "code": "B25DTCN182",
+          "name": "Điêu Bảo Thái Khang",
+          "phone": "0359559607",
+          "email": "d.khang3007@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 2 - Lớp 3": {
+      "stt": 4,
+      "campus": "Hà Nội",
+      "label": "LEVEL 2 - Lớp 3",
+      "sheet": "HN - LEVEL 2 - Lớp 3",
+      "excelCode": "RIKKEI-HN-ENG-LV2.9",
+      "teacher": "Quang Nhật",
+      "countSummary": 32,
+      "startDate": "08/12/2026 (Thứ 3)",
+      "schedule": "Thứ 3 & Thứ 5 (07:45 - 09:45)",
+      "room": "HN - HPC Phòng Sáng tạo (36 chỗ)",
+      "students": [
+        {
+          "code": "B25DTQT074",
+          "name": "Hoàng Hiền Anh",
+          "phone": "0973475291",
+          "email": "hiena1387@gmail.com"
+        },
+        {
+          "code": "B25DTQT100",
+          "name": "Hoàng Kim Huệ",
+          "phone": "0859699151",
+          "email": "hehjhjhjhj@gmail.com"
+        },
+        {
+          "code": "B25DTQT121",
+          "name": "Hoàng Thanh Nam",
+          "phone": "0961598407",
+          "email": "namhoang110207@gmail.com"
+        },
+        {
+          "code": "B25DTQT115",
+          "name": "Hà Thùy Dương",
+          "phone": "0332125570",
+          "email": "Htd24307@gmail.com"
+        },
+        {
+          "code": "B25DTQT080",
+          "name": "Hồ Mạnh Duy",
+          "phone": "0817737782",
+          "email": "homanhduy2000@gmail.com"
+        },
+        {
+          "code": "B25DTQT092",
+          "name": "Lã Nguyễn Hải Yến",
+          "phone": "0362977635",
+          "email": "layen171207@gmail.com"
+        },
+        {
+          "code": "B25DTQT071",
+          "name": "Mai Thảo Vi",
+          "phone": "0869083032",
+          "email": "maithaovi297ub@gmail.com"
+        },
+        {
+          "code": "SV1694",
+          "name": "Nguyễn An Khánh",
+          "phone": "0941714207",
+          "email": "vanvinh1973@gmail.com"
+        },
+        {
+          "code": "B25DTQT108",
+          "name": "Nguyễn Bắc Việt Tiến",
+          "phone": "0338690577",
+          "email": "tiengamingzzt2@gmail.com"
+        },
+        {
+          "code": "B25DTQT082",
+          "name": "Nguyễn Minh Hoàng 4",
+          "phone": "0986342085",
+          "email": "hn4241034@gmail.com"
+        },
+        {
+          "code": "B25DTQT104",
+          "name": "Nguyễn Phương Linh",
+          "phone": "0876449446",
+          "email": "Linhfhuonq85207@gmail.com"
+        },
+        {
+          "code": "B25DTQT051",
+          "name": "Nguyễn Phương Thảo 3",
+          "phone": "0582014230",
+          "email": "phthor16@gmail.com"
+        },
+        {
+          "code": "B25DTQT022",
+          "name": "Nguyễn Thành Đạt 4",
+          "phone": "0347647314",
+          "email": "nguyenthanhdat2172007@gmail.com"
+        },
+        {
+          "code": "B25DTQT014",
+          "name": "Nguyễn Vân Anh",
+          "phone": "0969891259",
+          "email": "nguyenvanh2910@gmail.com"
+        },
+        {
+          "code": "B25DTQT072",
+          "name": "Nguyễn Văn Việt",
+          "phone": "0823407123",
+          "email": "vietnguyen231207@gmail.com"
+        },
+        {
+          "code": "B25DTQT077",
+          "name": "Trần Gia Bảo",
+          "phone": "0356386869",
+          "email": "giabao212007@gmail.com"
+        },
+        {
+          "code": "B25DTQT106",
+          "name": "Trần Quang Minh 3",
+          "phone": "0397806687",
+          "email": "ccminh39@gmail.com"
+        },
+        {
+          "code": "B25DTQT062",
+          "name": "Trần Thị Thu Thảo",
+          "phone": "0981929853",
+          "email": "tranthithuh530@gmail.com"
+        },
+        {
+          "code": "B25DTQT117",
+          "name": "Vũ Ruy Hoàng",
+          "phone": "0357629269",
+          "email": "vgh089689@gmail.com"
+        },
+        {
+          "code": "B25DTQT057",
+          "name": "Vũ Thị Minh Phương",
+          "phone": "0985488307",
+          "email": "vtmphuong.k53a1@gmail.com"
+        },
+        {
+          "code": "B25DTQT019",
+          "name": "Đào Thị Bảo Châu",
+          "phone": "0328700551",
+          "email": "Daothibaochau18102007@gmail.com"
+        },
+        {
+          "code": "B25DTQT055",
+          "name": "Đào Thị Hải Ninh",
+          "phone": "0868842863",
+          "email": "dthninh99@gmail.com"
+        },
+        {
+          "code": "B25DTQT068",
+          "name": "Đào Thị Ánh Tuyết",
+          "phone": "0985870362",
+          "email": "daoanhtuyet0601@gmail.com"
+        },
+        {
+          "code": "B25DTQT102",
+          "name": "Đặng Gia Hưng",
+          "phone": "0397510343",
+          "email": "danghung260307@gmail.com"
+        },
+        {
+          "code": "B25DTQT109",
+          "name": "Đỗ Duy Trường",
+          "phone": "0819646389",
+          "email": "truonghehe307@gmail.com"
+        },
+        {
+          "code": "B25DTCN137",
+          "name": "Phạm Ngọc Vinh",
+          "phone": "0942722662",
+          "email": "dragonzoro17@gmail.com"
+        },
+        {
+          "code": "B25DTCN127",
+          "name": "Phạm Việt Thành",
+          "phone": "0374739670",
+          "email": "vietthanh13578@gmail.com"
+        },
+        {
+          "code": "B25DTCN077",
+          "name": "Trần Minh Đức 3",
+          "phone": "0362411083",
+          "email": "ducktran123456@gmail.com"
+        },
+        {
+          "code": "B25DTCN142",
+          "name": "Đặng Viết Hoàng Anh",
+          "phone": "0915502155",
+          "email": "hoanganh09nc2@gmail.com"
+        },
+        {
+          "code": "B25DTCN197",
+          "name": "Đồng Lê Tuyết Nhung",
+          "phone": "0375729626",
+          "email": "dongletuyetnhung@gmail.com"
+        },
+        {
+          "code": "B25DTCN063",
+          "name": "Trần Đức Anh 2",
+          "phone": "0827561718",
+          "email": "tducanh261@gmail.com"
+        },
+        {
+          "code": "B25DTCN210",
+          "name": "Đinh Nguyễn Khánh Toàn",
+          "phone": "0967209083",
+          "email": "vietanh85.daiduong.thienkhoi@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 3 - Lớp 1": {
+      "stt": 5,
+      "campus": "Hà Nội",
+      "label": "LEVEL 3 - Lớp 1",
+      "sheet": "HN - LEVEL 3 - Lớp 1",
+      "excelCode": "RIKKEI-HN-ENG-LV3.4",
+      "teacher": "Quang Nhật",
+      "countSummary": 33,
+      "startDate": "09/12/2026 (Thứ 4)",
+      "schedule": "Thứ 2 & Thứ 4 (10:35 - 12:35)",
+      "room": "HN - HPC Phòng Sáng tạo (36 chỗ)",
+      "students": [
+        {
+          "code": "B25DTQT111",
+          "name": "Cù Thị Mai Uyên",
+          "phone": "0343115247",
+          "email": "maiuyen11032007@gmail.com"
+        },
+        {
+          "code": "B25DTQT123",
+          "name": "Hà Thị Quỳnh",
+          "phone": "0329830926",
+          "email": "haquynh961@gmail.com"
+        },
+        {
+          "code": "SV1738",
+          "name": "Hồ Xuân Dũng",
+          "phone": "0357105407",
+          "email": "xuandung13032007@gmail.com"
+        },
+        {
+          "code": "B25DTQT024",
+          "name": "Lê Gia Dương",
+          "phone": "0399371007",
+          "email": "aesonaepeiros@gmail.com"
+        },
+        {
+          "code": "B25DTQT040",
+          "name": "Lê Khánh Linh",
+          "phone": "0335145935",
+          "email": "linhlekhanh07@gmail.com"
+        },
+        {
+          "code": "SV1695",
+          "name": "Lê Thị Kiều Trang",
+          "phone": "0375729254",
+          "email": "thoavanarch@gmail.com"
+        },
+        {
+          "code": "B25DTQT020",
+          "name": "Nguyễn Bảo Châu",
+          "phone": "0911581688",
+          "email": "chaubong000@gmail.com"
+        },
+        {
+          "code": "B25DTQT076",
+          "name": "Nguyễn Hoàng Bách 3",
+          "phone": "0834827906",
+          "email": "nguyenhoangbach0807@gmail.com"
+        },
+        {
+          "code": "B25DTQT052",
+          "name": "Nguyễn Phương Yến Nhi",
+          "phone": "0936112574",
+          "email": "winter30082007@gmail.com"
+        },
+        {
+          "code": "B25DTQT031",
+          "name": "Nguyễn Trần Ngọc Hùng",
+          "phone": "0399864467",
+          "email": "minhhunga98@gmail.com"
+        },
+        {
+          "code": "B25DTQT021",
+          "name": "Nguyễn Văn Chiết",
+          "phone": "0987828530",
+          "email": "nguyenchiet65@gmail.com"
+        },
+        {
+          "code": "B25DTQT059",
+          "name": "Ngô Công Sơn",
+          "phone": "0961117031",
+          "email": "ngocongson66@gmail.com"
+        },
+        {
+          "code": "SV1789",
+          "name": "Phạm Cao Thảo Nguyên",
+          "phone": "0399909642",
+          "email": "caonguyenpham0712@gmail.com"
+        },
+        {
+          "code": "B25DTQT124",
+          "name": "Trần Thị Diễm Quỳnh",
+          "phone": "0796234569",
+          "email": "dquynh190706@gmail.com"
+        },
+        {
+          "code": "B25DTQT026",
+          "name": "Trần Thị Hà",
+          "phone": "0387299388",
+          "email": "hatrann07@gmail.com"
+        },
+        {
+          "code": "B25DTQT085",
+          "name": "Vũ Ngọc Linh",
+          "phone": "0337299504",
+          "email": "ngoclinh29112007@gmail.com"
+        },
+        {
+          "code": "D25TXQT03-B",
+          "name": "Đặng Ngọc Đạt",
+          "phone": "0862326474",
+          "email": "ngocdat0@icloud.com"
+        },
+        {
+          "code": "B25DTQT053",
+          "name": "Đặng Thị Linh Nhi",
+          "phone": "0973260134",
+          "email": "lnhidang253@gmail.com"
+        },
+        {
+          "code": "B25DTQT017",
+          "name": "Đỗ Hải Anh 2",
+          "phone": "0964342282",
+          "email": "userhaianh26@gmail.com"
+        },
+        {
+          "code": "SV1787",
+          "name": "Đỗ Ngọc Ánh",
+          "phone": "0912111111",
+          "email": "nyancam14@gmail.com"
+        },
+        {
+          "code": "B25DTCN254",
+          "name": "Bùi Hữu Nhân",
+          "phone": "0906599756",
+          "email": "buihuunhan2007nhtk@gmail.com"
+        },
+        {
+          "code": "B25DTCN150",
+          "name": "Cao Xuân Cường",
+          "phone": "0398117828",
+          "email": "Caoxuancuong655@gmail.com"
+        },
+        {
+          "code": "B25DTCN195",
+          "name": "Chu Đoàn Nguyên",
+          "phone": "0877743233",
+          "email": "stupitdogz@gmail.com"
+        },
+        {
+          "code": "B25DTCN297",
+          "name": "Nguyễn Cao Nguyên",
+          "phone": "0849165666",
+          "email": "nguyencaonguyen135@gmail.com"
+        },
+        {
+          "code": "B25DTCN068",
+          "name": "Nguyễn Huy Bình",
+          "phone": "0879898393",
+          "email": "binhhuynguyen22@gmail.com"
+        },
+        {
+          "code": "B25DTCN164",
+          "name": "Nguyễn Hải Dương 3",
+          "phone": "0989389111",
+          "email": "dfg.hd.2035@gmail.com"
+        },
+        {
+          "code": "B25DTCN087",
+          "name": "Nguyễn Khả Minh Đức",
+          "phone": "0964850507",
+          "email": "bopnguyen12345@gmail.com"
+        },
+        {
+          "code": "B25DTCN250",
+          "name": "Nguyễn Lê Quốc Khánh",
+          "phone": "0966446133",
+          "email": "khanhkinh23@gmail.com"
+        },
+        {
+          "code": "B25DTCN121",
+          "name": "Nguyễn Ngọc Phúc",
+          "phone": "0384416977",
+          "email": "nguyenphuc230607@gmail.com"
+        },
+        {
+          "code": "B25DTCN174",
+          "name": "Nguyễn Tiến Hùng",
+          "phone": "0338519007",
+          "email": "nguyentienhung13012007@gmail.com"
+        },
+        {
+          "code": "B25DTCN266",
+          "name": "Nguyễn Tuấn Việt",
+          "phone": "0375106022",
+          "email": "tunav602@gmail.com"
+        },
+        {
+          "code": "B25DTCN237",
+          "name": "Trần Tùng Dương 2",
+          "phone": "0977527408",
+          "email": "duong20082007@gmail.com"
+        },
+        {
+          "code": "1361",
+          "name": "Vũ Anh Đức",
+          "phone": "0914670613",
+          "email": "vad010107@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 3 - Lớp 2": {
+      "stt": 6,
+      "campus": "Hà Nội",
+      "label": "LEVEL 3 - Lớp 2",
+      "sheet": "HN - LEVEL 3 - Lớp 2",
+      "excelCode": "RIKKEI-HN-ENG-LV3.5",
+      "teacher": "Phạm Huyền",
+      "countSummary": 26,
+      "startDate": "11/12/2026 (Thứ 6)",
+      "schedule": "Thứ 2 & Thứ 6 (13:30 - 15:30)",
+      "room": "HN - HPC Phòng Sáng tạo (36 chỗ)",
+      "students": [
+        {
+          "code": "B25DTCN067",
+          "name": "Hoàng Triệu Gia Bách",
+          "phone": "0915315786",
+          "email": "kiviYT2007@gmail.com"
+        },
+        {
+          "code": "B25DTCN111",
+          "name": "Hà Đức Minh",
+          "phone": "0888510507",
+          "email": "minom35w@gmail.com"
+        },
+        {
+          "code": "B25DTCN324",
+          "name": "Khổng Ngô Gia Hưng",
+          "phone": "0965328607",
+          "email": "sofmyuk1ne@gmail.com"
+        },
+        {
+          "code": "B25DTCN317",
+          "name": "Lê Vân Anh",
+          "phone": "0971586628",
+          "email": "lva130907@gmail.com"
+        },
+        {
+          "code": "B25DTCN289",
+          "name": "Lê Văn Hùng",
+          "phone": "0876786281",
+          "email": "lehung187207@gmail.com"
+        },
+        {
+          "code": "B25DTCN148",
+          "name": "Nghiêm Đình Bình",
+          "phone": "0971699468",
+          "email": "ndb01102007@gmail.com"
+        },
+        {
+          "code": "B25DTCN064",
+          "name": "Nguyễn Hoàng Anh 7",
+          "phone": "0378522675",
+          "email": "nguyenhoanganh10112007@gmail.com"
+        },
+        {
+          "code": "B25DTCN279",
+          "name": "Nguyễn Hoàng Quân",
+          "phone": "0386351321",
+          "email": "quannek2k6@gmail.com"
+        },
+        {
+          "code": "B25DTCN232",
+          "name": "Nguyễn Minh Đức 9",
+          "phone": "0587345645",
+          "email": "nmducdeptrai2701@gmail.com"
+        },
+        {
+          "code": "B25DTCN083",
+          "name": "Nguyễn Quý Dũng",
+          "phone": "0969804710",
+          "email": "dungvyvp2007@gmail.com"
+        },
+        {
+          "code": "B25DTCN081",
+          "name": "Nguyễn Tấn Dũng 2",
+          "phone": "0964859095",
+          "email": "ntdung692007@gmail.com"
+        },
+        {
+          "code": "B25DTCN098",
+          "name": "Nguyễn Việt Hưng 7",
+          "phone": "0969728040",
+          "email": "yfcvhbpjb@gmail.com"
+        },
+        {
+          "code": "B25DTCN154",
+          "name": "Nguyễn Đức Đạt 3",
+          "phone": "0976917616",
+          "email": "ngducdat1011@gmail.com"
+        },
+        {
+          "code": "B25DTCN079",
+          "name": "Trịnh Anh Đức",
+          "phone": "0364387706",
+          "email": "trinhvuongduy@gmail.com"
+        },
+        {
+          "code": "B25DTCN306",
+          "name": "Trịnh Huy Hoàng",
+          "phone": "0849595116",
+          "email": "hoangtrinh1004@gmail.com"
+        },
+        {
+          "code": "B25DTCN165",
+          "name": "Cao Nguyễn Anh Dương",
+          "phone": "0382946913",
+          "email": "caoanhnguyenduong@gmail.com"
+        },
+        {
+          "code": "B25DTCN076",
+          "name": "Hồ Phương Đông",
+          "phone": "0886634987",
+          "email": "phuongdongexe@gmail.com"
+        },
+        {
+          "code": "B25DTCN095",
+          "name": "Lê Minh Hoàng 2",
+          "phone": "0385676716",
+          "email": "hoangvergo1@gmail.com"
+        },
+        {
+          "code": "B25DTCN116",
+          "name": "Nguyễn Hữu Nam",
+          "phone": "0984432122",
+          "email": "848900md@gmail.com"
+        },
+        {
+          "code": "B25DTCN169",
+          "name": "Nguyễn Minh Hiếu 6",
+          "phone": "0329780987",
+          "email": "minh.n.nguyen@outlook.com"
+        },
+        {
+          "code": "B25DTCN240",
+          "name": "Nguyễn Minh Hiếu 8",
+          "phone": "0961647315",
+          "email": "minhhieu19692016@gmail.com"
+        },
+        {
+          "code": "B25DTCN184",
+          "name": "Nguyễn Quý Khánh",
+          "phone": "0975685074",
+          "email": "nguyenquykhanh5150@gmail.com"
+        },
+        {
+          "code": "B25DTCN320",
+          "name": "Vũ Hàn Thiên Đức",
+          "phone": "0359706595",
+          "email": "vuhanthienduc.a3k57.lqdyb@gmail.com"
+        },
+        {
+          "code": "B25DTCN238",
+          "name": "Vũ Minh Hải",
+          "phone": "0326714919",
+          "email": "Vuminhhai1047@gmail.com"
+        },
+        {
+          "code": "B25DTCN171",
+          "name": "Vũ Đức Hoàng 2",
+          "phone": "0904421628",
+          "email": "vuduchoang316@gmail.com"
+        },
+        {
+          "code": "B25DTCN117",
+          "name": "Đỗ Tiến Nam",
+          "phone": "0963920762",
+          "email": "Ghastnam001@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 3 - Lớp 3": {
+      "stt": 7,
+      "campus": "Hà Nội",
+      "label": "LEVEL 3 - Lớp 3",
+      "sheet": "HN - LEVEL 3 - Lớp 3",
+      "excelCode": "RIKKEI-HN-ENG-LV3.6",
+      "teacher": "Lê Hương Ly",
+      "countSummary": 31,
+      "startDate": "08/12/2026 (Thứ 3)",
+      "schedule": "Thứ 3 & Thứ 5 (07:45 - 09:45)",
+      "room": "HN - The Pride GĐ 3 (49 chỗ)",
+      "students": [
+        {
+          "code": "B25TQT038",
+          "name": "Bùi Thị Ngọc Hằng",
+          "phone": "0367660183",
+          "email": "hangb3712@gmail.com"
+        },
+        {
+          "code": "B25DTQT084",
+          "name": "Cung Gia Khánh",
+          "phone": "0328020907",
+          "email": "khanhcung0902@gmail.com"
+        },
+        {
+          "code": "B25DTQT105",
+          "name": "Hoàng Cẩm Ly",
+          "phone": "0389432007",
+          "email": "camly0518@gmail.com"
+        },
+        {
+          "code": "B25DTQT015",
+          "name": "La Thị Ngọc Anh",
+          "phone": "0982168259",
+          "email": "ngocanhlathi18082007@gmail.com"
+        },
+        {
+          "code": "SV1764",
+          "name": "Lê Anh Khôi",
+          "phone": "0964193073",
+          "email": "khoinekkhaha@gmail.com"
+        },
+        {
+          "code": "B25DTQT094",
+          "name": "Lê Thị Quỳnh Anh",
+          "phone": "0915621248",
+          "email": "quynhanhlethi547@gmail.com"
+        },
+        {
+          "code": "B25DTQT032",
+          "name": "Nguyễn Thu Hương",
+          "phone": "0355546307",
+          "email": "nguyenhuong27012007@gmail.com"
+        },
+        {
+          "code": "B25DTQT018",
+          "name": "Nguyễn Thị Bắc",
+          "phone": "0346365207",
+          "email": "thibacnguyen2007@gmail.com"
+        },
+        {
+          "code": "B25DTQT041",
+          "name": "Nguyễn Thị Khánh Linh 2",
+          "phone": "0367931309",
+          "email": "linhkhanhnguyeenn@gmail.com"
+        },
+        {
+          "code": "SVQTKD1807",
+          "name": "Nguyễn Thị Thu Hà 4",
+          "phone": "0398602006",
+          "email": "thuha171006@gmail.com"
+        },
+        {
+          "code": "B25DTQT126",
+          "name": "Nguyễn Thị Trang 2",
+          "phone": "0347488976",
+          "email": "nttrangz1207@gmail.com"
+        },
+        {
+          "code": "B25DTQT101",
+          "name": "Tạ Minh Huệ",
+          "phone": "0397578572",
+          "email": "minhhuetm1@gmail.com"
+        },
+        {
+          "code": "B25DTQT089",
+          "name": "Vũ Anh Thư",
+          "phone": "0332547633",
+          "email": "anhthuvu8307@gmail.com"
+        },
+        {
+          "code": "B25DTCN167",
+          "name": "Nguyễn Thế Hiếu",
+          "phone": "0396321408",
+          "email": "thehieu090107@gmail.com"
+        },
+        {
+          "code": "B25DTCN187",
+          "name": "Nguyễn Thế Long",
+          "phone": "0337015207",
+          "email": "nguyenthelong218@gmail.com"
+        },
+        {
+          "code": "B25DTCN138",
+          "name": "Nguyễn Trường Vũ",
+          "phone": "0865559527",
+          "email": "truongvun781@gmail.com"
+        },
+        {
+          "code": "B25DTCN176",
+          "name": "Nguyễn Tuấn Hưng 3",
+          "phone": "0396906644",
+          "email": "hung20071612@gmail.com"
+        },
+        {
+          "code": "B25DTCN185",
+          "name": "Nguyễn Võ Trung Kiên",
+          "phone": "0902020359",
+          "email": "nguyenvotrungkien7002@gmail.com"
+        },
+        {
+          "code": "B25DTCN209",
+          "name": "Nguyễn Đức Toàn",
+          "phone": "0862882747",
+          "email": "nguyenductoan450@gmail.com"
+        },
+        {
+          "code": "B25DTCN119",
+          "name": "Phạm Hồng Phong",
+          "phone": "0522827899",
+          "email": "hongphongpham2108@gmail.com"
+        },
+        {
+          "code": "B25DTCN163",
+          "name": "Phạm Tấn Dũng",
+          "phone": "0916816986",
+          "email": "dungbede16827@gmail.com"
+        },
+        {
+          "code": "B25DTCN260",
+          "name": "Tăng Hiếu Thành",
+          "phone": "0911045717",
+          "email": "tanghieuthanh221027@gmail.com"
+        },
+        {
+          "code": "B25DTCN143",
+          "name": "Vũ Hoàng Lan Anh",
+          "phone": "0941840875",
+          "email": "vulananh29112007@gmail.com"
+        },
+        {
+          "code": "B25DTCN157",
+          "name": "Vũ Minh Đức 3",
+          "phone": "0904767801",
+          "email": "vuminhd910@gmail.com"
+        },
+        {
+          "code": "B25DTCN251",
+          "name": "Vũ Trần Lâm",
+          "phone": "0869787760",
+          "email": "tranthithuyanh0302@gmail.com"
+        },
+        {
+          "code": "B25DTCN212",
+          "name": "Nguyễn Công Trường",
+          "phone": "0972908858",
+          "email": "truongcong877@gmail.com"
+        },
+        {
+          "code": "PTIT-HN-021",
+          "name": "Nguyễn Mạnh Hùng 3",
+          "phone": "0346867725",
+          "email": "nguyenhungbb28@gmail.com"
+        },
+        {
+          "code": "B25DTCN188",
+          "name": "Nguyễn Tuấn Minh 2",
+          "phone": "0342365630",
+          "email": "minhnguyen29bh@gmail.com"
+        },
+        {
+          "code": "B25DTCN200",
+          "name": "Nguyễn Văn Quân",
+          "phone": "0395530207",
+          "email": "nguyenvanquan5820007@gmail.com"
+        },
+        {
+          "code": "SV1441",
+          "name": "Ngô Tiến Khang",
+          "phone": "0943997180",
+          "email": "khangtien10032008@gmail.com"
+        },
+        {
+          "code": "B25DTCN092",
+          "name": "Phạm Công Khải Hoàn",
+          "phone": "0966087106",
+          "email": "hoannzey@gmail.com"
+        }
+      ]
+    },
+    "HN - LEVEL 4 - Lớp 1": {
+      "stt": 8,
+      "campus": "Hà Nội",
+      "label": "LEVEL 4 - Lớp 1",
+      "sheet": "HN - LEVEL 4 - Lớp 1",
+      "excelCode": "RIKKEI-HN-ENG-LV4.1",
+      "teacher": "Lê Hương Ly",
+      "countSummary": 16,
+      "startDate": "08/12/2026 (Thứ 3)",
+      "schedule": "Thứ 3 & Thứ 5 (16:25 - 18:25)",
+      "room": "HN - HPC Phòng Sáng tạo (36 chỗ)",
+      "students": [
+        {
+          "code": "B25DTQT081",
+          "name": "Bùi Thị Thu Hòa",
+          "phone": "0394909132",
+          "email": "buithuhoa06@gmail.com"
+        },
+        {
+          "code": "B25DTQT119",
+          "name": "Hùng Gia Linh",
+          "phone": "0947315655",
+          "email": "lilireview21@gmail.com"
+        },
+        {
+          "code": "B25DTQT030",
+          "name": "Nguyễn Thế Hùng",
+          "phone": "0348489207",
+          "email": "nguyenhungeyyy07@gmail.com"
+        },
+        {
+          "code": "SV1792",
+          "name": "Đinh Hà Vy",
+          "phone": "0868945266",
+          "email": "dinhhavy.a5.2225.ltt@gmail.com"
+        },
+        {
+          "code": "PTIT-HN-151",
+          "name": "Hoàng Trung Dũng",
+          "phone": "0834527469",
+          "email": "hoangdunghhtlc@gmail.com"
+        },
+        {
+          "code": "PTIT-HN-172",
+          "name": "Nguyễn Ngọc Thanh",
+          "phone": "0972380198",
+          "email": "nguyentuananhdni26@gmail.com"
+        },
+        {
+          "code": "B25DTCN108",
+          "name": "Hoàng Tuấn Long",
+          "phone": "0396992159",
+          "email": "kieuhuong.iamg@gmail.com"
+        },
+        {
+          "code": "B25DTCN204",
+          "name": "Lê Trung Sơn",
+          "phone": "0339539918",
+          "email": "trungsonle32@gmail.com"
+        },
+        {
+          "code": "B25DTCN239",
+          "name": "Nguyễn Minh Hiển 3",
+          "phone": "0987782067",
+          "email": "siuotp@gmail.com"
+        },
+        {
+          "code": "B25DTCN113",
+          "name": "Nguyễn Nhật Minh 3",
+          "phone": "0393535719",
+          "email": "nhatminh.hangbot@gmail.com"
+        },
+        {
+          "code": "B25DTCN244",
+          "name": "Nguyễn Tuấn Hưng 2",
+          "phone": "0945091783",
+          "email": "thwng08092007@gmail.com"
+        },
+        {
+          "code": "1415",
+          "name": "Trần Bảo Hưng",
+          "phone": "0357689095",
+          "email": "tranbaohungvirttri07@gmail.com"
+        },
+        {
+          "code": "B25DTCN252",
+          "name": "Trần Đức Mạnh",
+          "phone": "0976682973",
+          "email": "ducmanht6@gmail.com"
+        },
+        {
+          "code": "B25DTCN089",
+          "name": "Vũ Lê Minh Hiếu",
+          "phone": "0865042989",
+          "email": "leloanhd73@gmail.com"
+        },
+        {
+          "code": "B25DTCN082",
+          "name": "Đặng Việt Dũng",
+          "phone": "0382915926",
+          "email": "dungxyz9999@gmail.com"
+        },
+        {
+          "code": "B25DTCN173",
+          "name": "Nguyễn Trí Hùng",
+          "phone": "0377490074",
+          "email": "hungloc51@gmail.com"
+        }
+      ]
+    },
+    "HCM - LEVEL 1 - Lớp 1": {
+      "stt": 9,
+      "campus": "TP.HCM",
+      "label": "LEVEL 1 - Lớp 1",
+      "sheet": "HCM - LEVEL 1 - Lớp 1",
+      "excelCode": "RIKKEI-HN-ENG-LV1.7 (Ghép Zoom)",
+      "teacher": "Phạm Huyền",
+      "countSummary": 4,
+      "startDate": "07/12/2026 (Thứ 2)",
+      "schedule": "Thứ 2 & Thứ 4 (16:10 - 18:10 · Học Online qua Zoom, KHÔNG dùng phòng HCM)",
+      "room": "Học Online Zoom tại nhà (Ghép cùng HN - LEVEL 1 - Lớp 1)",
+      "students": [
+        {
+          "code": "N25DTCN142",
+          "name": "Lê Tấn Toàn",
+          "phone": "0347372461",
+          "email": "lttoan327ldh@gmail.com"
+        },
+        {
+          "code": "N25DTCN035",
+          "name": "Trần Văn Mỹ",
+          "phone": "0365255070",
+          "email": "huynhthihienpy77@gmail.com"
+        },
+        {
+          "code": "N25DTCN069",
+          "name": "Vũ Đình Anh Tuấn",
+          "phone": "0384063307",
+          "email": "vudinhanhtuan26@gmail.com"
+        },
+        {
+          "code": "N25DTCN032",
+          "name": "Trần Quang Long 2",
+          "phone": "0949231389",
+          "email": "ruymej@gmail.com"
+        }
+      ]
+    },
+    "HCM - LEVEL 2 - Lớp 1": {
+      "stt": 10,
+      "campus": "TP.HCM",
+      "label": "LEVEL 2 - Lớp 1",
+      "sheet": "HCM - LEVEL 2 - Lớp 1",
+      "excelCode": "RIKKEI-HCM-ENG-LV2.5",
+      "teacher": "Hoàng Huy",
+      "countSummary": 24,
+      "startDate": "08/12/2026 (Thứ 3)",
+      "schedule": "Thứ 3 & Thứ 6 · Ca Trưa (10:05 - 12:05)  [Kết thúc 12:05 <= 16:30]",
+      "room": "HCM - Quận 1 Phòng C105 (60 chỗ)",
+      "students": [
+        {
+          "code": "PTIT-HCM-013",
+          "name": "Hồ Quốc Khải",
+          "phone": "0963147932",
+          "email": "khaiho6040@gmail.com"
+        },
+        {
+          "code": "PTIT-HCM-038",
+          "name": "Phan Trung Kiên",
+          "phone": "0814780306",
+          "email": "phantrungkien2006@gmail.com"
+        },
+        {
+          "code": "N25DTCN090",
+          "name": "Phan Huy Hưng",
+          "phone": "0356750304",
+          "email": "phanhung110605@gmail.com"
+        },
+        {
+          "code": "N25DTCN099",
+          "name": "Bạch Chí Lân",
+          "phone": "0843224848",
+          "email": "quindethuong@gmail.com"
+        },
+        {
+          "code": "N25DTCN085",
+          "name": "Lê Phúc Duy",
+          "phone": "0918818421",
+          "email": "Leefusdii5@gmail.com"
+        },
+        {
+          "code": "N25DTCN052",
+          "name": "Nguyễn Thiện Tân",
+          "phone": "0909532204",
+          "email": "tannguyen28092007@gmail.com"
+        },
+        {
+          "code": "PTIT-HCM-09",
+          "name": "Đặng Trần Anh Khoa",
+          "phone": "0888866647",
+          "email": "khoaa3093@gmail.com"
+        },
+        {
+          "code": "PTIT-010",
+          "name": "Bùi Gia Anh",
+          "phone": "0924444464",
+          "email": "buigiaanh490@gmail.com"
+        },
+        {
+          "code": "N25DTCN063",
+          "name": "Lê Minh Trí 2",
+          "phone": "0944659790",
+          "email": "leminhtri2077@gmail.com"
+        },
+        {
+          "code": "N25DTCN093",
+          "name": "Nguyễn Hoàng Đức Huy",
+          "phone": "0846633069",
+          "email": "Huycanxak7@gmail.com"
+        },
+        {
+          "code": "N25DTCN024",
+          "name": "Nguyễn Khánh Hưng",
+          "phone": "0917451842",
+          "email": "nkh22042007@gmail.com"
+        },
+        {
+          "code": "N25DTCN059",
+          "name": "Phạm Đình Thương",
+          "phone": "0337940369",
+          "email": "dinhthuong979@gmail.com"
+        },
+        {
+          "code": "N25DTCN135",
+          "name": "Nguyễn Văn Quân 2",
+          "phone": "0397958807",
+          "email": "qn67170@gmail.com"
+        },
+        {
+          "code": "N25DTCN048",
+          "name": "Văn Phúc Sang",
+          "phone": "0911125224",
+          "email": "vanphucsang2@gmail.com"
+        },
+        {
+          "code": "N25DTCN036",
+          "name": "Hồ Hữu Hoài Nam",
+          "phone": "0944412275",
+          "email": "hoainamho146@gmail.com"
+        },
+        {
+          "code": "N25DTCN086",
+          "name": "Hồ Quang Duy",
+          "phone": "0933748769",
+          "email": "quangduybin2007@gmail.com"
+        },
+        {
+          "code": "N25DTCN015",
+          "name": "Lê Thanh Hải",
+          "phone": "0984847093",
+          "email": "lethanhhaidzvcl@gmail.com"
+        },
+        {
+          "code": "N25DTCN014",
+          "name": "Nguyễn Khắc Duy 2",
+          "phone": "0373234155",
+          "email": "duynguyenkhac0373@gmail.com"
+        },
+        {
+          "code": "N25DTCN081",
+          "name": "Nguyễn Kim Thành Đạt",
+          "phone": "0865761314",
+          "email": "datkim2222@gmail.com"
+        },
+        {
+          "code": "N25DTCN141",
+          "name": "Nguyễn Minh Thức",
+          "phone": "0366093401",
+          "email": "nmthuc2007@gmail.com"
+        },
+        {
+          "code": "N25DTCN005",
+          "name": "Phạm Thanh Đài",
+          "phone": "0395497903",
+          "email": "phamthanhdai12345@gmail.com"
+        },
+        {
+          "code": "N25DTCN102",
+          "name": "Trần Đức Ngọc",
+          "phone": "0869718209",
+          "email": "tranducngoc171717@gmail.com"
+        },
+        {
+          "code": "N25DTCN017",
+          "name": "Đinh Quang Hào",
+          "phone": "0363044482",
+          "email": "fshi0206@gmail.com"
+        },
+        {
+          "code": "N25DTCN061",
+          "name": "Đỗ Minh Tiến",
+          "phone": "0945916079",
+          "email": "cudm2001@gmail.com"
+        }
+      ]
+    },
+    "HCM - LEVEL 3 - Lớp 1": {
+      "stt": 11,
+      "campus": "TP.HCM",
+      "label": "LEVEL 3 - Lớp 1",
+      "sheet": "HCM - LEVEL 3 - Lớp 1",
+      "excelCode": "RIKKEI-HCM-ENG-LV3.3",
+      "teacher": "Bảo Thái",
+      "countSummary": 32,
+      "startDate": "07/12/2026 (Thứ 2) [hoặc 09/12 T4]",
+      "schedule": "Thứ 2 & Thứ 4 · Ca Trưa (10:05 - 12:05)  [Kết thúc 12:05 <= 16:30]",
+      "room": "HCM - Quận 1 Phòng C105 (60 chỗ)",
+      "students": [
+        {
+          "code": "N25DTCN004",
+          "name": "Cao Hoàng Bách",
+          "phone": "0931859051",
+          "email": "bachcaoryan@gmail.com"
+        },
+        {
+          "code": "N25DTCN037",
+          "name": "Hoàng Minh Nghĩa",
+          "phone": "0794188170",
+          "email": "minhnghia35k7@gmail.com"
+        },
+        {
+          "code": "N25DTCN149",
+          "name": "Nguyễn Thành Phúc Nguyên",
+          "phone": "0777022250",
+          "email": "nguyen16122007@gmail.com"
+        },
+        {
+          "code": "N25DTCN132",
+          "name": "Nguyễn Trọng Nhân 6",
+          "phone": "0398469577",
+          "email": "nhanchaffe@gmail.com"
+        },
+        {
+          "code": "N25DTCN114",
+          "name": "Nguyễn Văn Minh Tín",
+          "phone": "0929421607",
+          "email": "nguyenvanminhtin2007@gmail.com"
+        },
+        {
+          "code": "N25DTCN020",
+          "name": "Bùi Minh Hiếu",
+          "phone": "0342933295",
+          "email": "hacowibu@gmail.com"
+        },
+        {
+          "code": "N25DTCN012",
+          "name": "Bùi Minh Đức 2",
+          "phone": "0392071251",
+          "email": "mduc04717@gmail.com"
+        },
+        {
+          "code": "N25DTCN092",
+          "name": "Dương Gia Hưng",
+          "phone": "0865449405",
+          "email": "duonghung5637@gmail.com"
+        },
+        {
+          "code": "N25DTCN008",
+          "name": "Huỳnh Công Danh",
+          "phone": "0898944933",
+          "email": "danhc7620@gmail.com"
+        },
+        {
+          "code": "1573",
+          "name": "Hứa Xuân Thiên",
+          "phone": "0379690212",
+          "email": "huathien23102006@gmail.com"
+        },
+        {
+          "code": "N25DTCN095",
+          "name": "Lã Duy Khang",
+          "phone": "0931268446",
+          "email": "laduykhang776353@gmail.com"
+        },
+        {
+          "code": "N25DTCN039",
+          "name": "Lê Hải Nguyên",
+          "phone": "0344508110",
+          "email": "lehainguyen876@gmail.com"
+        },
+        {
+          "code": "N25DTCN009",
+          "name": "Nguyễn Duy Đạt",
+          "phone": "0908444937",
+          "email": "datllkk456@gmail.com"
+        },
+        {
+          "code": "N25DTCN053",
+          "name": "Nguyễn Quốc Thắng",
+          "phone": "0364478107",
+          "email": "tn0914534@gmail.com"
+        },
+        {
+          "code": "N25DTCN078",
+          "name": "Nguyễn Thiên Bảo",
+          "phone": "0939894319",
+          "email": "ntb8378@gmail.com"
+        },
+        {
+          "code": "N25DTCN051",
+          "name": "Nguyễn Thành Tài",
+          "phone": "0387157191",
+          "email": "nguyenthanhtai311007@gmail.com"
+        },
+        {
+          "code": "N25DTCN088",
+          "name": "Nguyễn Thị Thu Hiền 2",
+          "phone": "0397124546",
+          "email": "nguyentth0909@gmail.com"
+        },
+        {
+          "code": "N25DTCN066",
+          "name": "Nguyễn Vân Trường",
+          "phone": "0973708491",
+          "email": "nguyenvantruong130627@gmail.com"
+        },
+        {
+          "code": "N25DTCN126",
+          "name": "Nguyễn Văn Hoàn",
+          "phone": "0935962810",
+          "email": "nguyenhoan18042007@gmail.com"
+        },
+        {
+          "code": "1656",
+          "name": "Ngô Thiên Thạch",
+          "phone": "0378407176",
+          "email": "ngo67775@gmail.com"
+        },
+        {
+          "code": "1691",
+          "name": "Phạm Ngọc Quỳnh Như",
+          "phone": "0934768670",
+          "email": "mina03239@gmail.com"
+        },
+        {
+          "code": "N25DTCN139",
+          "name": "Phạm Việt Thành 2",
+          "phone": "0939222365",
+          "email": "pham.vietthanh11062007@gmail.com"
+        },
+        {
+          "code": "N25DTCN130",
+          "name": "Trần Hiếu Nghĩa",
+          "phone": "0912045013",
+          "email": "mcl541ngogiatu@gmail.com"
+        },
+        {
+          "code": "N25DTCN131",
+          "name": "Trần Hoàng Nguyên",
+          "phone": "0362857767",
+          "email": "trannguyenhoang2007@gmail.com"
+        },
+        {
+          "code": "N25DTCN129",
+          "name": "Trần Văn Khiêm",
+          "phone": "0947432788",
+          "email": "tranvankhien0307@gmail.com"
+        },
+        {
+          "code": "N25DTCN047",
+          "name": "Trịnh Thị Hồng Quyên",
+          "phone": "0981455133",
+          "email": "hongquyen2007.bh@gmail.com"
+        },
+        {
+          "code": "N25DTCN097",
+          "name": "Tăng Duy Khánh",
+          "phone": "0868539212",
+          "email": "khanhtang450@gmail.com"
+        },
+        {
+          "code": "1627",
+          "name": "Tăng Mạnh Khang",
+          "phone": "0382339223",
+          "email": "ankhangbc.2021@gmail.com"
+        },
+        {
+          "code": "N25DTCN123",
+          "name": "Đặng Thành Đạt 2",
+          "phone": "0942091379",
+          "email": "dangthanhdat1508@gmail.com"
+        },
+        {
+          "code": "N25DTCN113",
+          "name": "Đặng Đức Tín",
+          "phone": "0373356260",
+          "email": "dtyn13579@gmail.com"
+        },
+        {
+          "code": "N25DTCN080",
+          "name": "Đỗ Minh Đặng",
+          "phone": "0378605639",
+          "email": "dangdo090507@gmail.com"
+        },
+        {
+          "code": "N25DTCN111",
+          "name": "Đỗ Xuân Tân",
+          "phone": "0941564612",
+          "email": "doxuantan1999a0@gmail.com"
+        }
+      ]
+    },
+    "HCM - LEVEL 3 - Lớp 2": {
+      "stt": 12,
+      "campus": "TP.HCM",
+      "label": "LEVEL 3 - Lớp 2",
+      "sheet": "HCM - LEVEL 3 - Lớp 2",
+      "excelCode": "RIKKEI-HCM-ENG-LV3.4",
+      "teacher": "Bảo Thái",
+      "countSummary": 29,
+      "startDate": "09/12/2026 (Thứ 4)",
+      "schedule": "Thứ 4 & Thứ 6 · Ca Chiều Sớm (12:20 - 14:20)  [Kết thúc 14:20 <= 16:30]",
+      "room": "HCM - Quận 1 Phòng C104 (60 chỗ)",
+      "students": [
+        {
+          "code": "N25DTCN108",
+          "name": "Hoàng Mai Phương",
+          "phone": "0918175841",
+          "email": "hoangmaiphuongtin@gmail.com"
+        },
+        {
+          "code": "N25DTCN109",
+          "name": "Hoàng Minh Quân",
+          "phone": "0385140630",
+          "email": "quanhoagn@gmail.com"
+        },
+        {
+          "code": "N25DTCN006",
+          "name": "Huỳnh Hồ Nhĩ Đan",
+          "phone": "0357634961",
+          "email": "huynhhonhidan@gmail.com"
+        },
+        {
+          "code": "N25DTCN112",
+          "name": "Hà Ngọc Hoàng Tân",
+          "phone": "0842495269",
+          "email": "taaha11042007@gmail.com"
+        },
+        {
+          "code": "N25DTCN007",
+          "name": "Lâm Nhựt Hải Đăng",
+          "phone": "0348622727",
+          "email": "kyuu449977@gmail.com"
+        },
+        {
+          "code": "N25DTCN100",
+          "name": "Lê Phước Lộc",
+          "phone": "0375646013",
+          "email": "lephuocloc00z12@gmail.com"
+        },
+        {
+          "code": "N25DTCN018",
+          "name": "Lê Trung Hiếu 4",
+          "phone": "0338903901",
+          "email": "warmdevofficial@gmail.com"
+        },
+        {
+          "code": "N25DTCN002",
+          "name": "Lê Tuấn Anh 4",
+          "phone": "0327177021",
+          "email": "tuananhbigboi@gmail.com"
+        },
+        {
+          "code": "N25DTCN026",
+          "name": "Lương Hoàng Huy",
+          "phone": "0792249378",
+          "email": "lhuy28260@gmail.com"
+        },
+        {
+          "code": "N25DTCN046",
+          "name": "Nguyễn Hoàng Quân 3",
+          "phone": "0961784269",
+          "email": "quanlunxds@gmail.com"
+        },
+        {
+          "code": "N25DTCN138",
+          "name": "Nguyễn Hoàng Thành",
+          "phone": "0972783948",
+          "email": "nguyenhoangggh@gmail.com"
+        },
+        {
+          "code": "N25DTCN064",
+          "name": "Nguyễn Minh Trung",
+          "phone": "0346512063",
+          "email": "ft.trung0902@gmail.com"
+        },
+        {
+          "code": "N25DTCN115",
+          "name": "Nguyễn Minh Tuấn",
+          "phone": "0917129156",
+          "email": "nguyenminhtuan26127@gmail.com"
+        },
+        {
+          "code": "N25DTCN082",
+          "name": "Nguyễn Phát Đạt",
+          "phone": "0763840737",
+          "email": "phatdatggg@gmail.com"
+        },
+        {
+          "code": "N25DTCN016",
+          "name": "Nguyễn Võ Gia Hân",
+          "phone": "0384417544",
+          "email": "nguyenvogiahan73@gmail.com"
+        },
+        {
+          "code": "N25DTCN120",
+          "name": "Nguyễn Đức Huy 2",
+          "phone": "0788537572",
+          "email": "huyrvt21102007@gmail.com"
+        },
+        {
+          "code": "N25DTCN128",
+          "name": "Nguyễn Đức Huy 4",
+          "phone": "0948154810",
+          "email": "Huydaobang098@gmail.com"
+        },
+        {
+          "code": "N25DTCN076",
+          "name": "Ngô Quốc Anh 2",
+          "phone": "0961305007",
+          "email": "quocanh.04.007@gmail.com"
+        },
+        {
+          "code": "N25DTCN049",
+          "name": "Phan Hoàng Sơn",
+          "phone": "0943314731",
+          "email": "sonhoang000888@gmail.com"
+        },
+        {
+          "code": "N25DTCN070",
+          "name": "Phùng Thanh Tùng 2",
+          "phone": "0379929044",
+          "email": "thanhtungphung43@gmail.com"
+        },
+        {
+          "code": "N25DTCN077",
+          "name": "Phạm Quốc Anh",
+          "phone": "0356533190",
+          "email": "phamquocanha5k02@gmail.com"
+        },
+        {
+          "code": "N25DTCN124",
+          "name": "Trần Đình Đạt",
+          "phone": "0981362806",
+          "email": "ddattran2810@gmail.com"
+        },
+        {
+          "code": "N25DTCN106",
+          "name": "Tạ Ngọc Phúc",
+          "phone": "0386059697",
+          "email": "phucdihoc133@gmail.com"
+        },
+        {
+          "code": "N25DTCN010",
+          "name": "Võ Thanh Điền",
+          "phone": "0397597904",
+          "email": "thanhdien071207@gmail.com"
+        },
+        {
+          "code": "N25DTCN075",
+          "name": "Trần Nguyễn Quốc Việt",
+          "phone": "0777742422",
+          "email": "vietq984@gmail.com"
+        },
+        {
+          "code": "N25DTCN079",
+          "name": "Trần Phạm Minh Cường",
+          "phone": "0384330529",
+          "email": "tpmcuong1367@gmail.com"
+        },
+        {
+          "code": "N25DTCN094",
+          "name": "Võ Nhật Huy",
+          "phone": "0795618499",
+          "email": "vonhathuy200977@gmail.com"
+        },
+        {
+          "code": "N25DTCN136",
+          "name": "Vũ Hữu Tài",
+          "phone": "0398345913",
+          "email": "vuhuutai2007@gmail.com"
+        },
+        {
+          "code": "N25DTCN003",
+          "name": "Đào Trần Công Anh",
+          "phone": "0384965248",
+          "email": "aquaman23560@gmail.com"
+        }
+      ]
+    },
+    "HCM - LEVEL 4 - Lớp 1": {
+      "stt": 13,
+      "campus": "TP.HCM",
+      "label": "LEVEL 4 - Lớp 1",
+      "sheet": "HCM - LEVEL 4 - Lớp 1",
+      "excelCode": "RIKKEI-HCM-ENG-LV4.1",
+      "teacher": "Hoàng Huy",
+      "countSummary": 22,
+      "startDate": "09/12/2026 (Thứ 4)",
+      "schedule": "Thứ 4 & Thứ 6 · Ca Chiều Muộn (14:30 - 16:30)  [Kết thúc ĐÚNG 16:30]",
+      "room": "HCM - Quận 1 Phòng C104 (60 chỗ)",
+      "students": [
+        {
+          "code": "PTIT-HCM-032",
+          "name": "Nguyễn Tá Thọ",
+          "phone": "0812719014",
+          "email": "nguyentatho14106@gmail.com"
+        },
+        {
+          "code": "N25DTCN089",
+          "name": "Phan Gia Hiển",
+          "phone": "0794297775",
+          "email": "giahjenpro@gmail.com"
+        },
+        {
+          "code": "N25DTCN096",
+          "name": "Trần Văn Gia Khang",
+          "phone": "0859935725",
+          "email": "tranvangiakhang@gmail.com"
+        },
+        {
+          "code": "N25DTCN107",
+          "name": "Lê Quang Phúc",
+          "phone": "0903987284",
+          "email": "tonysama355@gmail.com"
+        },
+        {
+          "code": "N25DTCN143",
+          "name": "Nguyễn Phương Vy",
+          "phone": "0908150107",
+          "email": "phuonvy1501@gmail.com"
+        },
+        {
+          "code": "N25DTCN028",
+          "name": "Nguyễn Trọng Khang",
+          "phone": "0563123076",
+          "email": "trongkhangnguyen153@gmail.com"
+        },
+        {
+          "code": "N25DTCN054",
+          "name": "Nguyễn Vĩnh Thành",
+          "phone": "0915673310",
+          "email": "nguyenvinhky31072001@gmail.com"
+        },
+        {
+          "code": "N25DTCN105",
+          "name": "Vũ Hoàng Nhiệm",
+          "phone": "0343280742",
+          "email": "Vunhiemok@gmail.com"
+        },
+        {
+          "code": "N25DTCN117",
+          "name": "Đoàn Thị Minh Anh",
+          "phone": "0868046016",
+          "email": "anhdoan20071908@gmail.com"
+        },
+        {
+          "code": "N25DTCN091",
+          "name": "Đồng Văn Tiến Hưng",
+          "phone": "0799474186",
+          "email": "dongvantienhung456@gmail.com"
+        },
+        {
+          "code": "N25DTCN001",
+          "name": "Lê Đức Anh 6",
+          "phone": "0368778007",
+          "email": "lducanh2707@gmail.com"
+        },
+        {
+          "code": "N25DTCN045",
+          "name": "Lương Hoàng Phúc",
+          "phone": "0336461779",
+          "email": "gta271007@gmail.com"
+        },
+        {
+          "code": "N25DTCN121",
+          "name": "Nguyễn Ngọc Gia Bảo 2",
+          "phone": "0834252612",
+          "email": "baon51727@gmail.com"
+        },
+        {
+          "code": "N25DTCN029",
+          "name": "Nguyễn Ngọc Khang",
+          "phone": "0703555138",
+          "email": "nguyenngockhang11207@gmail.com"
+        },
+        {
+          "code": "N25DTCN149",
+          "name": "Nguyễn Thành Phúc Nguyên",
+          "phone": "0777022250",
+          "email": "nguyen16122007@gmail.com"
+        },
+        {
+          "code": "N25DTCN144",
+          "name": "Nguyễn Tuấn Khang 2",
+          "phone": "0356807078",
+          "email": "ntk31707@gmail.com"
+        },
+        {
+          "code": "N25DTCN147",
+          "name": "Nguyễn Đăng Khoa",
+          "phone": "0907081979",
+          "email": "dkhoi0209@gmail.com"
+        },
+        {
+          "code": "N25DTCN065",
+          "name": "Triệu Tấn Tú",
+          "phone": "0862782300",
+          "email": "trieutu2k7@gmail.com"
+        },
+        {
+          "code": "N25DTCN084",
+          "name": "Trương Anh Duy",
+          "phone": "0765093825",
+          "email": "truongduy2357@gmail.com"
+        },
+        {
+          "code": "N25DTCN034",
+          "name": "Trần Tuấn Minh",
+          "phone": "0901452585",
+          "email": "cheetahtuanminh@gmail.com"
+        },
+        {
+          "code": "N25DTCN072",
+          "name": "Đàm Viết Ưng",
+          "phone": "0338075082",
+          "email": "vietungdam@gmail.com"
+        },
+        {
+          "code": "N25DTCN074",
+          "name": "Đỗ Quang Vĩ",
+          "phone": "0798986296",
+          "email": "skynet0989@gmail.com"
+        }
+      ]
+    }
+  },
+  "lms": {
+    "HN-K25-ENG-LV4.1-Jaxtina": {
+      "id": "6b190ac20ddf5ae600f5d6e0",
+      "name": "HN-K25-ENG-LV4.1-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1916c70ddf5ae60007d414",
+          "code": "ENG405-JX",
+          "name": "Rikkei Level 4 – Intermediate",
+          "teacher": "Lê Hương Ly"
+        }
+      ],
+      "students": [
+        {
+          "code": "B25DTCN082",
+          "name": "Đặng Việt Dũng"
+        },
+        {
+          "code": "B25DTCN089",
+          "name": "Vũ Lê Minh Hiếu"
+        },
+        {
+          "code": "B25DTCN108",
+          "name": "Hoàng Tuấn Long"
+        },
+        {
+          "code": "B25DTCN113",
+          "name": "Nguyễn Nhật Minh 3"
+        },
+        {
+          "code": "B25DTCN173",
+          "name": "Nguyễn Trí Hùng"
+        },
+        {
+          "code": "B25DTCN204",
+          "name": "Lê Trung Sơn"
+        },
+        {
+          "code": "B25DTCN239",
+          "name": "Nguyễn Minh Hiển 3"
+        },
+        {
+          "code": "B25DTCN244",
+          "name": "Nguyễn Tuấn Hưng 2"
+        },
+        {
+          "code": "B25DTCN252",
+          "name": "Trần Đức Mạnh"
+        },
+        {
+          "code": "B25DTQT030",
+          "name": "Nguyễn Thế Hùng"
+        },
+        {
+          "code": "B25DTQT081",
+          "name": "Bùi Thị Thu Hòa"
+        },
+        {
+          "code": "B25DTQT119",
+          "name": "Hùng Gia Linh"
+        },
+        {
+          "code": "PTIT-HN-151",
+          "name": "Hoàng Trung Dũng"
+        },
+        {
+          "code": "PTIT-HN-172",
+          "name": "Nguyễn Ngọc Thanh"
+        },
+        {
+          "code": "PTIT-K25",
+          "name": "Trần Bảo Hưng"
+        },
+        {
+          "code": "SV1792",
+          "name": "Đinh Hà Vy"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a06f:2026-12-15",
+          "date": "2026-12-15",
+          "dayOfWeek": "T3",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aafdfb98db49f233917f",
+            "name": "Rikkei Level 4 – Intermediate"
+          },
+          "class": {
+            "id": "6b190ac20ddf5ae600f5d6e0",
+            "classCode": "HN-K25-ENG-LV4.1-Jaxtina"
+          },
+          "startTime": "16:25",
+          "endTime": "18:25",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178cd3b19b53833ed58dbd",
+            "fullName": "Lê Hương Ly"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a070:2026-12-17",
+          "date": "2026-12-17",
+          "dayOfWeek": "T5",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aafdfb98db49f233917f",
+            "name": "Rikkei Level 4 – Intermediate"
+          },
+          "class": {
+            "id": "6b190ac20ddf5ae600f5d6e0",
+            "classCode": "HN-K25-ENG-LV4.1-Jaxtina"
+          },
+          "startTime": "16:25",
+          "endTime": "18:25",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178cd3b19b53833ed58dbd",
+            "fullName": "Lê Hương Ly"
+          }
+        }
+      ]
+    },
+    "HCM-K25-ENG-LV4.1-Jaxtina": {
+      "id": "6b190ab40ddf5ae600f5d082",
+      "name": "HCM-K25-ENG-LV4.1-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b19183c0ddf5ae600097321",
+          "code": "ENG405-JX",
+          "name": "Rikkei Level 4 – Intermediate",
+          "teacher": "Hoàng Huy"
+        }
+      ],
+      "students": [
+        {
+          "code": "N25DTCN001",
+          "name": "Lê Đức Anh 6"
+        },
+        {
+          "code": "N25DTCN028",
+          "name": "Nguyễn Trọng Khang"
+        },
+        {
+          "code": "N25DTCN029",
+          "name": "Nguyễn Ngọc Khang"
+        },
+        {
+          "code": "N25DTCN034",
+          "name": "Trần Tuấn Minh"
+        },
+        {
+          "code": "N25DTCN045",
+          "name": "Lương Hoàng Phúc"
+        },
+        {
+          "code": "N25DTCN054",
+          "name": "Nguyễn Vĩnh Thành"
+        },
+        {
+          "code": "N25DTCN065",
+          "name": "Triệu Tấn Tú"
+        },
+        {
+          "code": "N25DTCN072",
+          "name": "Đàm Viết Ưng"
+        },
+        {
+          "code": "N25DTCN074",
+          "name": "Đỗ Quang Vĩ"
+        },
+        {
+          "code": "N25DTCN084",
+          "name": "Trương Anh Duy"
+        },
+        {
+          "code": "N25DTCN091",
+          "name": "Đồng Văn Tiến Hưng"
+        },
+        {
+          "code": "N25DTCN105",
+          "name": "Vũ Hoàng Nhiệm"
+        },
+        {
+          "code": "N25DTCN107",
+          "name": "Lê Quang Phúc"
+        },
+        {
+          "code": "N25DTCN117",
+          "name": "Đoàn Thị Minh Anh"
+        },
+        {
+          "code": "N25DTCN121",
+          "name": "Nguyễn Ngọc Gia Bảo 2"
+        },
+        {
+          "code": "N25DTCN143",
+          "name": "Nguyễn Phương Vy"
+        },
+        {
+          "code": "N25DTCN144",
+          "name": "Nguyễn Tuấn Khang 2"
+        },
+        {
+          "code": "N25DTCN147",
+          "name": "Nguyễn Đăng Khoa"
+        },
+        {
+          "code": "N25DTCN149",
+          "name": "Nguyễn Thành Phúc Nguyên"
+        },
+        {
+          "code": "PTIT-HCM-032",
+          "name": "Nguyễn Tá Thọ"
+        },
+        {
+          "code": "RE26444",
+          "name": "Phan Gia Hiển"
+        },
+        {
+          "code": "RK2600060",
+          "name": "Trần Văn Gia Khang"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a0cf:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aafdfb98db49f233917f",
+            "name": "Rikkei Level 4 – Intermediate"
+          },
+          "class": {
+            "id": "6b190ab40ddf5ae600f5d082",
+            "classCode": "HCM-K25-ENG-LV4.1-Jaxtina"
+          },
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C104",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c22b19b53833ed50682",
+            "fullName": "Hoàng Huy"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a0d0:2026-12-18",
+          "date": "2026-12-18",
+          "dayOfWeek": "T6",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aafdfb98db49f233917f",
+            "name": "Rikkei Level 4 – Intermediate"
+          },
+          "class": {
+            "id": "6b190ab40ddf5ae600f5d082",
+            "classCode": "HCM-K25-ENG-LV4.1-Jaxtina"
+          },
+          "startTime": "14:30",
+          "endTime": "16:30",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C104",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c22b19b53833ed50682",
+            "fullName": "Hoàng Huy"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV3.6-Jaxtina": {
+      "id": "6b190a9f0ddf5ae600f5c705",
+      "name": "HN-K25-ENG-LV3.6-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1916090ddf5ae600075df8",
+          "code": "ENG305-JX",
+          "name": "Rikkei Level 3 – Pre-Intermediate",
+          "teacher": "Lê Hương Ly"
+        }
+      ],
+      "students": [
+        {
+          "code": "B25DTCN092",
+          "name": "Phạm Công Khải Hoàn"
+        },
+        {
+          "code": "B25DTCN119",
+          "name": "Phạm Hồng Phong"
+        },
+        {
+          "code": "B25DTCN138",
+          "name": "Nguyễn Trường Vũ"
+        },
+        {
+          "code": "B25DTCN143",
+          "name": "Vũ Hoàng Lan Anh"
+        },
+        {
+          "code": "B25DTCN157",
+          "name": "Vũ Minh Đức 3"
+        },
+        {
+          "code": "B25DTCN163",
+          "name": "Phạm Tấn Dũng"
+        },
+        {
+          "code": "B25DTCN167",
+          "name": "Nguyễn Thế Hiếu"
+        },
+        {
+          "code": "B25DTCN176",
+          "name": "Nguyễn Tuấn Hưng 3"
+        },
+        {
+          "code": "B25DTCN185",
+          "name": "Nguyễn Võ Trung Kiên"
+        },
+        {
+          "code": "B25DTCN187",
+          "name": "Nguyễn Thế Long"
+        },
+        {
+          "code": "B25DTCN188",
+          "name": "Nguyễn Tuấn Minh 2"
+        },
+        {
+          "code": "B25DTCN200",
+          "name": "Nguyễn Văn Quân"
+        },
+        {
+          "code": "B25DTCN209",
+          "name": "Nguyễn Đức Toàn"
+        },
+        {
+          "code": "B25DTCN212",
+          "name": "Nguyễn Công Trường"
+        },
+        {
+          "code": "B25DTCN251",
+          "name": "Vũ Trần Lâm"
+        },
+        {
+          "code": "B25DTCN260",
+          "name": "Tăng Hiếu Thành"
+        },
+        {
+          "code": "B25DTQT015",
+          "name": "La Thị Ngọc Anh"
+        },
+        {
+          "code": "B25DTQT018",
+          "name": "Nguyễn Thị Bắc"
+        },
+        {
+          "code": "B25DTQT032",
+          "name": "Nguyễn Thu Hương"
+        },
+        {
+          "code": "B25DTQT041",
+          "name": "Nguyễn Thị Khánh Linh 2"
+        },
+        {
+          "code": "B25DTQT084",
+          "name": "Cung Gia Khánh"
+        },
+        {
+          "code": "B25DTQT089",
+          "name": "Vũ Anh Thư"
+        },
+        {
+          "code": "B25DTQT094",
+          "name": "Lê Thị Quỳnh Anh"
+        },
+        {
+          "code": "B25DTQT101",
+          "name": "Tạ Minh Huệ"
+        },
+        {
+          "code": "B25DTQT105",
+          "name": "Hoàng Cẩm Ly"
+        },
+        {
+          "code": "B25DTQT126",
+          "name": "Nguyễn Thị Trang 2"
+        },
+        {
+          "code": "B25TQT038",
+          "name": "Bùi Thị Ngọc Hằng"
+        },
+        {
+          "code": "PTIT-HN-021",
+          "name": "Nguyễn Mạnh Hưng"
+        },
+        {
+          "code": "RK2600073",
+          "name": "Nguyễn Hoàng Bách 3"
+        },
+        {
+          "code": "SV1441",
+          "name": "Ngô Tiến Khang"
+        },
+        {
+          "code": "SV1764",
+          "name": "Lê Anh Khôi"
+        },
+        {
+          "code": "SVQTKD1807",
+          "name": "Nguyễn Thị Thu Hà 4"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a057:2026-12-15",
+          "date": "2026-12-15",
+          "dayOfWeek": "T3",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a9f0ddf5ae600f5c705",
+            "classCode": "HN-K25-ENG-LV3.6-Jaxtina"
+          },
+          "startTime": "07:45",
+          "endTime": "09:45",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "GĐ 03",
+          "campus": "Cơ sở The Pride",
+          "assignedTeacher": {
+            "id": "6b178cd3b19b53833ed58dbd",
+            "fullName": "Lê Hương Ly"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a058:2026-12-17",
+          "date": "2026-12-17",
+          "dayOfWeek": "T5",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a9f0ddf5ae600f5c705",
+            "classCode": "HN-K25-ENG-LV3.6-Jaxtina"
+          },
+          "startTime": "07:45",
+          "endTime": "09:45",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "GĐ 03",
+          "campus": "Cơ sở The Pride",
+          "assignedTeacher": {
+            "id": "6b178cd3b19b53833ed58dbd",
+            "fullName": "Lê Hương Ly"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV3.5-Jaxtina": {
+      "id": "6b190a950ddf5ae600f5c0b5",
+      "name": "HN-K25-ENG-LV3.5-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1915c00ddf5ae6000720f6",
+          "code": "ENG305-JX",
+          "name": "Rikkei Level 3 – Pre-Intermediate",
+          "teacher": "Phạm Huyền"
+        }
+      ],
+      "students": [
+        {
+          "code": "B25DTCN064",
+          "name": "Nguyễn Hoàng Anh 7"
+        },
+        {
+          "code": "B25DTCN067",
+          "name": "Hoàng Triệu Gia Bách"
+        },
+        {
+          "code": "B25DTCN076",
+          "name": "Hồ Phương Đông"
+        },
+        {
+          "code": "B25DTCN079",
+          "name": "Trịnh Anh Đức"
+        },
+        {
+          "code": "B25DTCN081",
+          "name": "Nguyễn Tấn Dũng 2"
+        },
+        {
+          "code": "B25DTCN083",
+          "name": "Nguyễn Quý Dũng"
+        },
+        {
+          "code": "B25DTCN095",
+          "name": "Lê Minh Hoàng 2"
+        },
+        {
+          "code": "B25DTCN098",
+          "name": "Nguyễn Việt Hưng 7"
+        },
+        {
+          "code": "B25DTCN111",
+          "name": "Hà Đức Minh"
+        },
+        {
+          "code": "B25DTCN116",
+          "name": "Nguyễn Hữu Nam"
+        },
+        {
+          "code": "B25DTCN117",
+          "name": "Đỗ Tiến Nam"
+        },
+        {
+          "code": "B25DTCN148",
+          "name": "Nghiêm Đình Bình"
+        },
+        {
+          "code": "B25DTCN154",
+          "name": "Nguyễn Đức Đạt 3"
+        },
+        {
+          "code": "B25DTCN165",
+          "name": "Cao Nguyễn Anh Dương"
+        },
+        {
+          "code": "B25DTCN169",
+          "name": "Nguyễn Minh Hiếu 6"
+        },
+        {
+          "code": "B25DTCN171",
+          "name": "Vũ Đức Hoàng 2"
+        },
+        {
+          "code": "B25DTCN184",
+          "name": "Nguyễn Quý Khánh"
+        },
+        {
+          "code": "B25DTCN232",
+          "name": "Nguyễn Minh Đức 9"
+        },
+        {
+          "code": "B25DTCN238",
+          "name": "Vũ Minh Hải"
+        },
+        {
+          "code": "B25DTCN240",
+          "name": "Nguyễn Minh Hiếu 8"
+        },
+        {
+          "code": "B25DTCN289",
+          "name": "Lê Văn Hùng"
+        },
+        {
+          "code": "B25DTCN306",
+          "name": "Trịnh Huy Hoàng"
+        },
+        {
+          "code": "B25DTCN317",
+          "name": "Lê Vân Anh"
+        },
+        {
+          "code": "B25DTCN320",
+          "name": "Vũ Hàn Thiên Đức"
+        },
+        {
+          "code": "B25DTCN324",
+          "name": "Khổng Ngô Gia Hưng"
+        },
+        {
+          "code": "RK2600040",
+          "name": "Nguyễn Hoàng Quân"
+        },
+        {
+          "code": "RK2600079",
+          "name": "Nguyễn Bảo Châu"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a03f:2026-12-14",
+          "date": "2026-12-14",
+          "dayOfWeek": "T2",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a950ddf5ae600f5c0b5",
+            "classCode": "HN-K25-ENG-LV3.5-Jaxtina"
+          },
+          "startTime": "13:30",
+          "endTime": "15:30",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178c74b19b53833ed53ad5",
+            "fullName": "Phạm Huyền"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a040:2026-12-18",
+          "date": "2026-12-18",
+          "dayOfWeek": "T6",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a950ddf5ae600f5c0b5",
+            "classCode": "HN-K25-ENG-LV3.5-Jaxtina"
+          },
+          "startTime": "13:30",
+          "endTime": "15:30",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178c74b19b53833ed53ad5",
+            "fullName": "Phạm Huyền"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV3.4-Jaxtina": {
+      "id": "6b190a860ddf5ae600f5bace",
+      "name": "HN-K25-ENG-LV3.4-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b19156c0ddf5ae60006e3e2",
+          "code": "ENG305-JX",
+          "name": "Rikkei Level 3 – Pre-Intermediate",
+          "teacher": "Quang Nhật"
+        }
+      ],
+      "students": [
+        {
+          "code": "1361",
+          "name": "Vũ Anh Đức"
+        },
+        {
+          "code": "B25DTCN068",
+          "name": "Nguyễn Huy Bình"
+        },
+        {
+          "code": "B25DTCN087",
+          "name": "Nguyễn Khả Minh Đức"
+        },
+        {
+          "code": "B25DTCN121",
+          "name": "Nguyễn Ngọc Phúc"
+        },
+        {
+          "code": "B25DTCN164",
+          "name": "Nguyễn Hải Dương 3"
+        },
+        {
+          "code": "B25DTCN174",
+          "name": "Nguyễn Tiến Hùng"
+        },
+        {
+          "code": "B25DTCN195",
+          "name": "Chu Đoàn Nguyên"
+        },
+        {
+          "code": "B25DTCN237",
+          "name": "Trần Tùng Dương 2"
+        },
+        {
+          "code": "B25DTCN250",
+          "name": "Nguyễn Lê Quốc Khánh"
+        },
+        {
+          "code": "B25DTCN254",
+          "name": "Bùi Hữu Nhân"
+        },
+        {
+          "code": "B25DTCN266",
+          "name": "Nguyễn Tuấn Việt"
+        },
+        {
+          "code": "B25DTCN297",
+          "name": "Nguyễn Cao Nguyên"
+        },
+        {
+          "code": "B25DTQT017",
+          "name": "Đỗ Hải Anh 2"
+        },
+        {
+          "code": "B25DTQT021",
+          "name": "Nguyễn Văn Chiết"
+        },
+        {
+          "code": "B25DTQT024",
+          "name": "Lê Gia Dương"
+        },
+        {
+          "code": "B25DTQT026",
+          "name": "Trần Thị Hà"
+        },
+        {
+          "code": "B25DTQT031",
+          "name": "Nguyễn Trần Ngọc Hùng"
+        },
+        {
+          "code": "B25DTQT040",
+          "name": "Lê Khánh Linh"
+        },
+        {
+          "code": "B25DTQT052",
+          "name": "Nguyễn Phương Yến Nhi"
+        },
+        {
+          "code": "B25DTQT053",
+          "name": "Đặng Thị Linh Nhi"
+        },
+        {
+          "code": "B25DTQT059",
+          "name": "Ngô Công Sơn"
+        },
+        {
+          "code": "B25DTQT085",
+          "name": "Vũ Ngọc Linh"
+        },
+        {
+          "code": "B25DTQT111",
+          "name": "Cù Thị Mai Uyên"
+        },
+        {
+          "code": "B25DTQT123",
+          "name": "Hà Thị Quỳnh"
+        },
+        {
+          "code": "B25DTQT124",
+          "name": "Trần Thị Diễm Quỳnh"
+        },
+        {
+          "code": "D25TXQT03-B",
+          "name": "Đặng Ngọc Đạt"
+        },
+        {
+          "code": "RK2600052",
+          "name": "Cao Xuân Cường"
+        },
+        {
+          "code": "SV1695",
+          "name": "Lê Thị Kiều Trang"
+        },
+        {
+          "code": "SV1738",
+          "name": "Hồ Xuân Dũng"
+        },
+        {
+          "code": "SV1787",
+          "name": "Đỗ Ngọc Ánh"
+        },
+        {
+          "code": "SV1789",
+          "name": "Phạm Cao Thảo Nguyên"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a027:2026-12-14",
+          "date": "2026-12-14",
+          "dayOfWeek": "T2",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a860ddf5ae600f5bace",
+            "classCode": "HN-K25-ENG-LV3.4-Jaxtina"
+          },
+          "startTime": "10:35",
+          "endTime": "12:35",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178d1fb19b53833ed5c2db",
+            "fullName": "Quang Nhật"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a028:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a860ddf5ae600f5bace",
+            "classCode": "HN-K25-ENG-LV3.4-Jaxtina"
+          },
+          "startTime": "10:35",
+          "endTime": "12:35",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178d1fb19b53833ed5c2db",
+            "fullName": "Quang Nhật"
+          }
+        }
+      ]
+    },
+    "HCM-K25-ENG-LV3.4-Jaxtina": {
+      "id": "6b190a760ddf5ae600f5b185",
+      "name": "HCM-K25-ENG-LV3.4-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1917e50ddf5ae60008cff3",
+          "code": "ENG305-JX",
+          "name": "Rikkei Level 3 – Pre-Intermediate",
+          "teacher": "Bảo Thái"
+        }
+      ],
+      "students": [
+        {
+          "code": "N25DTCN002",
+          "name": "Lê Tuấn Anh 4"
+        },
+        {
+          "code": "N25DTCN003",
+          "name": "Đào Trần Công Anh"
+        },
+        {
+          "code": "N25DTCN006",
+          "name": "Huỳnh Hồ Nhĩ Đan"
+        },
+        {
+          "code": "N25DTCN007",
+          "name": "Lâm Nhựt Hải Đăng"
+        },
+        {
+          "code": "N25DTCN010",
+          "name": "Võ Thanh Điền"
+        },
+        {
+          "code": "N25DTCN016",
+          "name": "Nguyễn Võ Gia Hân"
+        },
+        {
+          "code": "N25DTCN018",
+          "name": "Lê Trung Hiếu 4"
+        },
+        {
+          "code": "N25DTCN026",
+          "name": "Lương Hoàng Huy"
+        },
+        {
+          "code": "N25DTCN046",
+          "name": "Nguyễn Hoàng Quân 3"
+        },
+        {
+          "code": "N25DTCN049",
+          "name": "Phan Hoàng Sơn"
+        },
+        {
+          "code": "N25DTCN064",
+          "name": "Nguyễn Minh Trung"
+        },
+        {
+          "code": "N25DTCN070",
+          "name": "Phùng Thanh Tùng 2"
+        },
+        {
+          "code": "N25DTCN075",
+          "name": "Trần Nguyễn Quốc Việt"
+        },
+        {
+          "code": "N25DTCN076",
+          "name": "Ngô Quốc Anh 2"
+        },
+        {
+          "code": "N25DTCN077",
+          "name": "Phạm Quốc Anh"
+        },
+        {
+          "code": "N25DTCN079",
+          "name": "Trần Phạm Minh Cường"
+        },
+        {
+          "code": "N25DTCN082",
+          "name": "Nguyễn Phát Đạt"
+        },
+        {
+          "code": "N25DTCN094",
+          "name": "Võ Nhật Huy"
+        },
+        {
+          "code": "N25DTCN100",
+          "name": "Lê Phước Lộc"
+        },
+        {
+          "code": "N25DTCN106",
+          "name": "Tạ Ngọc Phúc"
+        },
+        {
+          "code": "N25DTCN108",
+          "name": "Hoàng Mai Phương"
+        },
+        {
+          "code": "N25DTCN109",
+          "name": "Hoàng Minh Quân"
+        },
+        {
+          "code": "N25DTCN112",
+          "name": "Hà Ngọc Hoàng Tân"
+        },
+        {
+          "code": "N25DTCN115",
+          "name": "Nguyễn Minh Tuấn"
+        },
+        {
+          "code": "N25DTCN120",
+          "name": "Nguyễn Đức Huy 2"
+        },
+        {
+          "code": "N25DTCN124",
+          "name": "Trần Đình Đạt"
+        },
+        {
+          "code": "N25DTCN128",
+          "name": "Nguyễn Đức Huy 4"
+        },
+        {
+          "code": "N25DTCN136",
+          "name": "Vũ Hữu Tài"
+        },
+        {
+          "code": "N25DTCN138",
+          "name": "Nguyễn Hoàng Thành"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a0b7:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a760ddf5ae600f5b185",
+            "classCode": "HCM-K25-ENG-LV3.4-Jaxtina"
+          },
+          "startTime": "12:20",
+          "endTime": "14:20",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C104",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c53b19b53833ed525bf",
+            "fullName": "Bảo Thái"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a0b8:2026-12-18",
+          "date": "2026-12-18",
+          "dayOfWeek": "T6",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a760ddf5ae600f5b185",
+            "classCode": "HCM-K25-ENG-LV3.4-Jaxtina"
+          },
+          "startTime": "12:20",
+          "endTime": "14:20",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C104",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c53b19b53833ed525bf",
+            "fullName": "Bảo Thái"
+          }
+        }
+      ]
+    },
+    "HCM-K25-ENG-LV3.3-Jaxtina": {
+      "id": "6b190a690ddf5ae600f5acb5",
+      "name": "HCM-K25-ENG-LV3.3-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1917450ddf5ae600082d25",
+          "code": "ENG305-JX",
+          "name": "Rikkei Level 3 – Pre-Intermediate",
+          "teacher": "Bảo Thái"
+        }
+      ],
+      "students": [
+        {
+          "code": "1573",
+          "name": "Hứa Xuân Thiên"
+        },
+        {
+          "code": "1627",
+          "name": "Tăng Mạnh Khang"
+        },
+        {
+          "code": "1656",
+          "name": "Ngô Thiên Thạch"
+        },
+        {
+          "code": "1691",
+          "name": "Phạm Ngọc Quỳnh Như"
+        },
+        {
+          "code": "N25DTCN004",
+          "name": "Cao Hoàng Bách"
+        },
+        {
+          "code": "N25DTCN008",
+          "name": "Huỳnh Công Danh"
+        },
+        {
+          "code": "N25DTCN009",
+          "name": "Nguyễn Duy Đạt"
+        },
+        {
+          "code": "N25DTCN012",
+          "name": "Bùi Minh Đức 2"
+        },
+        {
+          "code": "N25DTCN020",
+          "name": "Bùi Minh Hiếu"
+        },
+        {
+          "code": "N25DTCN037",
+          "name": "Hoàng Minh Nghĩa"
+        },
+        {
+          "code": "N25DTCN039",
+          "name": "Lê Hải Nguyên"
+        },
+        {
+          "code": "N25DTCN047",
+          "name": "Trịnh Thị Hồng Quyên"
+        },
+        {
+          "code": "N25DTCN051",
+          "name": "Nguyễn Thành Tài"
+        },
+        {
+          "code": "N25DTCN053",
+          "name": "Nguyễn Quốc Thắng"
+        },
+        {
+          "code": "N25DTCN066",
+          "name": "Nguyễn Vân Trường"
+        },
+        {
+          "code": "N25DTCN078",
+          "name": "Nguyễn Thiên Bảo"
+        },
+        {
+          "code": "N25DTCN080",
+          "name": "Đỗ Minh Đặng"
+        },
+        {
+          "code": "N25DTCN088",
+          "name": "Nguyễn Thị Thu Hiền 2"
+        },
+        {
+          "code": "N25DTCN092",
+          "name": "Dương Gia Hưng"
+        },
+        {
+          "code": "N25DTCN095",
+          "name": "Lã Duy Khang"
+        },
+        {
+          "code": "N25DTCN097",
+          "name": "Tăng Duy Khánh"
+        },
+        {
+          "code": "N25DTCN111",
+          "name": "Đỗ Xuân Tân"
+        },
+        {
+          "code": "N25DTCN113",
+          "name": "Đặng Đức Tín"
+        },
+        {
+          "code": "N25DTCN114",
+          "name": "Nguyễn Văn Minh Tín"
+        },
+        {
+          "code": "N25DTCN123",
+          "name": "Đặng Thành Đạt 2"
+        },
+        {
+          "code": "N25DTCN126",
+          "name": "Nguyễn Văn Hoàn"
+        },
+        {
+          "code": "N25DTCN129",
+          "name": "Trần Văn Khiêm"
+        },
+        {
+          "code": "N25DTCN130",
+          "name": "Trần Hiếu Nghĩa"
+        },
+        {
+          "code": "N25DTCN131",
+          "name": "Trần Hoàng Nguyên"
+        },
+        {
+          "code": "N25DTCN132",
+          "name": "Nguyễn Trọng Nhân 6"
+        },
+        {
+          "code": "N25DTCN139",
+          "name": "Phạm Việt Thành 2"
+        },
+        {
+          "code": "N25DTCN149",
+          "name": "Nguyễn Thành Phúc Nguyên"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a09f:2026-12-14",
+          "date": "2026-12-14",
+          "dayOfWeek": "T2",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a690ddf5ae600f5acb5",
+            "classCode": "HCM-K25-ENG-LV3.3-Jaxtina"
+          },
+          "startTime": "10:05",
+          "endTime": "12:05",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C105",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c53b19b53833ed525bf",
+            "fullName": "Bảo Thái"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a0a0:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aacefb98db49f2337001",
+            "name": "Rikkei Level 3 – Pre-Intermediate"
+          },
+          "class": {
+            "id": "6b190a690ddf5ae600f5acb5",
+            "classCode": "HCM-K25-ENG-LV3.3-Jaxtina"
+          },
+          "startTime": "10:05",
+          "endTime": "12:05",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C105",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c53b19b53833ed525bf",
+            "fullName": "Bảo Thái"
+          }
+        }
+      ]
+    },
+    "HCM-K25-ENG-LV2.5-Jaxtina": {
+      "id": "6b190a320ddf5ae600f58ed1",
+      "name": "HCM-K25-ENG-LV2.5-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1917090ddf5ae60007fc9d",
+          "code": "ENG205-JX",
+          "name": "Rikkei Level 2 – Elementary",
+          "teacher": "Hoàng Huy"
+        }
+      ],
+      "students": [
+        {
+          "code": "N25DTCN005",
+          "name": "Phạm Thanh Đài"
+        },
+        {
+          "code": "N25DTCN014",
+          "name": "Nguyễn Khắc Duy 2"
+        },
+        {
+          "code": "N25DTCN015",
+          "name": "Lê Thanh Hải"
+        },
+        {
+          "code": "N25DTCN017",
+          "name": "Đinh Quang Hào"
+        },
+        {
+          "code": "N25DTCN024",
+          "name": "Nguyễn Khánh Hưng"
+        },
+        {
+          "code": "N25DTCN036",
+          "name": "Hồ Hữu Hoài Nam"
+        },
+        {
+          "code": "N25DTCN048",
+          "name": "Văn Phúc Sang"
+        },
+        {
+          "code": "N25DTCN059",
+          "name": "Phạm Đình Thương"
+        },
+        {
+          "code": "N25DTCN061",
+          "name": "Đỗ Minh Tiến"
+        },
+        {
+          "code": "N25DTCN063",
+          "name": "Lê Minh Trí 2"
+        },
+        {
+          "code": "N25DTCN081",
+          "name": "Nguyễn Kim Thành Đạt"
+        },
+        {
+          "code": "N25DTCN086",
+          "name": "Hồ Quang Duy"
+        },
+        {
+          "code": "N25DTCN093",
+          "name": "Nguyễn Hoàng Đức Huy"
+        },
+        {
+          "code": "N25DTCN099",
+          "name": "Bạch Chí Lân"
+        },
+        {
+          "code": "N25DTCN102",
+          "name": "Trần Đức Ngọc"
+        },
+        {
+          "code": "N25DTCN135",
+          "name": "Nguyễn Văn Quân 2"
+        },
+        {
+          "code": "N25DTCN141",
+          "name": "Nguyễn Minh Thức"
+        },
+        {
+          "code": "PTIT-HCM-013",
+          "name": "Hồ Quốc Khải"
+        },
+        {
+          "code": "PTIT-HCM-038",
+          "name": "Phan Trung Kiên"
+        },
+        {
+          "code": "RE26442",
+          "name": "Đặng Trần Anh Khoa"
+        },
+        {
+          "code": "RE26443",
+          "name": "Phan Huy Hưng"
+        },
+        {
+          "code": "RK2600057",
+          "name": "Nguyễn Thiện Tân"
+        },
+        {
+          "code": "RK2600062",
+          "name": "Lê Phúc Duy"
+        },
+        {
+          "code": "RK2600063",
+          "name": "Bùi Gia Anh"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a087:2026-12-15",
+          "date": "2026-12-15",
+          "dayOfWeek": "T3",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b190a320ddf5ae600f58ed1",
+            "classCode": "HCM-K25-ENG-LV2.5-Jaxtina"
+          },
+          "startTime": "10:05",
+          "endTime": "12:05",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C105",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c22b19b53833ed50682",
+            "fullName": "Hoàng Huy"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a088:2026-12-18",
+          "date": "2026-12-18",
+          "dayOfWeek": "T6",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b190a320ddf5ae600f58ed1",
+            "classCode": "HCM-K25-ENG-LV2.5-Jaxtina"
+          },
+          "startTime": "10:05",
+          "endTime": "12:05",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "C105",
+          "campus": "CS Q1",
+          "assignedTeacher": {
+            "id": "6b178c22b19b53833ed50682",
+            "fullName": "Hoàng Huy"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV2.9-Jaxtina": {
+      "id": "6b190a260ddf5ae600f58824",
+      "name": "HN-K25-ENG-LV2.9-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1914dd0ddf5ae60006648e",
+          "code": "ENG205-JX",
+          "name": "Rikkei Level 2 – Elementary",
+          "teacher": "Quang Nhật"
+        }
+      ],
+      "students": [
+        {
+          "code": "B25DTCN077",
+          "name": "Trần Minh Đức 3"
+        },
+        {
+          "code": "B25DTCN142",
+          "name": "Đặng Viết Hoàng Anh"
+        },
+        {
+          "code": "B25DTCN197",
+          "name": "Đồng Lê Tuyết Nhung"
+        },
+        {
+          "code": "B25DTCN210",
+          "name": "Đinh Nguyễn Khánh Toàn"
+        },
+        {
+          "code": "B25DTQT014",
+          "name": "Nguyễn Vân Anh"
+        },
+        {
+          "code": "B25DTQT019",
+          "name": "Đào Thị Bảo Châu"
+        },
+        {
+          "code": "B25DTQT022",
+          "name": "Nguyễn Thành Đạt 4"
+        },
+        {
+          "code": "B25DTQT051",
+          "name": "Nguyễn Phương Thảo 3"
+        },
+        {
+          "code": "B25DTQT055",
+          "name": "Đào Thị Hải Ninh"
+        },
+        {
+          "code": "B25DTQT057",
+          "name": "Vũ Thị Minh Phương"
+        },
+        {
+          "code": "B25DTQT062",
+          "name": "Trần Thị Thu Thảo"
+        },
+        {
+          "code": "B25DTQT068",
+          "name": "Đào Thị Ánh Tuyết"
+        },
+        {
+          "code": "B25DTQT071",
+          "name": "Mai Thảo Vi"
+        },
+        {
+          "code": "B25DTQT072",
+          "name": "Nguyễn Văn Việt"
+        },
+        {
+          "code": "B25DTQT074",
+          "name": "Hoàng Hiền Anh"
+        },
+        {
+          "code": "B25DTQT077",
+          "name": "Trần Gia Bảo"
+        },
+        {
+          "code": "B25DTQT080",
+          "name": "Hồ Mạnh Duy"
+        },
+        {
+          "code": "B25DTQT082",
+          "name": "Nguyễn Minh Hoàng 4"
+        },
+        {
+          "code": "B25DTQT092",
+          "name": "Lã Nguyễn Hải Yến"
+        },
+        {
+          "code": "B25DTQT100",
+          "name": "Hoàng Kim Huệ"
+        },
+        {
+          "code": "B25DTQT104",
+          "name": "Nguyễn Phương Linh"
+        },
+        {
+          "code": "B25DTQT106",
+          "name": "Trần Quang Minh 3"
+        },
+        {
+          "code": "B25DTQT108",
+          "name": "Nguyễn Bắc Việt Tiến"
+        },
+        {
+          "code": "B25DTQT109",
+          "name": "Đỗ Duy Trường"
+        },
+        {
+          "code": "B25DTQT115",
+          "name": "Hà Thùy Dương"
+        },
+        {
+          "code": "B25DTQT117",
+          "name": "Vũ Ruy Hoàng"
+        },
+        {
+          "code": "B25DTQT121",
+          "name": "Hoàng Thanh Nam"
+        },
+        {
+          "code": "RK2600007",
+          "name": "Trần Đức Anh 2"
+        },
+        {
+          "code": "RK2600017",
+          "name": "Phạm Việt Thành"
+        },
+        {
+          "code": "RK2600020",
+          "name": "Phạm Ngọc Vinh"
+        },
+        {
+          "code": "RK2600078",
+          "name": "Đặng Gia Hưng"
+        },
+        {
+          "code": "SV1694",
+          "name": "Nguyễn An Khánh"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d9a00f:2026-12-15",
+          "date": "2026-12-15",
+          "dayOfWeek": "T3",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b190a260ddf5ae600f58824",
+            "classCode": "HN-K25-ENG-LV2.9-Jaxtina"
+          },
+          "startTime": "07:45",
+          "endTime": "09:45",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178d1fb19b53833ed5c2db",
+            "fullName": "Quang Nhật"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d9a010:2026-12-17",
+          "date": "2026-12-17",
+          "dayOfWeek": "T5",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b190a260ddf5ae600f58824",
+            "classCode": "HN-K25-ENG-LV2.9-Jaxtina"
+          },
+          "startTime": "07:45",
+          "endTime": "09:45",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178d1fb19b53833ed5c2db",
+            "fullName": "Quang Nhật"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV2.8-Jaxtina": {
+      "id": "6b190a070ddf5ae600f5789d",
+      "name": "HN-K25-ENG-LV2.8-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b1914090ddf5ae600058d7d",
+          "code": "ENG205-JX",
+          "name": "Rikkei Level 2 – Elementary",
+          "teacher": "Quang Nhật"
+        }
+      ],
+      "students": [
+        {
+          "code": "1671",
+          "name": "Nguyễn Phúc Minh Duy"
+        },
+        {
+          "code": "B25DTCN088",
+          "name": "Tạ Phúc Minh Hiếu"
+        },
+        {
+          "code": "B25DTCN105",
+          "name": "Bùi Trung Kiên"
+        },
+        {
+          "code": "B25DTCN110",
+          "name": "Nguyễn Quang Minh 7"
+        },
+        {
+          "code": "B25DTCN114",
+          "name": "Phạm Thị Na Na"
+        },
+        {
+          "code": "B25DTCN155",
+          "name": "Phùng Duy Đạt"
+        },
+        {
+          "code": "B25DTCN156",
+          "name": "Đồng Nguyễn Tiến Đạt"
+        },
+        {
+          "code": "B25DTCN158",
+          "name": "Nguyễn Đình Đức"
+        },
+        {
+          "code": "B25DTCN182",
+          "name": "Điêu Bảo Thái Khang"
+        },
+        {
+          "code": "B25DTCN203",
+          "name": "Nguyễn Xuân Sơn 2"
+        },
+        {
+          "code": "B25DTCN205",
+          "name": "Nguyễn Minh Tân"
+        },
+        {
+          "code": "B25DTCN229",
+          "name": "Phạm Thành Đạt 2"
+        },
+        {
+          "code": "B25DTCN256",
+          "name": "Lê Nguyễn Hữu Quốc"
+        },
+        {
+          "code": "B25DTCN259",
+          "name": "Nguyễn Phú Tài"
+        },
+        {
+          "code": "B25DTCN261",
+          "name": "Nguyễn Văn Thi"
+        },
+        {
+          "code": "B25DTCN277",
+          "name": "Lê Thị Ngọc Lê"
+        },
+        {
+          "code": "B25DTCN286",
+          "name": "Nguyễn Thành Đạt 2"
+        },
+        {
+          "code": "B25DTCN294",
+          "name": "Nguyễn Tiến Đạt 6"
+        },
+        {
+          "code": "B25DTCN313",
+          "name": "Ngô Xuân Tài"
+        },
+        {
+          "code": "B25DTCN314",
+          "name": "Trần Đức Thành 2"
+        },
+        {
+          "code": "B25DTCN326",
+          "name": "Vũ Quốc Khánh"
+        },
+        {
+          "code": "PTIT - K25",
+          "name": "Lăng Hồng Phúc"
+        },
+        {
+          "code": "PTIT-HN-232",
+          "name": "Nguyễn Thế Kiên"
+        },
+        {
+          "code": "RK2600009",
+          "name": "Trần Tuấn Anh 2"
+        },
+        {
+          "code": "RK2600037",
+          "name": "Nguyễn Hồng Minh"
+        },
+        {
+          "code": "STUB25DTCN290",
+          "name": "Lê Văn Gia Huy"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d99ff7:2026-12-14",
+          "date": "2026-12-14",
+          "dayOfWeek": "T2",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b190a070ddf5ae600f5789d",
+            "classCode": "HN-K25-ENG-LV2.8-Jaxtina"
+          },
+          "startTime": "16:15",
+          "endTime": "18:15",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178d1fb19b53833ed5c2db",
+            "fullName": "Quang Nhật"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d99ff8:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b190a070ddf5ae600f5789d",
+            "classCode": "HN-K25-ENG-LV2.8-Jaxtina"
+          },
+          "startTime": "16:15",
+          "endTime": "18:15",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Sáng tạo",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178d1fb19b53833ed5c2db",
+            "fullName": "Quang Nhật"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV2.7-Jaxtina": {
+      "id": "6b1909f80ddf5ae600f57251",
+      "name": "HN-K25-ENG-LV2.7-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b19130a0ddf5ae60004b97c",
+          "code": "ENG205-JX",
+          "name": "Rikkei Level 2 – Elementary",
+          "teacher": "Lê Hương Ly"
+        }
+      ],
+      "students": [
+        {
+          "code": "B25DTCN128",
+          "name": "Hà Duy Thành"
+        },
+        {
+          "code": "B25DTCN130",
+          "name": "Lê Tiến Thịnh"
+        },
+        {
+          "code": "B25DTCN177",
+          "name": "Nguyễn Việt Hưng 5"
+        },
+        {
+          "code": "B25DTCN192",
+          "name": "Nguyễn Duy Minh 3"
+        },
+        {
+          "code": "B25DTCN274",
+          "name": "Nguyễn Tuấn Dũng 2"
+        },
+        {
+          "code": "B25DTQT016",
+          "name": "Lê Minh Đức Anh"
+        },
+        {
+          "code": "B25DTQT023",
+          "name": "Đinh Ngọc Đỉnh"
+        },
+        {
+          "code": "B25DTQT025",
+          "name": "Mai Thị Dương"
+        },
+        {
+          "code": "B25DTQT042",
+          "name": "Vũ Khánh Linh 2"
+        },
+        {
+          "code": "B25DTQT044",
+          "name": "Trần Đức Minh"
+        },
+        {
+          "code": "B25DTQT047",
+          "name": "Nguyễn Bảo Ngọc 3"
+        },
+        {
+          "code": "B25DTQT048",
+          "name": "Lê Minh Ngọc 2"
+        },
+        {
+          "code": "B25DTQT050",
+          "name": "Ngô Minh Nhật"
+        },
+        {
+          "code": "B25DTQT054",
+          "name": "Lê Yến Như"
+        },
+        {
+          "code": "B25DTQT060",
+          "name": "Đinh Công Thắng"
+        },
+        {
+          "code": "B25DTQT064",
+          "name": "Đào Quỳnh Trang"
+        },
+        {
+          "code": "B25DTQT066",
+          "name": "Phạm Thuỳ Trang"
+        },
+        {
+          "code": "B25DTQT070",
+          "name": "Trần Thu Uyên"
+        },
+        {
+          "code": "B25DTQT073",
+          "name": "Nguyễn Đức Anh 13"
+        },
+        {
+          "code": "B25DTQT075",
+          "name": "Nguyễn Nhật Anh"
+        },
+        {
+          "code": "B25DTQT096",
+          "name": "Nguyễn Lê Kiều Châm"
+        },
+        {
+          "code": "B25DTQT097",
+          "name": "Nguyễn Thị Hồng Hạnh"
+        },
+        {
+          "code": "B25DTQT103",
+          "name": "Hoàng Diệu Linh"
+        },
+        {
+          "code": "B25DTQT107",
+          "name": "Lãnh Thái Ngọc"
+        },
+        {
+          "code": "D25DTQT088",
+          "name": "Vũ Thanh Thảo"
+        },
+        {
+          "code": "RK2600065",
+          "name": "Vũ Thị Bảo Ngọc"
+        },
+        {
+          "code": "RK2600066",
+          "name": "Đỗ Thùy Linh"
+        },
+        {
+          "code": "RK2600068",
+          "name": "Trịnh Bảo Châu"
+        },
+        {
+          "code": "RK2600069",
+          "name": "Nguyễn Nhật Vy"
+        },
+        {
+          "code": "SV1707",
+          "name": "Trần Khánh An 2"
+        },
+        {
+          "code": "SV1734",
+          "name": "Bùi Hà Uyên"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d99fdf:2026-12-14",
+          "date": "2026-12-14",
+          "dayOfWeek": "T2",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b1909f80ddf5ae600f57251",
+            "classCode": "HN-K25-ENG-LV2.7-Jaxtina"
+          },
+          "startTime": "10:35",
+          "endTime": "12:35",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Hợp tác",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178cd3b19b53833ed58dbd",
+            "fullName": "Lê Hương Ly"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d99fe0:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa6cfb98db49f232fa05",
+            "name": "Rikkei Level 2 – Elementary"
+          },
+          "class": {
+            "id": "6b1909f80ddf5ae600f57251",
+            "classCode": "HN-K25-ENG-LV2.7-Jaxtina"
+          },
+          "startTime": "10:35",
+          "endTime": "12:35",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Hợp tác",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178cd3b19b53833ed58dbd",
+            "fullName": "Lê Hương Ly"
+          }
+        }
+      ]
+    },
+    "HN-K25-ENG-LV1.7-Jaxtina": {
+      "id": "6b1909e40ddf5ae600f56776",
+      "name": "HN-K25-ENG-LV1.7-Jaxtina",
+      "courses": [
+        {
+          "ccId": "6b19128e0ddf5ae600041b41",
+          "code": "ENG105-JX",
+          "name": "Rikkei Level 1 – Foundation",
+          "teacher": "Phạm Huyền"
+        }
+      ],
+      "students": [
+        {
+          "code": "B25DTQ067",
+          "name": "Hoàng Quốc Trung"
+        },
+        {
+          "code": "B25DTQT029",
+          "name": "Lê Vũ Hoàng"
+        },
+        {
+          "code": "B25DTQT043",
+          "name": "Nguyễn Đức Mạnh 4"
+        },
+        {
+          "code": "B25DTQT045",
+          "name": "Phạm Lê"
+        },
+        {
+          "code": "B25DTQT061",
+          "name": "Trần Võ Huy Thành"
+        },
+        {
+          "code": "N25DTCN032",
+          "name": "Trần Quang Long 2"
+        },
+        {
+          "code": "N25DTCN035",
+          "name": "Trần Văn Mỹ"
+        },
+        {
+          "code": "N25DTCN069",
+          "name": "Vũ Đình Anh Tuấn"
+        },
+        {
+          "code": "N25DTCN142",
+          "name": "Lê Tấn Toàn"
+        },
+        {
+          "code": "PTIT-HN-072",
+          "name": "Nguyễn Văn Kiên"
+        },
+        {
+          "code": "PTIT-HN-250",
+          "name": "Nguyễn Hoàng Long"
+        },
+        {
+          "code": "PTIT-HN-255",
+          "name": "Đặng Thanh Bình"
+        },
+        {
+          "code": "RE26432",
+          "name": "Nguyễn Thị Yến Linh"
+        },
+        {
+          "code": "RK2600006",
+          "name": "Tăng Việt Nhật"
+        },
+        {
+          "code": "RK2600011",
+          "name": "Trần Trung Dũng 2"
+        },
+        {
+          "code": "RK2600055",
+          "name": "Bùi Nhật Minh"
+        },
+        {
+          "code": "RK2600064",
+          "name": "Đặng Trần Quang"
+        },
+        {
+          "code": "RK2600067",
+          "name": "Đỗ Viết Hào"
+        },
+        {
+          "code": "RK2600070",
+          "name": "Phan Viết Khánh"
+        },
+        {
+          "code": "RK2600072",
+          "name": "Nguyễn Minh Hiếu 7"
+        },
+        {
+          "code": "RK2600074",
+          "name": "Lê Thị Thanh Vân"
+        },
+        {
+          "code": "RK2600076",
+          "name": "Lưu Anh Tuấn"
+        },
+        {
+          "code": "RK2600077",
+          "name": "Lê Nam Phong"
+        }
+      ],
+      "timetable": [
+        {
+          "id": "6b198f0e472b1ff3a3d99fbf:2026-12-14",
+          "date": "2026-12-14",
+          "dayOfWeek": "T2",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa3bfb98db49f232cd03",
+            "name": "Rikkei Level 1 – Foundation"
+          },
+          "class": {
+            "id": "6b1909e40ddf5ae600f56776",
+            "classCode": "HN-K25-ENG-LV1.7-Jaxtina"
+          },
+          "startTime": "16:10",
+          "endTime": "18:10",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Hợp tác",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178c74b19b53833ed53ad5",
+            "fullName": "Phạm Huyền"
+          }
+        },
+        {
+          "id": "6b198f0e472b1ff3a3d99fc0:2026-12-16",
+          "date": "2026-12-16",
+          "dayOfWeek": "T4",
+          "mode": "OFFLINE",
+          "kind": "STUDY",
+          "course": {
+            "id": "6b18aa3bfb98db49f232cd03",
+            "name": "Rikkei Level 1 – Foundation"
+          },
+          "class": {
+            "id": "6b1909e40ddf5ae600f56776",
+            "classCode": "HN-K25-ENG-LV1.7-Jaxtina"
+          },
+          "startTime": "16:10",
+          "endTime": "18:10",
+          "systems": [
+            "PTIT-CNTT-K25"
+          ],
+          "room": "Hợp tác",
+          "campus": "Cơ sở HPC",
+          "assignedTeacher": {
+            "id": "6b178c74b19b53833ed53ad5",
+            "fullName": "Phạm Huyền"
+          }
+        }
+      ]
+    }
+  }
+}

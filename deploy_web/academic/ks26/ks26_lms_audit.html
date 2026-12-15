@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Audit KS26 — Chỉ Số LMS Realtime | 2026-11-19</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;background:#0a0e1a;color:#e0e8ff;padding:20px}
+h1{font-size:24px;text-align:center;margin-bottom:4px;color:#00e5ff}
+.subtitle{text-align:center;color:#8892b0;margin-bottom:20px;font-size:13px}
+.stats-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
+.stat-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:16px 24px;text-align:center;min-width:140px}
+.stat-box .val{font-size:28px;font-weight:700;color:#00e5ff}
+.stat-box .label{font-size:11px;color:#8892b0;margin-top:4px;text-transform:uppercase}
+.section{margin-bottom:24px}
+.section h2{font-size:16px;color:#ccd6f6;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{background:rgba(255,255,255,0.08);padding:8px;text-align:left;color:#8892b0;font-weight:600;position:sticky;top:0}
+td{padding:7px 8px;border-bottom:1px solid rgba(255,255,255,0.05)}
+tr:hover{background:rgba(255,255,255,0.04)}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.badge-danger{background:rgba(255,82,82,0.2);color:#ff5252}
+.badge-warning{background:rgba(255,183,77,0.2);color:#ffb74d}
+.badge-ok{background:rgba(0,230,118,0.15);color:#00e676}
+.badge-info{background:rgba(0,229,255,0.15);color:#00e5ff}
+.alert{background:rgba(255,82,82,0.1);border:1px solid rgba(255,82,82,0.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px}
+.alert strong{color:#ff5252}
+.limit-box{background:rgba(255,183,77,0.1);border:1px solid rgba(255,183,77,0.3);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px}
+.limit-box strong{color:#ffb74d}
+.tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:8px 8px 0 0;cursor:pointer;font-size:13px;background:rgba(255,255,255,0.05);color:#8892b0;border:1px solid rgba(255,255,255,0.1);border-bottom:none}
+.tab.active{background:rgba(0,229,255,0.1);color:#00e5ff;font-weight:600}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.per-class{margin-bottom:16px;background:rgba(255,255,255,0.03);border-radius:8px;padding:12px;border:1px solid rgba(255,255,255,0.06)}
+.per-class h3{font-size:14px;color:#ccd6f6;margin-bottom:8px}
+.per-class .metrics{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.per-class .metric{font-size:12px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,0.05)}
+</style>
+</head>
+<body>
+<h1>🔍 Audit Chỉ Số LMS — KS26 Realtime</h1>
+<p class="subtitle">Thời điểm: 2026-11-19T21:54:32+07:00 | Nguồn: LMS MCP API | 39 lớp-môn</p>
+
+<div class="stats-row">
+<div class="stat-box"><div class="val">10</div><div class="label">Lớp</div></div>
+<div class="stat-box"><div class="val">39</div><div class="label">Lớp-Môn</div></div>
+<div class="stat-box"><div class="val">19</div><div class="label">CC ≥ 15%</div></div>
+<div class="stat-box"><div class="val">12</div><div class="label">BT ≥ 10%</div></div>
+<div class="stat-box"><div class="val">379</div><div class="label">Tổng SV (Trọng tâm)</div></div>
+</div>
+
+<div class="limit-box">
+<strong>⚠️ Giới hạn API:</strong> LMS MCP chỉ cung cấp chỉ số aggregate CC/BT/EL per class-course. 
+<strong>Không có</strong>: lịch buổi học, timestamp chấm BTVN, link tài nguyên/Lark per-session. 
+Cần truy cập <strong>web LMS</strong> để kiểm tra tài nguyên Lark và thời gian chấm BTVN thực tế.
+</div>
+
+<div class="tabs">
+<div class="tab active" onclick="showTab('overview')">Tổng quan</div>
+<div class="tab" onclick="showTab('hotspot')">Điểm nóng</div>
+<div class="tab" onclick="showTab('detail')">Chi tiết theo lớp</div>
+<div class="tab" onclick="showTab('students')">SV vi phạm</div>
+</div>
+
+<!-- TAB 1: Overview -->
+<div id="tab-overview" class="tab-content active">
+<div class="section">
+<h2>Bảng tổng hợp 39 lớp-môn (Realtime 2026-11-19)</h2>
+<table>
+<thead><tr>
+<th>Lớp</th><th>Môn</th><th>GV</th><th>SV</th><th>Buổi</th>
+<th>CC%</th><th>BT%</th><th>EL%</th><th>Trạng thái</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>HN-KS26-CNTT1</td>
+<td>SSK101</td>
+<td>Trần Minh Cường</td>
+<td>43</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">55.81%</td><td style="color:#ffb74d">13.95%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT3</td>
+<td>SSK101</td>
+<td>Nguyễn Duy Quang</td>
+<td>40</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">47.5%</td><td style="color:#ff5252;font-weight:700">22.5%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT4</td>
+<td>IT108-K26</td>
+<td>Lương Quốc Tuấn</td>
+<td>29</td>
+<td>22</td>
+<td style="color:#ff5252;font-weight:700">44.83%</td><td style="color:#ff5252;font-weight:700">37.93%</td>
+<td>10.34%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT1</td>
+<td>SSK101</td>
+<td>Nguyễn Bá Minh Đạo</td>
+<td>46</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">41.3%</td><td style="color:#ff5252;font-weight:700">52.17%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT4</td>
+<td>SSK101</td>
+<td>Hoàng Thị Hậu</td>
+<td>21</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">38.1%</td><td style="color:#ffb74d">14.29%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT2</td>
+<td>SSK101</td>
+<td>Hồ Xuân Hùng</td>
+<td>42</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">33.33%</td><td style="color:#ffb74d">16.67%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT1</td>
+<td>IT108-K26</td>
+<td>Trịnh Quốc Hai</td>
+<td>43</td>
+<td>22</td>
+<td style="color:#ff5252;font-weight:700">32.56%</td><td style="color:#ffb74d">11.63%</td>
+<td>0.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD1</td>
+<td>SSK101</td>
+<td>Hoàng Thị Hậu</td>
+<td>44</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">31.82%</td><td style="color:#00e676">4.55%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT1</td>
+<td>IT108-K26</td>
+<td>Lê Hà Thanh Sang</td>
+<td>45</td>
+<td>22</td>
+<td style="color:#ff5252;font-weight:700">31.11%</td><td style="color:#ff5252;font-weight:700">20.0%</td>
+<td>0.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD3</td>
+<td>SSK101</td>
+<td>Hoàng Thị Hậu</td>
+<td>44</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">29.55%</td><td style="color:#ffb74d">13.64%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT1</td>
+<td>IT206-K26</td>
+<td>Hồ Xuân Hùng</td>
+<td>42</td>
+<td>9</td>
+<td style="color:#ff5252;font-weight:700">28.57%</td><td style="color:#00e676">7.14%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT2</td>
+<td>SSK101</td>
+<td>Nguyễn Bá Minh Đạo</td>
+<td>45</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">24.44%</td><td style="color:#ff5252;font-weight:700">51.11%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD2</td>
+<td>ENG105-K26</td>
+<td>Nguyễn Hồng Nhung</td>
+<td>38</td>
+<td>23</td>
+<td style="color:#ff5252;font-weight:700">23.68%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD2</td>
+<td>SSK101</td>
+<td>Hoàng Thị Kim Oanh</td>
+<td>45</td>
+<td>5</td>
+<td style="color:#ff5252;font-weight:700">22.22%</td><td style="color:#00e676">6.67%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD3</td>
+<td>MAN101</td>
+<td>Đặng Quỳnh Trang</td>
+<td>38</td>
+<td>11</td>
+<td style="color:#ff5252;font-weight:700">21.05%</td><td style="color:#00e676">0.0%</td>
+<td>5.26%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT1</td>
+<td>IT206-K26</td>
+<td>Lê Hà Thanh Sang</td>
+<td>45</td>
+<td>9</td>
+<td style="color:#ff5252;font-weight:700">20.0%</td><td style="color:#ff5252;font-weight:700">20.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-danger">🚨 Báo động</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD3</td>
+<td>ENG105-K26</td>
+<td>Nguyễn Hồng Nhung</td>
+<td>36</td>
+<td>23</td>
+<td style="color:#ffb74d">19.44%</td><td style="color:#00e676">0.0%</td>
+<td>5.56%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT2</td>
+<td>IT108-K26</td>
+<td>Trịnh Quốc Hai</td>
+<td>40</td>
+<td>22</td>
+<td style="color:#ffb74d">17.5%</td><td style="color:#ffb74d">10.0%</td>
+<td>0.0%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HCM-K26-QTKD1</td>
+<td>SSK101</td>
+<td>Lê Nhựt Mi</td>
+<td>24</td>
+<td>5</td>
+<td style="color:#ffb74d">16.67%</td><td style="color:#00e676">8.33%</td>
+<td>100.0%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT4</td>
+<td>IT206-K26</td>
+<td>Lương Quốc Tuấn</td>
+<td>21</td>
+<td>9</td>
+<td style="color:#ffb74d">14.29%</td><td style="color:#00e676">9.52%</td>
+<td>66.67%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT2</td>
+<td>ENG105-K26</td>
+<td>Huỳnh Thị Kim Khánh</td>
+<td>36</td>
+<td>23</td>
+<td style="color:#ffb74d">13.89%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT2</td>
+<td>ENG105-K26</td>
+<td>Nguyễn Hồng Nhung</td>
+<td>40</td>
+<td>23</td>
+<td style="color:#ffb74d">12.5%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT2</td>
+<td>IT206-K26</td>
+<td>Trịnh Quốc Hai</td>
+<td>40</td>
+<td>9</td>
+<td style="color:#ffb74d">10.0%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-warning">⚠️ Cảnh báo</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD1</td>
+<td>MAN101</td>
+<td>Nguyễn Ngọc Vân Khanh</td>
+<td>41</td>
+<td>11</td>
+<td style="color:#00e676">9.76%</td><td style="color:#00e676">0.0%</td>
+<td>0.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD3</td>
+<td>SEL101</td>
+<td>Đặng Quỳnh Trang</td>
+<td>42</td>
+<td>17</td>
+<td style="color:#00e676">9.52%</td><td style="color:#00e676">7.14%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD2</td>
+<td>SEL101</td>
+<td>Đặng Quỳnh Trang</td>
+<td>43</td>
+<td>17</td>
+<td style="color:#00e676">9.3%</td><td style="color:#00e676">2.33%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT2</td>
+<td>IT206-K26</td>
+<td>Lê Hà Thanh Sang</td>
+<td>41</td>
+<td>9</td>
+<td style="color:#00e676">7.32%</td><td style="color:#00e676">9.76%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD1</td>
+<td>SEL101</td>
+<td>Hoàng Thị Hậu</td>
+<td>43</td>
+<td>17</td>
+<td style="color:#00e676">6.98%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD1</td>
+<td>ENG105-K26</td>
+<td>Lò Thị Ngọc Anh</td>
+<td>39</td>
+<td>23</td>
+<td style="color:#00e676">5.13%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT3</td>
+<td>ENG105-K26</td>
+<td>Lò Thị Ngọc Anh</td>
+<td>39</td>
+<td>23</td>
+<td style="color:#00e676">5.13%</td><td style="color:#00e676">0.0%</td>
+<td>5.13%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT2</td>
+<td>IT108-K26</td>
+<td>Lê Hà Thanh Sang</td>
+<td>40</td>
+<td>22</td>
+<td style="color:#00e676">5.0%</td><td style="color:#00e676">5.0%</td>
+<td>0.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HCM-KS26-CNTT1</td>
+<td>ENG105-K26</td>
+<td>Huỳnh Thị Kim Khánh</td>
+<td>36</td>
+<td>23</td>
+<td style="color:#00e676">2.78%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-K26-QTKD2</td>
+<td>MAN101</td>
+<td>Đặng Quỳnh Trang</td>
+<td>40</td>
+<td>11</td>
+<td style="color:#00e676">2.5%</td><td style="color:#00e676">0.0%</td>
+<td>0.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT1</td>
+<td>JPN105-K26</td>
+<td>Giáp Thị Minh Hằng</td>
+<td>42</td>
+<td>48</td>
+<td style="color:#00e676">2.38%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HCM-K26-QTKD1</td>
+<td>SEL101</td>
+<td>Lê Nhựt Mi</td>
+<td>22</td>
+<td>17</td>
+<td style="color:#00e676">0.0%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HCM-K26-QTKD1</td>
+<td>MAN101</td>
+<td>Lê Nhựt Mi</td>
+<td>22</td>
+<td>11</td>
+<td style="color:#00e676">0.0%</td><td style="color:#00e676">0.0%</td>
+<td>22.73%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HCM-K26-QTKD1</td>
+<td>ENG105-K26</td>
+<td>Huỳnh Thị Kim Khánh</td>
+<td>22</td>
+<td>23</td>
+<td style="color:#00e676">0.0%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT3</td>
+<td>IT206-K26</td>
+<td>Lương Quốc Tuấn</td>
+<td>40</td>
+<td>9</td>
+<td style="color:#00e676">0.0%</td><td style="color:#00e676">0.0%</td>
+<td>100.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+<tr>
+<td>HN-KS26-CNTT3</td>
+<td>IT108-K26</td>
+<td>Lương Quốc Tuấn</td>
+<td>40</td>
+<td>22</td>
+<td style="color:#00e676">0.0%</td><td style="color:#00e676">0.0%</td>
+<td>0.0%</td>
+<td><span class="badge badge-ok">✅ Ổn định</span></td>
+</tr>
+</tbody></table></div></div>
+
+<!-- TAB 2: Hotspot -->
+<div id="tab-hotspot" class="tab-content">
+<div class="section">
+<h2>🔥 Top 10 Chuyên cần cao nhất</h2>
+<table>
+<thead><tr><th>Lớp</th><th>Môn</th><th>GV</th><th>CC%</th><th>SV vi phạm</th><th>Tổng SV</th></tr></thead>
+<tbody>
+<tr>
+<td>HN-KS26-CNTT1</td><td>SSK101</td><td>Trần Minh Cường</td>
+<td style="color:#ff5252;font-weight:700">55.81%</td>
+<td>24</td><td>43</td>
+</tr><tr>
+<td>HN-KS26-CNTT3</td><td>SSK101</td><td>Nguyễn Duy Quang</td>
+<td style="color:#ff5252;font-weight:700">47.5%</td>
+<td>19</td><td>40</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT108-K26</td><td>Lương Quốc Tuấn</td>
+<td style="color:#ff5252;font-weight:700">44.83%</td>
+<td>13</td><td>29</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>SSK101</td><td>Nguyễn Bá Minh Đạo</td>
+<td style="color:#ff5252;font-weight:700">41.3%</td>
+<td>19</td><td>46</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>SSK101</td><td>Hoàng Thị Hậu</td>
+<td style="color:#ff5252;font-weight:700">38.1%</td>
+<td>8</td><td>21</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>SSK101</td><td>Hồ Xuân Hùng</td>
+<td style="color:#ff5252;font-weight:700">33.33%</td>
+<td>14</td><td>42</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT108-K26</td><td>Trịnh Quốc Hai</td>
+<td style="color:#ff5252;font-weight:700">32.56%</td>
+<td>14</td><td>43</td>
+</tr><tr>
+<td>HN-K26-QTKD1</td><td>SSK101</td><td>Hoàng Thị Hậu</td>
+<td style="color:#ff5252;font-weight:700">31.82%</td>
+<td>14</td><td>44</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT108-K26</td><td>Lê Hà Thanh Sang</td>
+<td style="color:#ff5252;font-weight:700">31.11%</td>
+<td>14</td><td>45</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SSK101</td><td>Hoàng Thị Hậu</td>
+<td style="color:#ff5252;font-weight:700">29.55%</td>
+<td>13</td><td>44</td>
+</tr></tbody></table></div>
+<div class="section">
+<h2>🔥 Top 10 Bài tập thiếu cao nhất</h2>
+<table>
+<thead><tr><th>Lớp</th><th>Môn</th><th>GV</th><th>BT%</th><th>SV vi phạm</th><th>Tổng SV</th></tr></thead>
+<tbody>
+<tr>
+<td>HCM-KS26-CNTT1</td><td>SSK101</td><td>Nguyễn Bá Minh Đạo</td>
+<td style="color:#ff5252;font-weight:700">52.17%</td>
+<td>24</td><td>46</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>SSK101</td><td>Nguyễn Bá Minh Đạo</td>
+<td style="color:#ff5252;font-weight:700">51.11%</td>
+<td>23</td><td>45</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT108-K26</td><td>Lương Quốc Tuấn</td>
+<td style="color:#ff5252;font-weight:700">37.93%</td>
+<td>11</td><td>29</td>
+</tr><tr>
+<td>HN-KS26-CNTT3</td><td>SSK101</td><td>Nguyễn Duy Quang</td>
+<td style="color:#ff5252;font-weight:700">22.5%</td>
+<td>9</td><td>40</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td><td>Lê Hà Thanh Sang</td>
+<td style="color:#ff5252;font-weight:700">20.0%</td>
+<td>9</td><td>45</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT108-K26</td><td>Lê Hà Thanh Sang</td>
+<td style="color:#ff5252;font-weight:700">20.0%</td>
+<td>9</td><td>45</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>SSK101</td><td>Hồ Xuân Hùng</td>
+<td style="color:#ff5252;font-weight:700">16.67%</td>
+<td>7</td><td>42</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>SSK101</td><td>Hoàng Thị Hậu</td>
+<td style="color:#ff5252;font-weight:700">14.29%</td>
+<td>3</td><td>21</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>SSK101</td><td>Trần Minh Cường</td>
+<td style="color:#ff5252;font-weight:700">13.95%</td>
+<td>6</td><td>43</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SSK101</td><td>Hoàng Thị Hậu</td>
+<td style="color:#ff5252;font-weight:700">13.64%</td>
+<td>6</td><td>44</td>
+</tr></tbody></table></div>
+
+<div class="section">
+<h2>📊 SSK101 — Kỹ năng Học tập chủ động (Toàn bộ KS26)</h2>
+<p style="color:#8892b0;font-size:12px;margin-bottom:8px">Môn trải dài nhiều buổi nhất (đến 23 planned sessions), dễ tích lũy vi phạm</p>
+<table>
+<thead><tr><th>Lớp</th><th>GV</th><th>SV</th><th>Buổi</th><th>CC%</th><th>BT%</th></tr></thead>
+<tbody>
+<tr>
+<td>HN-KS26-CNTT1</td><td>Trần Minh Cường</td><td>43</td>
+<td>5</td>
+<td style="color:#ff5252">55.81%</td>
+<td style="color:#ffb74d">13.95%</td>
+</tr><tr>
+<td>HN-KS26-CNTT3</td><td>Nguyễn Duy Quang</td><td>40</td>
+<td>5</td>
+<td style="color:#ff5252">47.5%</td>
+<td style="color:#ff5252">22.5%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>Nguyễn Bá Minh Đạo</td><td>46</td>
+<td>5</td>
+<td style="color:#ff5252">41.3%</td>
+<td style="color:#ff5252">52.17%</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>Hoàng Thị Hậu</td><td>21</td>
+<td>5</td>
+<td style="color:#ff5252">38.1%</td>
+<td style="color:#ffb74d">14.29%</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>Hồ Xuân Hùng</td><td>42</td>
+<td>5</td>
+<td style="color:#ff5252">33.33%</td>
+<td style="color:#ffb74d">16.67%</td>
+</tr><tr>
+<td>HN-K26-QTKD1</td><td>Hoàng Thị Hậu</td><td>44</td>
+<td>5</td>
+<td style="color:#ff5252">31.82%</td>
+<td style="color:#00e676">4.55%</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>Hoàng Thị Hậu</td><td>44</td>
+<td>5</td>
+<td style="color:#ff5252">29.55%</td>
+<td style="color:#ffb74d">13.64%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>Nguyễn Bá Minh Đạo</td><td>45</td>
+<td>5</td>
+<td style="color:#ff5252">24.44%</td>
+<td style="color:#ff5252">51.11%</td>
+</tr><tr>
+<td>HN-K26-QTKD2</td><td>Hoàng Thị Kim Oanh</td><td>45</td>
+<td>5</td>
+<td style="color:#ff5252">22.22%</td>
+<td style="color:#00e676">6.67%</td>
+</tr><tr>
+<td>HCM-K26-QTKD1</td><td>Lê Nhựt Mi</td><td>24</td>
+<td>5</td>
+<td style="color:#ffb74d">16.67%</td>
+<td style="color:#00e676">8.33%</td>
+</tr></tbody></table></div></div>
+
+<!-- TAB 3: Per-class detail -->
+<div id="tab-detail" class="tab-content">
+<div class="per-class">
+<h3>HCM-K26-QTKD1 (22 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>SEL101</strong> (17b) · 
+CC=<span style="color:#00e676">0.0%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>MAN101</strong> (11b) · 
+CC=<span style="color:#00e676">0.0%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#00e676">0.0%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ffb74d">16.67%</span> · 
+BT=<span style="color:#00e676">8.33%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HCM-KS26-CNTT1 (45 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>IT206-K26</strong> (9b) · 
+CC=<span style="color:#ff5252">20.0%</span> · 
+BT=<span style="color:#ff5252">20.0%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#00e676">2.78%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>IT108-K26</strong> (22b) · 
+CC=<span style="color:#ff5252">31.11%</span> · 
+BT=<span style="color:#ff5252">20.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">41.3%</span> · 
+BT=<span style="color:#ff5252">52.17%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HCM-KS26-CNTT2 (41 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>IT206-K26</strong> (9b) · 
+CC=<span style="color:#00e676">7.32%</span> · 
+BT=<span style="color:#00e676">9.76%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#ffb74d">13.89%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>IT108-K26</strong> (22b) · 
+CC=<span style="color:#00e676">5.0%</span> · 
+BT=<span style="color:#00e676">5.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">24.44%</span> · 
+BT=<span style="color:#ff5252">51.11%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-K26-QTKD1 (39 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#00e676">5.13%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SEL101</strong> (17b) · 
+CC=<span style="color:#00e676">6.98%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>MAN101</strong> (11b) · 
+CC=<span style="color:#00e676">9.76%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">31.82%</span> · 
+BT=<span style="color:#00e676">4.55%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-K26-QTKD2 (43 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>SEL101</strong> (17b) · 
+CC=<span style="color:#00e676">9.3%</span> · 
+BT=<span style="color:#00e676">2.33%</span>
+</div><div class="metric">
+<strong>MAN101</strong> (11b) · 
+CC=<span style="color:#00e676">2.5%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#ff5252">23.68%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">22.22%</span> · 
+BT=<span style="color:#00e676">6.67%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-K26-QTKD3 (42 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>SEL101</strong> (17b) · 
+CC=<span style="color:#00e676">9.52%</span> · 
+BT=<span style="color:#00e676">7.14%</span>
+</div><div class="metric">
+<strong>MAN101</strong> (11b) · 
+CC=<span style="color:#ff5252">21.05%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#ffb74d">19.44%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">29.55%</span> · 
+BT=<span style="color:#ffb74d">13.64%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-KS26-CNTT1 (42 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>IT206-K26</strong> (9b) · 
+CC=<span style="color:#ff5252">28.57%</span> · 
+BT=<span style="color:#00e676">7.14%</span>
+</div><div class="metric">
+<strong>IT108-K26</strong> (22b) · 
+CC=<span style="color:#ff5252">32.56%</span> · 
+BT=<span style="color:#ffb74d">11.63%</span>
+</div><div class="metric">
+<strong>JPN105-K26</strong> (48b) · 
+CC=<span style="color:#00e676">2.38%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">55.81%</span> · 
+BT=<span style="color:#ffb74d">13.95%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-KS26-CNTT2 (40 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>IT206-K26</strong> (9b) · 
+CC=<span style="color:#ffb74d">10.0%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#ffb74d">12.5%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>IT108-K26</strong> (22b) · 
+CC=<span style="color:#ffb74d">17.5%</span> · 
+BT=<span style="color:#ffb74d">10.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">33.33%</span> · 
+BT=<span style="color:#ffb74d">16.67%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-KS26-CNTT3 (40 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>IT206-K26</strong> (9b) · 
+CC=<span style="color:#00e676">0.0%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>ENG105-K26</strong> (23b) · 
+CC=<span style="color:#00e676">5.13%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>IT108-K26</strong> (22b) · 
+CC=<span style="color:#00e676">0.0%</span> · 
+BT=<span style="color:#00e676">0.0%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">47.5%</span> · 
+BT=<span style="color:#ff5252">22.5%</span>
+</div></div></div>
+<div class="per-class">
+<h3>HN-KS26-CNTT4 (21 SV)</h3>
+<div class="metrics"><div class="metric">
+<strong>IT206-K26</strong> (9b) · 
+CC=<span style="color:#ffb74d">14.29%</span> · 
+BT=<span style="color:#00e676">9.52%</span>
+</div><div class="metric">
+<strong>SSK101</strong> (5b) · 
+CC=<span style="color:#ff5252">38.1%</span> · 
+BT=<span style="color:#ffb74d">14.29%</span>
+</div><div class="metric">
+<strong>IT108-K26</strong> (22b) · 
+CC=<span style="color:#ff5252">44.83%</span> · 
+BT=<span style="color:#ff5252">37.93%</span>
+</div></div></div>
+</div>
+
+<!-- TAB 4: Student violations -->
+<div id="tab-students" class="tab-content">
+<div class="section">
+<h2>Sinh viên vi phạm CC ≥ 10% (theo môn trọng tâm IT206-K26 / SEL101)</h2>
+<table>
+<thead><tr><th>Lớp</th><th>Môn</th><th>Mã SV</th><th>Tên</th><th>Nghỉ (%)</th><th>Đi/Kế hoạch</th></tr></thead>
+<tbody>
+<tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600107</td><td>Trần Bình An</td>
+<td style="color:#ff5252">38.88888888888889%</td>
+<td>2/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN096</td><td>Nguyễn Đặng Hoàng Minh</td>
+<td style="color:#ff5252">27.77777777777778%</td>
+<td>4/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN075</td><td>Nguyễn Tiến Duy 2</td>
+<td style="color:#ff5252">16.666666666666664%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN107</td><td>Lê Minh Thảo</td>
+<td style="color:#ff5252">16.666666666666664%</td>
+<td>3/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN119</td><td>Trần Tuấn Anh 4</td>
+<td style="color:#ff5252">16.666666666666664%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN082</td><td>Nguyễn Đăng Hoàng</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN090</td><td>Ngô Nguyễn Anh Kiệt</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN108</td><td>Trần Đức Thiện 2</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN111</td><td>Lê Quang Trường</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN158</td><td>Hoàng Ngọc Sơn 2</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600105</td><td>Phạm Gia Bảo 3</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600117</td><td>Đặng Quang Anh</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600063</td><td>Bùi Gia Anh</td>
+<td style="color:#ff5252">66.66666666666666%</td>
+<td>0/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26439</td><td>Nguyễn Trần Đình Luân</td>
+<td style="color:#ff5252">55.55555555555556%</td>
+<td>1/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26440</td><td>Lê Minh</td>
+<td style="color:#ff5252">44.44444444444444%</td>
+<td>2/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26442</td><td>Đặng Trần Anh Khoa</td>
+<td style="color:#ff5252">33.33333333333333%</td>
+<td>3/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>N26DTCN020</td><td>Nguyễn Đình Nguyên</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>N26DTCN044</td><td>Dương Ngọc Hoàn</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26441</td><td>Bạch Chí Lân</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>4/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600062</td><td>Lê Phúc Duy</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600111</td><td>Trịnh Phú Thịnh</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT206-K26</td>
+<td>RK2600025</td><td>Phí Anh Minh</td>
+<td style="color:#ff5252">66.66666666666666%</td>
+<td>3/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT206-K26</td>
+<td>RK2600042</td><td>Nguyễn Duy Hưng</td>
+<td style="color:#ff5252">38.88888888888889%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT206-K26</td>
+<td>RK2600019</td><td>Phạm Trung Hiếu 3</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>8/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>IT206-K26</td>
+<td>B26DTCN118</td><td>Phạm Tuấn Anh 3</td>
+<td style="color:#ff5252">16.666666666666664%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>IT206-K26</td>
+<td>B26DTCN163</td><td>Trần Minh Tiến 2</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>4/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600114</td><td>Lã Đức Phát</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>4/9</td>
+</tr><tr>
+<td>HN-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600135</td><td>Hà Gia Thái</td>
+<td style="color:#ff5252">11.11111111111111%</td>
+<td>6/9</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>B26DTQT106</td><td>Vương Thị Thơ</td>
+<td style="color:#ff5252">41.17647058823529%</td>
+<td>0/17</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>B26DTQT031</td><td>Nguyễn Tiến Đạt</td>
+<td style="color:#ff5252">38.23529411764706%</td>
+<td>1/17</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>RK2600083</td><td>Nguyễn Trung Hiếu</td>
+<td style="color:#ff5252">29.411764705882355%</td>
+<td>1/17</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>RE26433</td><td>Lâm Quang Trọng</td>
+<td style="color:#ff5252">20.588235294117645%</td>
+<td>3/17</td>
+</tr><tr>
+<td>HN-K26-QTKD2</td><td>SEL101</td>
+<td>B26DTQT102</td><td>Đặng Duy Sim</td>
+<td style="color:#ff5252">17.647058823529413%</td>
+<td>4/17</td>
+</tr><tr>
+<td>HN-K26-QTKD2</td><td>SEL101</td>
+<td>RE26506</td><td>Đỗ Quang Anh 4</td>
+<td style="color:#ff5252">17.647058823529413%</td>
+<td>2/17</td>
+</tr><tr>
+<td>HN-K26-QTKD2</td><td>SEL101</td>
+<td>B26DTQT022</td><td>Đặng Bá An</td>
+<td style="color:#ff5252">11.76470588235294%</td>
+<td>6/17</td>
+</tr><tr>
+<td>HN-K26-QTKD2</td><td>SEL101</td>
+<td>RK2600072</td><td>Nguyễn Minh Hiếu 7</td>
+<td style="color:#ff5252">11.76470588235294%</td>
+<td>4/17</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600057</td><td>Nguyễn Thiện Tân</td>
+<td style="color:#ff5252">50%</td>
+<td>2/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600056</td><td>Nguyễn Khánh Tùng</td>
+<td style="color:#ff5252">22.22222222222222%</td>
+<td>3/9</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600059</td><td>Trần Quốc Khánh 2</td>
+<td style="color:#ff5252">16.666666666666664%</td>
+<td>5/9</td>
+</tr><tr>
+<td>HN-K26-QTKD1</td><td>SEL101</td>
+<td>RK2600077</td><td>Lê Nam Phong</td>
+<td style="color:#ff5252">11.76470588235294%</td>
+<td>4/17</td>
+</tr><tr>
+<td>HN-K26-QTKD1</td><td>SEL101</td>
+<td>RK2600078</td><td>Đặng Gia Hưng</td>
+<td style="color:#ff5252">11.76470588235294%</td>
+<td>4/17</td>
+</tr><tr>
+<td>HN-K26-QTKD1</td><td>SEL101</td>
+<td>RK2600079</td><td>Nguyễn Bảo Châu</td>
+<td style="color:#ff5252">11.76470588235294%</td>
+<td>4/17</td>
+</tr></tbody></table></div>
+
+<div class="section">
+<h2>Sinh viên thiếu BT ≥ 10% (theo môn trọng tâm IT206-K26 / SEL101)</h2>
+<table>
+<thead><tr><th>Lớp</th><th>Môn</th><th>Mã SV</th><th>Tên</th><th>Nộp/Tổng</th><th>Thiếu (%)</th></tr></thead>
+<tbody>
+<tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600063</td><td>Bùi Gia Anh</td>
+<td>0/9</td>
+<td style="color:#ff5252">55.55555555555556%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26442</td><td>Đặng Trần Anh Khoa</td>
+<td>2/9</td>
+<td style="color:#ff5252">33.33333333333333%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600104</td><td>Trần Tiến Đạt 3</td>
+<td>3/9</td>
+<td style="color:#ff5252">22.22222222222223%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>N26DTCN015</td><td>Đỗ Nguyễn Trung Kiên</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>N26DTCN039</td><td>Trần Hoàng Ân</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>N26DTCN040</td><td>Hồ Gia Bảo</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>N26DTCN046</td><td>Vũ Lê Huy</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26439</td><td>Nguyễn Trần Đình Luân</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RE26440</td><td>Lê Minh</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600057</td><td>Nguyễn Thiện Tân</td>
+<td>0/9</td>
+<td style="color:#ff5252">55.55555555555556%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>RK2600059</td><td>Trần Quốc Khánh 2</td>
+<td>3/9</td>
+<td style="color:#ff5252">22.22222222222223%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>N26DTCN022</td><td>Nguyễn Trọng Nhân 7</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HCM-KS26-CNTT2</td><td>IT206-K26</td>
+<td>N26DTCN030</td><td>Lê Hồ Thanh Thảo</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT206-K26</td>
+<td>RK2600025</td><td>Phí Anh Minh</td>
+<td>3/9</td>
+<td style="color:#ff5252">55.55555555555556%</td>
+</tr><tr>
+<td>HN-KS26-CNTT4</td><td>IT206-K26</td>
+<td>RK2600042</td><td>Nguyễn Duy Hưng</td>
+<td>6/9</td>
+<td style="color:#ff5252">22.22222222222223%</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>B26DTQT031</td><td>Nguyễn Tiến Đạt</td>
+<td>0/16</td>
+<td style="color:#ff5252">35.294117647058826%</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>B26DTQT106</td><td>Vương Thị Thơ</td>
+<td>2/16</td>
+<td style="color:#ff5252">23.529411764705884%</td>
+</tr><tr>
+<td>HN-K26-QTKD3</td><td>SEL101</td>
+<td>RK2600083</td><td>Nguyễn Trung Hiếu</td>
+<td>3/16</td>
+<td style="color:#ff5252">17.64705882352942%</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN075</td><td>Nguyễn Tiến Duy 2</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>B26DTCN110</td><td>Hoàng Văn Trái</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HN-KS26-CNTT1</td><td>IT206-K26</td>
+<td>RK2600107</td><td>Trần Bình An</td>
+<td>4/9</td>
+<td style="color:#ff5252">11.111111111111114%</td>
+</tr><tr>
+<td>HN-K26-QTKD2</td><td>SEL101</td>
+<td>B26DTQT102</td><td>Đặng Duy Sim</td>
+<td>2/16</td>
+<td style="color:#ff5252">23.529411764705884%</td>
+</tr></tbody></table></div></div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body></html>
