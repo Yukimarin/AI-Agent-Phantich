@@ -1,9 +1,9 @@
 {
-  "updatedAt": "16/12/2026 00:09",
-  "updatedHM": "00:09",
+  "updatedAt": "16/12/2026 00:16",
+  "updatedHM": "00:16",
   "snapshotDate": "2026-12-15",
   "trend": {
-    "updatedAt": "16/12/2026 00:09",
+    "updatedAt": "16/12/2026 00:16",
     "monthly": [
       {
         "period": "2026-01",
@@ -115,6 +115,49 @@
         "totalActive": 2242,
         "retentionPct": 86.3,
         "avgEligPct": 89.5
+      }
+    ]
+  },
+  "overview": {
+    "enrolledTotal": 4570,
+    "activeTotal": 2242,
+    "graduatedTotal": 902,
+    "reserveTotal": 267,
+    "dropoutTotal": 361,
+    "notEligibleTotal": 669,
+    "suspendedTotal": 39,
+    "keepPct": 68.8,
+    "churnPct": 14.6,
+    "statusDonut": [
+      {
+        "label": "Đang theo học",
+        "count": 2242,
+        "color": "#15803D"
+      },
+      {
+        "label": "Đã tốt nghiệp",
+        "count": 902,
+        "color": "#2563EB"
+      },
+      {
+        "label": "Chưa đủ ĐK / Chuyển khóa",
+        "count": 669,
+        "color": "#D97706"
+      },
+      {
+        "label": "Bỏ học / Thôi học",
+        "count": 361,
+        "color": "#DC2626"
+      },
+      {
+        "label": "Bảo lưu",
+        "count": 267,
+        "color": "#7C3AED"
+      },
+      {
+        "label": "Đình chỉ",
+        "count": 39,
+        "color": "#64748B"
       }
     ]
   },

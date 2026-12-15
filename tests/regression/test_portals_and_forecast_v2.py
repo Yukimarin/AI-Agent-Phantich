@@ -109,7 +109,7 @@ def test_overview_has_monthly_yearly_trend_and_clean_dist():
     for name in ("index.html", "00_Cong_Bao_Cao_QLDT.html", "01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html", "live_data.json"):
         assert (dist / name).exists(), f"Thiếu file BI sạch trong dist/: {name}"
     if shutil.which("node"):
-        for name in ("01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html"):
+        for name in ("index.html", "01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html"):
             c = (dist / name).read_text(encoding="utf-8")
             scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", c, re.S)
             js = "\n".join(s for s in scripts if s.strip())

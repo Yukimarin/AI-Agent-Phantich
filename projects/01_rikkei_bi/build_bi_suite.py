@@ -193,11 +193,39 @@ def build_live_data_payload() -> dict[str, Any]:
         {"label": "Đình chỉ / Khác", "count": st_susp, "color": "#64748B"},
     ]
 
+    all_gc = (master.get("groupCounts") or {}).get("all") or {}
+    enrolled_total = int(master.get("enrolledTotal") or 0)
+    all_active = int(all_gc.get("DANG_HOC", 0))
+    all_grad = int(all_gc.get("TOT_NGHIEP", 0))
+    all_reserve = int(all_gc.get("BAO_LUU", 0))
+    all_dropout = int(all_gc.get("BO_HOC", 0))
+    all_not_elig = int(all_gc.get("CHUA_DU_DK", 0))
+    all_susp = int(all_gc.get("DINH_CHI", 0))
+
     payload = {
         "updatedAt": now_full,
         "updatedHM": now_hm,
         "snapshotDate": risk.get("snapshotDate") or datetime.now().strftime("%Y-%m-%d"),
         "trend": bi_hist,
+        "overview": {
+            "enrolledTotal": enrolled_total,
+            "activeTotal": all_active,
+            "graduatedTotal": all_grad,
+            "reserveTotal": all_reserve,
+            "dropoutTotal": all_dropout,
+            "notEligibleTotal": all_not_elig,
+            "suspendedTotal": all_susp,
+            "keepPct": round((all_active + all_grad) / max(enrolled_total, 1) * 100, 1),
+            "churnPct": round((all_reserve + all_dropout + all_susp) / max(enrolled_total, 1) * 100, 1),
+            "statusDonut": [
+                {"label": "Đang theo học", "count": all_active, "color": "#15803D"},
+                {"label": "Đã tốt nghiệp", "count": all_grad, "color": "#2563EB"},
+                {"label": "Chưa đủ ĐK / Chuyển khóa", "count": all_not_elig, "color": "#D97706"},
+                {"label": "Bỏ học / Thôi học", "count": all_dropout, "color": "#DC2626"},
+                {"label": "Bảo lưu", "count": all_reserve, "color": "#7C3AED"},
+                {"label": "Đình chỉ", "count": all_susp, "color": "#64748B"},
+            ],
+        },
         "ptit": {
             "total": ptit_total,
             "active": ptit_active,
@@ -732,12 +760,243 @@ setInterval(refreshLive, 300000);
     return out
 
 
+def build_overview_visual_cockpit(payload: dict[str, Any]) -> Path:
+    data_js = json.dumps(payload, ensure_ascii=False)
+    out_00 = DIST_DIR / "00_Cong_Bao_Cao_QLDT.html"
+    out_idx = DIST_DIR / "index.html"
+    html_text = f"""<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Toàn cảnh Rikkei Education — Bảng Điều hành Chất lượng Đào tạo</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+{COMMON_STYLE}
+.sys-card {{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color .15s, box-shadow .15s; }}
+.sys-card:hover {{ border-color:var(--crimson); box-shadow:0 10px 28px rgba(15,23,42,.06); }}
+.sys-eyebrow {{ font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }}
+.sys-card h2 {{ margin:6px 0 12px; font-size:20px; }}
+.sys-metrics {{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }}
+.sys-m {{ background:#F8FAFC; border:1px solid #F1F5F9; border-radius:10px; padding:10px 12px; }}
+.sys-m .ml {{ font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; }}
+.sys-m .mv {{ font-size:20px; font-weight:800; margin-top:3px; }}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">RE</div>
+      <div>
+        <h1>Rikkei Education — Toàn cảnh Sức khỏe Đào tạo</h1>
+        <div class="sub">Bảng Điều hành Ban Giám đốc · Xu hướng Tháng / Năm · 2 Hệ Đào tạo Chính</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="live-pill"><span class="live-dot"></span><span id="liveStamp">Live · Cập nhật {payload['updatedHM']}</span></span>
+      <button type="button" class="btn" id="btnRefresh">Làm mới</button>
+      <a class="btn" href="01_He_Dai_Han_PTIT.html">Hệ PTIT →</a>
+      <a class="btn" href="02_He_Ngan_Han.html">Hệ Ngắn hạn →</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpi-5" id="kpiStrip"></section>
+
+  <section class="card" style="margin-bottom:18px;">
+    <div class="card-hdr">
+      <div>
+        <h2 class="card-title">Xu hướng Quy mô &amp; Chất lượng Đào tạo Toàn Rikkei Education</h2>
+        <p class="card-sub">Chuyển đổi linh hoạt theo từng Tháng hoặc tổng hợp theo Năm (PTIT · Ngắn hạn · Duy trì · Đủ ĐK thi)</p>
+      </div>
+      <div class="seg" id="segTrend">
+        <button type="button" class="active" data-granularity="month">Theo Tháng</button>
+        <button type="button" data-granularity="year">Theo Năm</button>
+      </div>
+    </div>
+    <div class="chart-box-tall"><canvas id="chTrendMonthlyYearly"></canvas></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Cơ cấu Tình trạng Học vụ Toàn hệ thống</h2>
+          <p class="card-sub">Phân bổ trực tiếp trên tổng số học viên đã nhập học (PTIT &amp; Ngắn hạn)</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chOvDonut"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">So sánh Sức khỏe 2 Hệ Đào tạo Chính (%)</h2>
+          <p class="card-sub">Đặt song song tỷ lệ Duy trì/Tốt nghiệp · Bảo lưu · Thôi học · Chưa đủ ĐK giữa 2 hệ</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chOvCompare"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid-2" id="sysCards"></section>
+</main>
+
+<script>
+window.__BI_DATA__ = {data_js};
+let DATA = window.__BI_DATA__;
+let charts = {{}};
+let curGranularity = 'month';
+
+function destroyChart(id) {{ if (charts[id]) {{ charts[id].destroy(); delete charts[id]; }} }}
+
+function renderTrend() {{
+  const isYear = curGranularity === 'year';
+  const rows = isYear ? (DATA.trend.yearly || []) : (DATA.trend.monthly || []);
+  const labels = isYear ? rows.map(r => 'Năm ' + r.year) : rows.map(r => r.period);
+  const d1 = isYear ? rows.map(r => r.ptitEnrolled) : rows.map(r => r.ptitActive);
+  const d2 = isYear ? rows.map(r => r.shorttermEnrolled) : rows.map(r => r.shorttermActive);
+  const ret = rows.map(r => r.retentionPct);
+  const elig = rows.map(r => r.avgEligPct);
+  destroyChart('trend');
+  charts.trend = new Chart(document.getElementById('chTrendMonthlyYearly'), {{
+    data: {{
+      labels,
+      datasets: [
+        {{ type: 'bar', label: isYear ? 'Nhập học PTIT' : 'PTIT Đang học', data: d1, backgroundColor: '#BC2228', borderRadius: 5, yAxisID: 'y' }},
+        {{ type: 'bar', label: isYear ? 'Nhập học Ngắn hạn' : 'Ngắn hạn Đang học', data: d2, backgroundColor: '#2563EB', borderRadius: 5, yAxisID: 'y' }},
+        {{ type: 'line', label: 'Tỷ lệ Duy trì (%)', data: ret, borderColor: '#15803D', backgroundColor: '#15803D', tension: 0.3, borderWidth: 2.5, pointRadius: 3.5, yAxisID: 'y1' }},
+        {{ type: 'line', label: 'Đủ ĐK dự thi (%)', data: elig, borderColor: '#D97706', backgroundColor: '#D97706', tension: 0.3, borderWidth: 2.5, borderDash: [5, 4], pointRadius: 3.5, yAxisID: 'y1' }}
+      ]
+    }},
+    options: {{
+      responsive: true, maintainAspectRatio: false,
+      interaction: {{ mode: 'index', intersect: false }},
+      scales: {{
+        y: {{ position: 'left', beginAtZero: true, grid: {{ color: '#F1F5F9' }} }},
+        y1: {{ position: 'right', min: 60, max: 100, grid: {{ drawOnChartArea: false }}, ticks: {{ callback: v => v + '%' }} }},
+        x: {{ grid: {{ display: false }} }}
+      }},
+      plugins: {{ legend: {{ position: 'top', align: 'end', labels: {{ boxWidth: 11, padding: 14 }} }} }}
+    }}
+  }});
+}}
+
+function renderAll() {{
+  Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
+  Chart.defaults.color = '#334155';
+  const ov = DATA.overview;
+  const p = DATA.ptit;
+  const s = DATA.shortterm;
+  document.getElementById('liveStamp').textContent = 'Live · Cập nhật ' + DATA.updatedHM;
+
+  document.getElementById('kpiStrip').innerHTML = `
+    <div class="kpi" style="border-top-color:#0F172A;"><div class="lbl">Tổng nhập học</div><div class="val">${{ov.enrolledTotal.toLocaleString('vi-VN')}}</div><div class="meta">PTIT ${{p.total.toLocaleString('vi-VN')}} · Ngắn hạn ${{s.total.toLocaleString('vi-VN')}}</div></div>
+    <div class="kpi" style="border-top-color:#15803D;"><div class="lbl">Đang theo học</div><div class="val" style="color:#15803D;">${{ov.activeTotal.toLocaleString('vi-VN')}}</div><div class="meta">PTIT ${{p.active}} · Ngắn hạn ${{s.active.toLocaleString('vi-VN')}}</div></div>
+    <div class="kpi" style="border-top-color:#2563EB;"><div class="lbl">Duy trì &amp; Tốt nghiệp</div><div class="val" style="color:#2563EB;">${{ov.keepPct}}%</div><div class="meta">Đã tốt nghiệp: ${{ov.graduatedTotal.toLocaleString('vi-VN')}} HV</div></div>
+    <div class="kpi" style="border-top-color:#BC2228;"><div class="lbl">Bảo lưu &amp; Thôi học</div><div class="val" style="color:#BC2228;">${{ov.churnPct}}%</div><div class="meta">Bảo lưu ${{ov.reserveTotal}} · Bỏ học ${{ov.dropoutTotal}}</div></div>
+    <div class="kpi" style="border-top-color:#D97706;"><div class="lbl">Đủ ĐK thi PTIT</div><div class="val" style="color:#D97706;">${{p.radar.avgEligPct}}%</div><div class="meta">Dự báo cố định: <b>${{p.radar.passForecastPct}}%</b></div></div>
+  `;
+
+  renderTrend();
+
+  destroyChart('donut');
+  charts.donut = new Chart(document.getElementById('chOvDonut'), {{
+    type: 'doughnut',
+    data: {{
+      labels: ov.statusDonut.map(x => x.label),
+      datasets: [{{ data: ov.statusDonut.map(x => x.count), backgroundColor: ov.statusDonut.map(x => x.color), borderColor: '#fff', borderWidth: 2 }}]
+    }},
+    options: {{
+      responsive: true, maintainAspectRatio: false, cutout: '56%',
+      plugins: {{ legend: {{ position: 'right', labels: {{ boxWidth: 11, padding: 11, font: {{ size: 12 }} }} }} }}
+    }}
+  }});
+
+  const pNotEligPct = +(p.transfer / Math.max(p.total, 1) * 100).toFixed(1);
+  const sNotEligPct = +(s.notEligible / Math.max(s.total, 1) * 100).toFixed(1);
+  const sResPct = +(s.reserve / Math.max(s.total, 1) * 100).toFixed(1);
+  const sDropPct = +(s.dropout / Math.max(s.total, 1) * 100).toFixed(1);
+  destroyChart('cmp');
+  charts.cmp = new Chart(document.getElementById('chOvCompare'), {{
+    type: 'bar',
+    data: {{
+      labels: ['Duy trì & Tốt nghiệp', 'Bảo lưu', 'Thôi học / Bỏ học', 'Chưa đủ ĐK / Chuyển khóa'],
+      datasets: [
+        {{ label: 'Hệ Dài hạn PTIT (%)', data: [p.retentionPct, p.reservePct, p.dropoutPct, pNotEligPct], backgroundColor: '#BC2228', borderRadius: 5 }},
+        {{ label: 'Hệ Ngắn hạn (%)', data: [s.keepPct, sResPct, sDropPct, sNotEligPct], backgroundColor: '#2563EB', borderRadius: 5 }}
+      ]
+    }},
+    options: {{
+      responsive: true, maintainAspectRatio: false,
+      scales: {{ y: {{ max: 100, ticks: {{ callback: v => v + '%' }}, grid: {{ color: '#F1F5F9' }} }}, x: {{ grid: {{ display: false }} }} }},
+      plugins: {{ legend: {{ position: 'top', align: 'end', labels: {{ boxWidth: 11 }} }} }}
+    }}
+  }});
+
+  document.getElementById('sysCards').innerHTML = `
+    <div class="sys-card" style="border-top:4px solid #BC2228;">
+      <div>
+        <div class="sys-eyebrow" style="color:#BC2228;">Hệ Đào tạo Chính 01 · KS23 · KS24 · KS25 · KS26</div>
+        <h2>Hệ Dài hạn PTIT</h2>
+        <div class="sys-metrics">
+          <div class="sys-m"><div class="ml">Nhập học</div><div class="mv">${{p.total.toLocaleString('vi-VN')}}</div></div>
+          <div class="sys-m"><div class="ml">Duy trì</div><div class="mv" style="color:#15803D;">${{p.retentionPct}}%</div></div>
+          <div class="sys-m"><div class="ml">Kiểm soát được</div><div class="mv" style="color:#D97706;">${{p.controllableChurnPct}}%</div></div>
+        </div>
+      </div>
+      <div><a class="btn btn-primary" href="01_He_Dai_Han_PTIT.html">Đi sâu Dashboard Hệ PTIT →</a></div>
+    </div>
+
+    <div class="sys-card" style="border-top:4px solid #2563EB;">
+      <div>
+        <div class="sys-eyebrow" style="color:#2563EB;">Hệ Đào tạo Chính 02 · ${{s.families.length}} Nhóm Sản phẩm</div>
+        <h2>Hệ Ngắn hạn Rikkei</h2>
+        <div class="sys-metrics">
+          <div class="sys-m"><div class="ml">Nhập học</div><div class="mv">${{s.total.toLocaleString('vi-VN')}}</div></div>
+          <div class="sys-m"><div class="ml">Duy trì &amp; TN</div><div class="mv" style="color:#15803D;">${{s.keepPct}}%</div></div>
+          <div class="sys-m"><div class="ml">Lớp mở LMS</div><div class="mv" style="color:#2563EB;">${{s.openClasses.length}} lớp</div></div>
+        </div>
+      </div>
+      <div><a class="btn btn-primary" style="background:#2563EB;border-color:#2563EB;" href="02_He_Ngan_Han.html">Đi sâu Dashboard Hệ Ngắn hạn →</a></div>
+    </div>
+  `;
+}}
+
+document.querySelectorAll('#segTrend button').forEach(btn => {{
+  btn.addEventListener('click', () => {{
+    document.querySelectorAll('#segTrend button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curGranularity = btn.dataset.granularity;
+    renderTrend();
+  }});
+}});
+
+async function refreshLive() {{
+  if (location.protocol === 'file:') return;
+  try {{
+    const r = await fetch('./live_data.json?t=' + Date.now(), {{ cache: 'no-store' }});
+    if (r.ok) {{ DATA = await r.json(); renderAll(); }}
+  }} catch (e) {{}}
+}}
+document.getElementById('btnRefresh').addEventListener('click', refreshLive);
+renderAll();
+setInterval(refreshLive, 300000);
+</script>
+</body>
+</html>"""
+    out_00.write_text(html_text, encoding="utf-8")
+    out_idx.write_text(html_text, encoding="utf-8")
+    return out_idx
+
+
 def build_bi_suite() -> dict[str, Path]:
     payload = build_live_data_payload()
-    # 1. Build 00 Overview & copy to dist/index.html + dist/00_Cong_Bao_Cao_QLDT.html
-    ov = build_overview_portal()
-    shutil.copy2(ov, DIST_DIR / "00_Cong_Bao_Cao_QLDT.html")
-    shutil.copy2(ov, DIST_DIR / "index.html")
+    # 1. Build NEW Chart-First Visual Cockpit 00 (index.html & 00_Cong_Bao_Cao_QLDT.html)
+    idx = build_overview_visual_cockpit(payload)
     # 2. Build NEW Chart-First Visual Cockpits 01 & 02 directly into dist/
     p1 = build_ptit_visual_cockpit(payload)
     p2 = build_shortterm_visual_cockpit(payload)
@@ -747,7 +1006,7 @@ def build_bi_suite() -> dict[str, Path]:
         shutil.copy2(ai_src, DIST_DIR / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html")
     return {
         "live_data": DIST_DIR / "live_data.json",
-        "index": DIST_DIR / "index.html",
+        "index": idx,
         "ptit": p1,
         "shortterm": p2,
     }
