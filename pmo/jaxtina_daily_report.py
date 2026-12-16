@@ -922,9 +922,10 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
       <h1>Báo Cáo Tình Trạng & Điểm Danh Các Lớp Jaxtina Hằng Ngày</h1>
       <div class="subtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc {html.escape(fetched_at)} · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
     </div>
-    <div class="top-actions">
+    <div class="top-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <span class="date-pill">Ngày báo cáo: {html.escape(rep_date_vn)}</span>
-      <a class="back-link" href="00_Cong_Bao_Cao_QLDT.html">← Về Cổng Báo Cáo QLĐT</a>
+      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Tải bản mới nhất</button>
+      <button type="button" id="btnTriggerLms" onclick="openSyncModal()" style="padding:7px 13px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">⚡ Quét LMS trực tiếp</button>
     </div>
   </div>
 
@@ -1094,12 +1095,149 @@ function filterAbsent() {{
     tr.style.display = (okCls && okCode) ? '' : 'none';
   }});
 }}
+
+// === TỰ ĐỘNG LÀM MỚI & KÍCH HOẠT QUÉT LMS TRỰC TIẾP (GITHUB ACTIONS) ===
+const CURRENT_FETCHED_AT = {json.dumps(fetched_at, ensure_ascii=False)};
+const GH_OWNER = 'Yukimarin';
+const GH_REPO = 'AI-Agent-Phantich';
+const GH_WORKFLOW = 'jaxtina_daily_sync.yml';
+
+async function checkLatestData() {{
+  const btn = document.getElementById('btnReloadLatest');
+  if (location.protocol === 'file:') {{
+    location.reload();
+    return;
+  }}
+  btn.textContent = 'Đang kiểm tra...';
+  try {{
+    const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), {{ cache: 'no-store' }});
+    if (r.ok) {{
+      const meta = await r.json();
+      if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {{
+        location.href = location.pathname + '?t=' + Date.now();
+        return;
+      }}
+      btn.textContent = '✓ Đang ở bản mới nhất (' + (meta.fetchedAt || CURRENT_FETCHED_AT) + ')';
+      setTimeout(() => {{ btn.textContent = '↻ Tải bản mới nhất'; }}, 4000);
+      return;
+    }}
+  }} catch (e) {{}}
+  location.href = location.pathname + '?t=' + Date.now();
+}}
+
+function openSyncModal() {{
+  const m = document.getElementById('syncModal');
+  if (m) {{
+    m.style.display = 'flex';
+    const saved = localStorage.getItem('rikkei_gh_pat') || '';
+    document.getElementById('inpGhPat').value = saved;
+    document.getElementById('syncStatus').textContent = '';
+  }}
+}}
+
+function closeSyncModal() {{
+  const m = document.getElementById('syncModal');
+  if (m) m.style.display = 'none';
+}}
+
+async function runLmsSyncNow() {{
+  const pat = (document.getElementById('inpGhPat').value || '').trim();
+  const dt = (document.getElementById('inpTargetDate').value || '').trim();
+  const st = document.getElementById('syncStatus');
+  if (!pat) {{
+    window.open('https://github.com/' + GH_OWNER + '/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW, '_blank');
+    st.innerHTML = 'Đã mở trang GitHub Actions — bấm <b>Run workflow</b> để quét dữ liệu mới nhất.';
+    return;
+  }}
+  localStorage.setItem('rikkei_gh_pat', pat);
+  st.textContent = 'Đang gửi lệnh quét LMS AI...';
+  try {{
+    const resp = await fetch(
+      'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW + '/dispatches',
+      {{
+        method: 'POST',
+        headers: {{
+          'Accept': 'application/vnd.github+json',
+          'Authorization': 'Bearer ' + pat,
+          'Content-Type': 'application/json'
+        }},
+        body: JSON.stringify({{ ref: 'main', inputs: dt ? {{ target_date: dt }} : {{}} }})
+      }}
+    );
+    if (resp.status === 204) {{
+      st.innerHTML = '✅ Đã kích hoạt quét LMS thành công! Hệ thống đang cập nhật (~60 giây), trang sẽ tự tải lại khi xong...';
+      let tries = 0;
+      const timer = setInterval(async () => {{
+        tries += 1;
+        try {{
+          const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), {{ cache: 'no-store' }});
+          if (r.ok) {{
+            const meta = await r.json();
+            if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {{
+              clearInterval(timer);
+              location.href = location.pathname + '?t=' + Date.now();
+            }}
+          }}
+        }} catch (e) {{}}
+        if (tries >= 24) {{
+          clearInterval(timer);
+          st.textContent = 'Đã gửi lệnh thành công. Bấm "Tải bản mới nhất" sau ít phút.';
+        }}
+      }}, 5000);
+    }} else {{
+      st.textContent = 'Không kích hoạt được (HTTP ' + resp.status + '). Kiểm tra lại quyền Actions: Read & Write của Token.';
+    }}
+  }} catch (err) {{
+    st.textContent = 'Lỗi kết nối: ' + err.message;
+  }}
+}}
 </script>
+
+<div id="syncModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:999;align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:17px;color:#BC2228;">⚡ Quét Dữ Liệu Jaxtina Trực Tiếp Từ LMS</h3>
+      <button type="button" onclick="closeSyncModal()" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#64748B;">×</button>
+    </div>
+    <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.5;">
+      Hệ thống tự động đồng bộ <b>12:15 &amp; 17:30 hằng ngày</b>. Nếu cần lấy số liệu tức thời ngay bây giờ, chọn ngày (để trống = hôm nay) rồi bấm kích hoạt:
+    </p>
+    <div style="margin-bottom:10px;">
+      <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Ngày cần quét (tùy chọn, mặc định hôm nay)</label>
+      <input id="inpTargetDate" type="date" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px;" />
+    </div>
+    <div style="margin-bottom:14px;">
+      <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">GitHub Token quản trị (chỉ lưu trên trình duyệt của bạn · để trống sẽ mở trang GitHub Actions 1-click)</label>
+      <input id="inpGhPat" type="password" placeholder="github_pat_... (không bắt buộc)" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px;" />
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button type="button" onclick="closeSyncModal()" style="padding:8px 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-size:13px;">Đóng</button>
+      <button type="button" onclick="runLmsSyncNow()" style="padding:8px 16px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;cursor:pointer;font-size:13px;">Chạy Quét LMS Ngay</button>
+    </div>
+    <div id="syncStatus" style="margin-top:12px;font-size:12.5px;color:#1D4ED8;line-height:1.5;"></div>
+  </div>
+</div>
 </body>
 </html>
 """
     HTML_OUT.parent.mkdir(parents=True, exist_ok=True)
     HTML_OUT.write_text(html_doc, encoding="utf-8")
+    meta_out = HTML_OUT.parent / "jaxtina_meta.json"
+    meta_out.write_text(
+        json.dumps(
+            {
+                "reportDate": rep_date,
+                "fetchedAt": fetched_at,
+                "totalClasses": total_classes,
+                "totalStudents": total_students,
+                "markedToday": len(marked_today),
+                "attendanceRate": round(atd_rate_today, 1),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
     return HTML_OUT
 
 

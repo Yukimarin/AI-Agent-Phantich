@@ -1,0 +1,57 @@
+name: Jaxtina Daily Attendance Sync
+
+on:
+  schedule:
+    # Tự động quét 2 lần/ngày T2–T7: 12:15 (05:15 UTC) và 17:30 (10:30 UTC) giờ VN
+    - cron: '15 5 * * 1-6'
+    - cron: '30 10 * * 1-6'
+  workflow_dispatch:
+    inputs:
+      target_date:
+        description: 'Ngày cần quét (YYYY-MM-DD, để trống = hôm nay)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  sync-jaxtina:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v4
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Fetch Live Jaxtina Attendance (READ-ONLY) & Build Report
+        env:
+          LMS_API_BASE_URL: ${{ secrets.LMS_API_BASE_URL }}
+          LMS_API_KEY: ${{ secrets.LMS_API_KEY }}
+          LMS_MCP_URL: ${{ secrets.LMS_MCP_URL }}
+          LMS_TOKEN: ${{ secrets.LMS_TOKEN }}
+        run: |
+          if [ -n "${{ github.event.inputs.target_date }}" ]; then
+            uv run python -m pmo.jaxtina_daily_report --date=${{ github.event.inputs.target_date }}
+          else
+            uv run python -m pmo.jaxtina_daily_report
+          fi
+          mkdir -p _jaxtina_dist/Jaxtina_Diem_Danh
+          cp output/01_Bao_Cao_Su_Dung_Thuong_Xuyen/HTML_Dashboards/03_Bao_Cao_Diem_Danh_Jaxtina_Hang_Ngay.html _jaxtina_dist/index.html
+          cp output/01_Bao_Cao_Su_Dung_Thuong_Xuyen/HTML_Dashboards/jaxtina_meta.json _jaxtina_dist/jaxtina_meta.json
+          cp output/01_Bao_Cao_Su_Dung_Thuong_Xuyen/Jaxtina_Diem_Danh/*.xlsx _jaxtina_dist/Jaxtina_Diem_Danh/
+          sed -i 's|\.\./Jaxtina_Diem_Danh/|Jaxtina_Diem_Danh/|g' _jaxtina_dist/index.html
+
+      - name: Deploy to gh-pages (/jaxtina-daily/)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: _jaxtina_dist
+          destination_dir: jaxtina-daily
+          keep_files: true
+          commit_message: "chore(jaxtina): sync live attendance report"
