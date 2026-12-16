@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTRACTS_DIR = ROOT / "data" / "03_contracts"
+CONTRACTS_DIR = ROOT / "data" / "contracts"
 
 
 def test_bi_monthly_history_contract_schema():

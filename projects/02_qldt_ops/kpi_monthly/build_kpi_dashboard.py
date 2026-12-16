@@ -21,8 +21,8 @@ if str(_REPO_ROOT) not in sys.path:
 from pmo.config import ROOT
 from pmo.connectors.lark_mail import MailItem, send_batch_emails
 
-CONTRACTS_KPI = ROOT / "data" / "03_contracts" / "ops_kpi_feed.json"
-OUT_DIR = ROOT / "projects" / "02_qldt_ops" / "outputs"
+CONTRACTS_KPI = ROOT / "data" / "contracts" / "ops_kpi_feed.json"
+OUT_DIR = ROOT / "output" / "02_qldt_ops"
 OUT_HTML = OUT_DIR / "kpi_monthly_dashboard.html"
 
 # Danh sách 7 nhân sự Ban QLĐT (KHÔNG lưu bất kỳ con số lương nào trong module gửi nhân sự)
@@ -41,7 +41,7 @@ STAFF_KPI_ROSTER: list[dict[str, Any]] = [
         "name": "Mai Xuân Chinh",
         "email": "chinh.mx@rikkei.edu.vn",
         "role": "Khảo thí & Điều phối Lịch học",
-        "rank": "Junior 2",
+        "rank": "Junior 3",
         "scope": "Xếp TKB, Khảo thí & Học lại (2 hệ)",
         "weights": "Khảo thí 35% · Học lại 30% · TKB 15% · Ứng dụng AI 15% · Phối hợp 5%",
         "target_score": 4.3,
@@ -53,8 +53,18 @@ STAFF_KPI_ROSTER: list[dict[str, Any]] = [
         "role": "Vận hành & CSKH Hệ Ngắn hạn",
         "rank": "Junior 1",
         "scope": "Toàn bộ khóa Ngắn hạn (CSKH & Đầu ra)",
-        "weights": "Vận hành & CSKH 45% · Chất lượng đầu ra 30% · Ứng dụng AI 20% · Phối hợp 5%",
+        "weights": "P1 QLĐT 55% · P2 Khảo thí 10% · P3 CSKH & TN SV 35% (gồm 20% AI)",
         "target_score": 4.4,
+        "status": "Chính thức",
+    },
+    {
+        "name": "Nguyễn Thị Anh Thơ",
+        "email": "tho.nta@rikkei.edu.vn",
+        "role": "Chăm sóc & Trải nghiệm Sinh viên (Chuyển từ THTN)",
+        "rank": "Junior 2 / Junior 3",
+        "scope": "CSKH, giảm Bảo lưu/Thôi học & Radar cảnh báo sớm (2 hệ · trọng tâm PTIT)",
+        "weights": "P3 CSKH & TN SV 75% · P1 QLĐT 25% (gồm 20% AI)",
+        "target_score": 4.3,
         "status": "Chính thức",
     },
     {

@@ -32,11 +32,10 @@ def run_monthly_loop(month_label: str | None = None, mail_send: bool = False) ->
     month_str = month_label or datetime.now().strftime("%m/%Y")
     print(f"=== RIKKEI MONTHLY LOOP ({month_str}) | mail_send={mail_send} ===")
 
-    print("[1/4] Chốt tầng hợp đồng dữ liệu & lịch sử Tháng/Năm (03_contracts/)...")
+    print("[1/4] Chốt tầng hợp đồng dữ liệu & lịch sử Tháng/Năm (data/contracts/)...")
     build_contracts()
 
-    print("[2/4] Dựng lại Toàn cảnh BI (Tháng/Năm) & đồng bộ projects/01_rikkei_bi/dist/...")
-    build_overview_portal()
+    print("[2/4] Dựng lại Visual BI Suite (00/01/02 + live_data.json) -> output/01_rikkei_bi/...")
     _run_script_func("projects/01_rikkei_bi/sync_dist.py", "sync_bi_dist")
 
     print("[3/4] Dựng Dự án con 2: KPI Tháng & Chấm công Ngắn hạn (Dry-Run Mail G3)...")

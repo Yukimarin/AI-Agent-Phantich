@@ -24,9 +24,9 @@ from pmo.contracts.build_contracts import build_contracts
 from pmo.overview_builder import build_overview_portal
 
 PROCESSED = ROOT / "data" / "processed"
-CONTRACTS = ROOT / "data" / "03_contracts"
-DIST_DIR = ROOT / "projects" / "01_rikkei_bi" / "dist"
-LEGACY_HTML_DIR = ROOT / "output" / "01_Bao_Cao_Su_Dung_Thuong_Xuyen" / "HTML_Dashboards"
+CONTRACTS = ROOT / "data" / "contracts"
+DIST_DIR = ROOT / "output" / "01_rikkei_bi"
+LEGACY_HTML_DIR = ROOT / "output" / "01_rikkei_bi"
 
 
 def _load(path: Path, default: Any) -> Any:
@@ -997,13 +997,9 @@ def build_bi_suite() -> dict[str, Path]:
     payload = build_live_data_payload()
     # 1. Build NEW Chart-First Visual Cockpit 00 (index.html & 00_Cong_Bao_Cao_QLDT.html)
     idx = build_overview_visual_cockpit(payload)
-    # 2. Build NEW Chart-First Visual Cockpits 01 & 02 directly into dist/
+    # 2. Build NEW Chart-First Visual Cockpits 01 & 02 directly into output/01_rikkei_bi/
     p1 = build_ptit_visual_cockpit(payload)
     p2 = build_shortterm_visual_cockpit(payload)
-    # 3. Copy AI-Report daily table if available
-    ai_src = LEGACY_HTML_DIR / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html"
-    if ai_src.exists():
-        shutil.copy2(ai_src, DIST_DIR / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html")
     return {
         "live_data": DIST_DIR / "live_data.json",
         "index": idx,

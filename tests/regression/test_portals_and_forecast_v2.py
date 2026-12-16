@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-HTML_DIR = ROOT / "output" / "01_Bao_Cao_Su_Dung_Thuong_Xuyen" / "HTML_Dashboards"
+HTML_DIR = ROOT / "output" / "01_rikkei_bi"
 RISK_JSON = ROOT / "data" / "processed" / "ptit_risk_forecast.json"
 BRIEF_MD = ROOT / "data" / "processed" / "executive_brief.md"
 
@@ -105,15 +105,14 @@ def test_overview_has_monthly_yearly_trend_and_clean_dist():
     ov = (HTML_DIR / "00_Cong_Bao_Cao_QLDT.html").read_text(encoding="utf-8-sig")
     assert "chTrendMonthlyYearly" in ov, "00_Cong_Bao_Cao_QLDT.html phải có biểu đồ xu hướng Tháng/Năm"
     assert 'data-granularity="month"' in ov and 'data-granularity="year"' in ov
-    dist = ROOT / "projects" / "01_rikkei_bi" / "dist"
     for name in ("index.html", "00_Cong_Bao_Cao_QLDT.html", "01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html", "live_data.json"):
-        assert (dist / name).exists(), f"Thiếu file BI sạch trong dist/: {name}"
+        assert (HTML_DIR / name).exists(), f"Thiếu file BI sạch trong output/01_rikkei_bi/: {name}"
     if shutil.which("node"):
         for name in ("index.html", "01_He_Dai_Han_PTIT.html", "02_He_Ngan_Han.html"):
-            c = (dist / name).read_text(encoding="utf-8")
+            c = (HTML_DIR / name).read_text(encoding="utf-8")
             scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", c, re.S)
             js = "\n".join(s for s in scripts if s.strip())
-            tmp = Path(tempfile.gettempdir()) / f"harness_dist_{name}.js"
+            tmp = Path(tempfile.gettempdir()) / f"harness_bi_{name}.js"
             tmp.write_text(js, encoding="utf-8")
             res = subprocess.run(["node", "--check", str(tmp)], capture_output=True, text=True)
-            assert res.returncode == 0, f"Lỗi cú pháp JS trong dist/{name}:\n{res.stderr}"
+            assert res.returncode == 0, f"Lỗi cú pháp JS trong output/01_rikkei_bi/{name}:\n{res.stderr}"

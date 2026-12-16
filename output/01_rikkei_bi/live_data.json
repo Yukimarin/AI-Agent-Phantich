@@ -1,9 +1,9 @@
 {
-  "updatedAt": "16/12/2026 00:16",
-  "updatedHM": "00:16",
-  "snapshotDate": "2026-12-15",
+  "updatedAt": "16/12/2026 23:53",
+  "updatedHM": "23:53",
+  "snapshotDate": "2026-12-16",
   "trend": {
-    "updatedAt": "16/12/2026 00:16",
+    "updatedAt": "16/12/2026 23:53",
     "monthly": [
       {
         "period": "2026-01",
@@ -87,8 +87,8 @@
         "ptitActive": 979,
         "shorttermActive": 1263,
         "retentionPct": 86.3,
-        "avgEligPct": 89.5,
-        "snapshotDate": "2026-12-15"
+        "avgEligPct": 89.8,
+        "snapshotDate": "2026-12-16"
       }
     ],
     "yearly": [
@@ -114,7 +114,7 @@
         "shorttermEnrolled": 1182,
         "totalActive": 2242,
         "retentionPct": 86.3,
-        "avgEligPct": 89.5
+        "avgEligPct": 89.8
       }
     ]
   },
@@ -256,11 +256,11 @@
     ],
     "radar": {
       "totalStudents": 808,
-      "green": 663,
-      "amber": 43,
+      "green": 661,
+      "amber": 45,
       "red": 102,
       "passForecastPct": 72.0,
-      "avgEligPct": 89.5
+      "avgEligPct": 89.8
     },
     "classes20": [
       {
@@ -269,7 +269,7 @@
         "className": "HN-KS25-CNTT2",
         "courseCode": "IT-301",
         "total": 42,
-        "eligPct": 76.2,
+        "eligPct": 81.0,
         "passForecastPct": 49.8,
         "red": 11,
         "amber": 0
@@ -302,9 +302,9 @@
         "className": "HCM-KS25-CNTT7",
         "courseCode": "IT-301",
         "total": 43,
-        "eligPct": 74.4,
+        "eligPct": 81.4,
         "passForecastPct": 59.7,
-        "red": 11,
+        "red": 9,
         "amber": 6
       },
       {
@@ -313,7 +313,7 @@
         "className": "HCM-KS25-CNTT6",
         "courseCode": "IT-301",
         "total": 42,
-        "eligPct": 83.3,
+        "eligPct": 85.7,
         "passForecastPct": 60.0,
         "red": 8,
         "amber": 1
@@ -335,10 +335,10 @@
         "className": "HN-K26-QTKD3",
         "courseCode": "MKT101",
         "total": 42,
-        "eligPct": 90.5,
+        "eligPct": 85.7,
         "passForecastPct": 64.1,
-        "red": 4,
-        "amber": 4
+        "red": 6,
+        "amber": 6
       },
       {
         "cohort": "KS25",
@@ -346,7 +346,7 @@
         "className": "HCM-KS25-CNTT5",
         "courseCode": "IT-301",
         "total": 42,
-        "eligPct": 83.3,
+        "eligPct": 85.7,
         "passForecastPct": 64.2,
         "red": 8,
         "amber": 0
@@ -357,9 +357,9 @@
         "className": "HN-KS25-CNTT5",
         "courseCode": "IT-301",
         "total": 43,
-        "eligPct": 83.7,
+        "eligPct": 81.4,
         "passForecastPct": 64.3,
-        "red": 7,
+        "red": 8,
         "amber": 4
       },
       {
@@ -368,7 +368,7 @@
         "className": "HN-K25-QTKD1",
         "courseCode": "DA301",
         "total": 47,
-        "eligPct": 89.4,
+        "eligPct": 91.5,
         "passForecastPct": 74.5,
         "red": 6,
         "amber": 13
@@ -390,9 +390,9 @@
         "className": "HN-K25-QTKD2",
         "courseCode": "DA301",
         "total": 36,
-        "eligPct": 88.9,
+        "eligPct": 94.4,
         "passForecastPct": 77.9,
-        "red": 4,
+        "red": 3,
         "amber": 7
       },
       {
@@ -401,9 +401,9 @@
         "className": "HN-K26-QTKD1",
         "courseCode": "MKT101",
         "total": 43,
-        "eligPct": 88.4,
+        "eligPct": 86.0,
         "passForecastPct": 79.7,
-        "red": 5,
+        "red": 6,
         "amber": 1
       },
       {
@@ -412,7 +412,7 @@
         "className": "HCM-KS26-CNTT1",
         "courseCode": "IT103A-K26",
         "total": 45,
-        "eligPct": 90.9,
+        "eligPct": 84.1,
         "passForecastPct": 80.8,
         "red": 2,
         "amber": 0
@@ -423,9 +423,9 @@
         "className": "HN-K26-QTKD2",
         "courseCode": "MKT101",
         "total": 43,
-        "eligPct": 93.0,
+        "eligPct": 95.3,
         "passForecastPct": 81.2,
-        "red": 3,
+        "red": 2,
         "amber": 3
       },
       {
@@ -434,7 +434,7 @@
         "className": "HN-KS26-CNTT3",
         "courseCode": "IT103A-K26",
         "total": 41,
-        "eligPct": 95.1,
+        "eligPct": 97.5,
         "passForecastPct": 83.8,
         "red": 4,
         "amber": 0
@@ -456,7 +456,7 @@
         "className": "HCM-KS26-CNTT2",
         "courseCode": "IT103A-K26",
         "total": 42,
-        "eligPct": 95.2,
+        "eligPct": 90.5,
         "passForecastPct": 89.3,
         "red": 2,
         "amber": 0
@@ -467,7 +467,7 @@
         "className": "HN-KS26-CNTT2",
         "courseCode": "IT103A-K26",
         "total": 41,
-        "eligPct": 95.1,
+        "eligPct": 92.7,
         "passForecastPct": 89.5,
         "red": 2,
         "amber": 0

@@ -64,9 +64,9 @@ data/inputs/tech_job_market/
 .pytest_cache/
 tests/__pycache__/
 
-# === HARNESS-LOOP-GRAPH PRIVACY BOUNDARIES (15/12/2026) ===
-projects/02_qldt_ops/outputs/
-data/01_raw_inputs/
+# === HARNESS-LOOP-GRAPH PRIVACY BOUNDARIES (16/12/2026 — UNIFIED OUTPUT/DATA) ===
+output/02_qldt_ops/
+data/inputs/tkb_tong/
 docs/plans/*luong*
 legacy/archive_*/
 legacy/superseded_reports/

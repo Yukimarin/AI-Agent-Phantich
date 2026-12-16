@@ -20,4 +20,4 @@ def sync_bi_dist() -> list[Path]:
 
 if __name__ == "__main__":
     files = sync_bi_dist()
-    print(f"OK synced {len(files)} Visual BI files -> {ROOT / 'projects' / '01_rikkei_bi' / 'dist'}")
+    print(f"OK synced {len(files)} Visual BI files -> {ROOT / 'output' / '01_rikkei_bi'}")

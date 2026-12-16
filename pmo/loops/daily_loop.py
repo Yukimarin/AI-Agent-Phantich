@@ -37,13 +37,7 @@ DAILY_HIST = ROOT / "data" / "processed" / "daily_metrics_history.json"
 BASELINE_LOCK_FILE = ROOT / "config" / "pass_forecast_baseline_lock.json"
 ACTIVE_MAP_CACHE = ROOT / "data" / "processed" / "active_20_course_classes.json"
 LAST_HASH_FILE = ROOT / "data" / "processed" / "last_lark_report_hash.json"
-AI_REPORT_HTML = (
-    ROOT
-    / "output"
-    / "01_Bao_Cao_Su_Dung_Thuong_Xuyen"
-    / "HTML_Dashboards"
-    / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html"
-)
+AI_REPORT_HTML = ROOT / "output" / "01_rikkei_bi" / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html"
 
 
 def _load_dotenv() -> None:

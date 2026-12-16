@@ -1,47 +1,47 @@
 {
-  "snapshotDate": "2026-12-15",
+  "snapshotDate": "2026-12-16",
   "activeClassCount": 20,
   "totalStudents": 808,
   "summary": {
-    "elig": 712,
-    "eligPct": 88.1,
-    "green": 663,
-    "amber": 43,
+    "elig": 713,
+    "eligPct": 88.2,
+    "green": 661,
+    "amber": 45,
     "red": 102,
-    "greenPct": 82.1,
-    "amberPct": 5.3,
+    "greenPct": 81.8,
+    "amberPct": 5.6,
     "redPct": 12.6,
     "passForecastPct": 72.0,
-    "passForecastOldPct": 82.4
+    "passForecastOldPct": 82.3
   },
   "byCohort": {
     "KS25": {
       "classes": 10,
       "total": 418,
-      "elig": 355,
-      "eligPct": 84.9,
-      "green": 314,
+      "elig": 364,
+      "eligPct": 87.1,
+      "green": 316,
       "amber": 35,
-      "red": 69,
-      "greenPct": 75.1,
+      "red": 67,
+      "greenPct": 75.6,
       "amberPct": 8.4,
-      "redPct": 16.5,
+      "redPct": 16.0,
       "passForecastPct": 64.2,
-      "passForecastOldPct": 75.2
+      "passForecastOldPct": 75.1
     },
     "KS26": {
       "classes": 10,
       "total": 390,
-      "elig": 357,
-      "eligPct": 91.5,
-      "green": 349,
-      "amber": 8,
-      "red": 33,
-      "greenPct": 89.5,
-      "amberPct": 2.1,
-      "redPct": 8.5,
+      "elig": 349,
+      "eligPct": 89.5,
+      "green": 345,
+      "amber": 10,
+      "red": 35,
+      "greenPct": 88.5,
+      "amberPct": 2.6,
+      "redPct": 9.0,
       "passForecastPct": 80.4,
-      "passForecastOldPct": 90.1
+      "passForecastOldPct": 90.0
     }
   },
   "classForecasts": [
@@ -54,8 +54,8 @@
       "cdc": 1.5,
       "multEnv": 0.982,
       "total": 42,
-      "elig": 32,
-      "eligPct": 76.2,
+      "elig": 34,
+      "eligPct": 81.0,
       "cc": 9.5,
       "bt": 9.5,
       "green": 31,
@@ -64,7 +64,7 @@
       "passSafePct": 73.8,
       "passForecastPct": 49.8,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 26.4,
+      "forecastGapPct": 31.2,
       "passForecastOldPct": 70.2,
       "redPct": 26.2
     },
@@ -121,21 +121,21 @@
       "className": "HCM-KS25-CNTT7",
       "courseCode": "IT-301",
       "cdc": 1.5,
-      "multEnv": 0.964,
+      "multEnv": 0.96,
       "total": 43,
-      "elig": 32,
-      "eligPct": 74.4,
+      "elig": 35,
+      "eligPct": 81.4,
       "cc": 30.2,
       "bt": 7.0,
-      "green": 26,
+      "green": 28,
       "amber": 6,
-      "red": 11,
-      "passSafePct": 60.5,
+      "red": 9,
+      "passSafePct": 65.1,
       "passForecastPct": 59.7,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 14.7,
-      "passForecastOldPct": 72.5,
-      "redPct": 25.6
+      "forecastGapPct": 21.7,
+      "passForecastOldPct": 72.2,
+      "redPct": 20.9
     },
     {
       "cohort": "KS25",
@@ -146,8 +146,8 @@
       "cdc": 1.5,
       "multEnv": 0.962,
       "total": 42,
-      "elig": 35,
-      "eligPct": 83.3,
+      "elig": 36,
+      "eligPct": 85.7,
       "cc": 14.3,
       "bt": 7.1,
       "green": 33,
@@ -156,7 +156,7 @@
       "passSafePct": 78.6,
       "passForecastPct": 60.0,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 23.3,
+      "forecastGapPct": 25.7,
       "passForecastOldPct": 72.6,
       "redPct": 19.0
     },
@@ -190,21 +190,21 @@
       "className": "HN-K26-QTKD3",
       "courseCode": "MKT101",
       "cdc": 1.05,
-      "multEnv": 0.989,
+      "multEnv": 0.981,
       "total": 42,
-      "elig": 38,
-      "eligPct": 90.5,
-      "cc": 9.5,
+      "elig": 36,
+      "eligPct": 85.7,
+      "cc": 14.3,
       "bt": 4.8,
-      "green": 34,
-      "amber": 4,
-      "red": 4,
-      "passSafePct": 81.0,
+      "green": 30,
+      "amber": 6,
+      "red": 6,
+      "passSafePct": 71.4,
       "passForecastPct": 64.1,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 26.4,
-      "passForecastOldPct": 88.9,
-      "redPct": 9.5
+      "forecastGapPct": 21.6,
+      "passForecastOldPct": 87.9,
+      "redPct": 14.3
     },
     {
       "cohort": "KS25",
@@ -215,8 +215,8 @@
       "cdc": 1.5,
       "multEnv": 0.99,
       "total": 42,
-      "elig": 35,
-      "eligPct": 83.3,
+      "elig": 36,
+      "eligPct": 85.7,
       "cc": 7.1,
       "bt": 0.0,
       "green": 34,
@@ -225,7 +225,7 @@
       "passSafePct": 81.0,
       "passForecastPct": 64.2,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 19.1,
+      "forecastGapPct": 21.5,
       "passForecastOldPct": 80.9,
       "redPct": 19.0
     },
@@ -236,21 +236,21 @@
       "className": "HN-KS25-CNTT5",
       "courseCode": "IT-301",
       "cdc": 1.5,
-      "multEnv": 0.952,
+      "multEnv": 0.948,
       "total": 43,
-      "elig": 36,
-      "eligPct": 83.7,
-      "cc": 18.6,
+      "elig": 35,
+      "eligPct": 81.4,
+      "cc": 20.9,
       "bt": 9.3,
-      "green": 32,
+      "green": 31,
       "amber": 4,
-      "red": 7,
-      "passSafePct": 74.4,
+      "red": 8,
+      "passSafePct": 72.1,
       "passForecastPct": 64.3,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 19.4,
-      "passForecastOldPct": 70.4,
-      "redPct": 16.3
+      "forecastGapPct": 17.1,
+      "passForecastOldPct": 70.1,
+      "redPct": 18.6
     },
     {
       "cohort": "KS25",
@@ -259,11 +259,11 @@
       "className": "HN-K25-QTKD1",
       "courseCode": "DA301",
       "cdc": 1.15,
-      "multEnv": 0.929,
+      "multEnv": 0.915,
       "total": 47,
-      "elig": 42,
-      "eligPct": 89.4,
-      "cc": 44.7,
+      "elig": 43,
+      "eligPct": 91.5,
+      "cc": 53.2,
       "bt": 0.0,
       "green": 28,
       "amber": 13,
@@ -271,8 +271,8 @@
       "passSafePct": 59.6,
       "passForecastPct": 74.5,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 14.9,
-      "passForecastOldPct": 84.5,
+      "forecastGapPct": 17.0,
+      "passForecastOldPct": 83.3,
       "redPct": 12.8
     },
     {
@@ -286,7 +286,7 @@
       "total": 42,
       "elig": 42,
       "eligPct": 100.0,
-      "cc": 0.0,
+      "cc": 2.4,
       "bt": 0.0,
       "green": 42,
       "amber": 0,
@@ -305,21 +305,21 @@
       "className": "HN-K25-QTKD2",
       "courseCode": "DA301",
       "cdc": 1.15,
-      "multEnv": 0.951,
+      "multEnv": 0.96,
       "total": 36,
-      "elig": 32,
-      "eligPct": 88.9,
-      "cc": 33.3,
+      "elig": 34,
+      "eligPct": 94.4,
+      "cc": 27.8,
       "bt": 0.0,
-      "green": 25,
+      "green": 26,
       "amber": 7,
-      "red": 4,
-      "passSafePct": 69.4,
+      "red": 3,
+      "passSafePct": 72.2,
       "passForecastPct": 77.9,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 11.0,
-      "passForecastOldPct": 86.4,
-      "redPct": 11.1
+      "forecastGapPct": 16.5,
+      "passForecastOldPct": 87.2,
+      "redPct": 8.3
     },
     {
       "cohort": "KS26",
@@ -328,21 +328,21 @@
       "className": "HN-K26-QTKD1",
       "courseCode": "MKT101",
       "cdc": 1.05,
-      "multEnv": 0.979,
+      "multEnv": 0.975,
       "total": 43,
-      "elig": 38,
-      "eligPct": 88.4,
-      "cc": 13.9,
+      "elig": 37,
+      "eligPct": 86.0,
+      "cc": 16.3,
       "bt": 7.0,
-      "green": 37,
+      "green": 36,
       "amber": 1,
-      "red": 5,
-      "passSafePct": 86.0,
+      "red": 6,
+      "passSafePct": 83.7,
       "passForecastPct": 79.7,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 8.7,
-      "passForecastOldPct": 91.5,
-      "redPct": 11.6
+      "forecastGapPct": 6.3,
+      "passForecastOldPct": 91.1,
+      "redPct": 14.0
     },
     {
       "cohort": "KS26",
@@ -353,9 +353,9 @@
       "cdc": 1.25,
       "multEnv": 1.0,
       "total": 45,
-      "elig": 40,
-      "eligPct": 90.9,
-      "cc": 2.3,
+      "elig": 37,
+      "eligPct": 84.1,
+      "cc": 6.8,
       "bt": 0.0,
       "green": 43,
       "amber": 0,
@@ -363,7 +363,7 @@
       "passSafePct": 95.6,
       "passForecastPct": 80.8,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 10.1,
+      "forecastGapPct": 3.3,
       "passForecastOldPct": 87.3,
       "redPct": 4.4
     },
@@ -374,21 +374,21 @@
       "className": "HN-K26-QTKD2",
       "courseCode": "MKT101",
       "cdc": 1.05,
-      "multEnv": 0.982,
+      "multEnv": 0.986,
       "total": 43,
-      "elig": 40,
-      "eligPct": 93.0,
-      "cc": 13.9,
+      "elig": 41,
+      "eligPct": 95.3,
+      "cc": 11.6,
       "bt": 4.7,
-      "green": 37,
+      "green": 38,
       "amber": 3,
-      "red": 3,
-      "passSafePct": 86.0,
+      "red": 2,
+      "passSafePct": 88.4,
       "passForecastPct": 81.2,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 11.8,
-      "passForecastOldPct": 90.9,
-      "redPct": 7.0
+      "forecastGapPct": 14.1,
+      "passForecastOldPct": 91.4,
+      "redPct": 4.7
     },
     {
       "cohort": "KS26",
@@ -400,8 +400,8 @@
       "multEnv": 1.0,
       "total": 41,
       "elig": 39,
-      "eligPct": 95.1,
-      "cc": 2.4,
+      "eligPct": 97.5,
+      "cc": 0.0,
       "bt": 0.0,
       "green": 37,
       "amber": 0,
@@ -409,7 +409,7 @@
       "passSafePct": 90.2,
       "passForecastPct": 83.8,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 11.3,
+      "forecastGapPct": 13.7,
       "passForecastOldPct": 93.3,
       "redPct": 9.8
     },
@@ -445,9 +445,9 @@
       "cdc": 1.25,
       "multEnv": 1.0,
       "total": 42,
-      "elig": 40,
-      "eligPct": 95.2,
-      "cc": 2.4,
+      "elig": 38,
+      "eligPct": 90.5,
+      "cc": 4.8,
       "bt": 0.0,
       "green": 40,
       "amber": 0,
@@ -455,7 +455,7 @@
       "passSafePct": 95.2,
       "passForecastPct": 89.3,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 5.9,
+      "forecastGapPct": 1.2,
       "passForecastOldPct": 91.8,
       "redPct": 4.8
     },
@@ -468,8 +468,8 @@
       "cdc": 1.25,
       "multEnv": 1.0,
       "total": 41,
-      "elig": 39,
-      "eligPct": 95.1,
+      "elig": 38,
+      "eligPct": 92.7,
       "cc": 4.9,
       "bt": 0.0,
       "green": 39,
@@ -478,7 +478,7 @@
       "passSafePct": 95.1,
       "passForecastPct": 89.5,
       "passForecastLockedDate": "2026-12-15",
-      "forecastGapPct": 5.6,
+      "forecastGapPct": 3.2,
       "passForecastOldPct": 92.3,
       "redPct": 4.9
     },
@@ -527,7 +527,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 25.0,
       "predPassNew": 0.0,
-      "predPassOld": 69.7
+      "predPassOld": 69.2
     },
     {
       "code": "RE26433",
@@ -549,7 +549,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 22.2,
       "predPassNew": 0.0,
-      "predPassOld": 69.1
+      "predPassOld": 68.6
     },
     {
       "code": "B26DTQT106",
@@ -571,7 +571,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 0.0,
       "predPassNew": 0.0,
-      "predPassOld": 63.9
+      "predPassOld": 63.4
     },
     {
       "code": "SV1792",
@@ -593,7 +593,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301) · Vắng CC 46.7% (DA301)",
       "histPassRate": 75.0,
       "predPassNew": 0.0,
-      "predPassOld": 76.3
+      "predPassOld": 75.2
     },
     {
       "code": "PTIT-HCM-033",
@@ -637,7 +637,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 44.0% (IT-301)",
       "histPassRate": 60.0,
       "predPassNew": 0.0,
-      "predPassOld": 41.8
+      "predPassOld": 41.7
     },
     {
       "code": "B25DTCN286",
@@ -681,7 +681,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 0.0,
       "predPassNew": 0.0,
-      "predPassOld": 65.3
+      "predPassOld": 64.8
     },
     {
       "code": "B25DTCN133",
@@ -703,7 +703,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 40.0% (IT-301)",
       "histPassRate": 72.7,
       "predPassNew": 0.0,
-      "predPassOld": 49.3
+      "predPassOld": 49.1
     },
     {
       "code": "B25DTCN145",
@@ -725,7 +725,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 40.0% (IT-301)",
       "histPassRate": 27.3,
       "predPassNew": 0.0,
-      "predPassOld": 36.9
+      "predPassOld": 36.7
     },
     {
       "code": "B25DTCN090",
@@ -747,7 +747,29 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 40.0% (IT-301)",
       "histPassRate": 27.3,
       "predPassNew": 0.0,
-      "predPassOld": 36.9
+      "predPassOld": 36.7
+    },
+    {
+      "code": "RK2600065",
+      "fullName": "Vũ Thị Bảo Ngọc",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD3",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 37.7,
+      "currHwMiss": 0.0,
+      "currEligible": false,
+      "avgAbs": 37.7,
+      "riskTier": "RED",
+      "riskLabel": "Nguy cơ rất cao",
+      "reasons": "Chưa đủ ĐK thi (MKT101)",
+      "histPassRate": 53.3,
+      "predPassNew": 0.0,
+      "predPassOld": 78.5
     },
     {
       "code": "N25DTCN018",
@@ -791,7 +813,29 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 36.0% (IT-301)",
       "histPassRate": 23.5,
       "predPassNew": 0.0,
-      "predPassOld": 43.8
+      "predPassOld": 43.6
+    },
+    {
+      "code": "RK2600064",
+      "fullName": "Đặng Trần Quang",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD3",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 36.0,
+      "currHwMiss": 0.0,
+      "currEligible": false,
+      "avgAbs": 36.0,
+      "riskTier": "RED",
+      "riskLabel": "Nguy cơ rất cao",
+      "reasons": "Chưa đủ ĐK thi (MKT101)",
+      "histPassRate": 53.3,
+      "predPassNew": 0.0,
+      "predPassOld": 78.7
     },
     {
       "code": "B26DTQT022",
@@ -813,7 +857,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 0.0,
       "predPassNew": 0.0,
-      "predPassOld": 65.8
+      "predPassOld": 66.1
     },
     {
       "code": "RK2600076",
@@ -835,7 +879,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 33.3,
       "predPassNew": 0.0,
-      "predPassOld": 74.1
+      "predPassOld": 73.8
     },
     {
       "code": "RK2600069",
@@ -857,7 +901,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 77.8,
       "predPassNew": 0.0,
-      "predPassOld": 85.4
+      "predPassOld": 85.7
     },
     {
       "code": "N25DTCN103",
@@ -945,7 +989,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 54.5,
       "predPassNew": 0.0,
-      "predPassOld": 79.6
+      "predPassOld": 79.3
     },
     {
       "code": "B25DTCN241",
@@ -1011,29 +1055,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 26.0% (IT-301)",
       "histPassRate": 33.3,
       "predPassNew": 0.0,
-      "predPassOld": 56.9
-    },
-    {
-      "code": "RK2600072",
-      "fullName": "Nguyễn Minh Hiếu 7",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD2",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 24.4,
-      "currHwMiss": 0.0,
-      "currEligible": false,
-      "avgAbs": 24.4,
-      "riskTier": "RED",
-      "riskLabel": "Nguy cơ rất cao",
-      "reasons": "Chưa đủ ĐK thi (MKT101)",
-      "histPassRate": 66.7,
-      "predPassNew": 0.0,
-      "predPassOld": 83.8
+      "predPassOld": 56.7
     },
     {
       "code": "B25DTQT097",
@@ -1055,7 +1077,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301) · Vắng CC 23.3% (DA301)",
       "histPassRate": 93.8,
       "predPassNew": 0.0,
-      "predPassOld": 84.4
+      "predPassOld": 83.1
     },
     {
       "code": "RK2600079",
@@ -1077,7 +1099,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 44.4,
       "predPassNew": 0.0,
-      "predPassOld": 78.3
+      "predPassOld": 78.0
     },
     {
       "code": "B26DTQT027",
@@ -1099,7 +1121,7 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 66.7,
       "predPassNew": 0.0,
-      "predPassOld": 83.8
+      "predPassOld": 83.5
     },
     {
       "code": "PTIT-HCM-009",
@@ -1121,7 +1143,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 22.0% (IT-301)",
       "histPassRate": 18.8,
       "predPassNew": 0.0,
-      "predPassOld": 51.5
+      "predPassOld": 51.3
     },
     {
       "code": "PTIT-HCM-066",
@@ -1143,7 +1165,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301) · Vắng CC 22.0% (IT-301)",
       "histPassRate": 35.7,
       "predPassNew": 0.0,
-      "predPassOld": 58.0
+      "predPassOld": 57.8
     },
     {
       "code": "B25DTCN116",
@@ -1187,7 +1209,29 @@
       "reasons": "Chưa đủ ĐK thi (MKT101)",
       "histPassRate": 61.1,
       "predPassNew": 0.0,
-      "predPassOld": 82.5
+      "predPassOld": 82.1
+    },
+    {
+      "code": "B26DTQT075",
+      "fullName": "Nguyễn Công Cảnh",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD1",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 20.3,
+      "currHwMiss": 0.0,
+      "currEligible": false,
+      "avgAbs": 20.3,
+      "riskTier": "RED",
+      "riskLabel": "Nguy cơ rất cao",
+      "reasons": "Chưa đủ ĐK thi (MKT101)",
+      "histPassRate": 33.3,
+      "predPassNew": 0.0,
+      "predPassOld": 75.6
     },
     {
       "code": "N25DTCN093",
@@ -1231,7 +1275,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301)",
       "histPassRate": 53.3,
       "predPassNew": 0.0,
-      "predPassOld": 65.0
+      "predPassOld": 64.7
     },
     {
       "code": "B25DTQ067",
@@ -1253,7 +1297,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 100.0,
       "predPassNew": 0.0,
-      "predPassOld": 89.1
+      "predPassOld": 89.9
     },
     {
       "code": "PTIT-HCM-021",
@@ -1451,7 +1495,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301)",
       "histPassRate": 72.7,
       "predPassNew": 0.0,
-      "predPassOld": 71.8
+      "predPassOld": 71.5
     },
     {
       "code": "B25DTQT066",
@@ -1473,7 +1517,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 100.0,
       "predPassNew": 0.0,
-      "predPassOld": 87.2
+      "predPassOld": 85.9
     },
     {
       "code": "N25DTCN026",
@@ -1539,7 +1583,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301)",
       "histPassRate": 50.0,
       "predPassNew": 0.0,
-      "predPassOld": 64.0
+      "predPassOld": 63.7
     },
     {
       "code": "B25DTCN098",
@@ -1605,7 +1649,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 75.0,
       "predPassNew": 0.0,
-      "predPassOld": 78.1
+      "predPassOld": 76.9
     },
     {
       "code": "B25DTQT021",
@@ -1627,7 +1671,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 93.8,
       "predPassNew": 0.0,
-      "predPassOld": 85.0
+      "predPassOld": 83.7
     },
     {
       "code": "D25TXQT03-B",
@@ -1649,7 +1693,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 100.0,
       "predPassNew": 0.0,
-      "predPassOld": 87.3
+      "predPassOld": 86.0
     },
     {
       "code": "B25DTQT100",
@@ -1671,7 +1715,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 81.2,
       "predPassNew": 0.0,
-      "predPassOld": 82.3
+      "predPassOld": 83.1
     },
     {
       "code": "B25DTCN148",
@@ -2353,7 +2397,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301)",
       "histPassRate": 80.0,
       "predPassNew": 0.0,
-      "predPassOld": 76.1
+      "predPassOld": 75.8
     },
     {
       "code": "N25DTCN129",
@@ -2375,7 +2419,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301)",
       "histPassRate": 50.0,
       "predPassNew": 0.0,
-      "predPassOld": 64.6
+      "predPassOld": 64.3
     },
     {
       "code": "B25DTQT080",
@@ -2397,7 +2441,7 @@
       "reasons": "Chưa đủ ĐK thi (DA301)",
       "histPassRate": 100.0,
       "predPassNew": 0.0,
-      "predPassOld": 89.9
+      "predPassOld": 90.7
     },
     {
       "code": "PTIT-HN-228",
@@ -2595,7 +2639,7 @@
       "reasons": "Chưa đủ ĐK thi (IT-301)",
       "histPassRate": 72.7,
       "predPassNew": 0.0,
-      "predPassOld": 72.5
+      "predPassOld": 72.2
     },
     {
       "code": "B25DTCN14",
@@ -2620,50 +2664,6 @@
       "predPassOld": 70.0
     },
     {
-      "code": "RK2600065",
-      "fullName": "Vũ Thị Bảo Ngọc",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD3",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 37.7,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 37.7,
-      "riskTier": "AMBER",
-      "riskLabel": "Cần kèm sát",
-      "reasons": "Cần đôn đốc CC/BT (MKT101)",
-      "histPassRate": 53.3,
-      "predPassNew": 0.0,
-      "predPassOld": 79.1
-    },
-    {
-      "code": "RK2600064",
-      "fullName": "Đặng Trần Quang",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD3",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 36.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 36.0,
-      "riskTier": "AMBER",
-      "riskLabel": "Cần kèm sát",
-      "reasons": "Cần đôn đốc CC/BT (MKT101)",
-      "histPassRate": 53.3,
-      "predPassNew": 0.0,
-      "predPassOld": 79.4
-    },
-    {
       "code": "B26DTQT024",
       "fullName": "Đỗ Tiến Anh",
       "cohort": "KS26",
@@ -2683,7 +2683,7 @@
       "reasons": "Cần đôn đốc CC/BT (MKT101)",
       "histPassRate": 50.0,
       "predPassNew": 0.0,
-      "predPassOld": 78.9
+      "predPassOld": 78.3
     },
     {
       "code": "RK2600083",
@@ -2705,7 +2705,73 @@
       "reasons": "Cần đôn đốc CC/BT (MKT101)",
       "histPassRate": 25.0,
       "predPassNew": 0.0,
-      "predPassOld": 73.6
+      "predPassOld": 73.0
+    },
+    {
+      "code": "RE26432",
+      "fullName": "Nguyễn Thị Yến Linh",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD3",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Bảo lưu quay lại học",
+      "isInactiveAcademic": false,
+      "currAbs": 25.1,
+      "currHwMiss": 0.0,
+      "currEligible": true,
+      "avgAbs": 25.1,
+      "riskTier": "AMBER",
+      "riskLabel": "Cần kèm sát",
+      "reasons": "Cần đôn đốc CC/BT (MKT101)",
+      "histPassRate": 63.6,
+      "predPassNew": 0.0,
+      "predPassOld": 82.9
+    },
+    {
+      "code": "RK2600074",
+      "fullName": "Lê Thị Thanh Vân",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD3",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 24.6,
+      "currHwMiss": 0.0,
+      "currEligible": true,
+      "avgAbs": 24.6,
+      "riskTier": "AMBER",
+      "riskLabel": "Cần kèm sát",
+      "reasons": "Cần đôn đốc CC/BT (MKT101)",
+      "histPassRate": 55.6,
+      "predPassNew": 0.0,
+      "predPassOld": 81.0
+    },
+    {
+      "code": "RK2600072",
+      "fullName": "Nguyễn Minh Hiếu 7",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD2",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 24.4,
+      "currHwMiss": 0.0,
+      "currEligible": true,
+      "avgAbs": 24.4,
+      "riskTier": "AMBER",
+      "riskLabel": "Cần kèm sát",
+      "reasons": "Cần đôn đốc CC/BT (MKT101)",
+      "histPassRate": 66.7,
+      "predPassNew": 0.0,
+      "predPassOld": 84.1
     },
     {
       "code": "RK2600073",
@@ -2727,7 +2793,29 @@
       "reasons": "Cần đôn đốc CC/BT (MKT101)",
       "histPassRate": 55.6,
       "predPassNew": 0.0,
-      "predPassOld": 81.1
+      "predPassOld": 81.5
+    },
+    {
+      "code": "RK2600068",
+      "fullName": "Trịnh Bảo Châu",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD3",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 22.8,
+      "currHwMiss": 0.0,
+      "currEligible": true,
+      "avgAbs": 22.8,
+      "riskTier": "AMBER",
+      "riskLabel": "Cần kèm sát",
+      "reasons": "Cần đôn đốc CC/BT (MKT101)",
+      "histPassRate": 66.7,
+      "predPassNew": 0.0,
+      "predPassOld": 83.9
     },
     {
       "code": "RK2600071",
@@ -2749,29 +2837,29 @@
       "reasons": "Cần đôn đốc CC/BT (MKT101)",
       "histPassRate": 46.7,
       "predPassNew": 0.0,
-      "predPassOld": 79.2
+      "predPassOld": 79.5
     },
     {
-      "code": "B26DTQT075",
-      "fullName": "Nguyễn Công Cảnh",
+      "code": "RK2600066",
+      "fullName": "Đỗ Thùy Linh",
       "cohort": "KS26",
       "campus": "HN",
       "major": "QTKD",
-      "className": "HN-K26-QTKD1",
+      "className": "HN-K26-QTKD3",
       "courseCode": "MKT101",
       "lmsStatus": "ĐANG HỌC",
       "masterStatus": "Đang theo học",
       "isInactiveAcademic": false,
-      "currAbs": 20.3,
+      "currAbs": 20.5,
       "currHwMiss": 0.0,
       "currEligible": true,
-      "avgAbs": 20.3,
+      "avgAbs": 20.5,
       "riskTier": "AMBER",
       "riskLabel": "Cần kèm sát",
       "reasons": "Cần đôn đốc CC/BT (MKT101)",
-      "histPassRate": 33.3,
+      "histPassRate": 72.2,
       "predPassNew": 0.0,
-      "predPassOld": 75.9
+      "predPassOld": 85.7
     },
     {
       "code": "N25DTCN014",
@@ -2792,30 +2880,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 20.0% (IT-301)",
       "histPassRate": 50.0,
-      "predPassNew": 67.4,
-      "predPassOld": 63.6
-    },
-    {
-      "code": "RE26435",
-      "fullName": "Đặng Trần Tiệp 2",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD2",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Chuyển ngành",
-      "isInactiveAcademic": false,
-      "currAbs": 19.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 19.0,
-      "riskTier": "AMBER",
-      "riskLabel": "Cần kèm sát",
-      "reasons": "Cần đôn đốc CC/BT (MKT101)",
-      "histPassRate": 63.6,
-      "predPassNew": 87.2,
-      "predPassOld": 83.9
+      "predPassNew": 67.2,
+      "predPassOld": 63.4
     },
     {
       "code": "PTIT-HN-065",
@@ -2858,8 +2924,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 16.7% (DA301)",
       "histPassRate": 87.5,
-      "predPassNew": 85.7,
-      "predPassOld": 82.4
+      "predPassNew": 84.4,
+      "predPassOld": 81.1
     },
     {
       "code": "B25DTQT029",
@@ -2880,8 +2946,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 16.7% (DA301)",
       "histPassRate": 81.2,
-      "predPassNew": 83.3,
-      "predPassOld": 80.1
+      "predPassNew": 82.0,
+      "predPassOld": 78.8
     },
     {
       "code": "SV1707",
@@ -2902,8 +2968,30 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 16.7% (DA301)",
       "histPassRate": 93.8,
-      "predPassNew": 88.1,
-      "predPassOld": 84.7
+      "predPassNew": 86.8,
+      "predPassOld": 83.4
+    },
+    {
+      "code": "B26DTQT036",
+      "fullName": "Nguyễn Gia Hân",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD1",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Đang theo học",
+      "isInactiveAcademic": false,
+      "currAbs": 14.6,
+      "currHwMiss": 0.0,
+      "currEligible": true,
+      "avgAbs": 14.6,
+      "riskTier": "AMBER",
+      "riskLabel": "Cần kèm sát",
+      "reasons": "Cần đôn đốc CC/BT (MKT101)",
+      "histPassRate": 75.0,
+      "predPassNew": 90.1,
+      "predPassOld": 86.6
     },
     {
       "code": "N25DTCN113",
@@ -2924,8 +3012,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 14.0% (IT-301)",
       "histPassRate": 50.0,
-      "predPassNew": 67.7,
-      "predPassOld": 63.9
+      "predPassNew": 67.5,
+      "predPassOld": 63.6
     },
     {
       "code": "B25DTCN120",
@@ -2946,8 +3034,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 14.0% (IT-301)",
       "histPassRate": 54.5,
-      "predPassNew": 68.8,
-      "predPassOld": 64.9
+      "predPassNew": 68.5,
+      "predPassOld": 64.6
     },
     {
       "code": "B25DTQT096",
@@ -2968,8 +3056,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 13.3% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 90.7,
-      "predPassOld": 87.2
+      "predPassNew": 89.3,
+      "predPassOld": 85.9
     },
     {
       "code": "B25DTQT121",
@@ -2990,8 +3078,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 13.3% (DA301)",
       "histPassRate": 62.5,
-      "predPassNew": 78.0,
-      "predPassOld": 75.0
+      "predPassNew": 78.7,
+      "predPassOld": 75.7
     },
     {
       "code": "B25DTQT072",
@@ -3012,8 +3100,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 13.3% (DA301)",
       "histPassRate": 81.2,
-      "predPassNew": 85.4,
-      "predPassOld": 82.1
+      "predPassNew": 86.2,
+      "predPassOld": 82.9
     },
     {
       "code": "N25DTCN102",
@@ -3034,8 +3122,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 12.0% (IT-301)",
       "histPassRate": 50.0,
-      "predPassNew": 67.8,
-      "predPassOld": 64.0
+      "predPassNew": 67.6,
+      "predPassOld": 63.7
     },
     {
       "code": "PTIT-HN-250",
@@ -3078,8 +3166,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 12.0% (IT-301)",
       "histPassRate": 54.5,
-      "predPassNew": 68.9,
-      "predPassOld": 65.0
+      "predPassNew": 68.6,
+      "predPassOld": 64.7
     },
     {
       "code": "PTIT-K25-16",
@@ -3100,8 +3188,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 12.0% (IT-301)",
       "histPassRate": 76.0,
-      "predPassNew": 77.5,
-      "predPassOld": 73.1
+      "predPassNew": 77.2,
+      "predPassOld": 72.8
     },
     {
       "code": "PTIT-HCM-041",
@@ -3144,8 +3232,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (IT-301)",
       "histPassRate": 80.0,
-      "predPassNew": 80.2,
-      "predPassOld": 75.7
+      "predPassNew": 79.9,
+      "predPassOld": 75.4
     },
     {
       "code": "N25DTCN005",
@@ -3166,8 +3254,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (IT-301)",
       "histPassRate": 80.0,
-      "predPassNew": 80.2,
-      "predPassOld": 75.7
+      "predPassNew": 79.9,
+      "predPassOld": 75.4
     },
     {
       "code": "N25DTCN017",
@@ -3188,8 +3276,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (IT-301)",
       "histPassRate": 60.0,
-      "predPassNew": 72.0,
-      "predPassOld": 68.0
+      "predPassNew": 71.7,
+      "predPassOld": 67.7
     },
     {
       "code": "SV1734",
@@ -3210,8 +3298,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 93.8,
-      "predPassNew": 88.4,
-      "predPassOld": 85.0
+      "predPassNew": 87.1,
+      "predPassOld": 83.7
     },
     {
       "code": "B25DTQ099",
@@ -3232,8 +3320,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 93.8,
-      "predPassNew": 88.4,
-      "predPassOld": 85.0
+      "predPassNew": 87.1,
+      "predPassOld": 83.7
     },
     {
       "code": "B25DTQT107",
@@ -3254,8 +3342,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 90.8,
-      "predPassOld": 87.3
+      "predPassNew": 89.5,
+      "predPassOld": 86.0
     },
     {
       "code": "B25DTQT048",
@@ -3276,8 +3364,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 90.8,
-      "predPassOld": 87.3
+      "predPassNew": 89.5,
+      "predPassOld": 86.0
     },
     {
       "code": "B25DTQT054",
@@ -3298,8 +3386,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 90.8,
-      "predPassOld": 87.3
+      "predPassNew": 89.5,
+      "predPassOld": 86.0
     },
     {
       "code": "B25DTQT031",
@@ -3320,8 +3408,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 90.8,
-      "predPassOld": 87.3
+      "predPassNew": 89.5,
+      "predPassOld": 86.0
     },
     {
       "code": "SV1789",
@@ -3342,8 +3430,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 81.2,
-      "predPassNew": 83.6,
-      "predPassOld": 80.4
+      "predPassNew": 82.3,
+      "predPassOld": 79.1
     },
     {
       "code": "B25DTQT085",
@@ -3364,8 +3452,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 90.8,
-      "predPassOld": 87.3
+      "predPassNew": 89.5,
+      "predPassOld": 86.0
     },
     {
       "code": "B25DTQT064",
@@ -3386,8 +3474,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 87.5,
-      "predPassNew": 86.0,
-      "predPassOld": 82.7
+      "predPassNew": 84.7,
+      "predPassOld": 81.4
     },
     {
       "code": "B25DTQT115",
@@ -3408,8 +3496,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.9,
+      "predPassOld": 90.3
     },
     {
       "code": "B25DTQT104",
@@ -3430,8 +3518,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 93.8,
-      "predPassNew": 90.5,
-      "predPassOld": 87.0
+      "predPassNew": 91.4,
+      "predPassOld": 87.9
     },
     {
       "code": "B25DTQT061",
@@ -3452,8 +3540,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 68.8,
-      "predPassNew": 80.6,
-      "predPassOld": 77.5
+      "predPassNew": 81.4,
+      "predPassOld": 78.3
     },
     {
       "code": "B25DTQT057",
@@ -3474,8 +3562,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 93.8,
-      "predPassNew": 90.5,
-      "predPassOld": 87.0
+      "predPassNew": 91.4,
+      "predPassOld": 87.9
     },
     {
       "code": "B25DTQT019",
@@ -3496,8 +3584,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (DA301)",
       "histPassRate": 100.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.9,
+      "predPassOld": 90.3
     },
     {
       "code": "PTIT-HN-109",
@@ -3562,8 +3650,8 @@
       "riskLabel": "Cần kèm sát",
       "reasons": "Vắng CC 10.0% (IT-301)",
       "histPassRate": 76.0,
-      "predPassNew": 77.6,
-      "predPassOld": 73.2
+      "predPassNew": 77.3,
+      "predPassOld": 72.9
     },
     {
       "code": "N26DTCN050",
@@ -5564,8 +5652,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 80.0,
-      "predPassNew": 80.7,
-      "predPassOld": 76.1
+      "predPassNew": 80.4,
+      "predPassOld": 75.8
     },
     {
       "code": "N25DTCN015",
@@ -5586,8 +5674,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 60.0,
-      "predPassNew": 72.5,
-      "predPassOld": 68.4
+      "predPassNew": 72.2,
+      "predPassOld": 68.2
     },
     {
       "code": "N25DTCN081",
@@ -5608,8 +5696,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "N25DTCN053",
@@ -5630,8 +5718,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "N25DTCN088",
@@ -5652,8 +5740,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "1656",
@@ -5674,8 +5762,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 80.0,
-      "predPassNew": 80.7,
-      "predPassOld": 76.1
+      "predPassNew": 80.4,
+      "predPassOld": 75.8
     },
     {
       "code": "1691",
@@ -5696,8 +5784,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.0,
-      "predPassNew": 84.8,
-      "predPassOld": 80.0
+      "predPassNew": 84.5,
+      "predPassOld": 79.7
     },
     {
       "code": "N25DTCN130",
@@ -5718,8 +5806,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "N25DTCN032",
@@ -5740,8 +5828,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 80.0,
-      "predPassNew": 80.7,
-      "predPassOld": 76.1
+      "predPassNew": 80.4,
+      "predPassOld": 75.8
     },
     {
       "code": "N25DTCN047",
@@ -5762,8 +5850,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "N25DTCN097",
@@ -5784,8 +5872,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "1627",
@@ -5806,8 +5894,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "N25DTCN123",
@@ -5828,8 +5916,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 80.0,
-      "predPassNew": 80.7,
-      "predPassOld": 76.1
+      "predPassNew": 80.4,
+      "predPassOld": 75.8
     },
     {
       "code": "N25DTCN080",
@@ -5850,8 +5938,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 88.9,
-      "predPassOld": 83.9
+      "predPassNew": 88.5,
+      "predPassOld": 83.5
     },
     {
       "code": "N25DTCN111",
@@ -5872,8 +5960,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.0,
-      "predPassNew": 84.8,
-      "predPassOld": 80.0
+      "predPassNew": 84.5,
+      "predPassOld": 79.7
     },
     {
       "code": "B25DTQT081",
@@ -5894,8 +5982,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT111",
@@ -5916,8 +6004,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT103",
@@ -5938,8 +6026,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT123",
@@ -5960,8 +6048,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "SV1738",
@@ -5982,8 +6070,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT024",
@@ -6004,8 +6092,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 88.9,
-      "predPassOld": 85.5
+      "predPassNew": 87.5,
+      "predPassOld": 84.2
     },
     {
       "code": "B25DTQT040",
@@ -6026,8 +6114,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 88.9,
-      "predPassOld": 85.5
+      "predPassNew": 87.5,
+      "predPassOld": 84.2
     },
     {
       "code": "B25DTQT016",
@@ -6048,8 +6136,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 88.9,
-      "predPassOld": 85.5
+      "predPassNew": 87.5,
+      "predPassOld": 84.2
     },
     {
       "code": "SV1695",
@@ -6070,8 +6158,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT120",
@@ -6092,8 +6180,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 81.7,
-      "predPassOld": 78.5
+      "predPassNew": 80.4,
+      "predPassOld": 77.3
     },
     {
       "code": "B25DTQT025",
@@ -6114,8 +6202,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 86.5,
-      "predPassOld": 83.2
+      "predPassNew": 85.2,
+      "predPassOld": 81.9
     },
     {
       "code": "B25DTQT075",
@@ -6136,8 +6224,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT052",
@@ -6158,8 +6246,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT030",
@@ -6180,8 +6268,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT073",
@@ -6202,8 +6290,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 86.5,
-      "predPassOld": 83.2
+      "predPassNew": 85.2,
+      "predPassOld": 81.9
     },
     {
       "code": "B25DTQT059",
@@ -6224,8 +6312,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT050",
@@ -6246,8 +6334,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 88.9,
-      "predPassOld": 85.5
+      "predPassNew": 87.5,
+      "predPassOld": 84.2
     },
     {
       "code": "B25DTQT049",
@@ -6268,8 +6356,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT070",
@@ -6290,8 +6378,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT124",
@@ -6312,8 +6400,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 88.9,
-      "predPassOld": 85.5
+      "predPassNew": 87.5,
+      "predPassOld": 84.2
     },
     {
       "code": "B25DTQT026",
@@ -6334,8 +6422,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 91.3,
-      "predPassOld": 87.8
+      "predPassNew": 89.9,
+      "predPassOld": 86.5
     },
     {
       "code": "B25DTQT044",
@@ -6356,8 +6444,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 81.7,
-      "predPassOld": 78.5
+      "predPassNew": 80.4,
+      "predPassOld": 77.3
     },
     {
       "code": "D25DTQT088",
@@ -6378,8 +6466,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 81.7,
-      "predPassOld": 78.5
+      "predPassNew": 80.4,
+      "predPassOld": 77.3
     },
     {
       "code": "SV1774",
@@ -6400,8 +6488,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 66.7,
-      "predPassNew": 78.4,
-      "predPassOld": 75.4
+      "predPassNew": 77.2,
+      "predPassOld": 74.3
     },
     {
       "code": "B25DTQT060",
@@ -6422,8 +6510,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 86.5,
-      "predPassOld": 83.2
+      "predPassNew": 85.2,
+      "predPassOld": 81.9
     },
     {
       "code": "B25DTQT023",
@@ -6444,8 +6532,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 88.9,
-      "predPassOld": 85.5
+      "predPassNew": 87.5,
+      "predPassOld": 84.2
     },
     {
       "code": "B25DTQT093",
@@ -6466,8 +6554,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 62.5,
-      "predPassNew": 76.8,
-      "predPassOld": 73.9
+      "predPassNew": 75.7,
+      "predPassOld": 72.7
     },
     {
       "code": "B25DTQT053",
@@ -6488,8 +6576,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 85.7,
-      "predPassNew": 85.8,
-      "predPassOld": 82.5
+      "predPassNew": 84.5,
+      "predPassOld": 81.2
     },
     {
       "code": "B25TQT038",
@@ -6510,8 +6598,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT084",
@@ -6532,8 +6620,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT105",
@@ -6554,8 +6642,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 88.5,
-      "predPassOld": 85.1
+      "predPassNew": 89.4,
+      "predPassOld": 85.9
     },
     {
       "code": "B25DTQT074",
@@ -6576,8 +6664,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 91.0,
-      "predPassOld": 87.5
+      "predPassNew": 91.9,
+      "predPassOld": 88.3
     },
     {
       "code": "B25DTQT015",
@@ -6598,8 +6686,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT092",
@@ -6620,8 +6708,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "SV1764",
@@ -6642,8 +6730,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 83.6,
-      "predPassOld": 80.4
+      "predPassNew": 84.4,
+      "predPassOld": 81.1
     },
     {
       "code": "B25DTQT094",
@@ -6664,8 +6752,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 88.5,
-      "predPassOld": 85.1
+      "predPassNew": 89.4,
+      "predPassOld": 85.9
     },
     {
       "code": "B25DTQT071",
@@ -6686,8 +6774,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "SV1694",
@@ -6708,8 +6796,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 68.8,
-      "predPassNew": 81.1,
-      "predPassOld": 78.0
+      "predPassNew": 81.9,
+      "predPassOld": 78.7
     },
     {
       "code": "B25DTQT108",
@@ -6730,8 +6818,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 91.0,
-      "predPassOld": 87.5
+      "predPassNew": 91.9,
+      "predPassOld": 88.3
     },
     {
       "code": "B25DTQT082",
@@ -6752,8 +6840,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT051",
@@ -6774,8 +6862,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 81.2,
-      "predPassNew": 86.0,
-      "predPassOld": 82.7
+      "predPassNew": 86.9,
+      "predPassOld": 83.5
     },
     {
       "code": "B25DTQT032",
@@ -6796,8 +6884,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT022",
@@ -6818,8 +6906,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT018",
@@ -6840,8 +6928,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 91.0,
-      "predPassOld": 87.5
+      "predPassNew": 91.9,
+      "predPassOld": 88.3
     },
     {
       "code": "B25DTQT041",
@@ -6862,8 +6950,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "SVQTKD1807",
@@ -6884,8 +6972,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 93.8,
-      "predPassNew": 91.0,
-      "predPassOld": 87.5
+      "predPassNew": 91.9,
+      "predPassOld": 88.3
     },
     {
       "code": "B25DTQT126",
@@ -6906,8 +6994,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 88.5,
-      "predPassOld": 85.1
+      "predPassNew": 89.4,
+      "predPassOld": 85.9
     },
     {
       "code": "B25DTQT014",
@@ -6928,8 +7016,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT045",
@@ -6950,8 +7038,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 56.2,
-      "predPassNew": 76.2,
-      "predPassOld": 73.2
+      "predPassNew": 76.9,
+      "predPassOld": 73.9
     },
     {
       "code": "B25DTQT077",
@@ -6972,8 +7060,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 87.5,
-      "predPassNew": 88.5,
-      "predPassOld": 85.1
+      "predPassNew": 89.4,
+      "predPassOld": 85.9
     },
     {
       "code": "B25DTQT106",
@@ -6994,8 +7082,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT062",
@@ -7016,8 +7104,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT101",
@@ -7038,8 +7126,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTQT089",
@@ -7060,8 +7148,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 93.5,
-      "predPassOld": 89.9
+      "predPassNew": 94.4,
+      "predPassOld": 90.7
     },
     {
       "code": "B25DTCN100",
@@ -10096,8 +10184,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "PTIT-K25",
@@ -10118,8 +10206,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 63.6,
-      "predPassNew": 73.1,
-      "predPassOld": 69.0
+      "predPassNew": 72.8,
+      "predPassOld": 68.7
     },
     {
       "code": "B25DTCN236",
@@ -10140,8 +10228,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN235",
@@ -10162,8 +10250,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.9,
-      "predPassNew": 84.1,
-      "predPassOld": 79.4
+      "predPassNew": 83.8,
+      "predPassOld": 79.1
     },
     {
       "code": "B25DTCN099",
@@ -10184,8 +10272,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 66.7,
-      "predPassNew": 74.4,
-      "predPassOld": 70.1
+      "predPassNew": 74.1,
+      "predPassOld": 69.9
     },
     {
       "code": "B25DTCN265",
@@ -10206,8 +10294,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 63.6,
-      "predPassNew": 73.1,
-      "predPassOld": 69.0
+      "predPassNew": 72.8,
+      "predPassOld": 68.7
     },
     {
       "code": "B25DTCN309",
@@ -10228,8 +10316,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 67.6,
-      "predPassOld": 63.8
+      "predPassNew": 67.4,
+      "predPassOld": 63.5
     },
     {
       "code": "PTIT-HN-041",
@@ -10250,8 +10338,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 55.6,
-      "predPassNew": 69.9,
-      "predPassOld": 65.9
+      "predPassNew": 69.6,
+      "predPassOld": 65.6
     },
     {
       "code": "1642",
@@ -10272,8 +10360,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.0,
-      "predPassNew": 83.8,
-      "predPassOld": 79.0
+      "predPassNew": 83.4,
+      "predPassOld": 78.7
     },
     {
       "code": "B25DTCN071",
@@ -10294,8 +10382,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN132",
@@ -10316,8 +10404,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.9,
-      "predPassNew": 84.1,
-      "predPassOld": 79.4
+      "predPassNew": 83.8,
+      "predPassOld": 79.1
     },
     {
       "code": "1678",
@@ -10338,8 +10426,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 67.6,
-      "predPassOld": 63.8
+      "predPassNew": 67.4,
+      "predPassOld": 63.5
     },
     {
       "code": "B25DTCN173",
@@ -10360,8 +10448,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "SV1462",
@@ -10382,8 +10470,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 33.3,
-      "predPassNew": 60.9,
-      "predPassOld": 57.4
+      "predPassNew": 60.6,
+      "predPassOld": 57.2
     },
     {
       "code": "SV1441",
@@ -10404,8 +10492,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN162",
@@ -10426,8 +10514,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN118",
@@ -10448,8 +10536,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 25.0,
-      "predPassNew": 57.5,
-      "predPassOld": 54.3
+      "predPassNew": 57.3,
+      "predPassOld": 54.1
     },
     {
       "code": "B25DTCN125",
@@ -10470,8 +10558,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN202",
@@ -10492,8 +10580,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.9,
-      "predPassNew": 84.1,
-      "predPassOld": 79.4
+      "predPassNew": 83.8,
+      "predPassOld": 79.1
     },
     {
       "code": "B25DTCN107",
@@ -10514,8 +10602,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 67.6,
-      "predPassOld": 63.8
+      "predPassNew": 67.4,
+      "predPassOld": 63.5
     },
     {
       "code": "B25DTCN096",
@@ -10536,8 +10624,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.9,
-      "predPassNew": 84.1,
-      "predPassOld": 79.4
+      "predPassNew": 83.8,
+      "predPassOld": 79.1
     },
     {
       "code": "B25DTCN201",
@@ -10558,8 +10646,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 67.6,
-      "predPassOld": 63.8
+      "predPassNew": 67.4,
+      "predPassOld": 63.5
     },
     {
       "code": "B25DTCN092",
@@ -10580,8 +10668,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.9,
-      "predPassNew": 84.1,
-      "predPassOld": 79.4
+      "predPassNew": 83.8,
+      "predPassOld": 79.1
     },
     {
       "code": "PTIT-HN-186",
@@ -10602,8 +10690,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 47.1,
-      "predPassNew": 66.4,
-      "predPassOld": 62.7
+      "predPassNew": 66.2,
+      "predPassOld": 62.4
     },
     {
       "code": "PTIT-HN-055",
@@ -10624,8 +10712,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 31.2,
-      "predPassNew": 60.1,
-      "predPassOld": 56.7
+      "predPassNew": 59.8,
+      "predPassOld": 56.4
     },
     {
       "code": "B25DTCN172",
@@ -10646,8 +10734,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 33.3,
-      "predPassNew": 60.9,
-      "predPassOld": 57.4
+      "predPassNew": 60.6,
+      "predPassOld": 57.2
     },
     {
       "code": "PTIT-HN-124",
@@ -10668,8 +10756,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 72.2,
-      "predPassNew": 76.6,
-      "predPassOld": 72.3
+      "predPassNew": 76.3,
+      "predPassOld": 72.0
     },
     {
       "code": "PTIT-HNK23-054",
@@ -10690,8 +10778,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 57.1,
-      "predPassNew": 70.5,
-      "predPassOld": 66.5
+      "predPassNew": 70.2,
+      "predPassOld": 66.2
     },
     {
       "code": "B25DTCN109",
@@ -10712,8 +10800,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN221",
@@ -10734,8 +10822,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN281",
@@ -10756,8 +10844,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 90.9,
-      "predPassNew": 84.1,
-      "predPassOld": 79.4
+      "predPassNew": 83.8,
+      "predPassOld": 79.1
     },
     {
       "code": "B25DTCN186",
@@ -10778,8 +10866,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
-      "predPassNew": 87.8,
-      "predPassOld": 82.8
+      "predPassNew": 87.5,
+      "predPassOld": 82.5
     },
     {
       "code": "B25DTCN224",
@@ -10800,8 +10888,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 72.7,
-      "predPassNew": 76.8,
-      "predPassOld": 72.5
+      "predPassNew": 76.5,
+      "predPassOld": 72.2
     },
     {
       "code": "B25DTCN123",
@@ -10822,8 +10910,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 72.7,
-      "predPassNew": 76.0,
-      "predPassOld": 71.7
+      "predPassNew": 75.7,
+      "predPassOld": 71.4
     },
     {
       "code": "RK2600100",
@@ -12605,7 +12693,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT082",
@@ -12627,7 +12715,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600101",
@@ -12649,7 +12737,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600085",
@@ -12671,7 +12759,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600121",
@@ -12693,7 +12781,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT113",
@@ -12715,7 +12803,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT048",
@@ -12737,7 +12825,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT050",
@@ -12759,7 +12847,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT099",
@@ -12781,7 +12869,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT091",
@@ -12803,7 +12891,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT109",
@@ -12825,7 +12913,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT047",
@@ -12846,8 +12934,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "B26DTQT046",
@@ -12869,7 +12957,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT043",
@@ -12891,29 +12979,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
-    },
-    {
-      "code": "B26DTQT036",
-      "fullName": "Nguyễn Gia Hân",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD1",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 0.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 14.6,
-      "riskTier": "GREEN",
-      "riskLabel": "An toàn",
-      "reasons": "Chuyên cần & học tập ổn định",
-      "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT087",
@@ -12934,8 +13000,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "B26DTQT069",
@@ -12957,7 +13023,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600095",
@@ -12979,7 +13045,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT051",
@@ -13001,7 +13067,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT081",
@@ -13023,7 +13089,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT052",
@@ -13045,7 +13111,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT083",
@@ -13066,8 +13132,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "B26DTQT038",
@@ -13088,8 +13154,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "B26DTQT049",
@@ -13111,7 +13177,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT042",
@@ -13132,8 +13198,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "RE26438",
@@ -13155,7 +13221,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600090",
@@ -13177,7 +13243,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT086",
@@ -13198,8 +13264,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "B26DTQT101",
@@ -13221,7 +13287,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600096",
@@ -13243,7 +13309,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT093",
@@ -13265,7 +13331,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT110",
@@ -13287,7 +13353,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "RK2600087",
@@ -13309,7 +13375,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT105",
@@ -13331,7 +13397,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.2
+      "predPassOld": 94.8
     },
     {
       "code": "B26DTQT044",
@@ -13352,8 +13418,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "RK2600078",
@@ -13374,8 +13440,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 72.2,
-      "predPassNew": 91.9,
-      "predPassOld": 88.4
+      "predPassNew": 91.6,
+      "predPassOld": 88.1
     },
     {
       "code": "B26DTQT028",
@@ -13396,8 +13462,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 92.7,
-      "predPassOld": 89.1
+      "predPassNew": 92.3,
+      "predPassOld": 88.7
     },
     {
       "code": "B26DTQT103",
@@ -13419,7 +13485,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT060",
@@ -13441,7 +13507,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT092",
@@ -13462,8 +13528,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT057",
@@ -13485,7 +13551,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT063",
@@ -13507,7 +13573,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT108",
@@ -13528,8 +13594,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT056",
@@ -13551,7 +13617,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT045",
@@ -13573,7 +13639,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT094",
@@ -13594,8 +13660,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "RK2600084",
@@ -13616,8 +13682,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT079",
@@ -13639,7 +13705,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT037",
@@ -13660,8 +13726,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT053",
@@ -13683,7 +13749,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT076",
@@ -13705,7 +13771,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "RK2600093",
@@ -13727,7 +13793,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT084",
@@ -13749,7 +13815,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "RK2600092",
@@ -13771,7 +13837,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "RK2600082",
@@ -13793,7 +13859,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT090",
@@ -13814,8 +13880,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "RK2600070",
@@ -13836,8 +13902,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 66.7,
-      "predPassNew": 90.9,
-      "predPassOld": 87.4
+      "predPassNew": 91.2,
+      "predPassOld": 87.7
     },
     {
       "code": "RE26436",
@@ -13858,8 +13924,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 46.2,
-      "predPassNew": 85.7,
-      "predPassOld": 82.4
+      "predPassNew": 86.0,
+      "predPassOld": 82.7
     },
     {
       "code": "B26DTQT071",
@@ -13881,7 +13947,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT054",
@@ -13902,8 +13968,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT035",
@@ -13925,7 +13991,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT033",
@@ -13946,8 +14012,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT072",
@@ -13969,7 +14035,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT096",
@@ -13991,7 +14057,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT055",
@@ -14013,7 +14079,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "RK2600088",
@@ -14035,7 +14101,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "RK2600089",
@@ -14057,7 +14123,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT104",
@@ -14079,7 +14145,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "RK2600094",
@@ -14101,7 +14167,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT085",
@@ -14122,8 +14188,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
     },
     {
       "code": "B26DTQT102",
@@ -14144,8 +14210,30 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassNew": 93.4,
+      "predPassOld": 89.8
+    },
+    {
+      "code": "RE26435",
+      "fullName": "Đặng Trần Tiệp 2",
+      "cohort": "KS26",
+      "campus": "HN",
+      "major": "QTKD",
+      "className": "HN-K26-QTKD2",
+      "courseCode": "MKT101",
+      "lmsStatus": "ĐANG HỌC",
+      "masterStatus": "Chuyển ngành",
+      "isInactiveAcademic": false,
+      "currAbs": 0.0,
+      "currHwMiss": 0.0,
+      "currEligible": true,
+      "avgAbs": 19.0,
+      "riskTier": "GREEN",
+      "riskLabel": "An toàn",
+      "reasons": "Chuyên cần & học tập ổn định",
+      "histPassRate": 63.6,
+      "predPassNew": 90.5,
+      "predPassOld": 87.0
     },
     {
       "code": "RE26437",
@@ -14166,8 +14254,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 55.6,
-      "predPassNew": 88.1,
-      "predPassOld": 84.7
+      "predPassNew": 88.4,
+      "predPassOld": 85.0
     },
     {
       "code": "RE26506",
@@ -14188,8 +14276,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 86.6,
-      "predPassOld": 83.3
+      "predPassNew": 87.0,
+      "predPassOld": 83.6
     },
     {
       "code": "B26DTQT039",
@@ -14211,7 +14299,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 95.6
+      "predPassOld": 96.0
     },
     {
       "code": "B26DTQT062",
@@ -14233,7 +14321,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT026",
@@ -14255,7 +14343,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT064",
@@ -14277,7 +14365,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT030",
@@ -14298,30 +14386,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 87.3,
-      "predPassOld": 83.9
-    },
-    {
-      "code": "RK2600074",
-      "fullName": "Lê Thị Thanh Vân",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD3",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 0.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 24.6,
-      "riskTier": "GREEN",
-      "riskLabel": "An toàn",
-      "reasons": "Chuyên cần & học tập ổn định",
-      "histPassRate": 55.6,
-      "predPassNew": 88.7,
-      "predPassOld": 85.3
+      "predPassNew": 86.5,
+      "predPassOld": 83.2
     },
     {
       "code": "B26DTQT040",
@@ -14343,7 +14409,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT097",
@@ -14364,8 +14430,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.7,
-      "predPassOld": 90.1
+      "predPassNew": 92.9,
+      "predPassOld": 89.4
     },
     {
       "code": "B26DTQT041",
@@ -14387,7 +14453,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT066",
@@ -14409,7 +14475,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT068",
@@ -14431,7 +14497,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT114",
@@ -14453,7 +14519,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "RK2600086",
@@ -14475,7 +14541,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "RE26434",
@@ -14496,8 +14562,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 87.3,
-      "predPassOld": 83.9
+      "predPassNew": 86.5,
+      "predPassOld": 83.2
     },
     {
       "code": "B26DTQT111",
@@ -14519,29 +14585,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
-    },
-    {
-      "code": "RE26432",
-      "fullName": "Nguyễn Thị Yến Linh",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD3",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Bảo lưu quay lại học",
-      "isInactiveAcademic": false,
-      "currAbs": 0.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 25.1,
-      "riskTier": "GREEN",
-      "riskLabel": "An toàn",
-      "reasons": "Chuyên cần & học tập ổn định",
-      "histPassRate": 63.6,
-      "predPassNew": 90.8,
-      "predPassOld": 87.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT023",
@@ -14563,7 +14607,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT070",
@@ -14584,8 +14628,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.7,
-      "predPassOld": 90.1
+      "predPassNew": 92.9,
+      "predPassOld": 89.4
     },
     {
       "code": "B26DTQT098",
@@ -14607,7 +14651,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT029",
@@ -14629,7 +14673,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT032",
@@ -14650,8 +14694,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 50.0,
-      "predPassNew": 87.3,
-      "predPassOld": 83.9
+      "predPassNew": 86.5,
+      "predPassOld": 83.2
     },
     {
       "code": "RK2600099",
@@ -14673,7 +14717,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT112",
@@ -14695,7 +14739,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT088",
@@ -14717,29 +14761,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
-    },
-    {
-      "code": "RK2600068",
-      "fullName": "Trịnh Bảo Châu",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD3",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 0.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 22.8,
-      "riskTier": "GREEN",
-      "riskLabel": "An toàn",
-      "reasons": "Chuyên cần & học tập ổn định",
-      "histPassRate": 66.7,
-      "predPassNew": 91.5,
-      "predPassOld": 88.0
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT073",
@@ -14761,7 +14783,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT034",
@@ -14782,8 +14804,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.7,
-      "predPassOld": 90.1
+      "predPassNew": 92.9,
+      "predPassOld": 89.4
     },
     {
       "code": "B26DTQT080",
@@ -14804,8 +14826,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.7,
-      "predPassOld": 90.1
+      "predPassNew": 92.9,
+      "predPassOld": 89.4
     },
     {
       "code": "B26DTQT059",
@@ -14827,7 +14849,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT074",
@@ -14848,8 +14870,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.7,
-      "predPassOld": 90.1
+      "predPassNew": 92.9,
+      "predPassOld": 89.4
     },
     {
       "code": "B26DTQT095",
@@ -14871,7 +14893,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
+      "predPassOld": 95.5
     },
     {
       "code": "B26DTQT078",
@@ -14892,8 +14914,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 75.0,
-      "predPassNew": 93.7,
-      "predPassOld": 90.1
+      "predPassNew": 92.9,
+      "predPassOld": 89.4
     },
     {
       "code": "B26DTQT089",
@@ -14915,29 +14937,7 @@
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 100.0,
       "predPassNew": 98.5,
-      "predPassOld": 96.3
-    },
-    {
-      "code": "RK2600066",
-      "fullName": "Đỗ Thùy Linh",
-      "cohort": "KS26",
-      "campus": "HN",
-      "major": "QTKD",
-      "className": "HN-K26-QTKD3",
-      "courseCode": "MKT101",
-      "lmsStatus": "ĐANG HỌC",
-      "masterStatus": "Đang theo học",
-      "isInactiveAcademic": false,
-      "currAbs": 0.0,
-      "currHwMiss": 0.0,
-      "currEligible": true,
-      "avgAbs": 20.5,
-      "riskTier": "GREEN",
-      "riskLabel": "An toàn",
-      "reasons": "Chuyên cần & học tập ổn định",
-      "histPassRate": 72.2,
-      "predPassNew": 93.0,
-      "predPassOld": 89.4
+      "predPassOld": 95.5
     },
     {
       "code": "RK2600067",
@@ -14958,8 +14958,8 @@
       "riskLabel": "An toàn",
       "reasons": "Chuyên cần & học tập ổn định",
       "histPassRate": 66.7,
-      "predPassNew": 91.5,
-      "predPassOld": 88.0
+      "predPassNew": 90.8,
+      "predPassOld": 87.3
     },
     {
       "code": "B26DTCN085",

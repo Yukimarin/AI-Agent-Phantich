@@ -22,7 +22,7 @@ def test_kpi_dashboard_has_zero_salary_leak():
     for forbidden_salary in ("5.300.000", "16.000.000", "12.000.000", "11.000.000", "9.000.000"):
         assert forbidden_salary not in html_text, f"Lộ con số lương {forbidden_salary} trên KPI Dashboard gửi nhân sự!"
     assert res["mail"]["mode"] == "DRY_RUN"
-    assert res["mail"]["validCount"] == 7
+    assert res["mail"]["validCount"] == 8
 
 
 def test_shortterm_timesheet_parses_external_mentors_and_deduplicates():

@@ -489,8 +489,8 @@ def build_overview_portal() -> Path:
     pillar_ptit = [p["score"] for p in ptit_health["pillars"]]
     pillar_st = [p["score"] if p["score"] is not None else 0 for p in st_health["pillars"]]
 
-    # Đọc chuỗi lịch sử Tháng / Năm từ tầng hợp đồng data/03_contracts/bi_monthly_history.json
-    bi_hist_path = ROOT / "data" / "03_contracts" / "bi_monthly_history.json"
+    # Đọc chuỗi lịch sử Tháng / Năm từ tầng hợp đồng data/contracts/bi_monthly_history.json
+    bi_hist_path = ROOT / "data" / "contracts" / "bi_monthly_history.json"
     if not bi_hist_path.exists():
         try:
             from pmo.contracts.build_contracts import build_contracts

@@ -27,9 +27,9 @@ if str(_REPO_ROOT) not in sys.path:
 from pmo.config import ROOT
 from pmo.connectors.lark_mail import MailItem, send_batch_emails
 
-RAW_TKB_DIR = ROOT / "data" / "01_raw_inputs" / "tkb_tong"
-CLEAN_CONTRACT = ROOT / "data" / "03_contracts" / "timesheet_clean.json"
-OUT_DIR = ROOT / "projects" / "02_qldt_ops" / "outputs"
+RAW_TKB_DIR = ROOT / "data" / "inputs" / "tkb_tong"
+CLEAN_CONTRACT = ROOT / "data" / "contracts" / "timesheet_clean.json"
+OUT_DIR = ROOT / "output" / "02_qldt_ops"
 OUT_HTML = OUT_DIR / "timesheet_shortterm_dashboard.html"
 TEMPLATE_XLSX = RAW_TKB_DIR / "Mau_TKB_Tong_He_Ngan_Han.xlsx"
 

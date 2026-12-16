@@ -15,7 +15,7 @@ from typing import Any
 from pmo.config import ROOT
 
 PROCESSED = ROOT / "data" / "processed"
-CONTRACTS = ROOT / "data" / "03_contracts"
+CONTRACTS = ROOT / "data" / "contracts"
 
 # Khởi tạo lịch sử nền 2024–2026 từ hồ sơ Master (K23-K26 & Ngắn hạn) để biểu đồ Tháng/Năm có chiều sâu ngay;
 # mỗi tháng mới `monthly_loop.py` tự động nối/cập nhật thêm bản ghi thực tế.
