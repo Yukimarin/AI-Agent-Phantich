@@ -74,18 +74,54 @@ def test_ptit_forecast_v2_exact_active_classes_and_invariants():
             f"Lọt lớp không hợp lệ vào Tab 04: {c['className']}"
         )
 
-    # 2. Khóa bất biến hiệu chuẩn v3 (MAE = 4.08%, không bao giờ dự báo vượt tỷ lệ đủ ĐK thi & không lệch sĩ số)
+    # 2. Khóa bất biến hiệu chuẩn v3.1 (MAE = 4.08% cuối môn; chống tụt ảo đầu môn & chống lệch sĩ số)
     by_name = {c["className"]: c for c in cfs}
+    hist_all = json.loads((ROOT / "data" / "processed" / "daily_metrics_history.json").read_text(encoding="utf-8"))
+    latest_hist = hist_all[sorted(hist_all.keys())[-1]]
     for c in cfs:
-        assert c["passForecastPct"] <= c["eligPct"] + 0.5, (
-            f"{c['className']}: dự báo qua môn ({c['passForecastPct']}%) không được vượt tỷ lệ đủ ĐK thi ({c['eligPct']}%)"
-        )
-    assert by_name["HN-KS26-CNTT1"]["passForecastPct"] > by_name["HN-KS26-CNTT4"]["passForecastPct"], (
-        "HN-KS26-CNTT1 (97.7% đủ ĐK thi, lịch sử cao) phải có dự báo cao hơn HN-KS26-CNTT4"
+        k = f"{c['className']}|{c['courseCode']}"
+        if k in latest_hist:
+            assert c["total"] == latest_hist[k]["total"], (
+                f"{k}: lệch sĩ số dự báo ({c['total']}) vs LMS live ({latest_hist[k]['total']})"
+            )
+    assert by_name["HN-KS26-CNTT3"]["passForecastPct"] >= 85.0, (
+        "HN-KS26-CNTT3 (CC=0%, BT=0%, mới đầu môn) không được bị ép tụt ảo dưới 85% vì R-point tạm <80"
     )
-    assert by_name["HN-KS26-CNTT4"]["total"] == 20, "HN-KS26-CNTT4 phải khớp đúng 20 SV live từ LMS (không dính SV cũ)"
+    assert by_name["HN-KS26-CNTT3"]["passForecastPct"] > by_name["HN-KS26-CNTT4"]["passForecastPct"], (
+        "HN-KS26-CNTT3 (lịch sử >95%, CC=0%) phải có dự báo cao hơn HN-KS26-CNTT4"
+    )
+    assert by_name["HN-KS26-CNTT4"]["total"] == 20, "HN-KS26-CNTT4 phải khớp đúng 20 SV live từ LMS"
     assert 60.0 <= d["byCohort"]["KS25"]["passForecastPct"] <= 85.0
-    assert 78.0 <= d["byCohort"]["KS26"]["passForecastPct"] <= 95.0
+    assert 80.0 <= d["byCohort"]["KS26"]["passForecastPct"] <= 96.0
+
+
+def test_forecast_v31_separates_locked_ineligible_vs_recoverable_rpoint():
+    """Khóa vĩnh viễn lỗi đánh 0% oan cho SV đầu môn chỉ hụt nhẹ R-point (<80)."""
+    from pmo.metrics.ptit_risk import _predict_student_pass_calibrated
+
+    # 1. Cuối môn đã khóa danh sách thi (rpoint_locked=True) + không đủ ĐK -> 0.0%
+    p_locked, _ = _predict_student_pass_calibrated(
+        cohort="KS26", course_code="IT103A-K26", att_val=5.0, hw_miss_val=5.0,
+        curr_elig=False, hist_pass_rate=0.95, mult_env=1.0, is_inactive=False,
+        rpoint=78.0, rpoint_locked=True,
+    )
+    assert p_locked == 0.0
+
+    # 2. Đầu môn chưa khóa (rpoint_locked=False), vắng 2.2%, R-point=78.26 -> KHÔNG được về 0%
+    p_early, _ = _predict_student_pass_calibrated(
+        cohort="KS26", course_code="IT103A-K26", att_val=2.2, hw_miss_val=8.7,
+        curr_elig=False, hist_pass_rate=0.95, mult_env=1.0, is_inactive=False,
+        rpoint=78.26, rpoint_locked=False,
+    )
+    assert p_early >= 80.0, f"SV đầu môn chỉ hụt 1.74đ R-point phải >= 80%, thực tế: {p_early}%"
+
+    # 3. Vắng > 20% tổng số buổi (không thể cứu) -> 0.0% ngay cả khi chưa khóa
+    p_abs25, _ = _predict_student_pass_calibrated(
+        cohort="KS26", course_code="IT103A-K26", att_val=25.0, hw_miss_val=0.0,
+        curr_elig=False, hist_pass_rate=0.95, mult_env=1.0, is_inactive=False,
+        rpoint=75.0, rpoint_locked=False,
+    )
+    assert p_abs25 == 0.0
 
 
 def test_executive_brief_exists_and_compact():

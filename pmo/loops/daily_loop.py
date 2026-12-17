@@ -113,12 +113,23 @@ def fetch_live_lms_daily_metrics(target_date: str | None = None) -> tuple[str, i
     hist = json.loads(DAILY_HIST.read_text(encoding="utf-8")) if DAILY_HIST.exists() else {}
 
     snap: dict[str, dict[str, Any]] = {}
+    ks26_cntt_live: dict[str, dict[str, Any]] = {}
     for item in active_20:
         st = lms.call_tool("lms_course_class_statistics", {"courseClassId": item["courseClassId"]})
         students = st.get("students") or []
         total = len(students)
         if total == 0:
             continue
+        if item["cohort"] == "KS26" and item["block"] == "CNTT":
+            ks26_cntt_live[item["className"]] = {
+                "className": item["className"],
+                "classId": item["classId"],
+                "courseClassId": item["courseClassId"],
+                "courseCode": item["courseCode"],
+                "courseName": item["courseName"],
+                "studentCount": total,
+                "students": students,
+            }
         metrics = calc_all_metrics(students)
         elig = sum(
             1
@@ -150,6 +161,16 @@ def fetch_live_lms_daily_metrics(target_date: str | None = None) -> tuple[str, i
 
     hist[today_iso] = snap
     DAILY_HIST.write_text(json.dumps(hist, ensure_ascii=False, indent=2), encoding="utf-8")
+    if ks26_cntt_live:
+        ks26_out = ROOT / "data" / "processed" / "ks26_cntt_live_students.json"
+        ks26_out.write_text(
+            json.dumps(
+                {"fetchedAt": datetime.now().isoformat(), "classes": ks26_cntt_live},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
     return today_iso, len(snap)
 
 

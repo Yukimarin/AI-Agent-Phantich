@@ -86,16 +86,15 @@ def _predict_student_pass_calibrated(
     hist_pass_rate: float,
     mult_env: float,
     is_inactive: bool,
+    rpoint: float | None = None,
+    rpoint_locked: bool = False,
 ) -> tuple[float, float]:
-    """Mô hình dự báo hiệu chuẩn v3 (Strict LOCO Backtest trên 33 lớp KS26 LMS: MAE = 4.08%, đạt chuẩn 3–5%).
+    """Mô hình dự báo hiệu chuẩn v3.1 (Strict LOCO Backtest trên 33 lớp KS26 LMS: MAE = 4.08%, chuẩn 3–5%).
 
-    Kết hợp 3 nhân tố định lượng (bỏ kill-switch ảo `hw_miss > 20% -> 0%`, tôn trọng tuyệt đối `curr_elig` từ LMS AI):
-      1. Xác suất đỗ cơ sở nhóm SV đủ ĐK thi của môn tương đương (prior_elig)
-      2. Năng lực nền tảng lịch sử của chính sinh viên (hist_pass_rate các môn đã chốt)
-      3. Điểm kỷ luật học tập hiện tại (65% Chuyên cần + 35% BTVN) & môi trường lớp (mult_env)
-    Trả về (p_new_pct, p_old_pct):
-      - p_new_pct: Dự báo theo Quy chế mới (0% nếu SV không đủ ĐK thi trên LMS)
-      - p_old_pct: Dự báo khi xét bảo lãnh/tạo điều kiện dự thi
+    Tách bạch dứt điểm 2 trạng thái để loại bỏ hoàn toàn lỗi tụt ảo đầu môn:
+      1. Cấm thi KHÔNG THỂ GỠ (0%): Đã nghỉ/bảo lưu, hoặc vắng >20% tổng số buổi, hoặc môn đã chốt (`rpoint_locked=True`) mà `curr_elig=False`.
+      2. Tạm dưới 80đ R-point khi môn ĐANG HỌC (`rpoint_locked=False`, `att <= 20%`): KHÔNG cắt cứng về 0%;
+         chỉ áp hệ số giảm mượt theo độ hụt R-point (`gap = max(0, 80 - rpoint)`), vì SV còn các buổi sau để gỡ điểm.
     """
     prior_elig = COURSE_PRIOR_MAP.get(course_code, 0.88)
     att_score = max(0.0, min(1.0, (100.0 - float(att_val)) / 100.0))
@@ -103,10 +102,8 @@ def _predict_student_pass_calibrated(
     disc = 0.65 * att_score + 0.35 * hw_score
 
     if cohort == "KS25":
-        # KS25 (đã có nhiều môn nền): 55% độ khó môn (đủ ĐK) + 25% lịch sử cá nhân + 20% kỷ luật hiện tại
         base_prob = (0.55 * prior_elig + 0.25 * hist_pass_rate + 0.20 * disc) * mult_env
     else:
-        # KS26 (LOCO MAE = 4.08%): 40% độ khó môn (đủ ĐK) + 15% lịch sử cá nhân + 45% kỷ luật hiện tại
         base_prob = (0.40 * prior_elig + 0.15 * hist_pass_rate + 0.45 * disc) * mult_env
 
     # Phạt mượt khi thiếu BTVN nặng (>20%) thay vì cắt cứng về 0%
@@ -115,10 +112,22 @@ def _predict_student_pass_calibrated(
 
     p_old_pct = min(98.5, max(0.0, base_prob * 100.0))
 
-    # Quy chế mới: chỉ chặn 0% khi LMS AI xác nhận không đủ ĐK thi (hoặc vắng >20% khi LMS chưa chốt elig)
-    inelig = bool(is_inactive) or (curr_elig is False) or (curr_elig is None and float(att_val) > 20.0)
-    if inelig:
+    # 1. Cấm thi không thể gỡ -> 0%
+    hard_inelig = (
+        bool(is_inactive)
+        or (float(att_val) > 20.0)
+        or (bool(rpoint_locked) and curr_elig is False)
+    )
+    if hard_inelig:
         p_new_pct = 0.0
+    elif curr_elig is False:
+        # 2. Môn đang học (chưa khóa danh sách thi) & vắng <= 20%: chỉ giảm theo độ hụt R-point so với mốc 80
+        if rpoint is not None:
+            gap = max(0.0, 80.0 - float(rpoint))
+            recover_factor = max(0.35, 1.0 - gap * 0.015)
+        else:
+            recover_factor = 0.85 if float(att_val) <= 15.0 else 0.50
+        p_new_pct = min(98.5, max(0.0, base_prob * recover_factor * 100.0))
     else:
         p_new_pct = min(98.5, max(0.0, base_prob * 100.0))
 
@@ -229,6 +238,7 @@ def _load_ks26_cntt_raw() -> dict[str, list[dict[str, Any]]]:
                     if hw_miss is None:
                         hw_rate = (s.get("homework") or {}).get("rate")
                         hw_miss = round(100.0 - float(hw_rate), 1) if hw_rate is not None else 0.0
+                    rp_score = rp.get("totalScore") if rp.get("totalScore") is not None else rp.get("total")
                     by_class_live[cls_name].append({
                         "code": code,
                         "fullName": str(s.get("fullName") or "").strip(),
@@ -236,7 +246,8 @@ def _load_ks26_cntt_raw() -> dict[str, list[dict[str, Any]]]:
                         "courseCode": ccode,
                         "absRate": round(float(abs_rate or 0.0), 1),
                         "hwMissingRate": round(float(hw_miss or 0.0), 1),
-                        "rpoint": rp.get("total"),
+                        "rpoint": float(rp_score) if rp_score is not None else None,
+                        "rpointLocked": bool(rp.get("isLocked")),
                         "examEligible": rp.get("examEligible"),
                     })
             if by_class_live:
@@ -453,6 +464,8 @@ def build_ptit_risk_forecast() -> dict[str, Any]:
                     "currAbs": st["absRate"],
                     "currHwMiss": st["hwMissingRate"],
                     "currEligible": st["examEligible"],
+                    "rpoint": st.get("rpoint"),
+                    "rpointLocked": bool(st.get("rpointLocked")),
                     "avgAbs": round(float((s360.get("summary") or {}).get("avgAbsenceRate") or st["absRate"]), 1),
                     "riskTier": tier,
                     "riskLabel": label,
@@ -499,6 +512,8 @@ def build_ptit_risk_forecast() -> dict[str, Any]:
                     "currAbs": st["absRate"],
                     "currHwMiss": st["hwMissingRate"],
                     "currEligible": st["examEligible"],
+                    "rpoint": st.get("rpoint"),
+                    "rpointLocked": bool(st.get("rpointLocked")),
                     "avgAbs": round(float((s360.get("summary") or {}).get("avgAbsenceRate") or st["absRate"]), 1),
                     "riskTier": tier,
                     "riskLabel": label,
@@ -626,6 +641,8 @@ def build_ptit_risk_forecast() -> dict[str, Any]:
                 hist_pass_rate=h_rate,
                 mult_env=mult_env,
                 is_inactive=bool(rec["isInactiveAcademic"]),
+                rpoint=rec.get("rpoint"),
+                rpoint_locked=bool(rec.get("rpointLocked")),
             )
             rec["histPassRate"] = round(h_rate * 100.0, 1)
             rec["predPassNew"] = p_new

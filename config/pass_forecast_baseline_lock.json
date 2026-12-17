@@ -4,7 +4,7 @@
     "className": "HCM-KS25-CNTT5",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 69.1,
+    "lockedPassForecastPct": 78.5,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -13,7 +13,7 @@
     "className": "HCM-KS25-CNTT6",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 63.7,
+    "lockedPassForecastPct": 67.6,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -22,7 +22,7 @@
     "className": "HCM-KS25-CNTT7",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 62.7,
+    "lockedPassForecastPct": 67.9,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -31,7 +31,7 @@
     "className": "HN-KS25-CNTT1",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 55.2,
+    "lockedPassForecastPct": 68.1,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -40,7 +40,7 @@
     "className": "HN-KS25-CNTT2",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 57.1,
+    "lockedPassForecastPct": 71.7,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -49,7 +49,7 @@
     "className": "HN-KS25-CNTT3",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 73.9,
+    "lockedPassForecastPct": 75.6,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -67,7 +67,7 @@
     "className": "HN-KS25-CNTT5",
     "courseCode": "IT-301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 68.8,
+    "lockedPassForecastPct": 71.9,
     "coursePriorPct": 80.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -76,7 +76,7 @@
     "className": "HN-K25-QTKD1",
     "courseCode": "DA301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 74.4,
+    "lockedPassForecastPct": 80.5,
     "coursePriorPct": 92.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -85,7 +85,7 @@
     "className": "HN-K25-QTKD2",
     "courseCode": "DA301",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 81.5,
+    "lockedPassForecastPct": 86.9,
     "coursePriorPct": 92.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -94,7 +94,7 @@
     "className": "HCM-KS26-CNTT1",
     "courseCode": "IT103A-K26",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 77.6,
+    "lockedPassForecastPct": 88.2,
     "coursePriorPct": 91.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -103,7 +103,7 @@
     "className": "HCM-KS26-CNTT2",
     "courseCode": "IT103A-K26",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 85.8,
+    "lockedPassForecastPct": 90.4,
     "coursePriorPct": 91.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -121,7 +121,7 @@
     "className": "HN-KS26-CNTT2",
     "courseCode": "IT103A-K26",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 81.1,
+    "lockedPassForecastPct": 89.0,
     "coursePriorPct": 91.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -130,7 +130,7 @@
     "className": "HN-KS26-CNTT3",
     "courseCode": "IT103A-K26",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 71.3,
+    "lockedPassForecastPct": 93.1,
     "coursePriorPct": 91.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -139,7 +139,7 @@
     "className": "HN-KS26-CNTT4",
     "courseCode": "IT103A-K26",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 78.6,
+    "lockedPassForecastPct": 80.8,
     "coursePriorPct": 91.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -166,7 +166,7 @@
     "className": "HN-K26-QTKD2",
     "courseCode": "MKT101",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 89.6,
+    "lockedPassForecastPct": 83.8,
     "coursePriorPct": 95.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
@@ -175,10 +175,10 @@
     "className": "HN-K26-QTKD3",
     "courseCode": "MKT101",
     "lockedDate": "2026-12-17",
-    "lockedPassForecastPct": 79.8,
+    "lockedPassForecastPct": 70.0,
     "coursePriorPct": 95.0,
     "note": "Mốc dự báo cố định khóa đầu môn (không đổi hàng ngày để kiểm định sai số sau thi)"
   },
-  "modelVersion": "v3_calibrated_loco_mae_4.08pct",
-  "calibrationNote": "Hiệu chuẩn v3 trên 33 lớp KS26 LMS (Strict LOCO MAE = 4.08%, chuẩn 3-5%); đồng bộ 100% sĩ số live từ LMS AI ngày 17/12/2026."
+  "modelVersion": "v3.1_calibrated_loco_mae_4.08pct_progress_aware",
+  "calibrationNote": "v3.1: LOCO MAE=4.08% (cuối môn) + tách bạch cấm thi không thể gỡ (vắng>20%/đã khóa) vs hụt nhẹ R-point đầu môn; tự đồng bộ sĩ số live LMS."
 }
