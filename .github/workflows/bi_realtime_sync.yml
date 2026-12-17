@@ -30,9 +30,10 @@ jobs:
           LMS_MCP_URL: ${{ secrets.LMS_MCP_URL }}
         run: |
           if [ -n "$LMS_TOKEN" ] || [ -n "$LMS_API_KEY" ] || [ -n "$LMS_MCP_URL" ]; then
-            uv run python -c "from pmo.loops.daily_loop import fetch_live_lms_daily_metrics; from pmo.metrics.ptit_risk import build_ptit_risk_forecast; fetch_live_lms_daily_metrics(); build_ptit_risk_forecast()"
+            uv run python -c "from pmo.loops.daily_loop import fetch_live_lms_daily_metrics, build_ai_report_tables_html; from pmo.metrics.ptit_risk import build_ptit_risk_forecast; fetch_live_lms_daily_metrics(); build_ptit_risk_forecast(); build_ai_report_tables_html()"
           else
             echo "INFO: Chưa cấu hình LMS_TOKEN Secret trên GitHub — build từ cache mới nhất."
+            uv run python -c "from pmo.loops.daily_loop import build_ai_report_tables_html; build_ai_report_tables_html()"
           fi
           uv run python projects/01_rikkei_bi/build_bi_suite.py
 
