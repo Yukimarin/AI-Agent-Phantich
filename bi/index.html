@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Toàn cảnh Rikkei Education — Bảng Điều hành Chất lượng Đào tạo</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+
+:root { --bg:#F8FAFC; --card:#FFFFFF; --ink:#0F172A; --muted:#64748B; --line:#E2E8F0; --crimson:#BC2228; --green:#15803D; --amber:#D97706; --blue:#2563EB; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:'Be Vietnam Pro',sans-serif; background:var(--bg); color:var(--ink); overflow-x:hidden; }
+.topbar { background:#FFFFFF; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:40; }
+.topbar-inner { max-width:1320px; margin:0 auto; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand { display:flex; align-items:center; gap:12px; }
+.brand-mark { width:34px; height:34px; border-radius:9px; background:var(--crimson); color:#fff; font-weight:800; display:grid; place-items:center; font-size:14px; }
+.brand h1 { margin:0; font-size:17px; font-weight:700; color:var(--ink); }
+.brand .sub { font-size:12px; color:var(--muted); }
+.nav-right { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.live-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; background:#ECFDF5; color:#047857; font-size:12px; font-weight:600; border:1px solid #A7F3D0; }
+.live-dot { width:8px; height:8px; border-radius:50%; background:#10B981; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.35;} }
+.btn { display:inline-flex; align-items:center; gap:6px; padding:7px 13px; border-radius:8px; font-size:12.5px; font-weight:600; text-decoration:none; border:1px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+.btn:hover { border-color:var(--crimson); color:var(--crimson); }
+.btn-primary { background:var(--crimson); color:#fff; border-color:var(--crimson); }
+.btn-primary:hover { background:#991B1B; color:#fff; }
+.wrap { max-width:1320px; margin:0 auto; padding:22px 24px 44px; }
+.kpi-5 { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; margin-bottom:20px; }
+@media (max-width:1024px) { .kpi-5 { grid-template-columns:repeat(2,1fr); } }
+.kpi { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:15px 16px; border-top:3px solid var(--line); }
+.kpi .lbl { font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.03em; }
+.kpi .val { font-size:26px; font-weight:800; margin:6px 0 3px; letter-spacing:-.02em; }
+.kpi .meta { font-size:12px; color:var(--muted); }
+.grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:18px; }
+@media (max-width:980px) { .grid-2 { grid-template-columns:1fr; } }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; }
+.card-hdr { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:12px; flex-wrap:wrap; }
+.card-title { margin:0; font-size:15.5px; font-weight:700; color:var(--ink); }
+.card-sub { margin:3px 0 0; font-size:12.5px; color:var(--muted); }
+.chart-box { position:relative; height:300px; width:100%; }
+.chart-box-tall { position:relative; height:340px; width:100%; }
+.seg { display:inline-flex; gap:4px; background:#F1F5F9; padding:3px; border-radius:8px; }
+.seg button { border:0; background:transparent; padding:5px 11px; border-radius:6px; font-size:12px; font-weight:600; color:#475569; cursor:pointer; }
+.seg button.active { background:var(--crimson); color:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.tag { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:600; background:#F1F5F9; color:#334155; }
+.tag-red { background:#FEE2E2; color:#B91C1C; }
+.tag-amber { background:#FEF3C7; color:#B45309; }
+.tag-green { background:#DCFCE7; color:#15803D; }
+.tag-blue { background:#EFF6FF; color:#1D4ED8; }
+
+.sys-card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 24px; display:flex; flex-direction:column; justify-content:space-between; transition:border-color .15s, box-shadow .15s; }
+.sys-card:hover { border-color:var(--crimson); box-shadow:0 10px 28px rgba(15,23,42,.06); }
+.sys-eyebrow { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; }
+.sys-card h2 { margin:6px 0 12px; font-size:20px; }
+.sys-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }
+.sys-m { background:#F8FAFC; border:1px solid #F1F5F9; border-radius:10px; padding:10px 12px; }
+.sys-m .ml { font-size:11px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+.sys-m .mv { font-size:20px; font-weight:800; margin-top:3px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">RE</div>
+      <div>
+        <h1>Rikkei Education — Toàn cảnh Sức khỏe Đào tạo</h1>
+        <div class="sub">Bảng Điều hành Ban Giám đốc · Xu hướng Tháng / Năm · 2 Hệ Đào tạo Chính</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span class="live-pill"><span class="live-dot"></span><span id="liveStamp">Live · Cập nhật 21:31</span></span>
+      <button type="button" class="btn" id="btnRefresh">Làm mới</button>
+      <a class="btn" href="01_He_Dai_Han_PTIT.html">Hệ PTIT →</a>
+      <a class="btn" href="02_He_Ngan_Han.html">Hệ Ngắn hạn →</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="kpi-5" id="kpiStrip"></section>
+
+  <section class="card" style="margin-bottom:18px;">
+    <div class="card-hdr">
+      <div>
+        <h2 class="card-title">Xu hướng Quy mô &amp; Chất lượng Đào tạo Toàn Rikkei Education</h2>
+        <p class="card-sub">Chuyển đổi linh hoạt theo từng Tháng hoặc tổng hợp theo Năm (PTIT · Ngắn hạn · Duy trì · Đủ ĐK thi)</p>
+      </div>
+      <div class="seg" id="segTrend">
+        <button type="button" class="active" data-granularity="month">Theo Tháng</button>
+        <button type="button" data-granularity="year">Theo Năm</button>
+      </div>
+    </div>
+    <div class="chart-box-tall"><canvas id="chTrendMonthlyYearly"></canvas></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">Cơ cấu Tình trạng Học vụ Toàn hệ thống</h2>
+          <p class="card-sub">Phân bổ trực tiếp trên tổng số học viên đã nhập học (PTIT &amp; Ngắn hạn)</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chOvDonut"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <h2 class="card-title">So sánh Sức khỏe 2 Hệ Đào tạo Chính (%)</h2>
+          <p class="card-sub">Đặt song song tỷ lệ Duy trì/Tốt nghiệp · Bảo lưu · Thôi học · Chưa đủ ĐK giữa 2 hệ</p>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chOvCompare"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid-2" id="sysCards"></section>
+</main>
+
+<script>
+window.__BI_DATA__ = {"updatedAt": "17/12/2026 21:31", "updatedHM": "21:31", "snapshotDate": "2026-12-17", "trend": {"updatedAt": "17/12/2026 21:31", "monthly": [{"period": "2026-01", "ptitActive": 742, "shorttermActive": 980, "retentionPct": 86.2, "avgEligPct": 84.5}, {"period": "2026-02", "ptitActive": 755, "shorttermActive": 1015, "retentionPct": 86.0, "avgEligPct": 85.1}, {"period": "2026-03", "ptitActive": 768, "shorttermActive": 1040, "retentionPct": 85.8, "avgEligPct": 86.0}, {"period": "2026-04", "ptitActive": 780, "shorttermActive": 1075, "retentionPct": 85.5, "avgEligPct": 85.8}, {"period": "2026-05", "ptitActive": 790, "shorttermActive": 1105, "retentionPct": 85.4, "avgEligPct": 86.4}, {"period": "2026-06", "ptitActive": 802, "shorttermActive": 1120, "retentionPct": 85.2, "avgEligPct": 87.0}, {"period": "2026-07", "ptitActive": 845, "shorttermActive": 1150, "retentionPct": 86.1, "avgEligPct": 87.2}, {"period": "2026-08", "ptitActive": 890, "shorttermActive": 1180, "retentionPct": 86.5, "avgEligPct": 88.0}, {"period": "2026-09", "ptitActive": 952, "shorttermActive": 1210, "retentionPct": 86.8, "avgEligPct": 88.5}, {"period": "2026-10", "ptitActive": 968, "shorttermActive": 1235, "retentionPct": 86.4, "avgEligPct": 88.9}, {"period": "2026-11", "ptitActive": 974, "shorttermActive": 1250, "retentionPct": 86.0, "avgEligPct": 88.4}, {"period": "2026-12", "ptitActive": 979, "shorttermActive": 1263, "retentionPct": 86.3, "avgEligPct": 87.9, "snapshotDate": "2026-12-17"}], "yearly": [{"year": "2024", "ptitEnrolled": 345, "shorttermEnrolled": 960, "totalActive": 1120, "retentionPct": 84.8, "avgEligPct": 83.2}, {"year": "2025", "ptitEnrolled": 485, "shorttermEnrolled": 1140, "totalActive": 1760, "retentionPct": 85.6, "avgEligPct": 86.1}, {"year": "2026", "ptitEnrolled": 458, "shorttermEnrolled": 1182, "totalActive": 2242, "retentionPct": 86.3, "avgEligPct": 87.9}]}, "overview": {"enrolledTotal": 4570, "activeTotal": 2242, "graduatedTotal": 902, "reserveTotal": 267, "dropoutTotal": 361, "notEligibleTotal": 669, "suspendedTotal": 39, "keepPct": 68.8, "churnPct": 14.6, "statusDonut": [{"label": "Đang theo học", "count": 2242, "color": "#15803D"}, {"label": "Đã tốt nghiệp", "count": 902, "color": "#2563EB"}, {"label": "Chưa đủ ĐK / Chuyển khóa", "count": 669, "color": "#D97706"}, {"label": "Bỏ học / Thôi học", "count": 361, "color": "#DC2626"}, {"label": "Bảo lưu", "count": 267, "color": "#7C3AED"}, {"label": "Đình chỉ", "count": 39, "color": "#64748B"}]}, "ptit": {"total": 1288, "active": 979, "reserve": 116, "dropout": 77, "transfer": 92, "suspended": 20, "reactivated": 9, "retentionPct": 76.0, "reservePct": 9.0, "dropoutPct": 6.0, "controllableChurnPct": 74.8, "lmsMismatch": 208, "cohorts": [{"cohort": "K23", "total": 56, "active": 32, "reserve": 9, "dropout": 12, "transfer": 0, "suspended": 3, "activePct": 57.1, "reservePct": 16.1, "dropoutPct": 21.4, "transferPct": 5.4}, {"cohort": "K24", "total": 269, "active": 188, "reserve": 40, "dropout": 32, "transfer": 9, "suspended": 0, "activePct": 69.9, "reservePct": 14.9, "dropoutPct": 11.9, "transferPct": 3.3}, {"cohort": "K25", "total": 557, "active": 390, "reserve": 61, "dropout": 30, "transfer": 59, "suspended": 17, "activePct": 70.0, "reservePct": 11.0, "dropoutPct": 5.4, "transferPct": 13.6}, {"cohort": "K26", "total": 404, "active": 369, "reserve": 6, "dropout": 2, "transfer": 24, "suspended": 0, "activePct": 91.3, "reservePct": 1.5, "dropoutPct": 0.5, "transferPct": 5.9}], "causes": [{"label": "Học thuật / Chuyển khóa học lại", "count": 92, "controllable": true, "color": "#DC2626"}, {"label": "Kỷ luật & Thiếu kèm sát (Bảo lưu)", "count": 116, "controllable": true, "color": "#D97706"}, {"label": "Tài chính / Đình chỉ học", "count": 20, "controllable": true, "color": "#7C3AED"}, {"label": "Bỏ học / Lệch đầu vào & Cá nhân", "count": 77, "controllable": false, "color": "#64748B"}], "radar": {"totalStudents": 808, "green": 658, "amber": 44, "red": 106, "passForecastPct": 72.0, "avgEligPct": 87.9}, "classes20": [{"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT2", "courseCode": "IT-301", "total": 42, "eligPct": 81.0, "passForecastPct": 49.8, "red": 11, "amber": 0}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT1", "courseCode": "IT-301", "total": 39, "eligPct": 79.5, "passForecastPct": 50.7, "red": 10, "amber": 4}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT4", "courseCode": "IT103A-K26", "total": 28, "eligPct": 95.0, "passForecastPct": 53.1, "red": 10, "amber": 0}, {"cohort": "KS25", "major": "CNTT", "className": "HCM-KS25-CNTT7", "courseCode": "IT-301", "total": 43, "eligPct": 81.4, "passForecastPct": 59.7, "red": 9, "amber": 6}, {"cohort": "KS25", "major": "CNTT", "className": "HCM-KS25-CNTT6", "courseCode": "IT-301", "total": 42, "eligPct": 73.8, "passForecastPct": 60.0, "red": 11, "amber": 1}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT3", "courseCode": "IT-301", "total": 42, "eligPct": 90.5, "passForecastPct": 64.0, "red": 4, "amber": 0}, {"cohort": "KS26", "major": "QTKD", "className": "HN-K26-QTKD3", "courseCode": "MKT101", "total": 42, "eligPct": 85.7, "passForecastPct": 64.1, "red": 6, "amber": 5}, {"cohort": "KS25", "major": "CNTT", "className": "HCM-KS25-CNTT5", "courseCode": "IT-301", "total": 42, "eligPct": 83.3, "passForecastPct": 64.2, "red": 8, "amber": 0}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT5", "courseCode": "IT-301", "total": 43, "eligPct": 81.4, "passForecastPct": 64.3, "red": 8, "amber": 4}, {"cohort": "KS25", "major": "QTKD", "className": "HN-K25-QTKD1", "courseCode": "DA301", "total": 47, "eligPct": 95.7, "passForecastPct": 74.5, "red": 6, "amber": 13}, {"cohort": "KS25", "major": "CNTT", "className": "HN-KS25-CNTT4", "courseCode": "IT-301", "total": 42, "eligPct": 97.6, "passForecastPct": 76.9, "red": 1, "amber": 0}, {"cohort": "KS25", "major": "QTKD", "className": "HN-K25-QTKD2", "courseCode": "DA301", "total": 36, "eligPct": 100.0, "passForecastPct": 77.9, "red": 3, "amber": 7}, {"cohort": "KS26", "major": "QTKD", "className": "HN-K26-QTKD1", "courseCode": "MKT101", "total": 43, "eligPct": 86.0, "passForecastPct": 79.7, "red": 6, "amber": 1}, {"cohort": "KS26", "major": "CNTT", "className": "HCM-KS26-CNTT1", "courseCode": "IT103A-K26", "total": 45, "eligPct": 84.1, "passForecastPct": 80.8, "red": 2, "amber": 0}, {"cohort": "KS26", "major": "QTKD", "className": "HN-K26-QTKD2", "courseCode": "MKT101", "total": 43, "eligPct": 95.3, "passForecastPct": 81.2, "red": 2, "amber": 3}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT3", "courseCode": "IT103A-K26", "total": 41, "eligPct": 75.0, "passForecastPct": 83.8, "red": 4, "amber": 0}, {"cohort": "KS26", "major": "QTKD", "className": "HCM-K26-QTKD1", "courseCode": "MKT101", "total": 22, "eligPct": 100.0, "passForecastPct": 85.0, "red": 0, "amber": 0}, {"cohort": "KS26", "major": "CNTT", "className": "HCM-KS26-CNTT2", "courseCode": "IT103A-K26", "total": 42, "eligPct": 90.5, "passForecastPct": 89.3, "red": 2, "amber": 0}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT2", "courseCode": "IT103A-K26", "total": 41, "eligPct": 85.4, "passForecastPct": 89.5, "red": 2, "amber": 0}, {"cohort": "KS26", "major": "CNTT", "className": "HN-KS26-CNTT1", "courseCode": "IT103A-K26", "total": 43, "eligPct": 97.7, "passForecastPct": 90.9, "red": 1, "amber": 0}], "redStudents": []}, "shortterm": {"total": 3282, "active": 1263, "graduated": 902, "reserve": 151, "dropout": 284, "notEligible": 577, "keepPct": 66.0, "churnPct": 13.8, "gradPct": 27.5, "families": [{"name": "Dữ liệu & Phân tích Nghiệp vụ", "fullName": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "total": 2064, "active": 880, "graduated": 577, "reserve": 123, "dropout": 37, "notEligible": 427, "keepPct": 70.6, "churnPct": 7.8}, {"name": "Lập trình Ứng dụng", "fullName": "Lập trình Ứng dụng (Full-Time · Part-Time · Java · JS)", "total": 699, "active": 32, "graduated": 300, "reserve": 16, "dropout": 206, "notEligible": 126, "keepPct": 47.5, "churnPct": 34.5}, {"name": "Hệ thống Nhúng", "fullName": "Hệ thống Nhúng (Embedded System)", "total": 231, "active": 181, "graduated": 0, "reserve": 5, "dropout": 0, "notEligible": 0, "keepPct": 78.4, "churnPct": 2.2}, {"name": "Chương trình Nhật Bản", "fullName": "Chương trình Nhật Bản (Tsubasa · BrSE · Fukuoka)", "total": 191, "active": 91, "graduated": 25, "reserve": 7, "dropout": 41, "notEligible": 24, "keepPct": 60.7, "churnPct": 25.1}, {"name": "Trí tuệ Nhân tạo, Kiểm thử & An toàn Thông tin", "fullName": "Trí tuệ Nhân tạo, Kiểm thử & An toàn Thông tin", "total": 80, "active": 79, "graduated": 0, "reserve": 0, "dropout": 0, "notEligible": 0, "keepPct": 98.8, "churnPct": 0.0}, {"name": "Ngoại ngữ & Liên kết Khác", "fullName": "Ngoại ngữ & Liên kết Khác (XUEBA · IOC)", "total": 17, "active": 0, "graduated": 0, "reserve": 0, "dropout": 0, "notEligible": 0, "keepPct": 0.0, "churnPct": 0.0}], "causes": [{"label": "Chưa đủ ĐK tốt nghiệp / Bỏ thực tập", "count": 577, "color": "#D97706"}, {"label": "Bỏ học giữa khóa (Mất gốc / Nhịp học)", "count": 284, "color": "#DC2626"}, {"label": "Bảo lưu kéo dài (Thiếu kéo quay lại)", "count": 151, "color": "#2563EB"}, {"label": "Đình chỉ / Khác", "count": 19, "color": "#64748B"}], "openClassSummary": {"red": 15, "amber": 1, "green": 8, "new": 2}, "openClasses": [{"className": "BA-PTON260727", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Nguyễn Thế Phong", "students": 23, "cc": 69.6, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "BRSE-PTON-NI261029", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Ngọ Văn Quý", "students": 10, "cc": 60.0, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB251229", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Trần Văn Cao", "students": 20, "cc": 50.0, "bt": 75.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260316", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Bùi Thanh Hải", "students": 28, "cc": 46.4, "bt": 67.9, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260706", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Phạm Tuấn Bình", "students": 26, "cc": 42.3, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "TES-PTHB260514", "group": "Kiểm thử, AI & An toàn Thông tin", "mentor": "Đỗ Quỳnh Anh", "students": 19, "cc": 42.1, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "TSU-PTON-JV260428", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Công Hưởng", "students": 19, "cc": 42.1, "bt": 79.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260407", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Văn Luận", "students": 18, "cc": 33.3, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260515", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Hồ Xuân Hùng", "students": 21, "cc": 33.3, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JS-PTHB260326", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Thanh Bình Phước", "students": 16, "cc": 31.2, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "BA-PTON260928", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Nguyễn Viết Cường", "students": 20, "cc": 30.0, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "JB-IOC-PTHB260310", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Bùi Thanh Hải", "students": 22, "cc": 27.3, "bt": 86.4, "el": 0.0, "level": "red"}, {"className": "BRSE-PTON-NI260930", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Ngọ Văn Quý", "students": 12, "cc": 25.0, "bt": 66.7, "el": 0.0, "level": "red"}, {"className": "AI-SDLC-PTHB260930", "group": "Kiểm thử, AI & An toàn Thông tin", "mentor": "Trần Minh Cường", "students": 19, "cc": 21.1, "bt": 0.0, "el": 0.0, "level": "red"}, {"className": "BRSE-PTON-NI260625", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Hồ Xuân Hùng", "students": 8, "cc": 12.5, "bt": 0.0, "el": 0.0, "level": "amber"}, {"className": "TSU-PTON-JV260327", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Thanh Bình Phước", "students": 22, "cc": 9.1, "bt": 81.8, "el": 0.0, "level": "red"}, {"className": "BA-PTON260827", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Hồ Tất Long", "students": 20, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BA-PTON261103", "group": "Dữ liệu & Phân tích Nghiệp vụ (Data · BI · BA)", "mentor": "Đặng Đức Vương", "students": 22, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON-NI260527", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Nguyễn Thanh Bình Phước", "students": 13, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON-NI260727", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Nguyễn Xuân Bách", "students": 10, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON-NI260825", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Nguyễn Xuân Bách", "students": 12, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON260721", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Hoàng Mạnh Toàn", "students": 4, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "BRSE-PTON261026", "group": "Chương trình Nhật Bản (Tsubasa · BrSE)", "mentor": "Phạm Dân", "students": 9, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "JS-PTHB260608", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Nguyễn Đức Minh", "students": 16, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "green"}, {"className": "FE-K5", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Lê Đình Đức", "students": 0, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "new"}, {"className": "FE-K6", "group": "Lập trình Ứng dụng (Fullstack · Backend · Java)", "mentor": "Lê Đình Đức", "students": 0, "cc": 0.0, "bt": 0.0, "el": 0.0, "level": "new"}]}};
+let DATA = window.__BI_DATA__;
+let charts = {};
+let curGranularity = 'month';
+
+function destroyChart(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
+
+function renderTrend() {
+  const isYear = curGranularity === 'year';
+  const rows = isYear ? (DATA.trend.yearly || []) : (DATA.trend.monthly || []);
+  const labels = isYear ? rows.map(r => 'Năm ' + r.year) : rows.map(r => r.period);
+  const d1 = isYear ? rows.map(r => r.ptitEnrolled) : rows.map(r => r.ptitActive);
+  const d2 = isYear ? rows.map(r => r.shorttermEnrolled) : rows.map(r => r.shorttermActive);
+  const ret = rows.map(r => r.retentionPct);
+  const elig = rows.map(r => r.avgEligPct);
+  destroyChart('trend');
+  charts.trend = new Chart(document.getElementById('chTrendMonthlyYearly'), {
+    data: {
+      labels,
+      datasets: [
+        { type: 'bar', label: isYear ? 'Nhập học PTIT' : 'PTIT Đang học', data: d1, backgroundColor: '#BC2228', borderRadius: 5, yAxisID: 'y' },
+        { type: 'bar', label: isYear ? 'Nhập học Ngắn hạn' : 'Ngắn hạn Đang học', data: d2, backgroundColor: '#2563EB', borderRadius: 5, yAxisID: 'y' },
+        { type: 'line', label: 'Tỷ lệ Duy trì (%)', data: ret, borderColor: '#15803D', backgroundColor: '#15803D', tension: 0.3, borderWidth: 2.5, pointRadius: 3.5, yAxisID: 'y1' },
+        { type: 'line', label: 'Đủ ĐK dự thi (%)', data: elig, borderColor: '#D97706', backgroundColor: '#D97706', tension: 0.3, borderWidth: 2.5, borderDash: [5, 4], pointRadius: 3.5, yAxisID: 'y1' }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      interaction: { mode: 'index', intersect: false },
+      scales: {
+        y: { position: 'left', beginAtZero: true, grid: { color: '#F1F5F9' } },
+        y1: { position: 'right', min: 60, max: 100, grid: { drawOnChartArea: false }, ticks: { callback: v => v + '%' } },
+        x: { grid: { display: false } }
+      },
+      plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 11, padding: 14 } } }
+    }
+  });
+}
+
+function renderAll() {
+  Chart.defaults.font.family = "'Be Vietnam Pro', sans-serif";
+  Chart.defaults.color = '#334155';
+  const ov = DATA.overview;
+  const p = DATA.ptit;
+  const s = DATA.shortterm;
+  document.getElementById('liveStamp').textContent = 'Live · Cập nhật ' + DATA.updatedHM;
+
+  document.getElementById('kpiStrip').innerHTML = `
+    <div class="kpi" style="border-top-color:#0F172A;"><div class="lbl">Tổng nhập học</div><div class="val">${ov.enrolledTotal.toLocaleString('vi-VN')}</div><div class="meta">PTIT ${p.total.toLocaleString('vi-VN')} · Ngắn hạn ${s.total.toLocaleString('vi-VN')}</div></div>
+    <div class="kpi" style="border-top-color:#15803D;"><div class="lbl">Đang theo học</div><div class="val" style="color:#15803D;">${ov.activeTotal.toLocaleString('vi-VN')}</div><div class="meta">PTIT ${p.active} · Ngắn hạn ${s.active.toLocaleString('vi-VN')}</div></div>
+    <div class="kpi" style="border-top-color:#2563EB;"><div class="lbl">Duy trì &amp; Tốt nghiệp</div><div class="val" style="color:#2563EB;">${ov.keepPct}%</div><div class="meta">Đã tốt nghiệp: ${ov.graduatedTotal.toLocaleString('vi-VN')} HV</div></div>
+    <div class="kpi" style="border-top-color:#BC2228;"><div class="lbl">Bảo lưu &amp; Thôi học</div><div class="val" style="color:#BC2228;">${ov.churnPct}%</div><div class="meta">Bảo lưu ${ov.reserveTotal} · Bỏ học ${ov.dropoutTotal}</div></div>
+    <div class="kpi" style="border-top-color:#D97706;"><div class="lbl">Đủ ĐK thi PTIT</div><div class="val" style="color:#D97706;">${p.radar.avgEligPct}%</div><div class="meta">Dự báo cố định: <b>${p.radar.passForecastPct}%</b></div></div>
+  `;
+
+  renderTrend();
+
+  destroyChart('donut');
+  charts.donut = new Chart(document.getElementById('chOvDonut'), {
+    type: 'doughnut',
+    data: {
+      labels: ov.statusDonut.map(x => x.label),
+      datasets: [{ data: ov.statusDonut.map(x => x.count), backgroundColor: ov.statusDonut.map(x => x.color), borderColor: '#fff', borderWidth: 2 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '56%',
+      plugins: { legend: { position: 'right', labels: { boxWidth: 11, padding: 11, font: { size: 12 } } } }
+    }
+  });
+
+  const pNotEligPct = +(p.transfer / Math.max(p.total, 1) * 100).toFixed(1);
+  const sNotEligPct = +(s.notEligible / Math.max(s.total, 1) * 100).toFixed(1);
+  const sResPct = +(s.reserve / Math.max(s.total, 1) * 100).toFixed(1);
+  const sDropPct = +(s.dropout / Math.max(s.total, 1) * 100).toFixed(1);
+  destroyChart('cmp');
+  charts.cmp = new Chart(document.getElementById('chOvCompare'), {
+    type: 'bar',
+    data: {
+      labels: ['Duy trì & Tốt nghiệp', 'Bảo lưu', 'Thôi học / Bỏ học', 'Chưa đủ ĐK / Chuyển khóa'],
+      datasets: [
+        { label: 'Hệ Dài hạn PTIT (%)', data: [p.retentionPct, p.reservePct, p.dropoutPct, pNotEligPct], backgroundColor: '#BC2228', borderRadius: 5 },
+        { label: 'Hệ Ngắn hạn (%)', data: [s.keepPct, sResPct, sDropPct, sNotEligPct], backgroundColor: '#2563EB', borderRadius: 5 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      scales: { y: { max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#F1F5F9' } }, x: { grid: { display: false } } },
+      plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 11 } } }
+    }
+  });
+
+  document.getElementById('sysCards').innerHTML = `
+    <div class="sys-card" style="border-top:4px solid #BC2228;">
+      <div>
+        <div class="sys-eyebrow" style="color:#BC2228;">Hệ Đào tạo Chính 01 · KS23 · KS24 · KS25 · KS26</div>
+        <h2>Hệ Dài hạn PTIT</h2>
+        <div class="sys-metrics">
+          <div class="sys-m"><div class="ml">Nhập học</div><div class="mv">${p.total.toLocaleString('vi-VN')}</div></div>
+          <div class="sys-m"><div class="ml">Duy trì</div><div class="mv" style="color:#15803D;">${p.retentionPct}%</div></div>
+          <div class="sys-m"><div class="ml">Kiểm soát được</div><div class="mv" style="color:#D97706;">${p.controllableChurnPct}%</div></div>
+        </div>
+      </div>
+      <div><a class="btn btn-primary" href="01_He_Dai_Han_PTIT.html">Đi sâu Dashboard Hệ PTIT →</a></div>
+    </div>
+
+    <div class="sys-card" style="border-top:4px solid #2563EB;">
+      <div>
+        <div class="sys-eyebrow" style="color:#2563EB;">Hệ Đào tạo Chính 02 · ${s.families.length} Nhóm Sản phẩm</div>
+        <h2>Hệ Ngắn hạn Rikkei</h2>
+        <div class="sys-metrics">
+          <div class="sys-m"><div class="ml">Nhập học</div><div class="mv">${s.total.toLocaleString('vi-VN')}</div></div>
+          <div class="sys-m"><div class="ml">Duy trì &amp; TN</div><div class="mv" style="color:#15803D;">${s.keepPct}%</div></div>
+          <div class="sys-m"><div class="ml">Lớp mở LMS</div><div class="mv" style="color:#2563EB;">${s.openClasses.length} lớp</div></div>
+        </div>
+      </div>
+      <div><a class="btn btn-primary" style="background:#2563EB;border-color:#2563EB;" href="02_He_Ngan_Han.html">Đi sâu Dashboard Hệ Ngắn hạn →</a></div>
+    </div>
+  `;
+}
+
+document.querySelectorAll('#segTrend button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#segTrend button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    curGranularity = btn.dataset.granularity;
+    renderTrend();
+  });
+});
+
+async function refreshLive() {
+  if (location.protocol === 'file:') return;
+  try {
+    const r = await fetch('./live_data.json?t=' + Date.now(), { cache: 'no-store' });
+    if (r.ok) { DATA = await r.json(); renderAll(); }
+  } catch (e) {}
+}
+document.getElementById('btnRefresh').addEventListener('click', refreshLive);
+renderAll();
+setInterval(refreshLive, 300000);
+</script>
+</body>
+</html>
