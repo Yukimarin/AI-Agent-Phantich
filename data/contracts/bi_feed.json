@@ -1,13 +1,13 @@
 {
-  "updatedAt": "16/12/2026 23:53",
-  "snapshotDate": "2026-12-16",
+  "updatedAt": "17/12/2026 21:31",
+  "snapshotDate": "2026-12-17",
   "enrolledTotal": 4570,
   "ptitTotal": 1288,
   "shorttermTotal": 3282,
   "ptitActive": 979,
   "shorttermActive": 1263,
   "retentionPct": 86.3,
-  "avgEligPct": 89.8,
+  "avgEligPct": 87.9,
   "ptitPassForecastPct": 72.0,
   "ptitActive20": [
     {
@@ -42,8 +42,8 @@
       "total": 28,
       "eligPct": 95.0,
       "passForecastPct": 53.1,
-      "cc": 0.0,
-      "bt": 0.0,
+      "cc": 5.0,
+      "bt": 5.0,
       "el": 10.0
     },
     {
@@ -54,9 +54,9 @@
       "total": 43,
       "eligPct": 81.4,
       "passForecastPct": 59.7,
-      "cc": 30.2,
-      "bt": 7.0,
-      "el": 9.3
+      "cc": 34.9,
+      "bt": 9.3,
+      "el": 11.6
     },
     {
       "cohort": "KS25",
@@ -64,11 +64,11 @@
       "className": "HCM-KS25-CNTT6",
       "courseCode": "IT-301",
       "total": 42,
-      "eligPct": 85.7,
+      "eligPct": 73.8,
       "passForecastPct": 60.0,
-      "cc": 14.3,
+      "cc": 16.7,
       "bt": 7.1,
-      "el": 23.8
+      "el": 30.9
     },
     {
       "cohort": "KS25",
@@ -78,8 +78,8 @@
       "total": 42,
       "eligPct": 90.5,
       "passForecastPct": 64.0,
-      "cc": 9.5,
-      "bt": 4.8,
+      "cc": 11.9,
+      "bt": 7.1,
       "el": 4.8
     },
     {
@@ -90,7 +90,7 @@
       "total": 42,
       "eligPct": 85.7,
       "passForecastPct": 64.1,
-      "cc": 14.3,
+      "cc": 11.9,
       "bt": 4.8,
       "el": 7.1
     },
@@ -100,9 +100,9 @@
       "className": "HCM-KS25-CNTT5",
       "courseCode": "IT-301",
       "total": 42,
-      "eligPct": 85.7,
+      "eligPct": 83.3,
       "passForecastPct": 64.2,
-      "cc": 7.1,
+      "cc": 9.5,
       "bt": 0.0,
       "el": 21.4
     },
@@ -124,7 +124,7 @@
       "className": "HN-K25-QTKD1",
       "courseCode": "DA301",
       "total": 47,
-      "eligPct": 91.5,
+      "eligPct": 95.7,
       "passForecastPct": 74.5,
       "cc": 53.2,
       "bt": 0.0,
@@ -136,11 +136,11 @@
       "className": "HN-KS25-CNTT4",
       "courseCode": "IT-301",
       "total": 42,
-      "eligPct": 100.0,
+      "eligPct": 97.6,
       "passForecastPct": 76.9,
       "cc": 2.4,
       "bt": 0.0,
-      "el": 2.4
+      "el": 4.8
     },
     {
       "cohort": "KS25",
@@ -148,9 +148,9 @@
       "className": "HN-K25-QTKD2",
       "courseCode": "DA301",
       "total": 36,
-      "eligPct": 94.4,
+      "eligPct": 100.0,
       "passForecastPct": 77.9,
-      "cc": 27.8,
+      "cc": 30.6,
       "bt": 0.0,
       "el": 11.1
     },
@@ -174,8 +174,8 @@
       "total": 45,
       "eligPct": 84.1,
       "passForecastPct": 80.8,
-      "cc": 6.8,
-      "bt": 0.0,
+      "cc": 11.4,
+      "bt": 2.3,
       "el": 6.8
     },
     {
@@ -196,7 +196,7 @@
       "className": "HN-KS26-CNTT3",
       "courseCode": "IT103A-K26",
       "total": 41,
-      "eligPct": 97.5,
+      "eligPct": 75.0,
       "passForecastPct": 83.8,
       "cc": 0.0,
       "bt": 0.0,
@@ -223,7 +223,7 @@
       "eligPct": 90.5,
       "passForecastPct": 89.3,
       "cc": 4.8,
-      "bt": 0.0,
+      "bt": 7.1,
       "el": 9.5
     },
     {
@@ -232,10 +232,10 @@
       "className": "HN-KS26-CNTT2",
       "courseCode": "IT103A-K26",
       "total": 41,
-      "eligPct": 92.7,
+      "eligPct": 85.4,
       "passForecastPct": 89.5,
       "cc": 4.9,
-      "bt": 0.0,
+      "bt": 9.8,
       "el": 4.9
     },
     {
@@ -247,7 +247,7 @@
       "eligPct": 97.7,
       "passForecastPct": 90.9,
       "cc": 2.3,
-      "bt": 0.0,
+      "bt": 2.3,
       "el": 2.3
     }
   ]

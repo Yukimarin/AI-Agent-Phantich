@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Báo Cáo Tình Trạng & Điểm Danh Các Lớp Jaxtina — 15/12/2026</title>
+<title>Báo Cáo Tình Trạng & Điểm Danh Các Lớp Jaxtina — 17/12/2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -150,13 +150,17 @@
     <div>
       <div class="brand-kicker">Rikkei Education · Chương trình Tiếng Anh Jaxtina</div>
       <h1>Báo Cáo Tình Trạng & Điểm Danh Các Lớp Jaxtina Hằng Ngày</h1>
-      <div class="subtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc 2026-12-16 11:51 · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
+      <div class="subtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc 2026-12-17 21:28 · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
     </div>
     <div class="top-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="date-pill">Ngày báo cáo: T3, 15/12/2026</span>
-      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Tải bản mới nhất</button>
+      <span class="date-pill">Ngày báo cáo: T5, 17/12/2026</span>
+      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Cập nhật dữ liệu mới nhất</button>
       <button type="button" id="btnTriggerLms" onclick="openSyncModal()" style="padding:7px 13px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">⚡ Quét LMS trực tiếp</button>
     </div>
+  </div>
+  <div id="updateBanner" style="display:none;margin:-10px 0 18px;padding:11px 16px;border-radius:10px;font-size:13px;line-height:1.5;border:1px solid #BBF7D0;background:#ECFDF5;color:#065F46;justify-content:space-between;align-items:center;gap:12px;">
+    <div id="updateBannerText"></div>
+    <button type="button" onclick="document.getElementById('updateBanner').style.display='none'" style="border:0;background:transparent;font-size:18px;cursor:pointer;color:inherit;line-height:1;">×</button>
   </div>
 
   <!-- PHẦN 1: OVERVIEW -->
@@ -168,23 +172,23 @@
     </div>
     <div class="kpi">
       <div class="kpi-lbl">Lớp có lịch hôm nay</div>
-      <div class="kpi-val">4 / 12</div>
-      <div class="kpi-sub">Đã chốt điểm danh: <b>4/4</b> lớp</div>
+      <div class="kpi-val">3 / 12</div>
+      <div class="kpi-sub">Đã chốt điểm danh: <b>3/3</b> lớp</div>
     </div>
     <div class="kpi alert">
       <div class="kpi-lbl">Tỷ lệ đi học thực tế</div>
-      <div class="kpi-val">50.5%</div>
-      <div class="kpi-sub">51/101 SV có mặt (tính trên 4 lớp đã chốt)</div>
+      <div class="kpi-val">39.7%</div>
+      <div class="kpi-sub">31/78 SV có mặt (tính trên 3 lớp đã chốt)</div>
     </div>
     <div class="kpi alert">
       <div class="kpi-lbl">Sinh viên vắng hôm nay</div>
-      <div class="kpi-val">51 SV</div>
-      <div class="kpi-sub"><span class="txt-red">49 không phép</span> · <span class="txt-amber">2 có phép</span></div>
+      <div class="kpi-val">47 SV</div>
+      <div class="kpi-sub"><span class="txt-red">47 không phép</span> · <span class="txt-amber">0 có phép</span></div>
     </div>
     <div class="kpi alert">
       <div class="kpi-lbl">Vấn đề cần xử lý ngay</div>
-      <div class="kpi-val">4 mục</div>
-      <div class="kpi-sub">0 lớp chưa điểm danh · 4 lớp vắng ≥ 20%</div>
+      <div class="kpi-val">3 mục</div>
+      <div class="kpi-sub">0 lớp chưa điểm danh · 3 lớp vắng ≥ 20%</div>
     </div>
   </div>
 
@@ -201,7 +205,7 @@
         <div class="kpi-lbl">Khu vực TP. Hồ Chí Minh</div>
         <div style="font-size:15px;font-weight:700;margin-top:4px">4 lớp · 107 sinh viên</div>
       </div>
-      <div class="cls-sub" style="text-align:right">Có lịch hôm nay: <b>1 lớp</b><br/>Đã chốt đủ: <b class="txt-green">1/1 lớp</b></div>
+      <div class="cls-sub" style="text-align:right">Có lịch hôm nay: <b>0 lớp</b><br/>Đã chốt đủ: <b class="txt-green">0/0 lớp</b></div>
     </div>
   </div>
 
@@ -209,7 +213,7 @@
   <div class="section">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">01 · Các vấn đề cần xử lý ngay trong ngày (4 đầu mục)</h2>
+        <h2 class="sec-title">01 · Các vấn đề cần xử lý ngay trong ngày (3 đầu mục)</h2>
         <div class="sec-sub">Tự động cảnh báo các lớp chưa điểm danh LMS, tỷ lệ vắng từ 20% trở lên hoặc điểm danh chưa đủ sĩ số</div>
       </div>
     </div>
@@ -220,32 +224,24 @@
                 <span class="badge badge-red">VẮNG CAO 81.2%</span>
                 <span class="issue-owner">Đầu mối xử lý: <b>CVHT &amp; QLĐT Hà Nội</b></span>
               </div>
-              <div class="issue-title">HN-K25-ENG-LV2.9-Jaxtina (ENG205-JX): vắng 26/32 SV (25 KP, 1 CP)</div>
+              <div class="issue-title">HN-K25-ENG-LV2.9-Jaxtina (ENG205-JX): vắng 26/32 SV (26 KP, 0 CP)</div>
               <div class="issue-desc">Ca 07:45-09:45 · Phòng Sáng tạo · GV Phạm Thị Hoa. Tỷ lệ đi học chỉ đạt 18.8% ngay buổi đầu tuần; cần CVHT rà soát ngay nhóm SV vắng không phép (nhầm phòng, trùng lịch hay chưa nắm TKB mới).</div>
             </div>
             <div class="issue-card issue-red">
               <div class="issue-top">
-                <span class="badge badge-red">VẮNG CAO 39.1%</span>
-                <span class="issue-owner">Đầu mối xử lý: <b>CVHT &amp; QLĐT TP.HCM</b></span>
-              </div>
-              <div class="issue-title">HCM-K25-ENG-LV2.5-Jaxtina (ENG205-JX): vắng 9/23 SV (8 KP, 1 CP)</div>
-              <div class="issue-desc">Ca 10:05-12:05 · Phòng C105 · GV Hoàng Huy. Tỷ lệ đi học chỉ đạt 65.2% ngay buổi đầu tuần; cần CVHT rà soát ngay nhóm SV vắng không phép (nhầm phòng, trùng lịch hay chưa nắm TKB mới).</div>
-            </div>
-            <div class="issue-card issue-red">
-              <div class="issue-top">
-                <span class="badge badge-red">VẮNG CAO 38.7%</span>
+                <span class="badge badge-red">VẮNG CAO 58.1%</span>
                 <span class="issue-owner">Đầu mối xử lý: <b>CVHT &amp; QLĐT Hà Nội</b></span>
               </div>
-              <div class="issue-title">HN-K25-ENG-LV3.6-Jaxtina (ENG305-JX): vắng 12/31 SV (12 KP, 0 CP)</div>
-              <div class="issue-desc">Ca 07:45-09:45 · Phòng GĐ 03 · GV Lê Hương Ly. Tỷ lệ đi học chỉ đạt 61.3% ngay buổi đầu tuần; cần CVHT rà soát ngay nhóm SV vắng không phép (nhầm phòng, trùng lịch hay chưa nắm TKB mới).</div>
+              <div class="issue-title">HN-K25-ENG-LV3.6-Jaxtina (ENG305-JX): vắng 18/31 SV (18 KP, 0 CP)</div>
+              <div class="issue-desc">Ca 07:45-09:45 · Phòng GĐ 03 · GV Lê Hương Ly. Tỷ lệ đi học chỉ đạt 41.9% ngay buổi đầu tuần; cần CVHT rà soát ngay nhóm SV vắng không phép (nhầm phòng, trùng lịch hay chưa nắm TKB mới).</div>
             </div>
             <div class="issue-card issue-amber">
               <div class="issue-top">
-                <span class="badge badge-amber">VẮNG CAO 26.7%</span>
+                <span class="badge badge-amber">VẮNG CAO 20.0%</span>
                 <span class="issue-owner">Đầu mối xử lý: <b>CVHT &amp; QLĐT Hà Nội</b></span>
               </div>
-              <div class="issue-title">HN-K25-ENG-LV4.1-Jaxtina (ENG405-JX): vắng 4/15 SV (4 KP, 0 CP)</div>
-              <div class="issue-desc">Ca 16:25-18:25 · Phòng Sáng tạo · GV Lê Hương Ly. Tỷ lệ đi học chỉ đạt 73.3% ngay buổi đầu tuần; cần CVHT rà soát ngay nhóm SV vắng không phép (nhầm phòng, trùng lịch hay chưa nắm TKB mới).</div>
+              <div class="issue-title">HN-K25-ENG-LV4.1-Jaxtina (ENG405-JX): vắng 3/15 SV (3 KP, 0 CP)</div>
+              <div class="issue-desc">Ca 16:25-18:25 · Phòng Sáng tạo · GV Lê Hương Ly. Tỷ lệ đi học chỉ đạt 80.0% ngay buổi đầu tuần; cần CVHT rà soát ngay nhóm SV vắng không phép (nhầm phòng, trùng lịch hay chưa nắm TKB mới).</div>
             </div>
     </div>
   </div>
@@ -259,8 +255,8 @@
       </div>
       <div class="filter-bar">
         <button class="f-btn active" onclick="filterClasses('all', this)">Tất cả (12)</button>
-        <button class="f-btn" onclick="filterClasses('sched', this)">Có lịch hôm nay (4)</button>
-        <button class="f-btn" onclick="filterClasses('alert', this)">Cần xử lý (4)</button>
+        <button class="f-btn" onclick="filterClasses('sched', this)">Có lịch hôm nay (3)</button>
+        <button class="f-btn" onclick="filterClasses('alert', this)">Cần xử lý (3)</button>
         <button class="f-btn" onclick="filterClasses('HN', this)">Hà Nội (8)</button>
         <button class="f-btn" onclick="filterClasses('HCM', this)">TP.HCM (4)</button>
       </div>
@@ -281,7 +277,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr data-region="TP.HCM" data-sched="yes" data-flag="alert">
+        <tr data-region="TP.HCM" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HCM-K25-ENG-LV2.5-Jaxtina</div>
                 <div class="cls-sub">ENG205-JX · T3 (10:05-12:05) · T6 (10:05-12:05)</div>
@@ -293,11 +289,11 @@
               </td>
               <td>Hoàng Huy</td>
               <td class="num">23</td>
-              <td>10:05-12:05</td>
-              <td><b>15</b> CM · <span class='txt-red'>8 KP</span> · <span class='txt-amber'>1 CP</span></td>
-              <td class="num"><b class="txt-red">65.2%</b></td>
-              <td><span class="badge badge-red">Báo động vắng</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV2.5_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td>Nghỉ T2</td>
+              <td><span class="muted">—</span></td>
+              <td class="num"><span class="muted">—</span></td>
+              <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV2.5_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="TP.HCM" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HCM-K25-ENG-LV3.3-Jaxtina</div>
@@ -314,7 +310,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV3.3_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV3.3_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="TP.HCM" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HCM-K25-ENG-LV3.4-Jaxtina</div>
@@ -331,7 +327,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV3.4_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV3.4_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="TP.HCM" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HCM-K25-ENG-LV4.1-Jaxtina</div>
@@ -348,7 +344,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV4.1_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HCM_K25_ENG_LV4.1_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV1.7-Jaxtina</div>
@@ -365,7 +361,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV1.7_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV1.7_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV2.7-Jaxtina</div>
@@ -382,7 +378,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV2.7_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV2.7_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV2.8-Jaxtina</div>
@@ -399,7 +395,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV2.8_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV2.8_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="yes" data-flag="alert">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV2.9-Jaxtina</div>
@@ -413,10 +409,10 @@
               <td>Phạm Thị Hoa</td>
               <td class="num">32</td>
               <td>07:45-09:45</td>
-              <td><b>6</b> CM · <span class='txt-red'>25 KP</span> · <span class='txt-amber'>1 CP</span></td>
+              <td><b>6</b> CM · <span class='txt-red'>26 KP</span> · <span class='txt-amber'>0 CP</span></td>
               <td class="num"><b class="txt-red">18.8%</b></td>
               <td><span class="badge badge-red">Báo động vắng</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV2.9_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV2.9_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV3.4-Jaxtina</div>
@@ -433,7 +429,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV3.4_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV3.4_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV3.5-Jaxtina</div>
@@ -450,7 +446,7 @@
               <td><span class="muted">—</span></td>
               <td class="num"><span class="muted">—</span></td>
               <td><span class="badge badge-muted">Không lịch hôm nay</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV3.5_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV3.5_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="yes" data-flag="alert">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV3.6-Jaxtina</div>
@@ -464,10 +460,10 @@
               <td>Lê Hương Ly</td>
               <td class="num">31</td>
               <td>07:45-09:45</td>
-              <td><b>19</b> CM · <span class='txt-red'>12 KP</span> · <span class='txt-amber'>0 CP</span></td>
-              <td class="num"><b class="txt-red">61.3%</b></td>
+              <td><b>13</b> CM · <span class='txt-red'>18 KP</span> · <span class='txt-amber'>0 CP</span></td>
+              <td class="num"><b class="txt-red">41.9%</b></td>
               <td><span class="badge badge-red">Báo động vắng</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV3.6_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV3.6_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr><tr data-region="Hà Nội" data-sched="yes" data-flag="alert">
               <td>
                 <div class="cls-name">HN-K25-ENG-LV4.1-Jaxtina</div>
@@ -481,10 +477,10 @@
               <td>Lê Hương Ly</td>
               <td class="num">15</td>
               <td>16:25-18:25</td>
-              <td><b>11</b> CM · <span class='txt-red'>4 KP</span> · <span class='txt-amber'>0 CP</span></td>
-              <td class="num"><b class="txt-amber">73.3%</b></td>
+              <td><b>12</b> CM · <span class='txt-red'>3 KP</span> · <span class='txt-amber'>0 CP</span></td>
+              <td class="num"><b class="txt-amber">80.0%</b></td>
               <td><span class="badge badge-amber">Cần đôn đốc</span></td>
-              <td class="num"><a class="btn-xls" href="../Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV4.1_Jaxtina.xlsx" download>Tải Excel</a></td>
+              <td class="num"><a class="btn-xls" href="Jaxtina_Diem_Danh/Report_Diem_Danh_HN_K25_ENG_LV4.1_Jaxtina.xlsx" download>Tải Excel</a></td>
             </tr>
       </tbody>
     </table>
@@ -494,13 +490,13 @@
   <div class="section">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">03 · Danh sách sinh viên vắng ngày 15/12/2026 (50 SV)</h2>
+        <h2 class="sec-title">03 · Danh sách sinh viên vắng ngày 17/12/2026 (47 SV)</h2>
         <div class="sec-sub">Tổng hợp trực tiếp từ LMS kèm SĐT sinh viên và phụ huynh để CVHT liên hệ đôn đốc ngay</div>
       </div>
       <div class="filter-bar">
         <select class="f-select" id="selAbsClass" onchange="filterAbsent()">
           <option value="ALL">Tất cả lớp có lịch hôm nay</option>
-          <option value="HCM-K25-ENG-LV2.5-Jaxtina">HCM-K25-ENG-LV2.5-Jaxtina</option><option value="HN-K25-ENG-LV2.9-Jaxtina">HN-K25-ENG-LV2.9-Jaxtina</option><option value="HN-K25-ENG-LV3.6-Jaxtina">HN-K25-ENG-LV3.6-Jaxtina</option><option value="HN-K25-ENG-LV4.1-Jaxtina">HN-K25-ENG-LV4.1-Jaxtina</option>
+          <option value="HN-K25-ENG-LV2.9-Jaxtina">HN-K25-ENG-LV2.9-Jaxtina</option><option value="HN-K25-ENG-LV3.6-Jaxtina">HN-K25-ENG-LV3.6-Jaxtina</option><option value="HN-K25-ENG-LV4.1-Jaxtina">HN-K25-ENG-LV4.1-Jaxtina</option>
         </select>
         <select class="f-select" id="selAbsCode" onchange="filterAbsent()">
           <option value="ALL">Tất cả (KP + CP)</option>
@@ -522,64 +518,16 @@
         </tr>
       </thead>
       <tbody>
-        <tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
+        <tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
           <td class="num">1</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>N25DTCN086</td>
-          <td><b>Hồ Quang Duy</b></td>
-          <td>0933748769</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
-          <td class="num">2</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>PTIT-HCM-013</td>
-          <td><b>Hồ Quốc Khải</b></td>
-          <td>0963147932</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
-          <td class="num">3</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>N25DTCN063</td>
-          <td><b>Lê Minh Trí 2</b></td>
-          <td>0944659790</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
-          <td class="num">4</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>N25DTCN093</td>
-          <td><b>Nguyễn Hoàng Đức Huy</b></td>
-          <td>0846633069</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
-          <td class="num">5</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>PTIT-HCM-038</td>
-          <td><b>Phan Trung Kiên</b></td>
-          <td>0814780306</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
-          <td class="num">6</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>N25DTCN048</td>
-          <td><b>Văn Phúc Sang</b></td>
-          <td>0911125224</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="A">
-          <td class="num">7</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>N25DTCN061</td>
-          <td><b>Đỗ Minh Tiến</b></td>
-          <td>0945916079</td>
+          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
+          <td>B25DTQT074</td>
+          <td><b>Hoàng Hiền Anh</b></td>
+          <td>0973475291</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">8</td>
+          <td class="num">2</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT100</td>
           <td><b>Hoàng Kim Huệ</b></td>
@@ -587,7 +535,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">9</td>
+          <td class="num">3</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT121</td>
           <td><b>Hoàng Thanh Nam</b></td>
@@ -595,7 +543,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">10</td>
+          <td class="num">4</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT115</td>
           <td><b>Hà Thùy Dương</b></td>
@@ -603,7 +551,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">11</td>
+          <td class="num">5</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT080</td>
           <td><b>Hồ Mạnh Duy</b></td>
@@ -611,7 +559,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">12</td>
+          <td class="num">6</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT092</td>
           <td><b>Lã Nguyễn Hải Yến</b></td>
@@ -619,7 +567,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">13</td>
+          <td class="num">7</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT071</td>
           <td><b>Mai Thảo Vi</b></td>
@@ -627,7 +575,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">14</td>
+          <td class="num">8</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>SV1694</td>
           <td><b>Nguyễn An Khánh</b></td>
@@ -635,15 +583,15 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">15</td>
+          <td class="num">9</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
-          <td>B25DTQT082</td>
-          <td><b>Nguyễn Minh Hoàng 4</b></td>
-          <td>0986342085</td>
+          <td>B25DTQT108</td>
+          <td><b>Nguyễn Bắc Việt Tiến</b></td>
+          <td>0338690577</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">16</td>
+          <td class="num">10</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT104</td>
           <td><b>Nguyễn Phương Linh</b></td>
@@ -651,7 +599,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">17</td>
+          <td class="num">11</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT051</td>
           <td><b>Nguyễn Phương Thảo 3</b></td>
@@ -659,7 +607,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">18</td>
+          <td class="num">12</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT022</td>
           <td><b>Nguyễn Thành Đạt 4</b></td>
@@ -667,15 +615,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">19</td>
-          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
-          <td>B25DTQT014</td>
-          <td><b>Nguyễn Vân Anh</b></td>
-          <td>0969891259</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">20</td>
+          <td class="num">13</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT072</td>
           <td><b>Nguyễn Văn Việt</b></td>
@@ -683,7 +623,15 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">21</td>
+          <td class="num">14</td>
+          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
+          <td>RK2600020</td>
+          <td><b>Phạm Ngọc Vinh</b></td>
+          <td>—</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
+          <td class="num">15</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>RK2600017</td>
           <td><b>Phạm Việt Thành</b></td>
@@ -691,23 +639,15 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">22</td>
+          <td class="num">16</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
-          <td>B25DTQT077</td>
-          <td><b>Trần Gia Bảo</b></td>
-          <td>0356386869</td>
+          <td>B25DTCN077</td>
+          <td><b>Trần Minh Đức 3</b></td>
+          <td>0362411083</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">23</td>
-          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
-          <td>B25DTQT106</td>
-          <td><b>Trần Quang Minh 3</b></td>
-          <td>0397806687</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">24</td>
+          <td class="num">17</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT062</td>
           <td><b>Trần Thị Thu Thảo</b></td>
@@ -715,7 +655,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">25</td>
+          <td class="num">18</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>RK2600007</td>
           <td><b>Trần Đức Anh 2</b></td>
@@ -723,7 +663,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">26</td>
+          <td class="num">19</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT117</td>
           <td><b>Vũ Ruy Hoàng</b></td>
@@ -731,7 +671,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">27</td>
+          <td class="num">20</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT057</td>
           <td><b>Vũ Thị Minh Phương</b></td>
@@ -739,7 +679,23 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">28</td>
+          <td class="num">21</td>
+          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
+          <td>B25DTCN210</td>
+          <td><b>Đinh Nguyễn Khánh Toàn</b></td>
+          <td>0967209083</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
+          <td class="num">22</td>
+          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
+          <td>B25DTQT019</td>
+          <td><b>Đào Thị Bảo Châu</b></td>
+          <td>0328700551</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
+          <td class="num">23</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT055</td>
           <td><b>Đào Thị Hải Ninh</b></td>
@@ -747,7 +703,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">29</td>
+          <td class="num">24</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT068</td>
           <td><b>Đào Thị Ánh Tuyết</b></td>
@@ -755,7 +711,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">30</td>
+          <td class="num">25</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTCN142</td>
           <td><b>Đặng Viết Hoàng Anh</b></td>
@@ -763,15 +719,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">31</td>
-          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
-          <td>B25DTCN197</td>
-          <td><b>Đồng Lê Tuyết Nhung</b></td>
-          <td>0375729626</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="A">
-          <td class="num">32</td>
+          <td class="num">26</td>
           <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
           <td>B25DTQT109</td>
           <td><b>Đỗ Duy Trường</b></td>
@@ -779,15 +727,15 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">33</td>
+          <td class="num">27</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
-          <td>B25TQT038</td>
-          <td><b>Bùi Thị Ngọc Hằng</b></td>
-          <td>0367660183</td>
+          <td>B25DTQT084</td>
+          <td><b>Cung Gia Khánh</b></td>
+          <td>0328020907</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">34</td>
+          <td class="num">28</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>B25DTQT105</td>
           <td><b>Hoàng Cẩm Ly</b></td>
@@ -795,7 +743,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">35</td>
+          <td class="num">29</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>B25DTQT015</td>
           <td><b>La Thị Ngọc Anh</b></td>
@@ -803,7 +751,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">36</td>
+          <td class="num">30</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>SV1764</td>
           <td><b>Lê Anh Khôi</b></td>
@@ -811,7 +759,7 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">37</td>
+          <td class="num">31</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>B25DTQT094</td>
           <td><b>Lê Thị Quỳnh Anh</b></td>
@@ -819,7 +767,15 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">38</td>
+          <td class="num">32</td>
+          <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
+          <td>B25DTCN212</td>
+          <td><b>Nguyễn Công Trường</b></td>
+          <td>0972908858</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
+          <td class="num">33</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>PTIT-HN-021</td>
           <td><b>Nguyễn Mạnh Hưng</b></td>
@@ -827,15 +783,15 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">39</td>
+          <td class="num">34</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
-          <td>B25DTQT018</td>
-          <td><b>Nguyễn Thị Bắc</b></td>
-          <td>0346365207</td>
+          <td>B25DTQT032</td>
+          <td><b>Nguyễn Thu Hương</b></td>
+          <td>0355546307</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">40</td>
+          <td class="num">35</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>B25DTQT126</td>
           <td><b>Nguyễn Thị Trang 2</b></td>
@@ -843,11 +799,51 @@
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
-          <td class="num">41</td>
+          <td class="num">36</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
           <td>B25DTCN138</td>
           <td><b>Nguyễn Trường Vũ</b></td>
           <td>0865559527</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
+          <td class="num">37</td>
+          <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
+          <td>B25DTCN176</td>
+          <td><b>Nguyễn Tuấn Hưng 3</b></td>
+          <td>0396906644</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
+          <td class="num">38</td>
+          <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
+          <td>SV1441</td>
+          <td><b>Ngô Tiến Khang</b></td>
+          <td>0943997180</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
+          <td class="num">39</td>
+          <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
+          <td>B25DTCN119</td>
+          <td><b>Phạm Hồng Phong</b></td>
+          <td>0522827899</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
+          <td class="num">40</td>
+          <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
+          <td>B25DTCN163</td>
+          <td><b>Phạm Tấn Dũng</b></td>
+          <td>0916816986</td>
+          <td>—</td>
+          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
+        </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
+          <td class="num">41</td>
+          <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
+          <td>B25DTCN260</td>
+          <td><b>Tăng Hiếu Thành</b></td>
+          <td>0911045717</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
@@ -869,25 +865,25 @@
         </tr><tr data-abs-class="HN-K25-ENG-LV3.6-Jaxtina" data-abs-code="A">
           <td class="num">44</td>
           <td><b>HN-K25-ENG-LV3.6-Jaxtina</b></td>
-          <td>B25DTCN143</td>
-          <td><b>Vũ Hoàng Lan Anh</b></td>
-          <td>0941840875</td>
+          <td>B25DTCN157</td>
+          <td><b>Vũ Minh Đức 3</b></td>
+          <td>0904767801</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV4.1-Jaxtina" data-abs-code="A">
           <td class="num">45</td>
           <td><b>HN-K25-ENG-LV4.1-Jaxtina</b></td>
-          <td>B25DTCN108</td>
-          <td><b>Hoàng Tuấn Long</b></td>
-          <td>0396992159</td>
+          <td>PTIT-HN-151</td>
+          <td><b>Hoàng Trung Dũng</b></td>
+          <td>0834527469</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV4.1-Jaxtina" data-abs-code="A">
           <td class="num">46</td>
           <td><b>HN-K25-ENG-LV4.1-Jaxtina</b></td>
-          <td>B25DTQT119</td>
-          <td><b>Hùng Gia Linh</b></td>
-          <td>0947315655</td>
+          <td>PTIT-HN-172</td>
+          <td><b>Nguyễn Ngọc Thanh</b></td>
+          <td>0972380198</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
         </tr><tr data-abs-class="HN-K25-ENG-LV4.1-Jaxtina" data-abs-code="A">
@@ -898,37 +894,13 @@
           <td>0348489207</td>
           <td>—</td>
           <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HN-K25-ENG-LV4.1-Jaxtina" data-abs-code="A">
-          <td class="num">48</td>
-          <td><b>HN-K25-ENG-LV4.1-Jaxtina</b></td>
-          <td>SV1792</td>
-          <td><b>Đinh Hà Vy</b></td>
-          <td>0868945266</td>
-          <td>—</td>
-          <td><span class="badge badge-red">Vắng không phép (A)</span></td>
-        </tr><tr data-abs-class="HCM-K25-ENG-LV2.5-Jaxtina" data-abs-code="E">
-          <td class="num">49</td>
-          <td><b>HCM-K25-ENG-LV2.5-Jaxtina</b></td>
-          <td>RE26443</td>
-          <td><b>Phan Huy Hưng</b></td>
-          <td>—</td>
-          <td>—</td>
-          <td><span class="badge badge-amber">Vắng có phép (E)</span></td>
-        </tr><tr data-abs-class="HN-K25-ENG-LV2.9-Jaxtina" data-abs-code="E">
-          <td class="num">50</td>
-          <td><b>HN-K25-ENG-LV2.9-Jaxtina</b></td>
-          <td>B25DTCN077</td>
-          <td><b>Trần Minh Đức 3</b></td>
-          <td>0362411083</td>
-          <td>—</td>
-          <td><span class="badge badge-amber">Vắng có phép (E)</span></td>
         </tr>
       </tbody>
     </table>
   </div>
 
   <div class="footer-note">
-    Phòng Quản lý Đào tạo & Chất lượng · Rikkei Education · Thư mục lưu 12 file Excel: output/01_Bao_Cao_Su_Dung_Thuong_Xuyen/Jaxtina_Diem_Danh/
+    Phòng Quản lý Đào tạo & Chất lượng · Rikkei Education · Thư mục lưu 12 file Excel: output/03_chuyen_de_va_tai_lieu/Jaxtina_Diem_Danh/
   </div>
 </div>
 
@@ -963,31 +935,105 @@ function filterAbsent() {
 }
 
 // === TỰ ĐỘNG LÀM MỚI & KÍCH HOẠT QUÉT LMS TRỰC TIẾP (GITHUB ACTIONS) ===
-const CURRENT_FETCHED_AT = "2026-12-16 11:51";
+const CURRENT_META = {"reportDate": "2026-12-17", "reportDateVn": "T5, 17/12/2026", "fetchedAt": "2026-12-17 21:28", "totalClasses": 12, "totalStudents": 328, "scheduledToday": 3, "markedToday": 3, "attendanceRate": 39.7, "presentToday": 31, "absentTotal": 47, "absentUnexcused": 47, "excused": 0, "issuesCount": 3, "markedClassNames": ["HN-K25-ENG-LV2.9-Jaxtina", "HN-K25-ENG-LV3.6-Jaxtina", "HN-K25-ENG-LV4.1-Jaxtina"]};
+const CURRENT_FETCHED_AT = CURRENT_META.fetchedAt;
 const GH_OWNER = 'Yukimarin';
 const GH_REPO = 'AI-Agent-Phantich';
 const GH_WORKFLOW = 'jaxtina_daily_sync.yml';
 
+function showUpdateBanner(kind, htmlMsg) {
+  const box = document.getElementById('updateBanner');
+  const txt = document.getElementById('updateBannerText');
+  if (!box || !txt) return;
+  const styles = {
+    ok:    { bg: '#ECFDF5', border: '#86EFAC', color: '#065F46' },
+    info:  { bg: '#EFF6FF', border: '#93C5FD', color: '#1E40AF' },
+    warn:  { bg: '#FFFBEB', border: '#FCD34D', color: '#92400E' },
+    error: { bg: '#FEF2F2', border: '#FCA5A5', color: '#991B1B' }
+  }[kind] || { bg: '#ECFDF5', border: '#86EFAC', color: '#065F46' };
+  box.style.background = styles.bg;
+  box.style.borderColor = styles.border;
+  box.style.color = styles.color;
+  txt.innerHTML = htmlMsg;
+  box.style.display = 'flex';
+}
+
+function formatNowHHMMSS() {
+  const d = new Date();
+  return d.toLocaleTimeString('vi-VN', { hour12: false });
+}
+
+function buildDiffMessage(oldM, newM) {
+  const parts = [];
+  if (newM.reportDate !== oldM.reportDate) {
+    parts.push('Đổi ngày báo cáo: <b>' + (oldM.reportDateVn || oldM.reportDate) + ' → ' + (newM.reportDateVn || newM.reportDate) + '</b>');
+  } else {
+    parts.push('Ngày báo cáo: <b>' + (newM.reportDateVn || newM.reportDate) + '</b>');
+  }
+  const diffMarked = (newM.markedToday || 0) - (oldM.markedToday || 0);
+  const oldSet = new Set(oldM.markedClassNames || []);
+  const newlyMarked = (newM.markedClassNames || []).filter(x => !oldSet.has(x));
+  if (newlyMarked.length > 0) {
+    parts.push('Chốt điểm danh mới: <b>+' + newlyMarked.length + ' lớp</b> (' + newlyMarked.join(', ') + ')');
+  } else if (diffMarked !== 0) {
+    parts.push('Lớp đã điểm danh: <b>' + (oldM.markedToday || 0) + ' → ' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+  } else {
+    parts.push('Đã điểm danh: <b>' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+  }
+  parts.push('Tỷ lệ đi học: <b>' + (newM.attendanceRate ?? 0) + '%</b> (' + (newM.presentToday ?? 0) + ' SV có mặt · ' + (newM.absentTotal ?? 0) + ' SV vắng)');
+  parts.push('Mốc chốt: <b>' + (newM.fetchedAt || '') + '</b>');
+  return '✅ <b>Đã cập nhật dữ liệu mới thành công!</b> ' + parts.join(' · ');
+}
+
+(function restoreUpdateNotice() {
+  try {
+    const pending = sessionStorage.getItem('jaxtina_update_notice');
+    if (pending) {
+      sessionStorage.removeItem('jaxtina_update_notice');
+      showUpdateBanner('ok', pending);
+    }
+  } catch (e) {}
+})();
+
 async function checkLatestData() {
   const btn = document.getElementById('btnReloadLatest');
+  const origLabel = '↻ Cập nhật dữ liệu mới nhất';
   if (location.protocol === 'file:') {
+    sessionStorage.setItem('jaxtina_update_notice', '✅ <b>Đã tải lại bản báo cáo cục bộ lúc ' + formatNowHHMMSS() + '</b> · Ngày báo cáo: <b>' + CURRENT_META.reportDateVn + '</b> · Đã điểm danh: <b>' + CURRENT_META.markedToday + '/' + CURRENT_META.scheduledToday + ' lớp</b> · Tỷ lệ đi học: <b>' + CURRENT_META.attendanceRate + '%</b>.');
     location.reload();
     return;
   }
-  btn.textContent = 'Đang kiểm tra...';
+  btn.disabled = true;
+  btn.textContent = '⏳ Đang kiểm tra dữ liệu mới...';
   try {
     const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), { cache: 'no-store' });
     if (r.ok) {
       const meta = await r.json();
       if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {
+        const msg = buildDiffMessage(CURRENT_META, meta);
+        try { sessionStorage.setItem('jaxtina_update_notice', msg); } catch (e) {}
         location.href = location.pathname + '?t=' + Date.now();
         return;
       }
-      btn.textContent = '✓ Đang ở bản mới nhất (' + (meta.fetchedAt || CURRENT_FETCHED_AT) + ')';
-      setTimeout(() => { btn.textContent = '↻ Tải bản mới nhất'; }, 4000);
+      showUpdateBanner(
+        'info',
+        'ℹ️ <b>Đã kiểm tra lúc ' + formatNowHHMMSS() + ' — Bạn đang xem bản dữ liệu mới nhất.</b> ' +
+        'Cập nhật gần nhất: <b>' + (meta.fetchedAt || CURRENT_FETCHED_AT) + '</b> · ' +
+        'Ngày báo cáo: <b>' + (meta.reportDateVn || meta.reportDate || CURRENT_META.reportDateVn) + '</b> · ' +
+        'Đã điểm danh: <b>' + (meta.markedToday ?? CURRENT_META.markedToday) + '/' + (meta.scheduledToday ?? CURRENT_META.scheduledToday) + ' lớp</b> · ' +
+        'Tỷ lệ đi học: <b>' + (meta.attendanceRate ?? CURRENT_META.attendanceRate) + '%</b> (' + (meta.absentTotal ?? CURRENT_META.absentTotal) + ' SV vắng).'
+      );
+      btn.disabled = false;
+      btn.textContent = origLabel;
       return;
     }
-  } catch (e) {}
+    showUpdateBanner('warn', '⚠️ Không đọc được file trạng thái (HTTP ' + r.status + '). Đang tải lại trang...');
+  } catch (e) {
+    showUpdateBanner('error', '❌ Lỗi kết nối khi kiểm tra dữ liệu mới: ' + e.message);
+    btn.disabled = false;
+    btn.textContent = origLabel;
+    return;
+  }
   location.href = location.pathname + '?t=' + Date.now();
 }
 
@@ -1032,6 +1078,7 @@ async function runLmsSyncNow() {
     );
     if (resp.status === 204) {
       st.innerHTML = '✅ Đã kích hoạt quét LMS thành công! Hệ thống đang cập nhật (~60 giây), trang sẽ tự tải lại khi xong...';
+      showUpdateBanner('info', '⏳ <b>Đang quét dữ liệu điểm danh trực tiếp từ LMS AI...</b> Hệ thống sẽ tự làm mới và hiển thị chi tiết các mục vừa cập nhật sau ~60 giây.');
       let tries = 0;
       const timer = setInterval(async () => {
         tries += 1;
@@ -1041,13 +1088,14 @@ async function runLmsSyncNow() {
             const meta = await r.json();
             if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {
               clearInterval(timer);
+              try { sessionStorage.setItem('jaxtina_update_notice', buildDiffMessage(CURRENT_META, meta)); } catch (e) {}
               location.href = location.pathname + '?t=' + Date.now();
             }
           }
         } catch (e) {}
         if (tries >= 24) {
           clearInterval(timer);
-          st.textContent = 'Đã gửi lệnh thành công. Bấm "Tải bản mới nhất" sau ít phút.';
+          st.textContent = 'Đã gửi lệnh thành công. Bấm "Cập nhật dữ liệu mới nhất" sau ít phút.';
         }
       }, 5000);
     } else {

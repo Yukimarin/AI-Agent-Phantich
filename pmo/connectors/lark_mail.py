@@ -60,12 +60,12 @@ def send_batch_emails(
     batch_name: str = "lark_mail_batch",
     dry_run: bool = True,
 ) -> dict:
-    """Xuất bảng xem trước (Dry-Run) bắt buộc; chỉ kết nối SMTP gửi thật khi `dry_run=False`."""
-    preview_dir.mkdir(parents=True, exist_ok=True)
+    """Xuất 1 bản xem trước mới nhất trong `_mail_previews/` (tự ghi đè, không sinh file rác); chỉ gửi thật khi `dry_run=False`."""
+    out_prev = preview_dir / "_mail_previews"
+    out_prev.mkdir(parents=True, exist_ok=True)
     valid, errors = validate_batch(items)
-    ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-    preview_json = preview_dir / f"{batch_name}_preview_{ts}.json"
-    preview_html = preview_dir / f"{batch_name}_preview_{ts}.html"
+    preview_json = out_prev / f"{batch_name}_preview_latest.json"
+    preview_html = out_prev / f"{batch_name}_preview_latest.html"
 
     # Luôn xuất bản xem trước để kiểm toán & đối chiếu
     preview_json.write_text(

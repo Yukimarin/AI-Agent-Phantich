@@ -28,12 +28,11 @@ from pmo.connectors import lms
 
 CRM_PATH = ROOT / "data" / "crm" / "students_360.json"
 OUT_JSON = ROOT / "data" / "processed" / "jaxtina_attendance_full.json"
-EXCEL_DIR = ROOT / "output" / "01_Bao_Cao_Su_Dung_Thuong_Xuyen" / "Jaxtina_Diem_Danh"
+EXCEL_DIR = ROOT / "output" / "03_chuyen_de_va_tai_lieu" / "Jaxtina_Diem_Danh"
 HTML_OUT = (
     ROOT
     / "output"
-    / "01_Bao_Cao_Su_Dung_Thuong_Xuyen"
-    / "HTML_Dashboards"
+    / "03_chuyen_de_va_tai_lieu"
     / "03_Bao_Cao_Diem_Danh_Jaxtina_Hang_Ngay.html"
 )
 
@@ -709,7 +708,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
             metric_cell = f"<b>{pres}</b> CM · <span class='txt-red'>{unexc} KP</span> · <span class='txt-amber'>{exc} CP</span>"
             rate_cell = f'<b class="{rate_cls}">{atd_pct:.1f}%</b>'
 
-        excel_rel = f"../Jaxtina_Diem_Danh/{c['excelFile']}"
+        excel_rel = f"Jaxtina_Diem_Danh/{c['excelFile']}"
         slot_txt = ds.get("slot") if has_sched else "Nghỉ T2"
         class_rows_html.append(
             f"""<tr data-region="{html.escape(c['region'])}" data-sched="{'yes' if has_sched else 'no'}" data-flag="{flag_attr}">
@@ -924,9 +923,13 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
     </div>
     <div class="top-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       <span class="date-pill">Ngày báo cáo: {html.escape(rep_date_vn)}</span>
-      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Tải bản mới nhất</button>
+      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Cập nhật dữ liệu mới nhất</button>
       <button type="button" id="btnTriggerLms" onclick="openSyncModal()" style="padding:7px 13px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">⚡ Quét LMS trực tiếp</button>
     </div>
+  </div>
+  <div id="updateBanner" style="display:none;margin:-10px 0 18px;padding:11px 16px;border-radius:10px;font-size:13px;line-height:1.5;border:1px solid #BBF7D0;background:#ECFDF5;color:#065F46;justify-content:space-between;align-items:center;gap:12px;">
+    <div id="updateBannerText"></div>
+    <button type="button" onclick="document.getElementById('updateBanner').style.display='none'" style="border:0;background:transparent;font-size:18px;cursor:pointer;color:inherit;line-height:1;">×</button>
   </div>
 
   <!-- PHẦN 1: OVERVIEW -->
@@ -1062,7 +1065,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
   </div>
 
   <div class="footer-note">
-    Phòng Quản lý Đào tạo & Chất lượng · Rikkei Education · Thư mục lưu 12 file Excel: output/01_Bao_Cao_Su_Dung_Thuong_Xuyen/Jaxtina_Diem_Danh/
+    Phòng Quản lý Đào tạo & Chất lượng · Rikkei Education · Thư mục lưu 12 file Excel: output/03_chuyen_de_va_tai_lieu/Jaxtina_Diem_Danh/
   </div>
 </div>
 
@@ -1097,31 +1100,120 @@ function filterAbsent() {{
 }}
 
 // === TỰ ĐỘNG LÀM MỚI & KÍCH HOẠT QUÉT LMS TRỰC TIẾP (GITHUB ACTIONS) ===
-const CURRENT_FETCHED_AT = {json.dumps(fetched_at, ensure_ascii=False)};
+const CURRENT_META = {json.dumps({
+    "reportDate": rep_date,
+    "reportDateVn": rep_date_vn,
+    "fetchedAt": fetched_at,
+    "totalClasses": total_classes,
+    "totalStudents": total_students,
+    "scheduledToday": len(sched_today),
+    "markedToday": len(marked_today),
+    "attendanceRate": round(atd_rate_today, 1),
+    "presentToday": present_today,
+    "absentTotal": absent_total_today,
+    "absentUnexcused": absent_unexc_today,
+    "excused": excused_today,
+    "issuesCount": len(issues),
+    "markedClassNames": [c["className"] for c in marked_today],
+}, ensure_ascii=False)};
+const CURRENT_FETCHED_AT = CURRENT_META.fetchedAt;
 const GH_OWNER = 'Yukimarin';
 const GH_REPO = 'AI-Agent-Phantich';
 const GH_WORKFLOW = 'jaxtina_daily_sync.yml';
 
+function showUpdateBanner(kind, htmlMsg) {{
+  const box = document.getElementById('updateBanner');
+  const txt = document.getElementById('updateBannerText');
+  if (!box || !txt) return;
+  const styles = {{
+    ok:    {{ bg: '#ECFDF5', border: '#86EFAC', color: '#065F46' }},
+    info:  {{ bg: '#EFF6FF', border: '#93C5FD', color: '#1E40AF' }},
+    warn:  {{ bg: '#FFFBEB', border: '#FCD34D', color: '#92400E' }},
+    error: {{ bg: '#FEF2F2', border: '#FCA5A5', color: '#991B1B' }}
+  }}[kind] || {{ bg: '#ECFDF5', border: '#86EFAC', color: '#065F46' }};
+  box.style.background = styles.bg;
+  box.style.borderColor = styles.border;
+  box.style.color = styles.color;
+  txt.innerHTML = htmlMsg;
+  box.style.display = 'flex';
+}}
+
+function formatNowHHMMSS() {{
+  const d = new Date();
+  return d.toLocaleTimeString('vi-VN', {{ hour12: false }});
+}}
+
+function buildDiffMessage(oldM, newM) {{
+  const parts = [];
+  if (newM.reportDate !== oldM.reportDate) {{
+    parts.push('Đổi ngày báo cáo: <b>' + (oldM.reportDateVn || oldM.reportDate) + ' → ' + (newM.reportDateVn || newM.reportDate) + '</b>');
+  }} else {{
+    parts.push('Ngày báo cáo: <b>' + (newM.reportDateVn || newM.reportDate) + '</b>');
+  }}
+  const diffMarked = (newM.markedToday || 0) - (oldM.markedToday || 0);
+  const oldSet = new Set(oldM.markedClassNames || []);
+  const newlyMarked = (newM.markedClassNames || []).filter(x => !oldSet.has(x));
+  if (newlyMarked.length > 0) {{
+    parts.push('Chốt điểm danh mới: <b>+' + newlyMarked.length + ' lớp</b> (' + newlyMarked.join(', ') + ')');
+  }} else if (diffMarked !== 0) {{
+    parts.push('Lớp đã điểm danh: <b>' + (oldM.markedToday || 0) + ' → ' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+  }} else {{
+    parts.push('Đã điểm danh: <b>' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+  }}
+  parts.push('Tỷ lệ đi học: <b>' + (newM.attendanceRate ?? 0) + '%</b> (' + (newM.presentToday ?? 0) + ' SV có mặt · ' + (newM.absentTotal ?? 0) + ' SV vắng)');
+  parts.push('Mốc chốt: <b>' + (newM.fetchedAt || '') + '</b>');
+  return '✅ <b>Đã cập nhật dữ liệu mới thành công!</b> ' + parts.join(' · ');
+}}
+
+(function restoreUpdateNotice() {{
+  try {{
+    const pending = sessionStorage.getItem('jaxtina_update_notice');
+    if (pending) {{
+      sessionStorage.removeItem('jaxtina_update_notice');
+      showUpdateBanner('ok', pending);
+    }}
+  }} catch (e) {{}}
+}})();
+
 async function checkLatestData() {{
   const btn = document.getElementById('btnReloadLatest');
+  const origLabel = '↻ Cập nhật dữ liệu mới nhất';
   if (location.protocol === 'file:') {{
+    sessionStorage.setItem('jaxtina_update_notice', '✅ <b>Đã tải lại bản báo cáo cục bộ lúc ' + formatNowHHMMSS() + '</b> · Ngày báo cáo: <b>' + CURRENT_META.reportDateVn + '</b> · Đã điểm danh: <b>' + CURRENT_META.markedToday + '/' + CURRENT_META.scheduledToday + ' lớp</b> · Tỷ lệ đi học: <b>' + CURRENT_META.attendanceRate + '%</b>.');
     location.reload();
     return;
   }}
-  btn.textContent = 'Đang kiểm tra...';
+  btn.disabled = true;
+  btn.textContent = '⏳ Đang kiểm tra dữ liệu mới...';
   try {{
     const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), {{ cache: 'no-store' }});
     if (r.ok) {{
       const meta = await r.json();
       if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {{
+        const msg = buildDiffMessage(CURRENT_META, meta);
+        try {{ sessionStorage.setItem('jaxtina_update_notice', msg); }} catch (e) {{}}
         location.href = location.pathname + '?t=' + Date.now();
         return;
       }}
-      btn.textContent = '✓ Đang ở bản mới nhất (' + (meta.fetchedAt || CURRENT_FETCHED_AT) + ')';
-      setTimeout(() => {{ btn.textContent = '↻ Tải bản mới nhất'; }}, 4000);
+      showUpdateBanner(
+        'info',
+        'ℹ️ <b>Đã kiểm tra lúc ' + formatNowHHMMSS() + ' — Bạn đang xem bản dữ liệu mới nhất.</b> ' +
+        'Cập nhật gần nhất: <b>' + (meta.fetchedAt || CURRENT_FETCHED_AT) + '</b> · ' +
+        'Ngày báo cáo: <b>' + (meta.reportDateVn || meta.reportDate || CURRENT_META.reportDateVn) + '</b> · ' +
+        'Đã điểm danh: <b>' + (meta.markedToday ?? CURRENT_META.markedToday) + '/' + (meta.scheduledToday ?? CURRENT_META.scheduledToday) + ' lớp</b> · ' +
+        'Tỷ lệ đi học: <b>' + (meta.attendanceRate ?? CURRENT_META.attendanceRate) + '%</b> (' + (meta.absentTotal ?? CURRENT_META.absentTotal) + ' SV vắng).'
+      );
+      btn.disabled = false;
+      btn.textContent = origLabel;
       return;
     }}
-  }} catch (e) {{}}
+    showUpdateBanner('warn', '⚠️ Không đọc được file trạng thái (HTTP ' + r.status + '). Đang tải lại trang...');
+  }} catch (e) {{
+    showUpdateBanner('error', '❌ Lỗi kết nối khi kiểm tra dữ liệu mới: ' + e.message);
+    btn.disabled = false;
+    btn.textContent = origLabel;
+    return;
+  }}
   location.href = location.pathname + '?t=' + Date.now();
 }}
 
@@ -1166,6 +1258,7 @@ async function runLmsSyncNow() {{
     );
     if (resp.status === 204) {{
       st.innerHTML = '✅ Đã kích hoạt quét LMS thành công! Hệ thống đang cập nhật (~60 giây), trang sẽ tự tải lại khi xong...';
+      showUpdateBanner('info', '⏳ <b>Đang quét dữ liệu điểm danh trực tiếp từ LMS AI...</b> Hệ thống sẽ tự làm mới và hiển thị chi tiết các mục vừa cập nhật sau ~60 giây.');
       let tries = 0;
       const timer = setInterval(async () => {{
         tries += 1;
@@ -1175,13 +1268,14 @@ async function runLmsSyncNow() {{
             const meta = await r.json();
             if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {{
               clearInterval(timer);
+              try {{ sessionStorage.setItem('jaxtina_update_notice', buildDiffMessage(CURRENT_META, meta)); }} catch (e) {{}}
               location.href = location.pathname + '?t=' + Date.now();
             }}
           }}
         }} catch (e) {{}}
         if (tries >= 24) {{
           clearInterval(timer);
-          st.textContent = 'Đã gửi lệnh thành công. Bấm "Tải bản mới nhất" sau ít phút.';
+          st.textContent = 'Đã gửi lệnh thành công. Bấm "Cập nhật dữ liệu mới nhất" sau ít phút.';
         }}
       }}, 5000);
     }} else {{
@@ -1227,11 +1321,19 @@ async function runLmsSyncNow() {{
         json.dumps(
             {
                 "reportDate": rep_date,
+                "reportDateVn": rep_date_vn,
                 "fetchedAt": fetched_at,
                 "totalClasses": total_classes,
                 "totalStudents": total_students,
+                "scheduledToday": len(sched_today),
                 "markedToday": len(marked_today),
                 "attendanceRate": round(atd_rate_today, 1),
+                "presentToday": present_today,
+                "absentTotal": absent_total_today,
+                "absentUnexcused": absent_unexc_today,
+                "excused": excused_today,
+                "issuesCount": len(issues),
+                "markedClassNames": [c["className"] for c in marked_today],
             },
             ensure_ascii=False,
             indent=2,

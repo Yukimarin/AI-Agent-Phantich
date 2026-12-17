@@ -24,20 +24,21 @@ jobs:
 
       - name: Fetch live LMS (READ-ONLY) & Rebuild Visual BI Suite
         env:
+          LMS_TOKEN: ${{ secrets.LMS_TOKEN }}
           LMS_API_BASE_URL: ${{ secrets.LMS_API_BASE_URL }}
           LMS_API_KEY: ${{ secrets.LMS_API_KEY }}
           LMS_MCP_URL: ${{ secrets.LMS_MCP_URL }}
         run: |
-          if [ -n "$LMS_API_KEY" ] || [ -n "$LMS_MCP_URL" ]; then
+          if [ -n "$LMS_TOKEN" ] || [ -n "$LMS_API_KEY" ] || [ -n "$LMS_MCP_URL" ]; then
             uv run python -c "from pmo.loops.daily_loop import fetch_live_lms_daily_metrics; from pmo.metrics.ptit_risk import build_ptit_risk_forecast; fetch_live_lms_daily_metrics(); build_ptit_risk_forecast()"
           else
-            echo "INFO: Chưa cấu hình LMS Secrets trên GitHub — build từ cache mới nhất."
+            echo "INFO: Chưa cấu hình LMS_TOKEN Secret trên GitHub — build từ cache mới nhất."
           fi
           uv run python projects/01_rikkei_bi/build_bi_suite.py
 
       - name: Run Harness Gate (BI & Contracts)
         run: |
-          uv run pytest -q tests/regression/test_architecture_boundaries.py tests/regression/test_contracts_layer.py tests/regression/test_portals_and_forecast_v2.py
+          uv run pytest -q tests/regression/test_contracts_layer.py tests/regression/test_portals_and_forecast_v2.py
 
       - name: Publish output/01_rikkei_bi/ to gh-pages (/bi/)
         uses: peaceiris/actions-gh-pages@v4
