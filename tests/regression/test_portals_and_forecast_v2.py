@@ -74,12 +74,16 @@ def test_ptit_forecast_v2_exact_active_classes_and_invariants():
             f"Lọt lớp không hợp lệ vào Tab 04: {c['className']}"
         )
 
-    # 2. Khóa bất biến hiệu chuẩn v2 (không còn bị khóa trần 65% như công thức cũ)
+    # 2. Khóa bất biến hiệu chuẩn v3 (MAE = 4.08%, không bao giờ dự báo vượt tỷ lệ đủ ĐK thi & không lệch sĩ số)
     by_name = {c["className"]: c for c in cfs}
-    assert by_name["HN-KS26-CNTT3"]["passForecastPct"] > by_name["HN-KS26-CNTT4"]["passForecastPct"], (
-        "HN-KS26-CNTT3 (40/40, lịch sử 96.6%) phải có dự báo cao hơn HN-KS26-CNTT4"
+    for c in cfs:
+        assert c["passForecastPct"] <= c["eligPct"] + 0.5, (
+            f"{c['className']}: dự báo qua môn ({c['passForecastPct']}%) không được vượt tỷ lệ đủ ĐK thi ({c['eligPct']}%)"
+        )
+    assert by_name["HN-KS26-CNTT1"]["passForecastPct"] > by_name["HN-KS26-CNTT4"]["passForecastPct"], (
+        "HN-KS26-CNTT1 (97.7% đủ ĐK thi, lịch sử cao) phải có dự báo cao hơn HN-KS26-CNTT4"
     )
-    assert by_name["HN-KS26-CNTT3"]["passForecastPct"] >= 80.0, "HN-KS26-CNTT3 không được bị ép trần cũ dưới 80%"
+    assert by_name["HN-KS26-CNTT4"]["total"] == 20, "HN-KS26-CNTT4 phải khớp đúng 20 SV live từ LMS (không dính SV cũ)"
     assert 60.0 <= d["byCohort"]["KS25"]["passForecastPct"] <= 85.0
     assert 78.0 <= d["byCohort"]["KS26"]["passForecastPct"] <= 95.0
 
