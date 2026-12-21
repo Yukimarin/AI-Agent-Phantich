@@ -150,12 +150,12 @@
     <div>
       <div class="brand-kicker">Rikkei Education · Chương trình Tiếng Anh Jaxtina</div>
       <h1>Báo Cáo Tình Trạng & Điểm Danh Các Lớp Jaxtina Hằng Ngày</h1>
-      <div class="subtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc 2026-12-21 08:15 · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
+      <div class="subtitle" id="hdrSubtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc 2026-12-21 08:15 · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
     </div>
     <div class="top-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="date-pill">Ngày báo cáo: T2, 21/12/2026</span>
-      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Cập nhật dữ liệu mới nhất</button>
-      <button type="button" id="btnTriggerLms" onclick="openSyncModal()" style="padding:7px 13px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">⚡ Quét LMS trực tiếp</button>
+      <span class="date-pill" id="hdrDatePill">Ngày báo cáo: T2, 21/12/2026</span>
+      <input type="date" id="inpReportDate" value="2026-12-21" title="Chọn ngày muốn xem điểm danh" style="padding:6px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;" onchange="syncLiveNow(true)" />
+      <button type="button" id="btnSyncLive" onclick="syncLiveNow(true)" style="padding:8px 15px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 1px 2px rgba(188,34,40,.25);">🔄 Cập nhật dữ liệu mới nhất</button>
     </div>
   </div>
   <div id="updateBanner" style="display:none;margin:-10px 0 18px;padding:11px 16px;border-radius:10px;font-size:13px;line-height:1.5;border:1px solid #BBF7D0;background:#ECFDF5;color:#065F46;justify-content:space-between;align-items:center;gap:12px;">
@@ -164,7 +164,7 @@
   </div>
 
   <!-- PHẦN 1: OVERVIEW -->
-  <div class="kpi-grid">
+  <div class="kpi-grid" id="kpiGrid">
     <div class="kpi">
       <div class="kpi-lbl">Tổng quy mô Jaxtina</div>
       <div class="kpi-val">12 lớp</div>
@@ -192,7 +192,7 @@
     </div>
   </div>
 
-  <div class="region-bar">
+  <div class="region-bar" id="regionBar">
     <div class="reg-box">
       <div>
         <div class="kpi-lbl">Khu vực Hà Nội</div>
@@ -213,11 +213,11 @@
   <div class="section">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">01 · Các vấn đề cần xử lý ngay trong ngày (6 đầu mục)</h2>
+        <h2 class="sec-title" id="secIssuesTitle">01 · Các vấn đề cần xử lý ngay trong ngày (6 đầu mục)</h2>
         <div class="sec-sub">Tự động cảnh báo các lớp chưa điểm danh LMS, tỷ lệ vắng từ 20% trở lên hoặc điểm danh chưa đủ sĩ số</div>
       </div>
     </div>
-    <div class="issue-grid">
+    <div class="issue-grid" id="issueGrid">
       
             <div class="issue-card issue-red">
               <div class="issue-top">
@@ -277,7 +277,7 @@
         <h2 class="sec-title">02 · Tình trạng điểm danh 12 lớp Jaxtina & Sổ điểm danh từng lớp</h2>
         <div class="sec-sub">Nhấn nút <b>Tải Excel</b> ở từng dòng để mở file điểm danh chuẩn mẫu Attendance Register của đúng lớp đó</div>
       </div>
-      <div class="filter-bar">
+      <div class="filter-bar" id="classFilterBar">
         <button class="f-btn active" onclick="filterClasses('all', this)">Tất cả (12)</button>
         <button class="f-btn" onclick="filterClasses('sched', this)">Có lịch hôm nay (6)</button>
         <button class="f-btn" onclick="filterClasses('alert', this)">Cần xử lý (6)</button>
@@ -300,7 +300,7 @@
           <th style="width:7%" class="num">File mẫu</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="tblClassesBody">
         <tr data-region="TP.HCM" data-sched="no" data-flag="off">
               <td>
                 <div class="cls-name">HCM-K25-ENG-LV2.5-Jaxtina</div>
@@ -514,7 +514,7 @@
   <div class="section">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">03 · Danh sách sinh viên vắng ngày 21/12/2026 (0 SV)</h2>
+        <h2 class="sec-title" id="secAbsentTitle">03 · Danh sách sinh viên vắng ngày 21/12/2026 (0 SV)</h2>
         <div class="sec-sub">Tổng hợp trực tiếp từ LMS kèm SĐT sinh viên và phụ huynh để CVHT liên hệ đôn đốc ngay</div>
       </div>
       <div class="filter-bar">
@@ -541,7 +541,7 @@
           <th style="width:16%">Trạng thái</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="tblAbsentBody">
         <tr><td colspan="7" class="muted" style="text-align:center">Không có sinh viên vắng trong ngày báo cáo.</td></tr>
       </tbody>
     </table>
@@ -582,12 +582,14 @@ function filterAbsent() {
   });
 }
 
-// === TỰ ĐỘNG LÀM MỚI & KÍCH HOẠT QUÉT LMS TRỰC TIẾP (GITHUB ACTIONS) ===
-const CURRENT_META = {"reportDate": "2026-12-21", "reportDateVn": "T2, 21/12/2026", "fetchedAt": "2026-12-21 08:15", "totalClasses": 12, "totalStudents": 325, "scheduledToday": 6, "markedToday": 0, "attendanceRate": 0.0, "presentToday": 0, "absentTotal": 0, "absentUnexcused": 0, "excused": 0, "issuesCount": 6, "markedClassNames": []};
-const CURRENT_FETCHED_AT = CURRENT_META.fetchedAt;
-const GH_OWNER = 'Yukimarin';
-const GH_REPO = 'AI-Agent-Phantich';
-const GH_WORKFLOW = 'jaxtina_daily_sync.yml';
+// === ĐỒNG BỘ 1-CLICK TRỰC TIẾP TỪ LMS QUA VERCEL API (KHÔNG CẦN ĐĂNG NHẬP / TOKEN) ===
+const LIVE_API_URL = 'https://jaxtina-live-api.vercel.app/api/live';
+const PHONE_MAP = {"N25DTCN014": ["0373234155", "—"], "N25DTCN063": ["0944659790", "—"], "N25DTCN135": ["0397958807", "—"], "N25DTCN086": ["0933748769", "—"], "N25DTCN093": ["0846633069", "—"], "N25DTCN017": ["0363044482", "—"], "N25DTCN024": ["0917451842", "—"], "N25DTCN015": ["0984847093", "—"], "PTIT-HCM-013": ["0963147932", "—"], "PTIT-HCM-038": ["0814780306", "—"], "N25DTCN099": ["0843224848", "—"], "N25DTCN036": ["0944412275", "—"], "N25DTCN102": ["0869718209", "—"], "N25DTCN048": ["0911125224", "—"], "N25DTCN059": ["0337940369", "—"], "N25DTCN141": ["0366093401", "—"], "N25DTCN061": ["0945916079", "—"], "N25DTCN005": ["0395497903", "—"], "N25DTCN081": ["0865761314", "—"], "N25DTCN012": ["0392071251", "—"], "N25DTCN088": ["0397124546", "—"], "N25DTCN123": ["0942091379", "—"], "N25DTCN139": ["0939222365", "—"], "N25DTCN132": ["0398469577", "—"], "N25DTCN004": ["0931859051", "—"], "N25DTCN078": ["0939894319", "—"], "N25DTCN008": ["0898944933", "—"], "N25DTCN020": ["0342933295", "—"], "N25DTCN126": ["0935962810", "—"], "N25DTCN092": ["0865449405", "—"], "1627": ["0382339223", "—"], "N25DTCN095": ["0931268446", "—"], "N25DTCN129": ["0947432788", "—"], "N25DTCN097": ["0868539212", "—"], "N25DTCN037": ["0794188170", "—"], "N25DTCN130": ["0912045013", "—"], "N25DTCN039": ["0344508110", "—"], "N25DTCN131": ["0362857767", "—"], "N25DTCN149": ["0777022250", "—"], "1691": ["0934768670", "—"], "N25DTCN047": ["0981455133", "—"], "1573": ["0379690212", "—"], "1656": ["0378407176", "—"], "N25DTCN053": ["0364478107", "—"], "N25DTCN066": ["0973708491", "—"], "N25DTCN051": ["0387157191", "—"], "N25DTCN111": ["0941564612", "—"], "N25DTCN113": ["0373356260", "—"], "N25DTCN114": ["0929421607", "—"], "N25DTCN009": ["0908444937", "—"], "N25DTCN080": ["0378605639", "—"], "N25DTCN070": ["0379929044", "—"], "N25DTCN076": ["0961305007", "—"], "N25DTCN120": ["0788537572", "—"], "N25DTCN046": ["0961784269", "—"], "N25DTCN002": ["0327177021", "—"], "N25DTCN018": ["0338903901", "—"], "N25DTCN128": ["0948154810", "—"], "N25DTCN003": ["0384965248", "—"], "N25DTCN077": ["0356533190", "—"], "N25DTCN079": ["0384330529", "—"], "N25DTCN026": ["0792249378", "—"], "N25DTCN094": ["0795618499", "—"], "N25dtcn016": ["0384417544", "—"], "N25DTCN100": ["0375646013", "—"], "N25DTCN106": ["0386059697", "—"], "N25DTCN108": ["0918175841", "—"], "N25DTCN109": ["0385140630", "—"], "N25DTCN049": ["0943314731", "—"], "N25DTCN138": ["0972783948", "—"], "N25DTCN064": ["0346512063", "—"], "N25DTCN115": ["0917129156", "—"], "N25DTCN136": ["0398345913", "—"], "N25DTCN112": ["0842495269", "—"], "N25DTCN075": ["0777742422", "—"], "N25DTCN006": ["0357634961", "—"], "N25DTCN010": ["0397597904", "—"], "N25DTCN007": ["0348622727", "—"], "N25DTCN082": ["0763840737", "—"], "N25DTCN124": ["0981362806", "—"], "N25DTCN121": ["0834252612", "—"], "N25DTCN144": ["0356807078", "—"], "N25DTCN001": ["0368778007", "—"], "N25DTCN117": ["0868046016", "—"], "N25DTCN084": ["0765093825", "—"], "B25DTQT081": ["0394909132", "—"], "N25DTCN091": ["0799474186", "—"], "N25DTCN028": ["0563123076", "—"], "N25DTCN029": ["0703555138", "—"], "N25DTCN147": ["0907081979", "—"], "N25DTCN034": ["0901452585", "—"], "N25DTCN105": ["0343280742", "—"], "N25DTCN045": ["0336461779", "—"], "N25DTCN107": ["0903987284", "—"], "N25dtcn054": ["0915673310", "—"], "PTIT-HCM-032": ["0812719014", "—"], "N25DTCN065": ["0862782300", "—"], "N25DTCN143": ["0908150107", "—"], "N25DTCN074": ["0798986296", "—"], "N25DTCN072": ["0338075082", "—"], "N25DTCN032": ["0949231389", "—"], "RK2600011": ["0915029073", "—"], "B25DTQT043": ["0377916973", "—"], "PTIT-HN-255": ["0372987662", "—"], "B25DTQT029": ["0963452956", "—"], "PTIT-HN-072": ["0346746521", "—"], "PTIT-HN-250": ["0976380901", "—"], "B25dtqt045": ["0378008828", "—"], "PTIT-HN-047": ["0981175748", "—"], "N25DTCN035": ["0365255070", "—"], "RK2600006": ["0374245328", "—"], "B25dtqt061": ["0354578309", "—"], "N25DTCN142": ["0347372461", "—"], "B25DTQ067": ["0936220307", "—"], "N25DTCN069": ["0384063307", "—"], "B25DTQT073": ["0987238959", "—"], "B25DTCN274": ["0384139596", "—"], "B25dtqt042": ["0766000907", "—"], "B25DTQT048": ["0363651407", "—"], "SV1707": ["0838102007", "—"], "B25DTCN192": ["0363575926", "—"], "B25DTQT047": ["0362848956", "—"], "B25DTQT022": ["0347647314", "—"], "B25DTCN177": ["0917883474", "—"], "B25DTQT016": ["0972155207", "—"], "B25dtqt075": ["0867660067", "—"], "B25DTQT096": ["0387021523", "—"], "B25DTQT025": ["0968119815", "—"], "B25DTQ099": ["0965153510", "—"], "B25DTQT097": ["0375987562", "—"], "SV1694": ["0941714207", "—"], "B25DTQT103": ["0862430189", "—"], "B25DTQT044": ["0824740333", "—"], "B25DTQT107": ["0799776936", "—"], "B25DTQT054": ["0974610738", "—"], "B25DTQT050": ["0982909659", "—"], "B25DTCN128": ["0336530369", "—"], "D25DTQT088": ["0337375626", "—"], "B25DTQT060": ["0347623390", "—"], "B25DTCN130": ["0876432623", "—"], "B25DTQT064": ["0832468963", "—"], "B25DTQT066": ["0348037644", "—"], "B25DTQT070": ["0968677016", "—"], "SV1734": ["0816710189", "—"], "B25DTQT023": ["0335802466", "—"], "B25DTCN203": ["0362546495", "—"], "B25DTCN229": ["0337288537", "—"], "B25DTCN286": ["0388063051", "—"], "B25DTCN314": ["0354301299", "—"], "RK2600009": ["0333374472", "—"], "B25DTCN294": ["0835095818", "—"], "B25DTCN110": ["0336918898", "—"], "1671": ["0961974084", "—"], "B25DTCN088": ["0828146555", "—"], "STuB25DTCN290": ["0325200081", "—"], "B25DTCN182": ["0359559607", "—"], "B25DTCN326": ["0844282838", "—"], "B25DTCN105": ["0969177125", "—"], "PTIT-HN-232": ["0984178465", "—"], "B25DTCN277": ["0963805319", "—"], "RK2600037": ["0865791322", "—"], "B25DTCN114": ["0896984566", "—"], "PTIT - K25": ["0528234820", "—"], "B25DTCN256": ["0825087288", "—"], "B25DTCN261": ["0373661201", "—"], "B25DTCN259": ["0839646207", "—"], "B25DTCN313": ["0393026024", "—"], "B25DTCN205": ["0869348155", "—"], "B25DTCN155": ["0867912208", "—"], "B25DTCN156": ["0917147046", "—"], "B25DTCN158": ["0374902607", "—"], "RK2600007": ["0827561718", "—"], "B25DTCN077": ["0362411083", "—"], "B25DTQT051": ["0582014230", "—"], "B25DTQT106": ["0397806687", "—"], "B25DTQT082": ["0986342085", "—"], "B25DTCN142": ["0915502155", "—"], "B25DTQT014": ["0969891259", "—"], "B25DTQT074": ["0973475291", "—"], "B25DTQT077": ["0356386869", "—"], "B25DTQT019": ["0328700551", "—"], "B25DTQT080": ["0817737782", "—"], "B25DTQT115": ["0332125570", "—"], "B25DTQT117": ["0357629269", "—"], "B25DTQT100": ["0859699151", "—"], "B25DTQT104": ["0876449446", "—"], "B25DTQT121": ["0961598407", "—"], "B25DTCN197": ["0375729626", "—"], "B25DTQT055": ["0868842863", "—"], "B25DTQT057": ["0985488307", "—"], "RK2600017": ["0374739670", "—"], "B25DTQT062": ["0981929853", "—"], "B25DTQT108": ["0338690577", "—"], "B25DTCN210": ["0967209083", "—"], "B25DTQT109": ["0819646389", "—"], "B25DTQT068": ["0985870362", "—"], "B25DTQT071": ["0869083032", "—"], "B25DTQT072": ["0823407123", "—"], "B25DTQT092": ["0362977635", "—"], "B25DTCN237": ["0977527408", "—"], "B25DTQT017": ["0964342282", "—"], "B25DTCN164": ["0989389111", "—"], "B25DTCN317": ["0971586628", "—"], "B25DTCN068": ["0879898393", "—"], "B25dtqt021": ["0987828530", "—"], "RK2600052": ["0398117828", "—"], "SV1738": ["0357105407", "—"], "B25DTQT024": ["0399371007", "—"], "B25DTQT026": ["0387299388", "—"], "B25DTCN174": ["0338519007", "—"], "B25DTQT031": ["0399864467", "—"], "B25DTCN250": ["0966446133", "—"], "B25DTQT040": ["0335145935", "—"], "B25DTQT085": ["0337299504", "—"], "B25DTCN195": ["0877743233", "—"], "B25DTCN297": ["0849165666", "—"], "SV1789": ["0399909642", "—"], "B25DTQT052": ["0936112574", "—"], "B25dtqt053": ["0973260134", "—"], "B25DTCN254": ["0906599756", "—"], "B25DTCN121": ["0384416977", "—"], "B25DTQT123": ["0329830926", "—"], "B25DTQT124": ["0796234569", "—"], "B25DTQT059": ["0961117031", "—"], "SV1695": ["0375729254", "—"], "B25DTQT111": ["0343115247", "—"], "B25DTCN266": ["0375106022", "—"], "SV1787": ["0912111111", "—"], "D25TXQT03-B": ["0862326474", "—"], "1361": ["0914670613", "—"], "B25DTCN087": ["0964850507", "—"], "B25dtcn081": ["0964859095", "—"], "B25DTCN095": ["0385676716", "—"], "B25DTCN171": ["0904421628", "—"], "B25DTCN154": ["0976917616", "—"], "B25DTCN169": ["0329780987", "—"], "B25DTCN064": ["0378522675", "—"], "B25DTCN098": ["0969728040", "—"], "B25DTCN240": ["0961647315", "—"], "B25DTCN232": ["0587345645", "—"], "B25dtcn067": ["0915315786", "—"], "B25DTCN148": ["0971699468", "—"], "B25DTCN083": ["0969804710", "—"], "B25DTCN165": ["0382946913", "—"], "B25DTCN306": ["0849595116", "—"], "B25DTCN289": ["0876786281", "—"], "B25DTCN324": ["0965328607", "—"], "B25DTCN238": ["0326714919", "—"], "B25DTCN184": ["0975685074", "—"], "B25DTCN251": ["0869787760", "—"], "B25DTCN111": ["0888510507", "—"], "B25DTCN116": ["0984432122", "—"], "B25DTCN117": ["0963920762", "—"], "RK2600040": ["0386351321", "—"], "B25DTCN076": ["0886634987", "—"], "B25dtcn079": ["0364387706", "—"], "B25DTCN320": ["0359706595", "—"], "B25DTCN188": ["0342365630", "—"], "B25DTQT041": ["0367931309", "—"], "B25DTQT126": ["0347488976", "—"], "B25DTCN157": ["0904767801", "—"], "B25DTCN176": ["0396906644", "—"], "SVQTKD1807": ["0398602006", "—"], "B25DTCN143": ["0941840875", "—"], "B25DTQT015": ["0982168259", "—"], "B25DTQT094": ["0915621248", "—"], "B25DTQT018": ["0346365207", "—"], "B25DTCN163": ["0916816986", "—"], "B25DTCN167": ["0396321408", "—"], "B25DTCN092": ["0966087106", "—"], "B25DTQT101": ["0397578572", "—"], "PTIT-HN-021": ["0346867725", "—"], "B25DTQT032": ["0355546307", "—"], "B25TQT038": ["0367660183", "—"], "SV1441": ["0943997180", "—"], "B25DTQT084": ["0328020907", "—"], "SV1764": ["0964193073", "—"], "B25DTCN185": ["0902020359", "—"], "B25DTCN187": ["0337015207", "—"], "B25DTQT105": ["0389432007", "—"], "B25DTCN119": ["0522827899", "—"], "B25DTCN200": ["0395530207", "—"], "B25DTCN260": ["0911045717", "—"], "B25DTQT089": ["0332547633", "—"], "B25DTCN209": ["0862882747", "—"], "B25DTCN212": ["0972908858", "—"], "B25DTCN138": ["0865559527", "—"], "B25DTCN244": ["0945091783", "—"], "B25DTCN113": ["0393535719", "—"], "B25DTCN239": ["0987782067", "—"], "B25dtcn082": ["0382915926", "—"], "PTIT-HN-151": ["0834527469", "—"], "B25DTCN089": ["0865042989", "—"], "B25DTCN173": ["0377490074", "—"], "B25DTQT030": ["0348489207", "—"], "PTIT-K25": ["0878509502", "—"], "B25DTQT119": ["0947315655", "—"], "B25DTCN108": ["0396992159", "—"], "B25DTCN252": ["0976682973", "—"], "B25DTCN204": ["0339539918", "—"], "PTIT-HN-172": ["0972380198", "—"], "SV1792": ["0868945266", "—"]};
+let CURRENT_META = {"reportDate": "2026-12-21", "reportDateVn": "T2, 21/12/2026", "fetchedAt": "2026-12-21 08:15", "totalClasses": 12, "totalStudents": 325, "scheduledToday": 6, "markedToday": 0, "attendanceRate": 0.0, "presentToday": 0, "absentTotal": 0, "absentUnexcused": 0, "excused": 0, "issuesCount": 6, "markedClassNames": []};
+
+function escHtml(s) {
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
 
 function showUpdateBanner(kind, htmlMsg) {
   const box = document.getElementById('updateBanner');
@@ -607,177 +609,267 @@ function showUpdateBanner(kind, htmlMsg) {
 }
 
 function formatNowHHMMSS() {
-  const d = new Date();
-  return d.toLocaleTimeString('vi-VN', { hour12: false });
+  return new Date().toLocaleTimeString('vi-VN', { hour12: false });
+}
+
+function getTodayVnIso() {
+  const vn = new Date(Date.now() + 7 * 3600 * 1000);
+  const y = vn.getUTCFullYear();
+  const m = String(vn.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(vn.getUTCDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
 }
 
 function buildDiffMessage(oldM, newM) {
   const parts = [];
   if (newM.reportDate !== oldM.reportDate) {
-    parts.push('Đổi ngày báo cáo: <b>' + (oldM.reportDateVn || oldM.reportDate) + ' → ' + (newM.reportDateVn || newM.reportDate) + '</b>');
+    parts.push('Ngày báo cáo: <b>' + escHtml(newM.reportDateVn || newM.reportDate) + '</b>');
   } else {
-    parts.push('Ngày báo cáo: <b>' + (newM.reportDateVn || newM.reportDate) + '</b>');
+    parts.push('Ngày: <b>' + escHtml(newM.reportDateVn || newM.reportDate) + '</b>');
   }
-  const diffMarked = (newM.markedToday || 0) - (oldM.markedToday || 0);
   const oldSet = new Set(oldM.markedClassNames || []);
   const newlyMarked = (newM.markedClassNames || []).filter(x => !oldSet.has(x));
-  if (newlyMarked.length > 0) {
-    parts.push('Chốt điểm danh mới: <b>+' + newlyMarked.length + ' lớp</b> (' + newlyMarked.join(', ') + ')');
-  } else if (diffMarked !== 0) {
-    parts.push('Lớp đã điểm danh: <b>' + (oldM.markedToday || 0) + ' → ' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+  if (newlyMarked.length > 0 && newM.reportDate === oldM.reportDate) {
+    parts.push('Chốt điểm danh mới: <b>+' + newlyMarked.length + ' lớp</b> (' + escHtml(newlyMarked.join(', ')) + ')');
   } else {
-    parts.push('Đã điểm danh: <b>' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+    parts.push('Đã chốt điểm danh: <b>' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
   }
-  parts.push('Tỷ lệ đi học: <b>' + (newM.attendanceRate ?? 0) + '%</b> (' + (newM.presentToday ?? 0) + ' SV có mặt · ' + (newM.absentTotal ?? 0) + ' SV vắng)');
-  parts.push('Mốc chốt: <b>' + (newM.fetchedAt || '') + '</b>');
-  return '✅ <b>Đã cập nhật dữ liệu mới thành công!</b> ' + parts.join(' · ');
+  parts.push('Đi học: <b>' + (newM.attendanceRate ?? 0) + '%</b> (' + (newM.presentToday ?? 0) + ' có mặt · ' + (newM.absentTotal ?? 0) + ' vắng)');
+  parts.push('Lúc <b>' + formatNowHHMMSS() + '</b>');
+  return '✅ <b>Đã cập nhật trực tiếp từ LMS thành công!</b> ' + parts.join(' · ');
 }
 
-(function restoreUpdateNotice() {
-  try {
-    const pending = sessionStorage.getItem('jaxtina_update_notice');
-    if (pending) {
-      sessionStorage.removeItem('jaxtina_update_notice');
-      showUpdateBanner('ok', pending);
-    }
-  } catch (e) {}
-})();
+function renderLiveReport(data) {
+  const s = data.summary || {};
+  const issues = data.issues || [];
+  const classes = data.classes || [];
+  const absRows = data.absentStudents || [];
 
-async function checkLatestData() {
-  const btn = document.getElementById('btnReloadLatest');
-  const origLabel = '↻ Cập nhật dữ liệu mới nhất';
-  if (location.protocol === 'file:') {
-    sessionStorage.setItem('jaxtina_update_notice', '✅ <b>Đã tải lại bản báo cáo cục bộ lúc ' + formatNowHHMMSS() + '</b> · Ngày báo cáo: <b>' + CURRENT_META.reportDateVn + '</b> · Đã điểm danh: <b>' + CURRENT_META.markedToday + '/' + CURRENT_META.scheduledToday + ' lớp</b> · Tỷ lệ đi học: <b>' + CURRENT_META.attendanceRate + '%</b>.');
-    location.reload();
-    return;
+  // 1. Header
+  const sub = document.getElementById('hdrSubtitle');
+  if (sub) sub.textContent = 'Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc ' + data.fetchedAt + ' · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register';
+  const dp = document.getElementById('hdrDatePill');
+  if (dp) dp.textContent = 'Ngày báo cáo: ' + data.reportDateVn;
+  const inp = document.getElementById('inpReportDate');
+  if (inp && data.reportDate) inp.value = data.reportDate;
+
+  // 2. KPI Grid
+  const kpiClsRate = (s.attendanceRate || 0) < 70 ? 'alert' : ((s.attendanceRate || 0) < 85 ? 'warn' : 'ok');
+  const kpiGrid = document.getElementById('kpiGrid');
+  if (kpiGrid) {
+    kpiGrid.innerHTML = `
+      <div class="kpi">
+        <div class="kpi-lbl">Tổng quy mô Jaxtina</div>
+        <div class="kpi-val">${s.totalClasses || 0} lớp</div>
+        <div class="kpi-sub">${s.totalStudents || 0} sinh viên · HN ${s.hnClassCount || 0} lớp / HCM ${s.hcmClassCount || 0} lớp</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Lớp có lịch hôm nay</div>
+        <div class="kpi-val">${s.scheduledToday || 0} / ${s.totalClasses || 0}</div>
+        <div class="kpi-sub">Đã chốt điểm danh: <b>${s.markedToday || 0}/${s.scheduledToday || 0}</b> lớp</div>
+      </div>
+      <div class="kpi ${kpiClsRate}">
+        <div class="kpi-lbl">Tỷ lệ đi học thực tế</div>
+        <div class="kpi-val">${Number(s.attendanceRate || 0).toFixed(1)}%</div>
+        <div class="kpi-sub">${s.presentToday || 0}/${s.schedStudentsMarked || 0} SV có mặt (tính trên ${s.markedToday || 0} lớp đã chốt)</div>
+      </div>
+      <div class="kpi alert">
+        <div class="kpi-lbl">Sinh viên vắng hôm nay</div>
+        <div class="kpi-val">${s.absentTotal || 0} SV</div>
+        <div class="kpi-sub"><span class="txt-red">${s.absentUnexcused || 0} không phép</span> · <span class="txt-amber">${s.excused || 0} có phép</span></div>
+      </div>
+      <div class="kpi ${issues.length ? 'alert' : 'ok'}">
+        <div class="kpi-lbl">Vấn đề cần xử lý ngay</div>
+        <div class="kpi-val">${issues.length} mục</div>
+        <div class="kpi-sub">${s.unmarkedCount || 0} lớp chưa điểm danh · ${s.highAbsCount || 0} lớp vắng ≥ 20%</div>
+      </div>`;
   }
-  btn.disabled = true;
-  btn.textContent = '⏳ Đang kiểm tra dữ liệu mới...';
-  try {
-    const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), { cache: 'no-store' });
-    if (r.ok) {
-      const meta = await r.json();
-      if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {
-        const msg = buildDiffMessage(CURRENT_META, meta);
-        try { sessionStorage.setItem('jaxtina_update_notice', msg); } catch (e) {}
-        location.href = location.pathname + '?t=' + Date.now();
-        return;
+
+  // 3. Region Bar
+  const regBar = document.getElementById('regionBar');
+  if (regBar) {
+    regBar.innerHTML = `
+      <div class="reg-box">
+        <div>
+          <div class="kpi-lbl">Khu vực Hà Nội</div>
+          <div style="font-size:15px;font-weight:700;margin-top:4px">${s.hnClassCount || 0} lớp · ${s.hnStudentCount || 0} sinh viên</div>
+        </div>
+        <div class="cls-sub" style="text-align:right">Có lịch hôm nay: <b>${s.hnSchedCount || 0} lớp</b><br/>Chưa điểm danh: <b class="txt-red">${s.hnUnmarkedCount || 0} lớp</b></div>
+      </div>
+      <div class="reg-box">
+        <div>
+          <div class="kpi-lbl">Khu vực TP. Hồ Chí Minh</div>
+          <div style="font-size:15px;font-weight:700;margin-top:4px">${s.hcmClassCount || 0} lớp · ${s.hcmStudentCount || 0} sinh viên</div>
+        </div>
+        <div class="cls-sub" style="text-align:right">Có lịch hôm nay: <b>${s.hcmSchedCount || 0} lớp</b><br/>Đã chốt đủ: <b class="txt-green">${s.hcmMarkedCount || 0}/${s.hcmSchedCount || 0} lớp</b></div>
+      </div>`;
+  }
+
+  // 4. Issues
+  const issTitle = document.getElementById('secIssuesTitle');
+  if (issTitle) issTitle.textContent = '01 · Các vấn đề cần xử lý ngay trong ngày (' + issues.length + ' đầu mục)';
+  const issGrid = document.getElementById('issueGrid');
+  if (issGrid) {
+    if (issues.length) {
+      issGrid.innerHTML = issues.map(iss => {
+        const clsSev = iss.severity === 'critical' ? 'issue-red' : 'issue-amber';
+        const tagCls = iss.severity === 'critical' ? 'badge-red' : 'badge-amber';
+        return `<div class="issue-card ${clsSev}">
+          <div class="issue-top">
+            <span class="badge ${tagCls}">${escHtml(iss.tag)}</span>
+            <span class="issue-owner">Đầu mối xử lý: <b>${escHtml(iss.owner)}</b></span>
+          </div>
+          <div class="issue-title">${escHtml(iss.title)}</div>
+          <div class="issue-desc">${escHtml(iss.detail)}</div>
+        </div>`;
+      }).join('');
+    } else {
+      issGrid.innerHTML = '<div class="issue-card issue-ok"><div class="issue-title">Không phát sinh cảnh báo nghiêm trọng trong ngày.</div></div>';
+    }
+  }
+
+  // 5. Filter bar & 12-class table
+  const fBar = document.getElementById('classFilterBar');
+  if (fBar) {
+    fBar.innerHTML = `
+      <button class="f-btn active" onclick="filterClasses('all', this)">Tất cả (${s.totalClasses || 0})</button>
+      <button class="f-btn" onclick="filterClasses('sched', this)">Có lịch hôm nay (${s.scheduledToday || 0})</button>
+      <button class="f-btn" onclick="filterClasses('alert', this)">Cần xử lý (${(s.unmarkedCount || 0) + (s.highAbsCount || 0)})</button>
+      <button class="f-btn" onclick="filterClasses('HN', this)">Hà Nội (${s.hnClassCount || 0})</button>
+      <button class="f-btn" onclick="filterClasses('HCM', this)">TP.HCM (${s.hcmClassCount || 0})</button>`;
+  }
+
+  const tbody = document.getElementById('tblClassesBody');
+  if (tbody) {
+    const offLbl = 'Nghỉ ' + (data.reportDow || '');
+    tbody.innerHTML = classes.map(c => {
+      const ds = c.daySummary || {};
+      const hasSched = Boolean(ds.hasSchedule);
+      const marked = Number(ds.marked || 0);
+      const tot = Number(c.totalStudents || 0);
+      const pres = Number(ds.present || 0) + Number(ds.late || 0);
+      const exc = Number(ds.excused || 0);
+      const unexc = Number(ds.absentUnexcused || 0);
+      let statusBadge, metricCell, rateCell, flagAttr;
+      if (!hasSched) {
+        statusBadge = '<span class="badge badge-muted">Không lịch hôm nay</span>';
+        metricCell = '<span class="muted">—</span>';
+        rateCell = '<span class="muted">—</span>';
+        flagAttr = 'off';
+      } else if (marked === 0) {
+        statusBadge = '<span class="badge badge-red">Chưa điểm danh</span>';
+        metricCell = `<span class="txt-red">0/${tot} đã chốt</span>`;
+        rateCell = '<span class="txt-red">—</span>';
+        flagAttr = 'alert';
+      } else {
+        const absPct = Number(ds.absenceRate || 0);
+        let rateCls = 'txt-green';
+        if (absPct >= 35) { statusBadge = '<span class="badge badge-red">Báo động vắng</span>'; rateCls = 'txt-red'; flagAttr = 'alert'; }
+        else if (absPct >= 20) { statusBadge = '<span class="badge badge-amber">Cần đôn đốc</span>'; rateCls = 'txt-amber'; flagAttr = 'alert'; }
+        else { statusBadge = '<span class="badge badge-green">Ổn định</span>'; flagAttr = 'ok'; }
+        metricCell = `<b>${pres}</b> CM · <span class='txt-red'>${unexc} KP</span> · <span class='txt-amber'>${exc} CP</span>`;
+        rateCell = `<b class="${rateCls}">${Number(ds.attendanceRate || 0).toFixed(1)}%</b>`;
       }
-      showUpdateBanner(
-        'info',
-        'ℹ️ <b>Đã kiểm tra lúc ' + formatNowHHMMSS() + ' — Bạn đang xem bản dữ liệu mới nhất.</b> ' +
-        'Cập nhật gần nhất: <b>' + (meta.fetchedAt || CURRENT_FETCHED_AT) + '</b> · ' +
-        'Ngày báo cáo: <b>' + (meta.reportDateVn || meta.reportDate || CURRENT_META.reportDateVn) + '</b> · ' +
-        'Đã điểm danh: <b>' + (meta.markedToday ?? CURRENT_META.markedToday) + '/' + (meta.scheduledToday ?? CURRENT_META.scheduledToday) + ' lớp</b> · ' +
-        'Tỷ lệ đi học: <b>' + (meta.attendanceRate ?? CURRENT_META.attendanceRate) + '%</b> (' + (meta.absentTotal ?? CURRENT_META.absentTotal) + ' SV vắng).'
-      );
+      const slotTxt = hasSched ? (ds.slot || '') : offLbl;
+      const excelRel = 'Jaxtina_Diem_Danh/' + (c.excelFile || '');
+      return `<tr data-region="${escHtml(c.region)}" data-sched="${hasSched ? 'yes' : 'no'}" data-flag="${flagAttr}">
+        <td><div class="cls-name">${escHtml(c.className)}</div><div class="cls-sub">${escHtml(c.courseCode)} · ${escHtml(c.timing)}</div></td>
+        <td><span class="pill-lv">${escHtml(c.level)}</span></td>
+        <td><div>${escHtml(c.region)}</div><div class="cls-sub">${escHtml(c.rooms)} (${escHtml(c.campus)})</div></td>
+        <td>${escHtml(c.teacherName)}</td>
+        <td class="num">${tot}</td>
+        <td>${escHtml(slotTxt)}</td>
+        <td>${metricCell}</td>
+        <td class="num">${rateCell}</td>
+        <td>${statusBadge}</td>
+        <td class="num"><a class="btn-xls" href="${escHtml(excelRel)}" download>Tải Excel</a></td>
+      </tr>`;
+    }).join('');
+  }
+
+  // 6. Absent students table & filter dropdown
+  const absTitle = document.getElementById('secAbsentTitle');
+  if (absTitle) absTitle.textContent = '03 · Danh sách sinh viên vắng ngày ' + (data.reportDateDmy || data.reportDate) + ' (' + absRows.length + ' SV)';
+  const selCls = document.getElementById('selAbsClass');
+  if (selCls) {
+    const opts = (s.markedClassNames || []).map(cn => `<option value="${escHtml(cn)}">${escHtml(cn)}</option>`).join('');
+    selCls.innerHTML = '<option value="ALL">Tất cả lớp có lịch hôm nay</option>' + opts;
+  }
+  const absBody = document.getElementById('tblAbsentBody');
+  if (absBody) {
+    if (absRows.length) {
+      absBody.innerHTML = absRows.map((r, idx) => {
+        const bCls = r.code === 'A' ? 'badge-red' : 'badge-amber';
+        const phones = PHONE_MAP[r.studentCode] || ['—', '—'];
+        return `<tr data-abs-class="${escHtml(r.className)}" data-abs-code="${escHtml(r.code)}">
+          <td class="num">${idx + 1}</td>
+          <td><b>${escHtml(r.className)}</b></td>
+          <td>${escHtml(r.studentCode)}</td>
+          <td><b>${escHtml(r.fullName)}</b></td>
+          <td>${escHtml(phones[0])}</td>
+          <td>${escHtml(phones[1])}</td>
+          <td><span class="badge ${bCls}">${escHtml(r.status)}</span></td>
+        </tr>`;
+      }).join('');
+    } else {
+      absBody.innerHTML = '<tr><td colspan="7" class="muted" style="text-align:center">Không có sinh viên vắng trong ngày báo cáo.</td></tr>';
+    }
+  }
+}
+
+async function syncLiveNow(isManual) {
+  const btn = document.getElementById('btnSyncLive');
+  const inp = document.getElementById('inpReportDate');
+  const origLabel = '🔄 Cập nhật dữ liệu mới nhất';
+  const targetDate = (inp && inp.value) ? inp.value : getTodayVnIso();
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang quét LMS (~5 giây)...';
+  }
+  if (isManual) {
+    showUpdateBanner('info', '⏳ <b>Đang lấy dữ liệu điểm danh trực tiếp từ hệ thống LMS AI</b> cho ngày <b>' + escHtml(targetDate) + '</b>...');
+  }
+  try {
+    const url = LIVE_API_URL + '?date=' + encodeURIComponent(targetDate) + (isManual ? '&force=1' : '') + '&t=' + Date.now();
+    const r = await fetch(url, { cache: 'no-store' });
+    const data = await r.json();
+    if (!r.ok || !data.ok) {
+      throw new Error(data.error || ('HTTP ' + r.status));
+    }
+    const newMeta = {
+      reportDate: data.reportDate,
+      reportDateVn: data.reportDateVn,
+      fetchedAt: data.fetchedAt,
+      scheduledToday: data.summary.scheduledToday,
+      markedToday: data.summary.markedToday,
+      attendanceRate: data.summary.attendanceRate,
+      presentToday: data.summary.presentToday,
+      absentTotal: data.summary.absentTotal,
+      markedClassNames: data.summary.markedClassNames || [],
+    };
+    const msg = buildDiffMessage(CURRENT_META, newMeta);
+    renderLiveReport(data);
+    CURRENT_META = newMeta;
+    showUpdateBanner('ok', msg);
+  } catch (err) {
+    showUpdateBanner('error', '❌ <b>Không thể kết nối máy chủ cập nhật:</b> ' + escHtml(err.message) + '. Vui lòng thử bấm lại sau ít giây.');
+  } finally {
+    if (btn) {
       btn.disabled = false;
       btn.textContent = origLabel;
-      return;
     }
-    showUpdateBanner('warn', '⚠️ Không đọc được file trạng thái (HTTP ' + r.status + '). Đang tải lại trang...');
-  } catch (e) {
-    showUpdateBanner('error', '❌ Lỗi kết nối khi kiểm tra dữ liệu mới: ' + e.message);
-    btn.disabled = false;
-    btn.textContent = origLabel;
-    return;
-  }
-  location.href = location.pathname + '?t=' + Date.now();
-}
-
-function openSyncModal() {
-  const m = document.getElementById('syncModal');
-  if (m) {
-    m.style.display = 'flex';
-    const saved = localStorage.getItem('rikkei_gh_pat') || '';
-    document.getElementById('inpGhPat').value = saved;
-    document.getElementById('syncStatus').textContent = '';
   }
 }
 
-function closeSyncModal() {
-  const m = document.getElementById('syncModal');
-  if (m) m.style.display = 'none';
-}
-
-async function runLmsSyncNow() {
-  const pat = (document.getElementById('inpGhPat').value || '').trim();
-  const dt = (document.getElementById('inpTargetDate').value || '').trim();
-  const st = document.getElementById('syncStatus');
-  if (!pat) {
-    window.open('https://github.com/' + GH_OWNER + '/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW, '_blank');
-    st.innerHTML = 'Đã mở trang GitHub Actions — bấm <b>Run workflow</b> để quét dữ liệu mới nhất.';
-    return;
+// Tự động quét ngay khi đối tác mở trang vào ngày mới (khác ngày lưu tĩnh)
+(function autoSyncIfNewDay() {
+  const todayVn = getTodayVnIso();
+  if (todayVn !== CURRENT_META.reportDate) {
+    const inp = document.getElementById('inpReportDate');
+    if (inp) inp.value = todayVn;
+    syncLiveNow(false);
   }
-  localStorage.setItem('rikkei_gh_pat', pat);
-  st.textContent = 'Đang gửi lệnh quét LMS AI...';
-  try {
-    const resp = await fetch(
-      'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW + '/dispatches',
-      {
-        method: 'POST',
-        headers: {
-          'Accept': 'application/vnd.github+json',
-          'Authorization': 'Bearer ' + pat,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ ref: 'main', inputs: dt ? { target_date: dt } : {} })
-      }
-    );
-    if (resp.status === 204) {
-      st.innerHTML = '✅ Đã kích hoạt quét LMS thành công! Hệ thống đang cập nhật (~60 giây), trang sẽ tự tải lại khi xong...';
-      showUpdateBanner('info', '⏳ <b>Đang quét dữ liệu điểm danh trực tiếp từ LMS AI...</b> Hệ thống sẽ tự làm mới và hiển thị chi tiết các mục vừa cập nhật sau ~60 giây.');
-      let tries = 0;
-      const timer = setInterval(async () => {
-        tries += 1;
-        try {
-          const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), { cache: 'no-store' });
-          if (r.ok) {
-            const meta = await r.json();
-            if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {
-              clearInterval(timer);
-              try { sessionStorage.setItem('jaxtina_update_notice', buildDiffMessage(CURRENT_META, meta)); } catch (e) {}
-              location.href = location.pathname + '?t=' + Date.now();
-            }
-          }
-        } catch (e) {}
-        if (tries >= 24) {
-          clearInterval(timer);
-          st.textContent = 'Đã gửi lệnh thành công. Bấm "Cập nhật dữ liệu mới nhất" sau ít phút.';
-        }
-      }, 5000);
-    } else {
-      st.textContent = 'Không kích hoạt được (HTTP ' + resp.status + '). Kiểm tra lại quyền Actions: Read & Write của Token.';
-    }
-  } catch (err) {
-    st.textContent = 'Lỗi kết nối: ' + err.message;
-  }
-}
+})();
 </script>
-
-<div id="syncModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:999;align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:17px;color:#BC2228;">⚡ Quét Dữ Liệu Jaxtina Trực Tiếp Từ LMS</h3>
-      <button type="button" onclick="closeSyncModal()" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#64748B;">×</button>
-    </div>
-    <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.5;">
-      Hệ thống tự động đồng bộ <b>12:15 &amp; 17:30 hằng ngày</b>. Nếu cần lấy số liệu tức thời ngay bây giờ, chọn ngày (để trống = hôm nay) rồi bấm kích hoạt:
-    </p>
-    <div style="margin-bottom:10px;">
-      <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Ngày cần quét (tùy chọn, mặc định hôm nay)</label>
-      <input id="inpTargetDate" type="date" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px;" />
-    </div>
-    <div style="margin-bottom:14px;">
-      <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">GitHub Token quản trị (chỉ lưu trên trình duyệt của bạn · để trống sẽ mở trang GitHub Actions 1-click)</label>
-      <input id="inpGhPat" type="password" placeholder="github_pat_... (không bắt buộc)" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px;" />
-    </div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button type="button" onclick="closeSyncModal()" style="padding:8px 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-size:13px;">Đóng</button>
-      <button type="button" onclick="runLmsSyncNow()" style="padding:8px 16px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;cursor:pointer;font-size:13px;">Chạy Quét LMS Ngay</button>
-    </div>
-    <div id="syncStatus" style="margin-top:12px;font-size:12.5px;color:#1D4ED8;line-height:1.5;"></div>
-  </div>
-</div>
 </body>
 </html>
