@@ -317,91 +317,204 @@ def _upload_lark_image(tenant_token: str, image_path: Path) -> str:
     return img_key
 
 
-def send_lark_weekly_card(data: dict[str, Any], slide_paths: tuple[Path, Path]) -> dict[str, Any]:
-    """Gửi Báo cáo Tuần Hệ PTIT dạng Visual Executive Card (2 ảnh Slide + 3 đầu việc gọn) vào nhóm Lark."""
+def send_lark_weekly_card(data: dict[str, Any], slide_paths: tuple[Path, Path], mode: str = "auto") -> dict[str, Any]:
+    """Gửi Báo cáo Tuần Hệ PTIT vào nhóm Lark AI Report.
+
+    - mode='auto' / 'image': Nếu có LARK_APP_ID & LARK_APP_SECRET -> upload 2 ảnh Slide PNG & gửi Thẻ kèm ảnh trực tiếp (Cách 1).
+    - Nếu chưa có App ID/Secret (hoặc mode='columns'): Gửi Thẻ Executive Column-Set gọn sạch + nút mở 2 Slide HD & Dashboard (Cách 2).
+    """
     _load_dotenv()
     webhook = os.environ.get("LARK_WEBHOOK_URL", "").strip()
     if not webhook:
         raise RuntimeError("Thiếu LARK_WEBHOOK_URL trong file .env")
 
-    app_id = os.environ.get("LARK_APP_ID", "").strip()
-    app_secret = os.environ.get("LARK_APP_SECRET", "").strip()
-    if not (app_id and app_secret):
-        return {
-            "skipped": True,
-            "reason": "Thiếu LARK_APP_ID / LARK_APP_SECRET trong .env để upload 2 ảnh Slide PNG lên thẻ Lark.",
-            "slides": [str(p) for p in slide_paths],
-        }
-
-    tenant_token = _get_lark_tenant_token(app_id, app_secret)
-    img_key_1 = _upload_lark_image(tenant_token, slide_paths[0])
-    img_key_2 = _upload_lark_image(tenant_token, slide_paths[1])
-
     week_code = data["weekCode"]
     gen_at = data["generatedAt"]
     snap_date = data["snapshotDate"]
+    app_id = os.environ.get("LARK_APP_ID", "").strip()
+    app_secret = os.environ.get("LARK_APP_SECRET", "").strip()
 
-    card = {
-        "msg_type": "interactive",
-        "card": {
-            "config": {"wide_screen_mode": True},
-            "header": {
-                "template": "blue",
-                "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TUẦN HỆ DÀI HẠN PTIT ({week_code})"},
+    use_images = (mode in ("auto", "image")) and bool(app_id and app_secret)
+
+    if use_images:
+        tenant_token = _get_lark_tenant_token(app_id, app_secret)
+        img_key_1 = _upload_lark_image(tenant_token, slide_paths[0])
+        img_key_2 = _upload_lark_image(tenant_token, slide_paths[1])
+        card = {
+            "msg_type": "interactive",
+            "card": {
+                "config": {"wide_screen_mode": True},
+                "header": {
+                    "template": "blue",
+                    "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TUẦN HỆ DÀI HẠN PTIT ({week_code})"},
+                },
+                "elements": [
+                    {
+                        "tag": "div",
+                        "text": {
+                            "tag": "lark_md",
+                            "content": f"**Cập nhật:** {gen_at}  ·  **Dữ liệu LMS:** {snap_date}  ·  *Bấm vào ảnh để phóng to rõ nét*",
+                        },
+                    },
+                    {
+                        "tag": "img",
+                        "img_key": img_key_1,
+                        "alt": {"tag": "plain_text", "content": "Slide 1: Toàn cảnh Sức khỏe Hệ PTIT (HN vs TP.HCM)"},
+                        "mode": "fit_horizontal",
+                    },
+                    {
+                        "tag": "img",
+                        "img_key": img_key_2,
+                        "alt": {"tag": "plain_text", "content": "Slide 2: Top lớp báo động & Điểm gãy năng lực KS25"},
+                        "mode": "fit_horizontal",
+                    },
+                    {"tag": "hr"},
+                    {
+                        "tag": "div",
+                        "text": {
+                            "tag": "lark_md",
+                            "content": (
+                                "**3 ĐẦU VIỆC TRỌNG TÂM CẦN CHỈ ĐẠO TUẦN TỚI**\n"
+                                "1. **Làm sạch học vụ:** Gỡ `43 SV` đã Bảo lưu/Bỏ học/Đình chỉ khỏi 20 lớp LMS hiện hành để chuẩn hóa chỉ số.\n"
+                                "2. **Cơ sở TP.HCM:** Kéo chỉ số 2 lớp nóng `KS25-CNTT7` & `KS25-CNTT6`, duyệt sạch `14` đơn phép tồn & xử lý WiFi/ổ điện phòng `2E34`.\n"
+                                "3. **Chuyên môn KS25-CNTT:** Phụ đạo gấp mảng Backend (`Python/FastAPI`) cho TP.HCM & rà nhóm nợ ≥3 môn tại Hà Nội (`64.6%`)."
+                            ),
+                        },
+                    },
+                    {
+                        "tag": "action",
+                        "actions": [
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "🌐 Mở Dashboard PTIT tương tác"},
+                                "type": "primary",
+                                "url": "https://yukimarin.github.io/AI-Agent-Phantich/bi/01_He_Dai_Han_PTIT.html",
+                            },
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "📥 Tải Báo cáo Tuần (.docx)"},
+                                "type": "default",
+                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/Bao_Cao_Tuan_He_Dai_Han_PTIT_{week_code}.docx",
+                            },
+                        ],
+                    },
+                ],
             },
-            "elements": [
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": f"**Cập nhật:** {gen_at}  ·  **Dữ liệu LMS:** {snap_date}  ·  *Bấm vào ảnh để phóng to rõ nét*",
+        }
+    else:
+        # CÁCH 2: Executive Column-Set Card (không cần Lark App) + 2 nút mở thẳng 2 ảnh Slide HD
+        students = data["students"]
+        classes = data["classes"]
+
+        def ret_s(ca: str | None) -> tuple[int, int, float]:
+            sub = [s for s in students if (ca is None or s["ca"] == ca)]
+            act = sum(1 for s in sub if s["st"] == "ĐANG HỌC")
+            return act, len(sub), _pct(act, len(sub))
+
+        def ops_s(ca: str | None, ma: str | None = None) -> dict[str, Any]:
+            sub = [c for c in classes if (ca is None or c["ca"] == ca) and (ma is None or c["ma"] == ma)]
+            tot = sum(c["n"] for c in sub)
+            if not tot:
+                return {"cls": 0, "tot": 0, "elig": 0.0, "pass": 0.0, "red": 0, "redPct": 0.0}
+            w = lambda k: round(sum(c[k] * c["n"] for c in sub) / tot, 1)
+            red = sum(c["r"] for c in sub)
+            return {"cls": len(sub), "tot": tot, "elig": w("elig"), "pass": w("pass"), "red": red, "redPct": _pct(red, tot)}
+
+        all_act, all_n, all_ret = ret_s(None)
+        _, _, hn_ret = ret_s("HN")
+        _, _, hcm_ret = ret_s("HCM")
+        o_all, o_hn, o_hcm = ops_s(None), ops_s("HN"), ops_s("HCM")
+        o_cntt, o_qtkd = ops_s(None, "CNTT"), ops_s(None, "QTKD")
+        hot3 = sorted(classes, key=lambda c: c["pass"])[:3]
+        hot_str = "  ·  ".join(f"**{c['cls']}** (`{c['pass']}%`)" for c in hot3)
+
+        def kpi_col(title: str, big: str, sub: str) -> dict[str, Any]:
+            return {
+                "tag": "column",
+                "width": "weighted",
+                "weight": 1,
+                "vertical_align": "top",
+                "elements": [
+                    {
+                        "tag": "markdown",
+                        "content": f"<font color='grey'>{title}</font>\n**{big}**\n<font color='grey'>{sub}</font>",
+                    }
+                ],
+            }
+
+        card = {
+            "msg_type": "interactive",
+            "card": {
+                "config": {"wide_screen_mode": True},
+                "header": {
+                    "template": "blue",
+                    "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TUẦN HỆ DÀI HẠN PTIT ({week_code})"},
+                },
+                "elements": [
+                    {
+                        "tag": "note",
+                        "elements": [
+                            {"tag": "plain_text", "content": f"Cập nhật: {gen_at}  ·  Chốt LMS: {snap_date}  ·  Phạm vi: KS23–KS26 (HN vs TP.HCM)"}
+                        ],
                     },
-                },
-                {
-                    "tag": "img",
-                    "img_key": img_key_1,
-                    "alt": {"tag": "plain_text", "content": "Slide 1: Toàn cảnh Sức khỏe Hệ PTIT (HN vs TP.HCM)"},
-                    "mode": "fit_horizontal",
-                },
-                {
-                    "tag": "img",
-                    "img_key": img_key_2,
-                    "alt": {"tag": "plain_text", "content": "Slide 2: Top lớp báo động & Điểm gãy năng lực KS25"},
-                    "mode": "fit_horizontal",
-                },
-                {"tag": "hr"},
-                {
-                    "tag": "div",
-                    "text": {
-                        "tag": "lark_md",
-                        "content": (
-                            "**3 ĐẦU VIỆC TRỌNG TÂM CẦN CHỈ ĐẠO TUẦN TỚI**\n"
-                            "1. **Làm sạch học vụ:** Gỡ `43 SV` đã Bảo lưu/Bỏ học/Đình chỉ khỏi 20 lớp LMS hiện hành để chuẩn hóa chỉ số.\n"
-                            "2. **Cơ sở TP.HCM:** Kéo chỉ số 2 lớp nóng `KS25-CNTT7` & `KS25-CNTT6`, duyệt sạch `14` đơn phép tồn & xử lý WiFi/ổ điện phòng `2E34`.\n"
-                            "3. **Chuyên môn KS25-CNTT:** Phụ đạo gấp mảng Backend (`Python/FastAPI`) cho TP.HCM & rà nhóm nợ ≥3 môn tại Hà Nội (`64.6%`)."
-                        ),
+                    {
+                        "tag": "column_set",
+                        "flex_mode": "bisect",
+                        "background_style": "grey",
+                        "horizontal_spacing": "default",
+                        "columns": [
+                            kpi_col("GIỮ CHÂN TOÀN HỆ", f"{all_ret}%", f"HN {hn_ret}% | HCM {hcm_ret}%"),
+                            kpi_col("ĐỦ ĐK DỰ THI", f"{o_all['elig']}%", f"HN {o_hn['elig']}% | HCM {o_hcm['elig']}%"),
+                            kpi_col("DỰ BÁO QUA MÔN", f"{o_all['pass']}%", f"CNTT {o_cntt['pass']}% | QTKD {o_qtkd['pass']}%"),
+                            kpi_col("NGUY CƠ CAO (ĐỎ)", f"{o_all['redPct']}%", f"{o_all['red']} SV (HN {o_hn['red']} · HCM {o_hcm['red']})"),
+                        ],
                     },
-                },
-                {
-                    "tag": "action",
-                    "actions": [
-                        {
-                            "tag": "button",
-                            "text": {"tag": "plain_text", "content": "🌐 Mở Dashboard PTIT tương tác"},
-                            "type": "primary",
-                            "url": "https://yukimarin.github.io/AI-Agent-Phantich/bi/01_He_Dai_Han_PTIT.html",
+                    {"tag": "hr"},
+                    {
+                        "tag": "div",
+                        "text": {
+                            "tag": "lark_md",
+                            "content": (
+                                f"🚨 **Top 3 lớp cần cứu điểm ngay:** {hot_str}\n\n"
+                                "**3 ĐẦU VIỆC TRỌNG TÂM TUẦN TỚI**\n"
+                                "1. **Làm sạch học vụ:** Gỡ `43 SV` đã Bảo lưu/Bỏ học/Đình chỉ khỏi 20 lớp LMS hiện hành.\n"
+                                "2. **Cơ sở TP.HCM:** Kéo 2 lớp nóng `KS25-CNTT7` & `CNTT6`, duyệt sạch `14` đơn phép tồn & xử lý WiFi/ổ điện `2E34`.\n"
+                                "3. **Chuyên môn KS25:** Phụ đạo gấp Backend (`Python/FastAPI`) cho HCM & rà nợ ≥3 môn tại HN (`64.6%`)."
+                            ),
                         },
-                        {
-                            "tag": "button",
-                            "text": {"tag": "plain_text", "content": "📥 Tải Báo cáo Tuần (.docx)"},
-                            "type": "default",
-                            "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/Bao_Cao_Tuan_He_Dai_Han_PTIT_{week_code}.docx",
-                        },
-                    ],
-                },
-            ],
-        },
-    }
+                    },
+                    {
+                        "tag": "action",
+                        "actions": [
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "🌐 Mở Dashboard PTIT"},
+                                "type": "primary",
+                                "url": "https://yukimarin.github.io/AI-Agent-Phantich/bi/01_He_Dai_Han_PTIT.html",
+                            },
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "🖼️ Xem Slide 1 (Tổng quan)"},
+                                "type": "default",
+                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/slides/slide_1_overview_{week_code}.png",
+                            },
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "🖼️ Xem Slide 2 (Rủi ro & KS25)"},
+                                "type": "default",
+                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/slides/slide_2_risk_competency_{week_code}.png",
+                            },
+                            {
+                                "tag": "button",
+                                "text": {"tag": "plain_text", "content": "📥 Tải bản Word (.docx)"},
+                                "type": "default",
+                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/Bao_Cao_Tuan_He_Dai_Han_PTIT_{week_code}.docx",
+                            },
+                        ],
+                    },
+                ],
+            },
+        }
 
     req = urllib.request.Request(
         webhook,
@@ -410,7 +523,9 @@ def send_lark_weekly_card(data: dict[str, Any], slide_paths: tuple[Path, Path]) 
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=15) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        res = json.loads(resp.read().decode("utf-8"))
+        res["_mode"] = "image_card" if use_images else "column_set_card"
+        return res
 
 
 if __name__ == "__main__":
