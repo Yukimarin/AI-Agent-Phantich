@@ -766,6 +766,14 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
         for c in marked_today
     )
 
+    # Bản đồ SĐT SV & phụ huynh (để giữ nguyên khi cập nhật live từ API)
+    phone_map: dict[str, list[str]] = {}
+    for c in classes:
+        for sv in c.get("students") or []:
+            sc = str(sv.get("studentCode") or "").strip()
+            if sc and (sv.get("phone") or sv.get("parentPhone")):
+                phone_map[sc] = [sv.get("phone") or "—", sv.get("parentPhone") or "—"]
+
     # Render JSON nhẹ cho dữ liệu ngày (hỗ trợ mở rộng nhiều ngày sau này)
     html_doc = f"""<!DOCTYPE html>
 <html lang="vi">
@@ -919,12 +927,12 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
     <div>
       <div class="brand-kicker">Rikkei Education · Chương trình Tiếng Anh Jaxtina</div>
       <h1>Báo Cáo Tình Trạng & Điểm Danh Các Lớp Jaxtina Hằng Ngày</h1>
-      <div class="subtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc {html.escape(fetched_at)} · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
+      <div class="subtitle" id="hdrSubtitle">Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc {html.escape(fetched_at)} · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register</div>
     </div>
     <div class="top-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="date-pill">Ngày báo cáo: {html.escape(rep_date_vn)}</span>
-      <button type="button" id="btnReloadLatest" onclick="checkLatestData()" style="padding:7px 13px;border-radius:8px;border:1px solid #15803D;background:#ECFDF5;color:#047857;font-weight:700;font-size:12.5px;cursor:pointer;">↻ Cập nhật dữ liệu mới nhất</button>
-      <button type="button" id="btnTriggerLms" onclick="openSyncModal()" style="padding:7px 13px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:12.5px;cursor:pointer;">⚡ Quét LMS trực tiếp</button>
+      <span class="date-pill" id="hdrDatePill">Ngày báo cáo: {html.escape(rep_date_vn)}</span>
+      <input type="date" id="inpReportDate" value="{html.escape(rep_date)}" title="Chọn ngày muốn xem điểm danh" style="padding:6px 10px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;" onchange="syncLiveNow(true)" />
+      <button type="button" id="btnSyncLive" onclick="syncLiveNow(true)" style="padding:8px 15px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 1px 2px rgba(188,34,40,.25);">🔄 Cập nhật dữ liệu mới nhất</button>
     </div>
   </div>
   <div id="updateBanner" style="display:none;margin:-10px 0 18px;padding:11px 16px;border-radius:10px;font-size:13px;line-height:1.5;border:1px solid #BBF7D0;background:#ECFDF5;color:#065F46;justify-content:space-between;align-items:center;gap:12px;">
@@ -933,7 +941,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
   </div>
 
   <!-- PHẦN 1: OVERVIEW -->
-  <div class="kpi-grid">
+  <div class="kpi-grid" id="kpiGrid">
     <div class="kpi">
       <div class="kpi-lbl">Tổng quy mô Jaxtina</div>
       <div class="kpi-val">{total_classes} lớp</div>
@@ -961,7 +969,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
     </div>
   </div>
 
-  <div class="region-bar">
+  <div class="region-bar" id="regionBar">
     <div class="reg-box">
       <div>
         <div class="kpi-lbl">Khu vực Hà Nội</div>
@@ -982,11 +990,11 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
   <div class="section">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">01 · Các vấn đề cần xử lý ngay trong ngày ({len(issues)} đầu mục)</h2>
+        <h2 class="sec-title" id="secIssuesTitle">01 · Các vấn đề cần xử lý ngay trong ngày ({len(issues)} đầu mục)</h2>
         <div class="sec-sub">Tự động cảnh báo các lớp chưa điểm danh LMS, tỷ lệ vắng từ 20% trở lên hoặc điểm danh chưa đủ sĩ số</div>
       </div>
     </div>
-    <div class="issue-grid">
+    <div class="issue-grid" id="issueGrid">
       {issues_html}
     </div>
   </div>
@@ -998,7 +1006,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
         <h2 class="sec-title">02 · Tình trạng điểm danh 12 lớp Jaxtina & Sổ điểm danh từng lớp</h2>
         <div class="sec-sub">Nhấn nút <b>Tải Excel</b> ở từng dòng để mở file điểm danh chuẩn mẫu Attendance Register của đúng lớp đó</div>
       </div>
-      <div class="filter-bar">
+      <div class="filter-bar" id="classFilterBar">
         <button class="f-btn active" onclick="filterClasses('all', this)">Tất cả (12)</button>
         <button class="f-btn" onclick="filterClasses('sched', this)">Có lịch hôm nay ({len(sched_today)})</button>
         <button class="f-btn" onclick="filterClasses('alert', this)">Cần xử lý ({len(unmarked_classes)+len(high_abs_classes)})</button>
@@ -1021,7 +1029,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
           <th style="width:7%" class="num">File mẫu</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="tblClassesBody">
         {''.join(class_rows_html)}
       </tbody>
     </table>
@@ -1031,7 +1039,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
   <div class="section">
     <div class="sec-head">
       <div>
-        <h2 class="sec-title">03 · Danh sách sinh viên vắng ngày {html.escape(rep_dt.strftime('%d/%m/%Y'))} ({len(absent_students_rows)} SV)</h2>
+        <h2 class="sec-title" id="secAbsentTitle">03 · Danh sách sinh viên vắng ngày {html.escape(rep_dt.strftime('%d/%m/%Y'))} ({len(absent_students_rows)} SV)</h2>
         <div class="sec-sub">Tổng hợp trực tiếp từ LMS kèm SĐT sinh viên và phụ huynh để CVHT liên hệ đôn đốc ngay</div>
       </div>
       <div class="filter-bar">
@@ -1058,7 +1066,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
           <th style="width:16%">Trạng thái</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="tblAbsentBody">
         {absent_rows_html if absent_rows_html else '<tr><td colspan="7" class="muted" style="text-align:center">Không có sinh viên vắng trong ngày báo cáo.</td></tr>'}
       </tbody>
     </table>
@@ -1099,8 +1107,10 @@ function filterAbsent() {{
   }});
 }}
 
-// === TỰ ĐỘNG LÀM MỚI & KÍCH HOẠT QUÉT LMS TRỰC TIẾP (GITHUB ACTIONS) ===
-const CURRENT_META = {json.dumps({
+// === ĐỒNG BỘ 1-CLICK TRỰC TIẾP TỪ LMS QUA VERCEL API (KHÔNG CẦN ĐĂNG NHẬP / TOKEN) ===
+const LIVE_API_URL = 'https://jaxtina-live-api.vercel.app/api/live';
+const PHONE_MAP = {json.dumps(phone_map, ensure_ascii=False)};
+let CURRENT_META = {json.dumps({
     "reportDate": rep_date,
     "reportDateVn": rep_date_vn,
     "fetchedAt": fetched_at,
@@ -1116,10 +1126,10 @@ const CURRENT_META = {json.dumps({
     "issuesCount": len(issues),
     "markedClassNames": [c["className"] for c in marked_today],
 }, ensure_ascii=False)};
-const CURRENT_FETCHED_AT = CURRENT_META.fetchedAt;
-const GH_OWNER = 'Yukimarin';
-const GH_REPO = 'AI-Agent-Phantich';
-const GH_WORKFLOW = 'jaxtina_daily_sync.yml';
+
+function escHtml(s) {{
+  return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}}
 
 function showUpdateBanner(kind, htmlMsg) {{
   const box = document.getElementById('updateBanner');
@@ -1139,178 +1149,268 @@ function showUpdateBanner(kind, htmlMsg) {{
 }}
 
 function formatNowHHMMSS() {{
-  const d = new Date();
-  return d.toLocaleTimeString('vi-VN', {{ hour12: false }});
+  return new Date().toLocaleTimeString('vi-VN', {{ hour12: false }});
+}}
+
+function getTodayVnIso() {{
+  const vn = new Date(Date.now() + 7 * 3600 * 1000);
+  const y = vn.getUTCFullYear();
+  const m = String(vn.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(vn.getUTCDate()).padStart(2, '0');
+  return y + '-' + m + '-' + d;
 }}
 
 function buildDiffMessage(oldM, newM) {{
   const parts = [];
   if (newM.reportDate !== oldM.reportDate) {{
-    parts.push('Đổi ngày báo cáo: <b>' + (oldM.reportDateVn || oldM.reportDate) + ' → ' + (newM.reportDateVn || newM.reportDate) + '</b>');
+    parts.push('Ngày báo cáo: <b>' + escHtml(newM.reportDateVn || newM.reportDate) + '</b>');
   }} else {{
-    parts.push('Ngày báo cáo: <b>' + (newM.reportDateVn || newM.reportDate) + '</b>');
+    parts.push('Ngày: <b>' + escHtml(newM.reportDateVn || newM.reportDate) + '</b>');
   }}
-  const diffMarked = (newM.markedToday || 0) - (oldM.markedToday || 0);
   const oldSet = new Set(oldM.markedClassNames || []);
   const newlyMarked = (newM.markedClassNames || []).filter(x => !oldSet.has(x));
-  if (newlyMarked.length > 0) {{
-    parts.push('Chốt điểm danh mới: <b>+' + newlyMarked.length + ' lớp</b> (' + newlyMarked.join(', ') + ')');
-  }} else if (diffMarked !== 0) {{
-    parts.push('Lớp đã điểm danh: <b>' + (oldM.markedToday || 0) + ' → ' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+  if (newlyMarked.length > 0 && newM.reportDate === oldM.reportDate) {{
+    parts.push('Chốt điểm danh mới: <b>+' + newlyMarked.length + ' lớp</b> (' + escHtml(newlyMarked.join(', ')) + ')');
   }} else {{
-    parts.push('Đã điểm danh: <b>' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
+    parts.push('Đã chốt điểm danh: <b>' + (newM.markedToday || 0) + '/' + (newM.scheduledToday || 0) + ' lớp</b>');
   }}
-  parts.push('Tỷ lệ đi học: <b>' + (newM.attendanceRate ?? 0) + '%</b> (' + (newM.presentToday ?? 0) + ' SV có mặt · ' + (newM.absentTotal ?? 0) + ' SV vắng)');
-  parts.push('Mốc chốt: <b>' + (newM.fetchedAt || '') + '</b>');
-  return '✅ <b>Đã cập nhật dữ liệu mới thành công!</b> ' + parts.join(' · ');
+  parts.push('Đi học: <b>' + (newM.attendanceRate ?? 0) + '%</b> (' + (newM.presentToday ?? 0) + ' có mặt · ' + (newM.absentTotal ?? 0) + ' vắng)');
+  parts.push('Lúc <b>' + formatNowHHMMSS() + '</b>');
+  return '✅ <b>Đã cập nhật trực tiếp từ LMS thành công!</b> ' + parts.join(' · ');
 }}
 
-(function restoreUpdateNotice() {{
-  try {{
-    const pending = sessionStorage.getItem('jaxtina_update_notice');
-    if (pending) {{
-      sessionStorage.removeItem('jaxtina_update_notice');
-      showUpdateBanner('ok', pending);
-    }}
-  }} catch (e) {{}}
-}})();
+function renderLiveReport(data) {{
+  const s = data.summary || {{}};
+  const issues = data.issues || [];
+  const classes = data.classes || [];
+  const absRows = data.absentStudents || [];
 
-async function checkLatestData() {{
-  const btn = document.getElementById('btnReloadLatest');
-  const origLabel = '↻ Cập nhật dữ liệu mới nhất';
-  if (location.protocol === 'file:') {{
-    sessionStorage.setItem('jaxtina_update_notice', '✅ <b>Đã tải lại bản báo cáo cục bộ lúc ' + formatNowHHMMSS() + '</b> · Ngày báo cáo: <b>' + CURRENT_META.reportDateVn + '</b> · Đã điểm danh: <b>' + CURRENT_META.markedToday + '/' + CURRENT_META.scheduledToday + ' lớp</b> · Tỷ lệ đi học: <b>' + CURRENT_META.attendanceRate + '%</b>.');
-    location.reload();
-    return;
+  // 1. Header
+  const sub = document.getElementById('hdrSubtitle');
+  if (sub) sub.textContent = 'Nguồn dữ liệu trực tiếp từ hệ thống LMS · Cập nhật lúc ' + data.fetchedAt + ' · Mỗi lớp đính kèm sổ điểm danh Excel chuẩn Attendance Register';
+  const dp = document.getElementById('hdrDatePill');
+  if (dp) dp.textContent = 'Ngày báo cáo: ' + data.reportDateVn;
+  const inp = document.getElementById('inpReportDate');
+  if (inp && data.reportDate) inp.value = data.reportDate;
+
+  // 2. KPI Grid
+  const kpiClsRate = (s.attendanceRate || 0) < 70 ? 'alert' : ((s.attendanceRate || 0) < 85 ? 'warn' : 'ok');
+  const kpiGrid = document.getElementById('kpiGrid');
+  if (kpiGrid) {{
+    kpiGrid.innerHTML = `
+      <div class="kpi">
+        <div class="kpi-lbl">Tổng quy mô Jaxtina</div>
+        <div class="kpi-val">${{s.totalClasses || 0}} lớp</div>
+        <div class="kpi-sub">${{s.totalStudents || 0}} sinh viên · HN ${{s.hnClassCount || 0}} lớp / HCM ${{s.hcmClassCount || 0}} lớp</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-lbl">Lớp có lịch hôm nay</div>
+        <div class="kpi-val">${{s.scheduledToday || 0}} / ${{s.totalClasses || 0}}</div>
+        <div class="kpi-sub">Đã chốt điểm danh: <b>${{s.markedToday || 0}}/${{s.scheduledToday || 0}}</b> lớp</div>
+      </div>
+      <div class="kpi ${{kpiClsRate}}">
+        <div class="kpi-lbl">Tỷ lệ đi học thực tế</div>
+        <div class="kpi-val">${{Number(s.attendanceRate || 0).toFixed(1)}}%</div>
+        <div class="kpi-sub">${{s.presentToday || 0}}/${{s.schedStudentsMarked || 0}} SV có mặt (tính trên ${{s.markedToday || 0}} lớp đã chốt)</div>
+      </div>
+      <div class="kpi alert">
+        <div class="kpi-lbl">Sinh viên vắng hôm nay</div>
+        <div class="kpi-val">${{s.absentTotal || 0}} SV</div>
+        <div class="kpi-sub"><span class="txt-red">${{s.absentUnexcused || 0}} không phép</span> · <span class="txt-amber">${{s.excused || 0}} có phép</span></div>
+      </div>
+      <div class="kpi ${{issues.length ? 'alert' : 'ok'}}">
+        <div class="kpi-lbl">Vấn đề cần xử lý ngay</div>
+        <div class="kpi-val">${{issues.length}} mục</div>
+        <div class="kpi-sub">${{s.unmarkedCount || 0}} lớp chưa điểm danh · ${{s.highAbsCount || 0}} lớp vắng ≥ 20%</div>
+      </div>`;
   }}
-  btn.disabled = true;
-  btn.textContent = '⏳ Đang kiểm tra dữ liệu mới...';
-  try {{
-    const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), {{ cache: 'no-store' }});
-    if (r.ok) {{
-      const meta = await r.json();
-      if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {{
-        const msg = buildDiffMessage(CURRENT_META, meta);
-        try {{ sessionStorage.setItem('jaxtina_update_notice', msg); }} catch (e) {{}}
-        location.href = location.pathname + '?t=' + Date.now();
-        return;
+
+  // 3. Region Bar
+  const regBar = document.getElementById('regionBar');
+  if (regBar) {{
+    regBar.innerHTML = `
+      <div class="reg-box">
+        <div>
+          <div class="kpi-lbl">Khu vực Hà Nội</div>
+          <div style="font-size:15px;font-weight:700;margin-top:4px">${{s.hnClassCount || 0}} lớp · ${{s.hnStudentCount || 0}} sinh viên</div>
+        </div>
+        <div class="cls-sub" style="text-align:right">Có lịch hôm nay: <b>${{s.hnSchedCount || 0}} lớp</b><br/>Chưa điểm danh: <b class="txt-red">${{s.hnUnmarkedCount || 0}} lớp</b></div>
+      </div>
+      <div class="reg-box">
+        <div>
+          <div class="kpi-lbl">Khu vực TP. Hồ Chí Minh</div>
+          <div style="font-size:15px;font-weight:700;margin-top:4px">${{s.hcmClassCount || 0}} lớp · ${{s.hcmStudentCount || 0}} sinh viên</div>
+        </div>
+        <div class="cls-sub" style="text-align:right">Có lịch hôm nay: <b>${{s.hcmSchedCount || 0}} lớp</b><br/>Đã chốt đủ: <b class="txt-green">${{s.hcmMarkedCount || 0}}/${{s.hcmSchedCount || 0}} lớp</b></div>
+      </div>`;
+  }}
+
+  // 4. Issues
+  const issTitle = document.getElementById('secIssuesTitle');
+  if (issTitle) issTitle.textContent = '01 · Các vấn đề cần xử lý ngay trong ngày (' + issues.length + ' đầu mục)';
+  const issGrid = document.getElementById('issueGrid');
+  if (issGrid) {{
+    if (issues.length) {{
+      issGrid.innerHTML = issues.map(iss => {{
+        const clsSev = iss.severity === 'critical' ? 'issue-red' : 'issue-amber';
+        const tagCls = iss.severity === 'critical' ? 'badge-red' : 'badge-amber';
+        return `<div class="issue-card ${{clsSev}}">
+          <div class="issue-top">
+            <span class="badge ${{tagCls}}">${{escHtml(iss.tag)}}</span>
+            <span class="issue-owner">Đầu mối xử lý: <b>${{escHtml(iss.owner)}}</b></span>
+          </div>
+          <div class="issue-title">${{escHtml(iss.title)}}</div>
+          <div class="issue-desc">${{escHtml(iss.detail)}}</div>
+        </div>`;
+      }}).join('');
+    }} else {{
+      issGrid.innerHTML = '<div class="issue-card issue-ok"><div class="issue-title">Không phát sinh cảnh báo nghiêm trọng trong ngày.</div></div>';
+    }}
+  }}
+
+  // 5. Filter bar & 12-class table
+  const fBar = document.getElementById('classFilterBar');
+  if (fBar) {{
+    fBar.innerHTML = `
+      <button class="f-btn active" onclick="filterClasses('all', this)">Tất cả (${{s.totalClasses || 0}})</button>
+      <button class="f-btn" onclick="filterClasses('sched', this)">Có lịch hôm nay (${{s.scheduledToday || 0}})</button>
+      <button class="f-btn" onclick="filterClasses('alert', this)">Cần xử lý (${{(s.unmarkedCount || 0) + (s.highAbsCount || 0)}})</button>
+      <button class="f-btn" onclick="filterClasses('HN', this)">Hà Nội (${{s.hnClassCount || 0}})</button>
+      <button class="f-btn" onclick="filterClasses('HCM', this)">TP.HCM (${{s.hcmClassCount || 0}})</button>`;
+  }}
+
+  const tbody = document.getElementById('tblClassesBody');
+  if (tbody) {{
+    const offLbl = 'Nghỉ ' + (data.reportDow || '');
+    tbody.innerHTML = classes.map(c => {{
+      const ds = c.daySummary || {{}};
+      const hasSched = Boolean(ds.hasSchedule);
+      const marked = Number(ds.marked || 0);
+      const tot = Number(c.totalStudents || 0);
+      const pres = Number(ds.present || 0) + Number(ds.late || 0);
+      const exc = Number(ds.excused || 0);
+      const unexc = Number(ds.absentUnexcused || 0);
+      let statusBadge, metricCell, rateCell, flagAttr;
+      if (!hasSched) {{
+        statusBadge = '<span class="badge badge-muted">Không lịch hôm nay</span>';
+        metricCell = '<span class="muted">—</span>';
+        rateCell = '<span class="muted">—</span>';
+        flagAttr = 'off';
+      }} else if (marked === 0) {{
+        statusBadge = '<span class="badge badge-red">Chưa điểm danh</span>';
+        metricCell = `<span class="txt-red">0/${{tot}} đã chốt</span>`;
+        rateCell = '<span class="txt-red">—</span>';
+        flagAttr = 'alert';
+      }} else {{
+        const absPct = Number(ds.absenceRate || 0);
+        let rateCls = 'txt-green';
+        if (absPct >= 35) {{ statusBadge = '<span class="badge badge-red">Báo động vắng</span>'; rateCls = 'txt-red'; flagAttr = 'alert'; }}
+        else if (absPct >= 20) {{ statusBadge = '<span class="badge badge-amber">Cần đôn đốc</span>'; rateCls = 'txt-amber'; flagAttr = 'alert'; }}
+        else {{ statusBadge = '<span class="badge badge-green">Ổn định</span>'; flagAttr = 'ok'; }}
+        metricCell = `<b>${{pres}}</b> CM · <span class='txt-red'>${{unexc}} KP</span> · <span class='txt-amber'>${{exc}} CP</span>`;
+        rateCell = `<b class="${{rateCls}}">${{Number(ds.attendanceRate || 0).toFixed(1)}}%</b>`;
       }}
-      showUpdateBanner(
-        'info',
-        'ℹ️ <b>Đã kiểm tra lúc ' + formatNowHHMMSS() + ' — Bạn đang xem bản dữ liệu mới nhất.</b> ' +
-        'Cập nhật gần nhất: <b>' + (meta.fetchedAt || CURRENT_FETCHED_AT) + '</b> · ' +
-        'Ngày báo cáo: <b>' + (meta.reportDateVn || meta.reportDate || CURRENT_META.reportDateVn) + '</b> · ' +
-        'Đã điểm danh: <b>' + (meta.markedToday ?? CURRENT_META.markedToday) + '/' + (meta.scheduledToday ?? CURRENT_META.scheduledToday) + ' lớp</b> · ' +
-        'Tỷ lệ đi học: <b>' + (meta.attendanceRate ?? CURRENT_META.attendanceRate) + '%</b> (' + (meta.absentTotal ?? CURRENT_META.absentTotal) + ' SV vắng).'
-      );
+      const slotTxt = hasSched ? (ds.slot || '') : offLbl;
+      const excelRel = 'Jaxtina_Diem_Danh/' + (c.excelFile || '');
+      return `<tr data-region="${{escHtml(c.region)}}" data-sched="${{hasSched ? 'yes' : 'no'}}" data-flag="${{flagAttr}}">
+        <td><div class="cls-name">${{escHtml(c.className)}}</div><div class="cls-sub">${{escHtml(c.courseCode)}} · ${{escHtml(c.timing)}}</div></td>
+        <td><span class="pill-lv">${{escHtml(c.level)}}</span></td>
+        <td><div>${{escHtml(c.region)}}</div><div class="cls-sub">${{escHtml(c.rooms)}} (${{escHtml(c.campus)}})</div></td>
+        <td>${{escHtml(c.teacherName)}}</td>
+        <td class="num">${{tot}}</td>
+        <td>${{escHtml(slotTxt)}}</td>
+        <td>${{metricCell}}</td>
+        <td class="num">${{rateCell}}</td>
+        <td>${{statusBadge}}</td>
+        <td class="num"><a class="btn-xls" href="${{escHtml(excelRel)}}" download>Tải Excel</a></td>
+      </tr>`;
+    }}).join('');
+  }}
+
+  // 6. Absent students table & filter dropdown
+  const absTitle = document.getElementById('secAbsentTitle');
+  if (absTitle) absTitle.textContent = '03 · Danh sách sinh viên vắng ngày ' + (data.reportDateDmy || data.reportDate) + ' (' + absRows.length + ' SV)';
+  const selCls = document.getElementById('selAbsClass');
+  if (selCls) {{
+    const opts = (s.markedClassNames || []).map(cn => `<option value="${{escHtml(cn)}}">${{escHtml(cn)}}</option>`).join('');
+    selCls.innerHTML = '<option value="ALL">Tất cả lớp có lịch hôm nay</option>' + opts;
+  }}
+  const absBody = document.getElementById('tblAbsentBody');
+  if (absBody) {{
+    if (absRows.length) {{
+      absBody.innerHTML = absRows.map((r, idx) => {{
+        const bCls = r.code === 'A' ? 'badge-red' : 'badge-amber';
+        const phones = PHONE_MAP[r.studentCode] || ['—', '—'];
+        return `<tr data-abs-class="${{escHtml(r.className)}}" data-abs-code="${{escHtml(r.code)}}">
+          <td class="num">${{idx + 1}}</td>
+          <td><b>${{escHtml(r.className)}}</b></td>
+          <td>${{escHtml(r.studentCode)}}</td>
+          <td><b>${{escHtml(r.fullName)}}</b></td>
+          <td>${{escHtml(phones[0])}}</td>
+          <td>${{escHtml(phones[1])}}</td>
+          <td><span class="badge ${{bCls}}">${{escHtml(r.status)}}</span></td>
+        </tr>`;
+      }}).join('');
+    }} else {{
+      absBody.innerHTML = '<tr><td colspan="7" class="muted" style="text-align:center">Không có sinh viên vắng trong ngày báo cáo.</td></tr>';
+    }}
+  }}
+}}
+
+async function syncLiveNow(isManual) {{
+  const btn = document.getElementById('btnSyncLive');
+  const inp = document.getElementById('inpReportDate');
+  const origLabel = '🔄 Cập nhật dữ liệu mới nhất';
+  const targetDate = (inp && inp.value) ? inp.value : getTodayVnIso();
+  if (btn) {{
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang quét LMS (~5 giây)...';
+  }}
+  if (isManual) {{
+    showUpdateBanner('info', '⏳ <b>Đang lấy dữ liệu điểm danh trực tiếp từ hệ thống LMS AI</b> cho ngày <b>' + escHtml(targetDate) + '</b>...');
+  }}
+  try {{
+    const url = LIVE_API_URL + '?date=' + encodeURIComponent(targetDate) + (isManual ? '&force=1' : '') + '&t=' + Date.now();
+    const r = await fetch(url, {{ cache: 'no-store' }});
+    const data = await r.json();
+    if (!r.ok || !data.ok) {{
+      throw new Error(data.error || ('HTTP ' + r.status));
+    }}
+    const newMeta = {{
+      reportDate: data.reportDate,
+      reportDateVn: data.reportDateVn,
+      fetchedAt: data.fetchedAt,
+      scheduledToday: data.summary.scheduledToday,
+      markedToday: data.summary.markedToday,
+      attendanceRate: data.summary.attendanceRate,
+      presentToday: data.summary.presentToday,
+      absentTotal: data.summary.absentTotal,
+      markedClassNames: data.summary.markedClassNames || [],
+    }};
+    const msg = buildDiffMessage(CURRENT_META, newMeta);
+    renderLiveReport(data);
+    CURRENT_META = newMeta;
+    showUpdateBanner('ok', msg);
+  }} catch (err) {{
+    showUpdateBanner('error', '❌ <b>Không thể kết nối máy chủ cập nhật:</b> ' + escHtml(err.message) + '. Vui lòng thử bấm lại sau ít giây.');
+  }} finally {{
+    if (btn) {{
       btn.disabled = false;
       btn.textContent = origLabel;
-      return;
     }}
-    showUpdateBanner('warn', '⚠️ Không đọc được file trạng thái (HTTP ' + r.status + '). Đang tải lại trang...');
-  }} catch (e) {{
-    showUpdateBanner('error', '❌ Lỗi kết nối khi kiểm tra dữ liệu mới: ' + e.message);
-    btn.disabled = false;
-    btn.textContent = origLabel;
-    return;
-  }}
-  location.href = location.pathname + '?t=' + Date.now();
-}}
-
-function openSyncModal() {{
-  const m = document.getElementById('syncModal');
-  if (m) {{
-    m.style.display = 'flex';
-    const saved = localStorage.getItem('rikkei_gh_pat') || '';
-    document.getElementById('inpGhPat').value = saved;
-    document.getElementById('syncStatus').textContent = '';
   }}
 }}
 
-function closeSyncModal() {{
-  const m = document.getElementById('syncModal');
-  if (m) m.style.display = 'none';
-}}
-
-async function runLmsSyncNow() {{
-  const pat = (document.getElementById('inpGhPat').value || '').trim();
-  const dt = (document.getElementById('inpTargetDate').value || '').trim();
-  const st = document.getElementById('syncStatus');
-  if (!pat) {{
-    window.open('https://github.com/' + GH_OWNER + '/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW, '_blank');
-    st.innerHTML = 'Đã mở trang GitHub Actions — bấm <b>Run workflow</b> để quét dữ liệu mới nhất.';
-    return;
+// Tự động quét ngay khi đối tác mở trang vào ngày mới (khác ngày lưu tĩnh)
+(function autoSyncIfNewDay() {{
+  const todayVn = getTodayVnIso();
+  if (todayVn !== CURRENT_META.reportDate) {{
+    const inp = document.getElementById('inpReportDate');
+    if (inp) inp.value = todayVn;
+    syncLiveNow(false);
   }}
-  localStorage.setItem('rikkei_gh_pat', pat);
-  st.textContent = 'Đang gửi lệnh quét LMS AI...';
-  try {{
-    const resp = await fetch(
-      'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/actions/workflows/' + GH_WORKFLOW + '/dispatches',
-      {{
-        method: 'POST',
-        headers: {{
-          'Accept': 'application/vnd.github+json',
-          'Authorization': 'Bearer ' + pat,
-          'Content-Type': 'application/json'
-        }},
-        body: JSON.stringify({{ ref: 'main', inputs: dt ? {{ target_date: dt }} : {{}} }})
-      }}
-    );
-    if (resp.status === 204) {{
-      st.innerHTML = '✅ Đã kích hoạt quét LMS thành công! Hệ thống đang cập nhật (~60 giây), trang sẽ tự tải lại khi xong...';
-      showUpdateBanner('info', '⏳ <b>Đang quét dữ liệu điểm danh trực tiếp từ LMS AI...</b> Hệ thống sẽ tự làm mới và hiển thị chi tiết các mục vừa cập nhật sau ~60 giây.');
-      let tries = 0;
-      const timer = setInterval(async () => {{
-        tries += 1;
-        try {{
-          const r = await fetch('./jaxtina_meta.json?t=' + Date.now(), {{ cache: 'no-store' }});
-          if (r.ok) {{
-            const meta = await r.json();
-            if (meta.fetchedAt && meta.fetchedAt !== CURRENT_FETCHED_AT) {{
-              clearInterval(timer);
-              try {{ sessionStorage.setItem('jaxtina_update_notice', buildDiffMessage(CURRENT_META, meta)); }} catch (e) {{}}
-              location.href = location.pathname + '?t=' + Date.now();
-            }}
-          }}
-        }} catch (e) {{}}
-        if (tries >= 24) {{
-          clearInterval(timer);
-          st.textContent = 'Đã gửi lệnh thành công. Bấm "Cập nhật dữ liệu mới nhất" sau ít phút.';
-        }}
-      }}, 5000);
-    }} else {{
-      st.textContent = 'Không kích hoạt được (HTTP ' + resp.status + '). Kiểm tra lại quyền Actions: Read & Write của Token.';
-    }}
-  }} catch (err) {{
-    st.textContent = 'Lỗi kết nối: ' + err.message;
-  }}
-}}
+}})();
 </script>
-
-<div id="syncModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:999;align-items:center;justify-content:center;padding:16px;">
-  <div style="background:#fff;border-radius:14px;max-width:460px;width:100%;padding:22px 24px;box-shadow:0 20px 50px rgba(0,0,0,.2);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="margin:0;font-size:17px;color:#BC2228;">⚡ Quét Dữ Liệu Jaxtina Trực Tiếp Từ LMS</h3>
-      <button type="button" onclick="closeSyncModal()" style="border:0;background:transparent;font-size:20px;cursor:pointer;color:#64748B;">×</button>
-    </div>
-    <p style="margin:0 0 14px;font-size:13px;color:#475569;line-height:1.5;">
-      Hệ thống tự động đồng bộ <b>12:15 &amp; 17:30 hằng ngày</b>. Nếu cần lấy số liệu tức thời ngay bây giờ, chọn ngày (để trống = hôm nay) rồi bấm kích hoạt:
-    </p>
-    <div style="margin-bottom:10px;">
-      <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">Ngày cần quét (tùy chọn, mặc định hôm nay)</label>
-      <input id="inpTargetDate" type="date" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px;" />
-    </div>
-    <div style="margin-bottom:14px;">
-      <label style="display:block;font-size:12px;font-weight:600;color:#334155;margin-bottom:4px;">GitHub Token quản trị (chỉ lưu trên trình duyệt của bạn · để trống sẽ mở trang GitHub Actions 1-click)</label>
-      <input id="inpGhPat" type="password" placeholder="github_pat_... (không bắt buộc)" style="width:100%;padding:8px 10px;border:1px solid #CBD5E1;border-radius:8px;font-size:13px;" />
-    </div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;">
-      <button type="button" onclick="closeSyncModal()" style="padding:8px 14px;border-radius:8px;border:1px solid #CBD5E1;background:#fff;cursor:pointer;font-size:13px;">Đóng</button>
-      <button type="button" onclick="runLmsSyncNow()" style="padding:8px 16px;border-radius:8px;border:0;background:#BC2228;color:#fff;font-weight:700;cursor:pointer;font-size:13px;">Chạy Quét LMS Ngay</button>
-    </div>
-    <div id="syncStatus" style="margin-top:12px;font-size:12.5px;color:#1D4ED8;line-height:1.5;"></div>
-  </div>
-</div>
 </body>
 </html>
 """
