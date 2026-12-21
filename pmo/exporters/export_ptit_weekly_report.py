@@ -402,9 +402,10 @@ def send_lark_weekly_card(data: dict[str, Any], slide_paths: tuple[Path, Path], 
             },
         }
     else:
-        # CÁCH 2: Executive Column-Set Card (không cần Lark App) + 2 nút mở thẳng 2 ảnh Slide HD
+        # CÁCH MẶC ĐỊNH (Card JSON 2.0 — Biểu đồ tương tác VChart hiện TRỰC TIẾP trong tin nhắn, KHÔNG cần bấm mở link, KHÔNG cần Lark App!)
         students = data["students"]
         classes = data["classes"]
+        ks25c = data["curves"]["KS25"]
 
         def ret_s(ca: str | None) -> tuple[int, int, float]:
             sub = [s for s in students if (ca is None or s["ca"] == ca)]
@@ -415,18 +416,32 @@ def send_lark_weekly_card(data: dict[str, Any], slide_paths: tuple[Path, Path], 
             sub = [c for c in classes if (ca is None or c["ca"] == ca) and (ma is None or c["ma"] == ma)]
             tot = sum(c["n"] for c in sub)
             if not tot:
-                return {"cls": 0, "tot": 0, "elig": 0.0, "pass": 0.0, "red": 0, "redPct": 0.0}
+                return {"cls": 0, "tot": 0, "cc": 0.0, "bt": 0.0, "elig": 0.0, "pass": 0.0, "red": 0, "redPct": 0.0}
             w = lambda k: round(sum(c[k] * c["n"] for c in sub) / tot, 1)
             red = sum(c["r"] for c in sub)
-            return {"cls": len(sub), "tot": tot, "elig": w("elig"), "pass": w("pass"), "red": red, "redPct": _pct(red, tot)}
+            return {"cls": len(sub), "tot": tot, "cc": w("cc"), "bt": w("bt"), "elig": w("elig"), "pass": w("pass"), "red": red, "redPct": _pct(red, tot)}
 
         all_act, all_n, all_ret = ret_s(None)
         _, _, hn_ret = ret_s("HN")
         _, _, hcm_ret = ret_s("HCM")
         o_all, o_hn, o_hcm = ops_s(None), ops_s("HN"), ops_s("HCM")
         o_cntt, o_qtkd = ops_s(None, "CNTT"), ops_s(None, "QTKD")
-        hot3 = sorted(classes, key=lambda c: c["pass"])[:3]
-        hot_str = "  ·  ".join(f"**{c['cls']}** (`{c['pass']}%`)" for c in hot3)
+
+        bar_vals = [
+            {"metric": "Vắng CC", "campus": "Hà Nội", "val": o_hn["cc"]},
+            {"metric": "Vắng CC", "campus": "TP.HCM", "val": o_hcm["cc"]},
+            {"metric": "Thiếu BTVN", "campus": "Hà Nội", "val": o_hn["bt"]},
+            {"metric": "Thiếu BTVN", "campus": "TP.HCM", "val": o_hcm["bt"]},
+            {"metric": "Đủ ĐK thi", "campus": "Hà Nội", "val": o_hn["elig"]},
+            {"metric": "Đủ ĐK thi", "campus": "TP.HCM", "val": o_hcm["elig"]},
+            {"metric": "Dự báo pass", "campus": "Hà Nội", "val": o_hn["pass"]},
+            {"metric": "Dự báo pass", "campus": "TP.HCM", "val": o_hcm["pass"]},
+        ]
+        short_subs = ["NM CNTT", "Lập trình C", "HTML/CSS", "JavaScript", "CSDL", "Python", "FastAPI"]
+        line_vals = []
+        for idx_s, s_lbl in enumerate(short_subs):
+            line_vals.append({"sub": s_lbl, "campus": "Hà Nội", "val": ks25c["hn"][idx_s]})
+            line_vals.append({"sub": s_lbl, "campus": "TP.HCM", "val": ks25c["hcm"][idx_s]})
 
         def kpi_col(title: str, big: str, sub: str) -> dict[str, Any]:
             return {
@@ -445,74 +460,69 @@ def send_lark_weekly_card(data: dict[str, Any], slide_paths: tuple[Path, Path], 
         card = {
             "msg_type": "interactive",
             "card": {
+                "schema": "2.0",
                 "config": {"wide_screen_mode": True},
                 "header": {
                     "template": "blue",
                     "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TUẦN HỆ DÀI HẠN PTIT ({week_code})"},
+                    "subtitle": {"tag": "plain_text", "content": f"Cập nhật: {gen_at} · Chốt LMS: {snap_date} · So sánh Hà Nội vs TP.HCM"},
                 },
-                "elements": [
-                    {
-                        "tag": "note",
-                        "elements": [
-                            {"tag": "plain_text", "content": f"Cập nhật: {gen_at}  ·  Chốt LMS: {snap_date}  ·  Phạm vi: KS23–KS26 (HN vs TP.HCM)"}
-                        ],
-                    },
-                    {
-                        "tag": "column_set",
-                        "flex_mode": "bisect",
-                        "background_style": "grey",
-                        "horizontal_spacing": "default",
-                        "columns": [
-                            kpi_col("GIỮ CHÂN TOÀN HỆ", f"{all_ret}%", f"HN {hn_ret}% | HCM {hcm_ret}%"),
-                            kpi_col("ĐỦ ĐK DỰ THI", f"{o_all['elig']}%", f"HN {o_hn['elig']}% | HCM {o_hcm['elig']}%"),
-                            kpi_col("DỰ BÁO QUA MÔN", f"{o_all['pass']}%", f"CNTT {o_cntt['pass']}% | QTKD {o_qtkd['pass']}%"),
-                            kpi_col("NGUY CƠ CAO (ĐỎ)", f"{o_all['redPct']}%", f"{o_all['red']} SV (HN {o_hn['red']} · HCM {o_hcm['red']})"),
-                        ],
-                    },
-                    {"tag": "hr"},
-                    {
-                        "tag": "div",
-                        "text": {
-                            "tag": "lark_md",
+                "body": {
+                    "elements": [
+                        {
+                            "tag": "column_set",
+                            "flex_mode": "bisect",
+                            "background_style": "grey",
+                            "horizontal_spacing": "default",
+                            "columns": [
+                                kpi_col("GIỮ CHÂN TOÀN HỆ", f"{all_ret}%", f"HN {hn_ret}% | HCM {hcm_ret}%"),
+                                kpi_col("ĐỦ ĐK DỰ THI", f"{o_all['elig']}%", f"HN {o_hn['elig']}% | HCM {o_hcm['elig']}%"),
+                                kpi_col("DỰ BÁO QUA MÔN", f"{o_all['pass']}%", f"CNTT {o_cntt['pass']}% | QTKD {o_qtkd['pass']}%"),
+                                kpi_col("NGUY CƠ CAO (ĐỎ)", f"{o_all['redPct']}%", f"{o_all['red']} SV (HN {o_hn['red']} · HCM {o_hcm['red']})"),
+                            ],
+                        },
+                        {
+                            "tag": "chart",
+                            "aspect_ratio": "16:9",
+                            "chart_spec": {
+                                "type": "bar",
+                                "title": {"text": "1. Chỉ số môn hiện tại: Hà Nội vs TP.HCM (%)"},
+                                "data": {"values": bar_vals},
+                                "xField": ["metric", "campus"],
+                                "yField": "val",
+                                "seriesField": "campus",
+                                "color": ["#1B365D", "#C8102E"],
+                                "legends": {"visible": True, "orient": "top"},
+                                "label": {"visible": True},
+                            },
+                        },
+                        {
+                            "tag": "chart",
+                            "aspect_ratio": "16:9",
+                            "chart_spec": {
+                                "type": "line",
+                                "title": {"text": "2. Đường cong qua môn KS25-CNTT (Kỳ I → Kỳ II: Điểm gãy Backend HCM)"},
+                                "data": {"values": line_vals},
+                                "xField": "sub",
+                                "yField": "val",
+                                "seriesField": "campus",
+                                "color": ["#1B365D", "#C8102E"],
+                                "legends": {"visible": True, "orient": "top"},
+                                "label": {"visible": True},
+                            },
+                        },
+                        {
+                            "tag": "markdown",
                             "content": (
-                                f"🚨 **Top 3 lớp cần cứu điểm ngay:** {hot_str}\n\n"
                                 "**3 ĐẦU VIỆC TRỌNG TÂM TUẦN TỚI**\n"
                                 "1. **Làm sạch học vụ:** Gỡ `43 SV` đã Bảo lưu/Bỏ học/Đình chỉ khỏi 20 lớp LMS hiện hành.\n"
-                                "2. **Cơ sở TP.HCM:** Kéo 2 lớp nóng `KS25-CNTT7` & `CNTT6`, duyệt sạch `14` đơn phép tồn & xử lý WiFi/ổ điện `2E34`.\n"
-                                "3. **Chuyên môn KS25:** Phụ đạo gấp Backend (`Python/FastAPI`) cho HCM & rà nợ ≥3 môn tại HN (`64.6%`)."
+                                "2. **Cơ sở TP.HCM:** Kéo 2 lớp nóng `KS25-CNTT7` (`67.9%`) & `CNTT6` (`67.6%`), duyệt sạch `14` đơn phép tồn & sửa WiFi/ổ điện `2E34`.\n"
+                                "3. **Chuyên môn KS25:** Phụ đạo gấp Backend (`Python/FastAPI`) cho HCM & rà nhóm nợ ≥3 môn tại HN (`64.6%`).\n\n"
+                                f"🔗 [Mở Dashboard PTIT tương tác](https://yukimarin.github.io/AI-Agent-Phantich/bi/01_He_Dai_Han_PTIT.html)  ·  [Tải bản Word (.docx)](https://yukimarin.github.io/AI-Agent-Phantich/bi/Bao_Cao_Tuan_He_Dai_Han_PTIT_{week_code}.docx)"
                             ),
                         },
-                    },
-                    {
-                        "tag": "action",
-                        "actions": [
-                            {
-                                "tag": "button",
-                                "text": {"tag": "plain_text", "content": "🌐 Mở Dashboard PTIT"},
-                                "type": "primary",
-                                "url": "https://yukimarin.github.io/AI-Agent-Phantich/bi/01_He_Dai_Han_PTIT.html",
-                            },
-                            {
-                                "tag": "button",
-                                "text": {"tag": "plain_text", "content": "🖼️ Xem Slide 1 (Tổng quan)"},
-                                "type": "default",
-                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/slides/slide_1_overview_{week_code}.png",
-                            },
-                            {
-                                "tag": "button",
-                                "text": {"tag": "plain_text", "content": "🖼️ Xem Slide 2 (Rủi ro & KS25)"},
-                                "type": "default",
-                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/slides/slide_2_risk_competency_{week_code}.png",
-                            },
-                            {
-                                "tag": "button",
-                                "text": {"tag": "plain_text", "content": "📥 Tải bản Word (.docx)"},
-                                "type": "default",
-                                "url": f"https://yukimarin.github.io/AI-Agent-Phantich/bi/Bao_Cao_Tuan_He_Dai_Han_PTIT_{week_code}.docx",
-                            },
-                        ],
-                    },
-                ],
+                    ]
+                },
             },
         }
 
