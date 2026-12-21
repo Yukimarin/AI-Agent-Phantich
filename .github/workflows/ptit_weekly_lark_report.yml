@@ -1,0 +1,55 @@
+name: PTIT Weekly Visual Report (Lark + BI)
+
+on:
+  schedule:
+    # Tự động gửi Báo cáo Tuần Hệ PTIT mỗi sáng Thứ 2 lúc 08:00 giờ VN (01:00 UTC)
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+    inputs:
+      send_lark:
+        description: 'Gửi Thẻ kèm 2 ảnh Slide vào nhóm Lark (true/false)'
+        required: false
+        default: 'true'
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-ptit-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+
+      - name: Setup uv & Python
+        uses: astral-sh/setup-uv@v4
+
+      - name: Sync dependencies
+        run: uv sync --frozen
+
+      - name: Build PTIT v2 Dashboard, 2 Slide PNGs & Weekly DOCX (+ Send Lark)
+        env:
+          LMS_TOKEN: ${{ secrets.LMS_TOKEN }}
+          LARK_WEBHOOK_URL: ${{ secrets.LARK_WEBHOOK_URL }}
+          LARK_APP_ID: ${{ secrets.LARK_APP_ID }}
+          LARK_APP_SECRET: ${{ secrets.LARK_APP_SECRET }}
+        run: |
+          if [ "${{ github.event.inputs.send_lark }}" = "false" ]; then
+            uv run python -m pmo.exporters.export_ptit_weekly_report
+          else
+            uv run python -m pmo.exporters.export_ptit_weekly_report --send-lark
+          fi
+          mkdir -p _ptit_bi_dist/slides
+          cp output/01_rikkei_bi/01_He_Dai_Han_PTIT.html _ptit_bi_dist/01_He_Dai_Han_PTIT.html
+          cp output/01_rikkei_bi/Bao_Cao_Tuan_He_Dai_Han_PTIT_*.docx _ptit_bi_dist/
+          cp output/01_rikkei_bi/slides/*.png _ptit_bi_dist/slides/
+
+      - name: Deploy PTIT v2 Dashboard & Weekly Report to gh-pages (/bi/)
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: _ptit_bi_dist
+          destination_dir: bi
+          keep_files: true
+          commit_message: "chore(ptit): publish weekly v2 dashboard & executive report"
