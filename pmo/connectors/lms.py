@@ -28,14 +28,19 @@ def call_tool(name: str, arguments: dict | None = None, timeout: int = 60, retri
             "Authorization": f"Bearer {lms_token()}",
             "Content-Type": "application/json",
             "Accept": "application/json, text/event-stream",
-            "User-Agent": "pmo-data-hub/0.1 (+node-compatible)",
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         },
     )
     last_err: Exception | None = None
     for attempt in range(retries + 1):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                payload = json.loads(resp.read().decode("utf-8"))
+                raw_text = resp.read().decode("utf-8")
+                for line in raw_text.splitlines():
+                    if line.startswith("data:"):
+                        raw_text = line[5:].strip()
+                        break
+                payload = json.loads(raw_text)
             break
         except Exception as e:  # mạng chập chờn: thử lại có giãn cách
             last_err = e

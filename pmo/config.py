@@ -35,10 +35,13 @@ def _load_dotenv() -> None:
 
 def lms_token() -> str:
     _load_dotenv()
-    token = os.environ.get("LMS_TOKEN", "").strip()
+    token = os.environ.get("LMS_TOKEN", "").strip().strip('"').strip("'")
+    if token.startswith("LMS_TOKEN="):
+        token = token.removeprefix("LMS_TOKEN=").strip().strip('"').strip("'")
+    token = token.removeprefix("Bearer ").strip()
     if not token:
         raise RuntimeError(
             "Thiếu LMS_TOKEN. Tạo file .env ở thư mục gốc với dòng: LMS_TOKEN=<token> "
             "(không có tiền tố 'Bearer')."
         )
-    return token.removeprefix("Bearer ").strip()
+    return token
