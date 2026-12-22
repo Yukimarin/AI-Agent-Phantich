@@ -159,6 +159,7 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
       studentId: s.studentId || '',
       studentCode: String(s.studentCode || '').trim(),
       fullName: String(s.fullName || '').trim(),
+      status: '-',
     });
   }
 
@@ -185,8 +186,10 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
       code = 'P';
       present += 1;
     }
+    const existing = studentById.get(sid);
+    if (existing) existing.status = code;
     if (code === 'A' || code === 'E') {
-      const info = studentById.get(sid) || { studentCode: a.studentCode || '', fullName: a.fullName || '' };
+      const info = existing || { studentCode: a.studentCode || '', fullName: a.fullName || '' };
       absentStudents.push({
         className,
         region,
@@ -205,7 +208,10 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
   const absentTotal = excused + absentUnexcused;
   const attendanceRate = marked > 0 ? Number((((present + late) / marked) * 100).toFixed(1)) : null;
   const absenceRate = marked > 0 ? Number(((absentTotal / marked) * 100).toFixed(1)) : null;
-  const excelFile = `Report_Diem_Danh_${className.replace(/[^A-Za-z0-9]+/g, '_')}.xlsx`;
+  const excelFile = `Report_Diem_Danh_${className.replace(/[^A-Za-z0-9.]+/g, '_')}.xlsx`;
+  const students = [...studentById.values()]
+    .sort((a, b) => a.fullName.localeCompare(b.fullName, 'vi'))
+    .map(({ studentCode, fullName, status }) => ({ studentCode, fullName, status }));
 
   return {
     className,
@@ -218,6 +224,7 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
     teacherName,
     totalStudents,
     excelFile,
+    students,
     daySummary: {
       hasSchedule,
       slot,

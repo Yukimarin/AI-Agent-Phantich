@@ -727,7 +727,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
               <td>{metric_cell}</td>
               <td class="num">{rate_cell}</td>
               <td>{status_badge}</td>
-              <td class="num"><a class="btn-xls" href="{html.escape(excel_rel)}" download>Tải Excel</a></td>
+              <td class="num"><button type="button" class="btn-xls" onclick="downloadClassExcel('{html.escape(c['className'])}', '{html.escape(excel_rel)}')">Tải Excel</button></td>
             </tr>"""
         )
 
@@ -784,6 +784,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
   :root {{
     --crimson: #C8102E;
@@ -906,7 +907,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
   .btn-xls {{
     display: inline-block; text-decoration: none; font-size: 12px; font-weight: 700;
     color: #065F46; background: #ECFDF5; border: 1px solid #A7F3D0;
-    padding: 5px 10px; border-radius: 8px; white-space: nowrap;
+    padding: 5px 10px; border-radius: 8px; white-space: nowrap; cursor: pointer; font-family: inherit;
   }}
   .btn-xls:hover {{ background: #D1FAE5; }}
 
@@ -1110,6 +1111,7 @@ function filterAbsent() {{
 // === ĐỒNG BỘ 1-CLICK TRỰC TIẾP TỪ LMS QUA VERCEL API (KHÔNG CẦN ĐĂNG NHẬP / TOKEN) ===
 const LIVE_API_URL = 'https://jaxtina-live-api.vercel.app/api/live';
 const PHONE_MAP = {json.dumps(phone_map, ensure_ascii=False)};
+let LAST_LIVE_DATA = null;
 let CURRENT_META = {json.dumps({
     "reportDate": rep_date,
     "reportDateVn": rep_date_vn,
@@ -1322,7 +1324,7 @@ function renderLiveReport(data) {{
         <td>${{metricCell}}</td>
         <td class="num">${{rateCell}}</td>
         <td>${{statusBadge}}</td>
-        <td class="num"><a class="btn-xls" href="${{escHtml(excelRel)}}" download>Tải Excel</a></td>
+        <td class="num"><button type="button" class="btn-xls" onclick="downloadClassExcel('${{escHtml(c.className)}}', '${{escHtml(excelRel)}}')">Tải Excel</button></td>
       </tr>`;
     }}).join('');
   }}
@@ -1387,6 +1389,7 @@ async function syncLiveNow(isManual) {{
       absentTotal: data.summary.absentTotal,
       markedClassNames: data.summary.markedClassNames || [],
     }};
+    LAST_LIVE_DATA = data;
     const msg = buildDiffMessage(CURRENT_META, newMeta);
     renderLiveReport(data);
     CURRENT_META = newMeta;
@@ -1398,6 +1401,47 @@ async function syncLiveNow(isManual) {{
       btn.disabled = false;
       btn.textContent = origLabel;
     }}
+  }}
+}}
+
+function downloadClassExcel(className, fallbackHref) {{
+  // Nếu đã có dữ liệu live từ LMS và SheetJS sẵn sàng -> xuất file .xlsx chứa đúng dữ liệu sống của ngày đang xem!
+  if (LAST_LIVE_DATA && Array.isArray(LAST_LIVE_DATA.classes) && typeof window.XLSX !== 'undefined') {{
+    const cls = LAST_LIVE_DATA.classes.find(c => c.className === className);
+    if (cls && Array.isArray(cls.students) && cls.students.length) {{
+      const ds = cls.daySummary || {{}};
+      const stMap = {{ P: 'Có mặt (P)', L: 'Đi muộn (L)', E: 'Vắng có phép (E)', A: 'Vắng không phép (A)', '-': 'Chưa điểm danh' }};
+      const repDate = LAST_LIVE_DATA.reportDate || '';
+      const rows = [
+        ['BẢNG ĐIỂM DANH LỚP TIẾNG ANH JAXTINA (DỮ LIỆU TRỰC TIẾP LMS)'],
+        ['Lớp:', cls.className, 'Cơ sở:', cls.region, 'Ngày:', LAST_LIVE_DATA.reportDateVn || repDate],
+        ['Giảng viên:', cls.teacherName || '', 'Phòng:', ds.room || cls.rooms || '', 'Ca học:', ds.slot || 'Không lịch'],
+        ['Sĩ số:', cls.totalStudents, 'Có mặt/Muộn:', (ds.present || 0) + (ds.late || 0), 'Vắng KP / CP:', `${{ds.absentUnexcused || 0}} KP / ${{ds.excused || 0}} CP`],
+        [],
+        ['STT', 'Mã SV', 'Họ và tên', 'SĐT Sinh viên', 'SĐT Phụ huynh', 'Mã điểm danh (' + repDate + ')', 'Trạng thái chi tiết'],
+      ];
+      cls.students.forEach((sv, idx) => {{
+        const phones = PHONE_MAP[sv.studentCode] || ['', ''];
+        const code = sv.status || '-';
+        rows.push([idx + 1, sv.studentCode || '', sv.fullName || '', phones[0] === '—' ? '' : phones[0], phones[1] === '—' ? '' : phones[1], code, stMap[code] || code]);
+      }});
+      const ws = XLSX.utils.aoa_to_sheet(rows);
+      ws['!cols'] = [{{ wch: 6 }}, {{ wch: 15 }}, {{ wch: 26 }}, {{ wch: 15 }}, {{ wch: 15 }}, {{ wch: 22 }}, {{ wch: 22 }}];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Diem_Danh');
+      const safeName = className.replace(/[^A-Za-z0-9.]+/g, '_');
+      XLSX.writeFile(wb, `Report_Diem_Danh_${{safeName}}_${{repDate}}.xlsx`);
+      return;
+    }}
+  }}
+  // Fallback: tải file Attendance Register đầy đủ theo mẫu
+  if (fallbackHref) {{
+    const a = document.createElement('a');
+    a.href = fallbackHref;
+    a.download = '';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }}
 }}
 
