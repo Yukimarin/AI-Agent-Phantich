@@ -1,9 +1,9 @@
 {
-  "updatedAt": "17/12/2026 22:48",
-  "updatedHM": "22:48",
-  "snapshotDate": "2026-12-17",
+  "updatedAt": "22/12/2026 22:06",
+  "updatedHM": "22:06",
+  "snapshotDate": "2026-12-22",
   "trend": {
-    "updatedAt": "17/12/2026 22:48",
+    "updatedAt": "22/12/2026 22:06",
     "monthly": [
       {
         "period": "2026-01",
@@ -87,8 +87,8 @@
         "ptitActive": 979,
         "shorttermActive": 1263,
         "retentionPct": 86.3,
-        "avgEligPct": 87.9,
-        "snapshotDate": "2026-12-17"
+        "avgEligPct": 84.3,
+        "snapshotDate": "2026-12-22"
       }
     ],
     "yearly": [
@@ -114,7 +114,7 @@
         "shorttermEnrolled": 1182,
         "totalActive": 2242,
         "retentionPct": 86.3,
-        "avgEligPct": 87.9
+        "avgEligPct": 84.3
       }
     ]
   },
@@ -255,68 +255,46 @@
       }
     ],
     "radar": {
-      "totalStudents": 798,
-      "green": 639,
-      "amber": 44,
-      "red": 115,
-      "passForecastPct": 80.3,
-      "avgEligPct": 87.9
+      "totalStudents": 797,
+      "green": 587,
+      "amber": 73,
+      "red": 137,
+      "passForecastPct": 80.5,
+      "avgEligPct": 84.3
     },
     "classes20": [
-      {
-        "cohort": "KS25",
-        "major": "CNTT",
-        "className": "HCM-KS25-CNTT6",
-        "courseCode": "IT-301",
-        "total": 42,
-        "eligPct": 73.8,
-        "passForecastPct": 67.6,
-        "red": 11,
-        "amber": 1
-      },
-      {
-        "cohort": "KS25",
-        "major": "CNTT",
-        "className": "HCM-KS25-CNTT7",
-        "courseCode": "IT-301",
-        "total": 43,
-        "eligPct": 81.4,
-        "passForecastPct": 67.9,
-        "red": 9,
-        "amber": 6
-      },
       {
         "cohort": "KS25",
         "major": "CNTT",
         "className": "HN-KS25-CNTT1",
         "courseCode": "IT-301",
         "total": 39,
-        "eligPct": 79.5,
-        "passForecastPct": 68.1,
-        "red": 10,
-        "amber": 4
-      },
-      {
-        "cohort": "KS26",
-        "major": "QTKD",
-        "className": "HN-K26-QTKD3",
-        "courseCode": "MKT101",
-        "total": 42,
-        "eligPct": 85.7,
-        "passForecastPct": 70.0,
-        "red": 6,
+        "eligPct": 61.5,
+        "passForecastPct": 65.1,
+        "red": 15,
         "amber": 5
       },
       {
         "cohort": "KS25",
         "major": "CNTT",
-        "className": "HN-KS25-CNTT2",
+        "className": "HCM-KS25-CNTT7",
         "courseCode": "IT-301",
         "total": 42,
-        "eligPct": 81.0,
-        "passForecastPct": 71.7,
-        "red": 11,
-        "amber": 0
+        "eligPct": 73.8,
+        "passForecastPct": 65.9,
+        "red": 12,
+        "amber": 6
+      },
+      {
+        "cohort": "KS25",
+        "major": "CNTT",
+        "className": "HCM-KS25-CNTT6",
+        "courseCode": "IT-301",
+        "total": 41,
+        "eligPct": 65.9,
+        "passForecastPct": 68.2,
+        "red": 14,
+        "amber": 2
       },
       {
         "cohort": "KS25",
@@ -324,9 +302,20 @@
         "className": "HN-KS25-CNTT5",
         "courseCode": "IT-301",
         "total": 43,
-        "eligPct": 81.4,
-        "passForecastPct": 71.9,
-        "red": 8,
+        "eligPct": 79.1,
+        "passForecastPct": 70.6,
+        "red": 10,
+        "amber": 3
+      },
+      {
+        "cohort": "KS25",
+        "major": "CNTT",
+        "className": "HN-KS25-CNTT2",
+        "courseCode": "IT-301",
+        "total": 42,
+        "eligPct": 73.8,
+        "passForecastPct": 70.8,
+        "red": 11,
         "amber": 4
       },
       {
@@ -336,9 +325,42 @@
         "courseCode": "IT-301",
         "total": 42,
         "eligPct": 90.5,
+        "passForecastPct": 75.0,
+        "red": 6,
+        "amber": 3
+      },
+      {
+        "cohort": "KS26",
+        "major": "QTKD",
+        "className": "HN-K26-QTKD3",
+        "courseCode": "MKT101",
+        "total": 42,
+        "eligPct": 81.0,
         "passForecastPct": 75.6,
-        "red": 4,
-        "amber": 0
+        "red": 8,
+        "amber": 8
+      },
+      {
+        "cohort": "KS26",
+        "major": "CNTT",
+        "className": "HCM-KS26-CNTT1",
+        "courseCode": "IT103A-K26",
+        "total": 44,
+        "eligPct": 70.5,
+        "passForecastPct": 77.7,
+        "red": 13,
+        "amber": 1
+      },
+      {
+        "cohort": "KS26",
+        "major": "QTKD",
+        "className": "HN-K26-QTKD1",
+        "courseCode": "MKT101",
+        "total": 43,
+        "eligPct": 79.1,
+        "passForecastPct": 78.8,
+        "red": 9,
+        "amber": 2
       },
       {
         "cohort": "KS25",
@@ -346,21 +368,10 @@
         "className": "HCM-KS25-CNTT5",
         "courseCode": "IT-301",
         "total": 42,
-        "eligPct": 83.3,
-        "passForecastPct": 78.5,
-        "red": 8,
-        "amber": 0
-      },
-      {
-        "cohort": "KS25",
-        "major": "QTKD",
-        "className": "HN-K25-QTKD1",
-        "courseCode": "DA301",
-        "total": 47,
-        "eligPct": 95.7,
-        "passForecastPct": 80.5,
-        "red": 6,
-        "amber": 13
+        "eligPct": 85.7,
+        "passForecastPct": 79.2,
+        "red": 7,
+        "amber": 1
       },
       {
         "cohort": "KS26",
@@ -369,74 +380,8 @@
         "courseCode": "IT103A-K26",
         "total": 20,
         "eligPct": 95.0,
-        "passForecastPct": 80.8,
+        "passForecastPct": 81.5,
         "red": 2,
-        "amber": 0
-      },
-      {
-        "cohort": "KS26",
-        "major": "QTKD",
-        "className": "HN-K26-QTKD1",
-        "courseCode": "MKT101",
-        "total": 43,
-        "eligPct": 86.0,
-        "passForecastPct": 81.2,
-        "red": 6,
-        "amber": 1
-      },
-      {
-        "cohort": "KS25",
-        "major": "CNTT",
-        "className": "HN-KS25-CNTT4",
-        "courseCode": "IT-301",
-        "total": 42,
-        "eligPct": 97.6,
-        "passForecastPct": 81.8,
-        "red": 1,
-        "amber": 0
-      },
-      {
-        "cohort": "KS26",
-        "major": "QTKD",
-        "className": "HN-K26-QTKD2",
-        "courseCode": "MKT101",
-        "total": 43,
-        "eligPct": 95.3,
-        "passForecastPct": 83.8,
-        "red": 2,
-        "amber": 3
-      },
-      {
-        "cohort": "KS25",
-        "major": "QTKD",
-        "className": "HN-K25-QTKD2",
-        "courseCode": "DA301",
-        "total": 36,
-        "eligPct": 100.0,
-        "passForecastPct": 86.9,
-        "red": 3,
-        "amber": 7
-      },
-      {
-        "cohort": "KS26",
-        "major": "CNTT",
-        "className": "HCM-KS26-CNTT1",
-        "courseCode": "IT103A-K26",
-        "total": 44,
-        "eligPct": 84.1,
-        "passForecastPct": 88.2,
-        "red": 7,
-        "amber": 0
-      },
-      {
-        "cohort": "KS26",
-        "major": "CNTT",
-        "className": "HN-KS26-CNTT2",
-        "courseCode": "IT103A-K26",
-        "total": 41,
-        "eligPct": 85.4,
-        "passForecastPct": 89.0,
-        "red": 6,
         "amber": 0
       },
       {
@@ -445,9 +390,64 @@
         "className": "HCM-KS26-CNTT2",
         "courseCode": "IT103A-K26",
         "total": 42,
-        "eligPct": 90.5,
-        "passForecastPct": 90.4,
-        "red": 4,
+        "eligPct": 85.7,
+        "passForecastPct": 85.3,
+        "red": 6,
+        "amber": 0
+      },
+      {
+        "cohort": "KS26",
+        "major": "CNTT",
+        "className": "HN-KS26-CNTT2",
+        "courseCode": "IT103A-K26",
+        "total": 41,
+        "eligPct": 80.5,
+        "passForecastPct": 85.9,
+        "red": 8,
+        "amber": 0
+      },
+      {
+        "cohort": "KS25",
+        "major": "CNTT",
+        "className": "HN-KS25-CNTT4",
+        "courseCode": "IT-301",
+        "total": 42,
+        "eligPct": 97.6,
+        "passForecastPct": 86.1,
+        "red": 1,
+        "amber": 0
+      },
+      {
+        "cohort": "KS25",
+        "major": "QTKD",
+        "className": "HN-K25-QTKD1",
+        "courseCode": "DA301",
+        "total": 48,
+        "eligPct": 95.8,
+        "passForecastPct": 88.8,
+        "red": 3,
+        "amber": 23
+      },
+      {
+        "cohort": "KS26",
+        "major": "QTKD",
+        "className": "HN-K26-QTKD2",
+        "courseCode": "MKT101",
+        "total": 43,
+        "eligPct": 95.3,
+        "passForecastPct": 89.4,
+        "red": 2,
+        "amber": 4
+      },
+      {
+        "cohort": "KS26",
+        "major": "CNTT",
+        "className": "HN-KS26-CNTT3",
+        "courseCode": "IT103A-K26",
+        "total": 40,
+        "eligPct": 77.5,
+        "passForecastPct": 90.8,
+        "red": 9,
         "amber": 0
       },
       {
@@ -457,20 +457,20 @@
         "courseCode": "IT103A-K26",
         "total": 43,
         "eligPct": 97.7,
-        "passForecastPct": 91.2,
+        "passForecastPct": 91.1,
         "red": 1,
         "amber": 0
       },
       {
-        "cohort": "KS26",
-        "major": "CNTT",
-        "className": "HN-KS26-CNTT3",
-        "courseCode": "IT103A-K26",
-        "total": 40,
-        "eligPct": 75.0,
-        "passForecastPct": 93.1,
-        "red": 10,
-        "amber": 0
+        "cohort": "KS25",
+        "major": "QTKD",
+        "className": "HN-K25-QTKD2",
+        "courseCode": "DA301",
+        "total": 36,
+        "eligPct": 100.0,
+        "passForecastPct": 94.5,
+        "red": 0,
+        "amber": 11
       },
       {
         "cohort": "KS26",
@@ -479,7 +479,7 @@
         "courseCode": "MKT101",
         "total": 22,
         "eligPct": 100.0,
-        "passForecastPct": 97.5,
+        "passForecastPct": 97.7,
         "red": 0,
         "amber": 0
       }

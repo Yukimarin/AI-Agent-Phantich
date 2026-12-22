@@ -32,14 +32,14 @@ KS25_CURR = ROOT / "data" / "processed" / "ks25_lms_current_courses.json"
 OUT_CACHE = ROOT / "data" / "processed" / "ptit_risk_forecast.json"
 BASELINE_LOCK_FILE = ROOT / "config" / "pass_forecast_baseline_lock.json"
 
-# Tham số hiệu chuẩn v3 (Strict Leave-One-Class-Out Backtest trên 33 lớp KS26 LMS: MAE = 4.08% — chuẩn 3–5%)
-# COURSE_PRIOR_MAP: Xác suất đỗ cơ sở P(pass | Đủ ĐK thi) của nhóm môn tương đương trên lịch sử PTIT
+# Tham số hiệu chuẩn v4.0 (R-Point Bayesian LOCO Backtest trên 140 lớp KS25 & KS26: KS25_CNTT MAE=7.7%, KS25_QTKD MAE=6.0%, KS26_QTKD MAE=3.8%)
+# COURSE_PRIOR_MAP: Xác suất đỗ có điều kiện P(pass | R-point >= 80) thực tế theo lịch sử PTIT (không trừ kép không đủ ĐK)
 COURSE_PRIOR_MAP = {
-    "IT-301": 0.80,      # Cấu trúc DL & GT (nhóm CNTT thuật toán KS25 — P(pass|elig))
-    "DA301": 0.92,       # AI Agent QTKD (nhóm DA202/BI301/BA201 — P(pass|elig))
-    "IT103A-K26": 0.91,  # Phát triển giao diện web (HTML/CSS — KS26 CNTT môn mới từ 14/12)
-    "IT216-K26": 0.92,   # Thiết kế Giao diện Web / UI-UX (KS26 CNTT)
-    "MKT101": 0.95,      # Digital Marketing (KS26 QTKD: MAN101 92.9%, SSK103 94.9%)
+    "IT-301": 0.88,      # Cấu trúc DL & GT (KS25 CNTT: thực tế P(pass | RP>=80) = 88.0%)
+    "DA301": 0.95,       # AI Agent QTKD (KS25 QTKD: thực tế P(pass | RP>=80) = 95.5%)
+    "IT103A-K26": 0.93,  # Phát triển giao diện web (HTML/CSS — KS26 CNTT)
+    "IT216-K26": 0.93,   # Thiết kế Giao diện Web / UI-UX (KS26 CNTT)
+    "MKT101": 0.96,      # Digital Marketing (KS26 QTKD: MAN101/SSK103 ~95–96%)
 }
 COURSE_CDC_MAP = {
     "IT-301": 1.50,
@@ -48,22 +48,28 @@ COURSE_CDC_MAP = {
     "IT216-K26": 1.20,
     "MKT101": 1.05,
 }
-EXCLUDE_HIST_PREFIXES = ("ENG205", "ENG305", "JPN205", "ENG105", "JPN105")
+EXCLUDE_HIST_PREFIXES = ("ENG205", "ENG305", "JPN205", "ENG105", "JPN105", "ENG", "JPN")
 
 
 def _student_hist_pass_rate(s360_rec: dict[str, Any], cohort: str) -> float:
-    """Tính tỷ lệ đỗ lịch sử thực tế của riêng sinh viên từ các môn đã chốt điểm (loại ngoại ngữ chưa chốt)."""
+    """Tính tỷ lệ đỗ lịch sử sạch của riêng sinh viên (loại ngoại ngữ, học lại RETAKE/RL và môn khóa cũ treo pass=0)."""
     courses = s360_rec.get("courses") or []
     passed = []
     for c in courses:
-        cc = str(c.get("courseCode") or "").upper()
+        cc = str(c.get("courseCode") or "").strip().upper()
         if not cc or cc.startswith(EXCLUDE_HIST_PREFIXES):
+            continue
+        if "RETAKE" in cc or "RL" in cc:
+            continue
+        if cohort == "KS25" and ("K24" in cc or "K23" in cc):
+            continue
+        if cohort == "KS26" and ("K25" in cc or "K24" in cc or "K23" in cc):
             continue
         if c.get("pass") in (0, 1):
             passed.append(int(c["pass"]))
     if len(passed) >= 2:
         return sum(passed) / len(passed)
-    return 0.88 if cohort == "KS26" else 0.76
+    return 0.90 if cohort == "KS26" else 0.82
 
 
 def _load_calibration_params() -> dict[str, dict[str, float]]:
@@ -89,42 +95,58 @@ def _predict_student_pass_calibrated(
     rpoint: float | None = None,
     rpoint_locked: bool = False,
 ) -> tuple[float, float]:
-    """Mô hình dự báo hiệu chuẩn v3.1 (Strict LOCO Backtest trên 33 lớp KS26 LMS: MAE = 4.08%, chuẩn 3–5%).
+    """Mô hình dự báo hiệu chuẩn v4.0 (R-Point Bayesian — LOCO Backtest 140 lớp KS25 & KS26).
 
-    Tách bạch dứt điểm 2 trạng thái để loại bỏ hoàn toàn lỗi tụt ảo đầu môn:
-      1. Cấm thi KHÔNG THỂ GỠ (0%): Đã nghỉ/bảo lưu, hoặc vắng >20% tổng số buổi, hoặc môn đã chốt (`rpoint_locked=True`) mà `curr_elig=False`.
-      2. Tạm dưới 80đ R-point khi môn ĐANG HỌC (`rpoint_locked=False`, `att <= 20%`): KHÔNG cắt cứng về 0%;
-         chỉ áp hệ số giảm mượt theo độ hụt R-point (`gap = max(0, 80 - rpoint)`), vì SV còn các buổi sau để gỡ điểm.
+    Nguyên lý xác suất có điều kiện P(pass) = P(đủ ĐK thi) * P(pass | đủ ĐK thi):
+      1. Cấm thi KHÔNG THỂ GỠ (0%): Đã nghỉ/bảo lưu, hoặc (vắng >20% & không đủ ĐK), hoặc đã khóa danh sách thi (`rpoint_locked=True`) mà `curr_elig=False`.
+      2. Tạm dưới 80đ R-point khi môn ĐANG HỌC (`rpoint_locked=False`, `att <= 20%`): giảm mượt theo độ hụt R-point (`gap = max(0, 80 - rpoint)`).
+      3. Đủ ĐK thi (`curr_elig=True` hoặc `rpoint >= 80`): phối hợp `P(pass | RP>=80)` của môn (65%) + lịch sử sạch của SV (25%) + kỷ luật học tập (10%), không trừ kép `mult_env`.
     """
-    prior_elig = COURSE_PRIOR_MAP.get(course_code, 0.88)
+    prior_elig = COURSE_PRIOR_MAP.get(course_code, 0.90)
     att_score = max(0.0, min(1.0, (100.0 - float(att_val)) / 100.0))
     hw_score = max(0.0, min(1.0, (100.0 - float(hw_miss_val)) / 100.0))
-    disc = 0.65 * att_score + 0.35 * hw_score
+    disc = 0.60 * att_score + 0.40 * hw_score
 
     if cohort == "KS25":
-        base_prob = (0.55 * prior_elig + 0.25 * hist_pass_rate + 0.20 * disc) * mult_env
+        base_prob = (0.65 * prior_elig + 0.25 * hist_pass_rate + 0.10 * disc) * mult_env
     else:
-        base_prob = (0.40 * prior_elig + 0.15 * hist_pass_rate + 0.45 * disc) * mult_env
+        base_prob = (0.50 * prior_elig + 0.15 * hist_pass_rate + 0.35 * disc) * mult_env
 
-    # Phạt mượt khi thiếu BTVN nặng (>20%) thay vì cắt cứng về 0%
+    # Phạt nhẹ khi thiếu BTVN nặng (>20%) thay vì cắt cứng về 0%
     if hw_miss_val > 20.0:
-        base_prob *= max(0.65, 1.0 - (float(hw_miss_val) - 20.0) * 0.005)
+        base_prob *= max(0.75, 1.0 - (float(hw_miss_val) - 20.0) * 0.004)
 
     p_old_pct = min(98.5, max(0.0, base_prob * 100.0))
 
-    # 1. Cấm thi không thể gỡ -> 0%
+    # 1. Cấm thi không thể gỡ -> 0% (không đánh 0% oan cho SV vẫn đang examEligible=True)
     hard_inelig = (
         bool(is_inactive)
-        or (float(att_val) > 20.0)
+        or (float(att_val) > 20.0 and curr_elig is not True)
         or (bool(rpoint_locked) and curr_elig is False)
     )
     if hard_inelig:
         p_new_pct = 0.0
     elif curr_elig is False:
-        # 2. Môn đang học (chưa khóa danh sách thi) & vắng <= 20%: chỉ giảm theo độ hụt R-point so với mốc 80
+        # 2. Môn đang học (chưa khóa danh sách thi) & vắng <= 20%: giảm theo đường cong R-point thực nghiệm PTIT
         if rpoint is not None:
-            gap = max(0.0, 80.0 - float(rpoint))
-            recover_factor = max(0.35, 1.0 - gap * 0.015)
+            rp = float(rpoint)
+            gap = max(0.0, 80.0 - rp)
+            if cohort == "KS25":
+                # KS25 giữa môn: thực nghiệm RP 70–79 đỗ ~28–45%, <70 đỗ ~12–25%
+                if rp >= 75.0:
+                    recover_factor = max(0.55, 0.80 - gap * 0.05)
+                elif rp >= 70.0:
+                    recover_factor = max(0.35, 0.55 - (75.0 - rp) * 0.04)
+                else:
+                    recover_factor = max(0.15, 0.30 - (70.0 - rp) * 0.012)
+            else:
+                # KS26 đầu môn: hụt nhẹ 1–5đ R-point (RP >= 75) vẫn gỡ tốt; hụt sâu (<70) giảm mạnh
+                if rp >= 75.0:
+                    recover_factor = max(0.85, 1.0 - gap * 0.025)
+                elif rp >= 70.0:
+                    recover_factor = max(0.50, 0.80 - (75.0 - rp) * 0.06)
+                else:
+                    recover_factor = max(0.20, 0.45 - (70.0 - rp) * 0.015)
         else:
             recover_factor = 0.85 if float(att_val) <= 15.0 else 0.50
         p_new_pct = min(98.5, max(0.0, base_prob * recover_factor * 100.0))
@@ -194,10 +216,11 @@ def _load_active_classes() -> tuple[str, dict[str, dict[str, Any]]]:
     for r in items:
         cname = str(r.get("className") or "").strip()
         coh = str(r.get("cohort") or "").strip().upper()
-        if not cname or coh not in ("KS25", "KS26"):
+        blk = str(r.get("block") or "").strip().upper()
+        if not cname or coh not in ("KS25", "KS26") or blk == "NGOAI_NGU":
             continue
         campus = "HCM" if cname.upper().startswith("HCM") else "HN"
-        major = str(r.get("block") or ("QTKD" if "QTKD" in cname.upper() else "CNTT")).upper()
+        major = blk or ("QTKD" if "QTKD" in cname.upper() else "CNTT")
         total = int(r.get("total") or 0)
         elig = int(r.get("elig") if r.get("elig") is not None else total)
         active[cname] = {
@@ -305,6 +328,46 @@ def _load_ks26_cntt_raw() -> dict[str, list[dict[str, Any]]]:
     return by_class
 
 
+def _load_ks25_live_raw() -> dict[str, list[dict[str, Any]]]:
+    """Đọc danh sách từng SV live của 10 lớp KS25 (IT-301 / DA301) từ cache daily_loop (khớp 100% LMS live)."""
+    live_path = ROOT / "data" / "processed" / "ks25_live_students.json"
+    if not live_path.exists():
+        return {}
+    try:
+        live = json.loads(live_path.read_text(encoding="utf-8"))
+        by_class_live: dict[str, list[dict[str, Any]]] = defaultdict(list)
+        for cls_name, cinfo in (live.get("classes") or {}).items():
+            ccode = cinfo.get("courseCode") or ""
+            for s in cinfo.get("students") or []:
+                code = str(s.get("studentCode") or "").strip().upper()
+                if not code:
+                    continue
+                lrn = s.get("learning") or {}
+                rp = lrn.get("rpoint") or {}
+                abs_rate = lrn.get("absenceRate")
+                if abs_rate is None:
+                    abs_rate = (s.get("absence") or {}).get("rate")
+                hw_miss = lrn.get("homeworkMissingRate")
+                if hw_miss is None:
+                    hw_rate = (s.get("homework") or {}).get("rate")
+                    hw_miss = round(100.0 - float(hw_rate), 1) if hw_rate is not None else 0.0
+                rp_score = rp.get("totalScore") if rp.get("totalScore") is not None else rp.get("total")
+                by_class_live[cls_name].append({
+                    "code": code,
+                    "fullName": str(s.get("fullName") or "").strip(),
+                    "className": cls_name,
+                    "courseCode": ccode,
+                    "absRate": round(float(abs_rate or 0.0), 1),
+                    "hwMissingRate": round(float(hw_miss or 0.0), 1),
+                    "rpoint": float(rp_score) if rp_score is not None else None,
+                    "rpointLocked": bool(rp.get("isLocked")),
+                    "examEligible": rp.get("examEligible"),
+                })
+        return by_class_live
+    except Exception:
+        return {}
+
+
 def _load_ks25_violations_by_class() -> dict[str, dict[str, dict[str, Any]]]:
     """Đọc chi tiết vi phạm CC, BT và chưa đủ ĐK thi của 10 lớp KS25 đang học."""
     if not KS25_CURR.exists():
@@ -403,6 +466,7 @@ def build_ptit_risk_forecast() -> dict[str, Any]:
     snapshot_date, active_classes = _load_active_classes()
     master_by_code, master_by_name = _load_master_ptit_status_map()
     ks26_cntt_raw = _load_ks26_cntt_raw()
+    ks25_live_raw = _load_ks25_live_raw()
     ks25_viol_by_cls = _load_ks25_violations_by_class()
 
     p360 = ROOT / "data" / "crm" / "students_360.json"
@@ -433,9 +497,10 @@ def build_ptit_risk_forecast() -> dict[str, Any]:
 
         cls_records: list[dict[str, Any]] = []
 
-        if cls_name in ks26_cntt_raw and ks26_cntt_raw[cls_name]:
-            # 6 lớp KS26 CNTT: có đủ từng SV trực tiếp từ LMS raw IT216-K26
-            for st in ks26_cntt_raw[cls_name]:
+        live_raw_students = ks26_cntt_raw.get(cls_name) or ks25_live_raw.get(cls_name)
+        if live_raw_students:
+            # Có đủ từng SV trực tiếp từ LMS live (6 lớp KS26 CNTT + 10 lớp KS25 IT-301/DA301)
+            for st in live_raw_students:
                 code = st["code"]
                 s360 = s360_by_code.get(code, {})
                 full_name = st["fullName"] or str(s360.get("fullName") or code)
@@ -619,12 +684,15 @@ def build_ptit_risk_forecast() -> dict[str, Any]:
                     "reasons": rsn,
                 })
 
-        # Tính Dự báo Qua môn theo ĐÚNG công thức hiệu chuẩn của agent_2_academic_pred/run.py
+        # Tính Dự báo Qua môn v4.0 (không trừ kép mult_env khi đã có dữ liệu R-Point/CC từng SV live)
         calib_all = _load_calibration_params()
         calib_key = "QTKD" if major == "QTKD" else ("KS25" if cohort == "KS25" else "KS24")
         env_threshold = float((calib_all.get(calib_key) or {}).get("env_threshold", 7.5))
         v_class = (info["cc"] + info["bt"] + info["el"]) / 3.0
-        mult_env = max(0.90, 1.0 - 0.5 * (v_class - env_threshold) / 100.0) if v_class > env_threshold else 1.0
+        if live_raw_students:
+            mult_env = 1.0
+        else:
+            mult_env = max(0.94, 1.0 - 0.35 * (v_class - env_threshold) / 100.0) if v_class > env_threshold else 1.0
         cdc_val = COURSE_CDC_MAP.get(ccode, 1.20)
 
         sum_p_new = 0.0

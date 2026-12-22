@@ -36,6 +36,7 @@ from pmo.shortterm_portal_builder import build_shortterm_portal
 DAILY_HIST = ROOT / "data" / "processed" / "daily_metrics_history.json"
 BASELINE_LOCK_FILE = ROOT / "config" / "pass_forecast_baseline_lock.json"
 ACTIVE_MAP_CACHE = ROOT / "data" / "processed" / "active_20_course_classes.json"
+ACTIVE_KS26_LANG_CACHE = ROOT / "data" / "processed" / "active_ks26_lang_course_classes.json"
 LAST_HASH_FILE = ROOT / "data" / "processed" / "last_lark_report_hash.json"
 AI_REPORT_HTML = ROOT / "output" / "01_rikkei_bi" / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html"
 
@@ -106,15 +107,54 @@ def _resolve_active_20_course_classes() -> list[dict[str, Any]]:
     return resolved
 
 
+def _resolve_ks26_lang_course_classes(active_20: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Ánh xạ các lớp Ngoại ngữ KS26 đang học song song (Tiếng Nhật JPN105-K26 & Basic Listening ENG205-K26, loại Jaxtina)."""
+    if ACTIVE_KS26_LANG_CACHE.exists():
+        try:
+            cached = json.loads(ACTIVE_KS26_LANG_CACHE.read_text(encoding="utf-8"))
+            if isinstance(cached, list) and len(cached) >= 8:
+                return cached
+        except Exception:
+            pass
+
+    resolved: list[dict[str, Any]] = []
+    ks26_classes = [x for x in active_20 if x.get("cohort") == "KS26" and x.get("classId")]
+    for item in sorted(ks26_classes, key=lambda r: r["className"]):
+        ccs = lms.call_tool("lms_list_course_classes", {"classId": item["classId"]})
+        cc_list = ccs.get("items", []) if isinstance(ccs, dict) else ccs
+        for c in cc_list:
+            ccode = str(c.get("courseCode") or "").upper()
+            cname_c = str(c.get("courseName") or "")
+            if "JAXTINA" in cname_c.upper():
+                continue
+            if ccode.startswith("JPN105") or ccode.startswith("ENG205") or "LISTENING" in cname_c.upper() or "TIẾNG NHẬT" in cname_c.upper():
+                resolved.append({
+                    "cohort": "KS26",
+                    "block": "NGOAI_NGU",
+                    "className": item["className"],
+                    "classId": item["classId"],
+                    "courseCode": c.get("courseCode") or ccode,
+                    "courseName": cname_c,
+                    "courseClassId": c["courseClassId"],
+                    "lecturer": c.get("teacherName") or "",
+                })
+    if resolved:
+        ACTIVE_KS26_LANG_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        ACTIVE_KS26_LANG_CACHE.write_text(json.dumps(resolved, ensure_ascii=False, indent=2), encoding="utf-8")
+    return resolved
+
+
 def fetch_live_lms_daily_metrics(target_date: str | None = None) -> tuple[str, int]:
-    """Quét trực tiếp (READ-ONLY) chỉ số 20 lớp KS25–KS26 từ LMS và lưu vào `daily_metrics_history.json`."""
+    """Quét trực tiếp (READ-ONLY) chỉ số 20 lớp chuyên môn KS25–KS26 + 9 lớp Ngoại ngữ KS26 từ LMS."""
     today_iso = target_date or date.today().isoformat()
     active_20 = _resolve_active_20_course_classes()
+    lang_ks26 = _resolve_ks26_lang_course_classes(active_20)
     hist = json.loads(DAILY_HIST.read_text(encoding="utf-8")) if DAILY_HIST.exists() else {}
 
     snap: dict[str, dict[str, Any]] = {}
     ks26_cntt_live: dict[str, dict[str, Any]] = {}
-    for item in active_20:
+    ks25_live: dict[str, dict[str, Any]] = {}
+    for item in active_20 + lang_ks26:
         st = lms.call_tool("lms_course_class_statistics", {"courseClassId": item["courseClassId"]})
         students = st.get("students") or []
         total = len(students)
@@ -122,6 +162,16 @@ def fetch_live_lms_daily_metrics(target_date: str | None = None) -> tuple[str, i
             continue
         if item["cohort"] == "KS26" and item["block"] == "CNTT":
             ks26_cntt_live[item["className"]] = {
+                "className": item["className"],
+                "classId": item["classId"],
+                "courseClassId": item["courseClassId"],
+                "courseCode": item["courseCode"],
+                "courseName": item["courseName"],
+                "studentCount": total,
+                "students": students,
+            }
+        elif item["cohort"] == "KS25" and item["block"] in ("CNTT", "QTKD"):
+            ks25_live[item["className"]] = {
                 "className": item["className"],
                 "classId": item["classId"],
                 "courseClassId": item["courseClassId"],
@@ -171,6 +221,16 @@ def fetch_live_lms_daily_metrics(target_date: str | None = None) -> tuple[str, i
             ),
             encoding="utf-8",
         )
+    if ks25_live:
+        ks25_out = ROOT / "data" / "processed" / "ks25_live_students.json"
+        ks25_out.write_text(
+            json.dumps(
+                {"fetchedAt": datetime.now().isoformat(), "classes": ks25_live},
+                ensure_ascii=False,
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
     return today_iso, len(snap)
 
 
@@ -179,8 +239,8 @@ def _compute_snapshot_hash(snap_cur: str, groups: dict[str, list[dict[str, Any]]
         "date": snap_cur,
         "rows": [
             (r["className"], r["courseCode"], r["total"], r["elig"], r["cc"], r["bt"], r["el"])
-            for gk in ("KS25_CNTT", "KS25_QTKD", "KS26_CNTT", "KS26_QTKD")
-            for r in groups[gk]
+            for gk in ("KS25_CNTT", "KS25_QTKD", "KS26_CNTT", "KS26_QTKD", "KS26_NGOAI_NGU")
+            for r in groups.get(gk, [])
         ],
     }
     return hashlib.sha256(json.dumps(compact, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
@@ -219,6 +279,7 @@ def _load_grouped_rows() -> tuple[str, str | None, dict[str, list[dict[str, Any]
         "KS25_QTKD": [],
         "KS26_CNTT": [],
         "KS26_QTKD": [],
+        "KS26_NGOAI_NGU": [],
     }
     raises: list[dict[str, Any]] = []
 
@@ -270,6 +331,7 @@ def _load_grouped_rows() -> tuple[str, str | None, dict[str, list[dict[str, Any]
             "block": r.get("block", ""),
             "className": r.get("className", ""),
             "courseCode": r.get("courseCode", ""),
+            "courseName": r.get("courseName", ""),
             "lecturer": r.get("lecturer", ""),
             "total": total,
             "elig": elig,
@@ -405,6 +467,8 @@ def _build_lark_card() -> tuple[dict, str, str]:
     elements.append({"tag": "markdown", "content": "**b. KS26**"})
     elements.extend(_build_block_section("CNTT (IT103A-K26)", groups["KS26_CNTT"]))
     elements.extend(_build_block_section("QTKD (MKT101)", groups["KS26_QTKD"]))
+    if groups.get("KS26_NGOAI_NGU"):
+        elements.extend(_build_block_section("Ngoại ngữ KS26 (Tiếng Nhật JPN105-K26 · Basic Listening ENG205-K26)", groups["KS26_NGOAI_NGU"]))
     elements.append(
         {
             "tag": "note",
@@ -465,10 +529,11 @@ def build_ai_report_tables_html() -> Path:
             fc_val = r.get("lockedFc")
             fc_cls = "p-red" if (fc_val is not None and fc_val < 70) else ("p-amb" if (fc_val is not None and fc_val < 80) else "p-grn")
             fc_html = f'<span class="pill {fc_cls}">{fc_val:.1f}%</span>' if fc_val is not None else "—"
+            sub_course = f"{r['courseCode']} ({r['courseName']})" if r.get("block") == "NGOAI_NGU" and r.get("courseName") else r["courseCode"]
             trs.append(
                 f"""<tr>
                   <td><b>{html.escape(r['cohort'])}</b></td>
-                  <td><b>{html.escape(r['className'])}</b><div class="sub">{html.escape(r['courseCode'])} · GV: {html.escape(r['lecturer'])}</div></td>
+                  <td><b>{html.escape(r['className'])}</b><div class="sub">{html.escape(sub_course)} · GV: {html.escape(r['lecturer'])}</div></td>
                   <td class="c">{r['total']}</td>
                   <td class="c">{pill(r['cc'], r['d_cc'])}</td>
                   <td class="c">{pill(r['bt'], r['d_bt'])}</td>
@@ -544,6 +609,7 @@ def build_ai_report_tables_html() -> Path:
   <div class="coh">b. KS26</div>
   {render_block('CNTT (IT103A-K26)', groups['KS26_CNTT'])}
   {render_block('QTKD (MKT101)', groups['KS26_QTKD'])}
+  {render_block('Ngoại ngữ KS26 (Tiếng Nhật JPN105-K26 · Basic Listening ENG205-K26)', groups['KS26_NGOAI_NGU']) if groups.get('KS26_NGOAI_NGU') else ''}
 </div>
 </body>
 </html>"""

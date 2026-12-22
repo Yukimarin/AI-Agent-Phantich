@@ -1,0 +1,92 @@
+[
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HCM-K26-QTKD1",
+    "classId": "6aac917e6fde2b6e692ed504",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b6ad62420b32e78e9a791",
+    "lecturer": "Huỳnh Thị Kim Khánh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HCM-KS26-CNTT1",
+    "classId": "6aac91736fde2b6e692ed4f8",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b6a2e2420b32e78e8f4a9",
+    "lecturer": "Huỳnh Thị Kim Khánh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HCM-KS26-CNTT2",
+    "classId": "6aac91786fde2b6e692ed4fd",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b6a4f2420b32e78e91b49",
+    "lecturer": "Huỳnh Thị Kim Khánh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HN-K26-QTKD1",
+    "classId": "6aac915d6fde2b6e692ed4de",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b6a742420b32e78e941f8",
+    "lecturer": "Lò Thị Ngọc Anh"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HN-K26-QTKD2",
+    "classId": "6aac91686fde2b6e692ed4eb",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b6a9f2420b32e78e96c0c",
+    "lecturer": "Nguyễn Hồng Nhung"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HN-K26-QTKD3",
+    "classId": "6aac916e6fde2b6e692ed4f1",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b6abd2420b32e78e99359",
+    "lecturer": "Nguyễn Hồng Nhung"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HN-KS26-CNTT1",
+    "classId": "6aac91216fde2b6e692ed2d2",
+    "courseCode": "JPN105-K26",
+    "courseName": "Tiếng Nhật cơ sở 1",
+    "courseClassId": "6ab4d8b12f8b9a21479d3a51",
+    "lecturer": "Nguyễn Thu Uyên"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HN-KS26-CNTT2",
+    "classId": "6aac91436fde2b6e692ed446",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b69b92420b32e78e88fb4",
+    "lecturer": "Nguyễn Hồng Nhung"
+  },
+  {
+    "cohort": "KS26",
+    "block": "NGOAI_NGU",
+    "className": "HN-KS26-CNTT3",
+    "classId": "6aac914b6fde2b6e692ed45a",
+    "courseCode": "ENG205-K26",
+    "courseName": "Basic Listening",
+    "courseClassId": "6b1b69e82420b32e78e8bcf0",
+    "lecturer": "Lò Thị Ngọc Anh"
+  }
+]
