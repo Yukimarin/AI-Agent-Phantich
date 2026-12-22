@@ -3,6 +3,9 @@
   "functions": {
     "api/live.js": {
       "maxDuration": 60
+    },
+    "api/class-history.js": {
+      "maxDuration": 60
     }
   }
 }

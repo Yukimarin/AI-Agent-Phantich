@@ -171,7 +171,7 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
 
   for (const a of (attRes.items || [])) {
     const sid = a.studentId;
-    if (!sid || !a.records || !a.records.length) continue;
+    if (!sid || !a.records) continue;
     let code = 'P';
     if ((a.absentUnexcused || 0) > 0) {
       code = 'A';
