@@ -1,0 +1,364 @@
+{
+  "weekCode": "2026-W52",
+  "generatedAt": "23/12/2026 00:25",
+  "snapshotDate": "2026-12-22",
+  "dataCleanup": {
+    "done": 45,
+    "total": 51,
+    "pct": 88.2,
+    "hcmDonePct": 100.0,
+    "hnRemaining": 6
+  },
+  "retention": {
+    "ALL": {
+      "total": 1287,
+      "active": 1065,
+      "bl": 125,
+      "bh": 77,
+      "dc": 20,
+      "retentionPct": 82.8,
+      "churnPct": 17.2
+    },
+    "HN": {
+      "total": 946,
+      "active": 788,
+      "bl": 93,
+      "bh": 48,
+      "dc": 17,
+      "retentionPct": 83.3,
+      "churnPct": 16.7
+    },
+    "HCM": {
+      "total": 341,
+      "active": 277,
+      "bl": 32,
+      "bh": 29,
+      "dc": 3,
+      "retentionPct": 81.2,
+      "churnPct": 18.8
+    },
+    "byCohort": {
+      "KS23": {
+        "ALL": {
+          "total": 57,
+          "active": 32,
+          "bl": 9,
+          "bh": 13,
+          "dc": 3,
+          "retentionPct": 56.1,
+          "churnPct": 43.9
+        },
+        "HN": {
+          "total": 47,
+          "active": 32,
+          "bl": 7,
+          "bh": 8,
+          "dc": 0,
+          "retentionPct": 68.1,
+          "churnPct": 31.9
+        },
+        "HCM": {
+          "total": 10,
+          "active": 0,
+          "bl": 2,
+          "bh": 5,
+          "dc": 3,
+          "retentionPct": 0.0,
+          "churnPct": 100.0
+        }
+      },
+      "KS24": {
+        "ALL": {
+          "total": 259,
+          "active": 187,
+          "bl": 40,
+          "bh": 32,
+          "dc": 0,
+          "retentionPct": 72.2,
+          "churnPct": 27.8
+        },
+        "HN": {
+          "total": 198,
+          "active": 147,
+          "bl": 31,
+          "bh": 20,
+          "dc": 0,
+          "retentionPct": 74.2,
+          "churnPct": 25.8
+        },
+        "HCM": {
+          "total": 61,
+          "active": 40,
+          "bl": 9,
+          "bh": 12,
+          "dc": 0,
+          "retentionPct": 65.6,
+          "churnPct": 34.4
+        }
+      },
+      "KS25": {
+        "ALL": {
+          "total": 567,
+          "active": 458,
+          "bl": 62,
+          "bh": 30,
+          "dc": 17,
+          "retentionPct": 80.8,
+          "churnPct": 19.2
+        },
+        "HN": {
+          "total": 410,
+          "active": 327,
+          "bl": 47,
+          "bh": 19,
+          "dc": 17,
+          "retentionPct": 79.8,
+          "churnPct": 20.2
+        },
+        "HCM": {
+          "total": 157,
+          "active": 131,
+          "bl": 15,
+          "bh": 11,
+          "dc": 0,
+          "retentionPct": 83.4,
+          "churnPct": 16.6
+        }
+      },
+      "KS26": {
+        "ALL": {
+          "total": 404,
+          "active": 388,
+          "bl": 14,
+          "bh": 2,
+          "dc": 0,
+          "retentionPct": 96.0,
+          "churnPct": 4.0
+        },
+        "HN": {
+          "total": 291,
+          "active": 282,
+          "bl": 8,
+          "bh": 1,
+          "dc": 0,
+          "retentionPct": 96.9,
+          "churnPct": 3.1
+        },
+        "HCM": {
+          "total": 113,
+          "active": 106,
+          "bl": 6,
+          "bh": 1,
+          "dc": 0,
+          "retentionPct": 93.8,
+          "churnPct": 6.2
+        }
+      }
+    },
+    "byMajor": {
+      "CNTT_HN": {
+        "total": 715,
+        "active": 570,
+        "bl": 85,
+        "bh": 43,
+        "dc": 17,
+        "retentionPct": 79.7,
+        "churnPct": 20.3
+      },
+      "CNTT_HCM": {
+        "total": 319,
+        "active": 255,
+        "bl": 32,
+        "bh": 29,
+        "dc": 3,
+        "retentionPct": 79.9,
+        "churnPct": 20.1
+      },
+      "QTKD_HN": {
+        "total": 231,
+        "active": 218,
+        "bl": 8,
+        "bh": 5,
+        "dc": 0,
+        "retentionPct": 94.4,
+        "churnPct": 5.6
+      },
+      "QTKD_HCM": {
+        "total": 22,
+        "active": 22,
+        "bl": 0,
+        "bh": 0,
+        "dc": 0,
+        "retentionPct": 100.0,
+        "churnPct": 0.0
+      }
+    }
+  },
+  "academic": {
+    "ALL": {
+      "sv": 1258,
+      "passPct": 77.9,
+      "d0Pct": 35.5,
+      "d12Pct": 29.5,
+      "d3p": 440,
+      "d3pPct": 35.0,
+      "onTrackPct": 65.0
+    },
+    "HN": {
+      "sv": 941,
+      "passPct": 77.8,
+      "d0Pct": 36.2,
+      "d12Pct": 27.1,
+      "d3p": 345,
+      "d3pPct": 36.7,
+      "onTrackPct": 63.3
+    },
+    "HCM": {
+      "sv": 317,
+      "passPct": 78.3,
+      "d0Pct": 33.4,
+      "d12Pct": 36.6,
+      "d3p": 95,
+      "d3pPct": 30.0,
+      "onTrackPct": 70.0
+    },
+    "CNTT_ALL": {
+      "sv": 991,
+      "passPct": 76.3,
+      "d0Pct": 31.0,
+      "d12Pct": 30.6,
+      "d3p": 381,
+      "d3pPct": 38.4,
+      "onTrackPct": 61.6
+    },
+    "QTKD_ALL": {
+      "sv": 267,
+      "passPct": 84.1,
+      "d0Pct": 52.4,
+      "d12Pct": 25.5,
+      "d3p": 59,
+      "d3pPct": 22.1,
+      "onTrackPct": 77.9
+    },
+    "CNTT_HN": {
+      "sv": 698,
+      "passPct": 75.7,
+      "d0Pct": 31.8,
+      "d12Pct": 27.2,
+      "d3p": 286,
+      "d3pPct": 41.0,
+      "onTrackPct": 59.0
+    },
+    "CNTT_HCM": {
+      "sv": 293,
+      "passPct": 77.6,
+      "d0Pct": 29.0,
+      "d12Pct": 38.6,
+      "d3p": 95,
+      "d3pPct": 32.4,
+      "onTrackPct": 67.6
+    },
+    "QTKD_HN": {
+      "sv": 243,
+      "passPct": 83.7,
+      "d0Pct": 49.0,
+      "d12Pct": 26.7,
+      "d3p": 59,
+      "d3pPct": 24.3,
+      "onTrackPct": 75.7
+    },
+    "QTKD_HCM": {
+      "sv": 24,
+      "passPct": 96.7,
+      "d0Pct": 87.5,
+      "d12Pct": 12.5,
+      "d3p": 0,
+      "d3pPct": 0.0,
+      "onTrackPct": 100.0
+    }
+  },
+  "forecast": {
+    "ALL": {
+      "classes": 20,
+      "n": 797,
+      "forecastPct": 80.5,
+      "hardAbs20": 56,
+      "hardAbs20Pct": 7.0
+    },
+    "HN": {
+      "classes": 14,
+      "n": 564,
+      "forecastPct": 81.7,
+      "hardAbs20": 42,
+      "hardAbs20Pct": 7.4
+    },
+    "HCM": {
+      "classes": 6,
+      "n": 233,
+      "forecastPct": 77.4,
+      "hardAbs20": 14,
+      "hardAbs20Pct": 6.0
+    },
+    "CNTT": {
+      "classes": 14,
+      "n": 563,
+      "forecastPct": 78.0,
+      "hardAbs20": 32,
+      "hardAbs20Pct": 5.7
+    },
+    "QTKD": {
+      "classes": 6,
+      "n": 234,
+      "forecastPct": 86.4,
+      "hardAbs20": 24,
+      "hardAbs20Pct": 10.3
+    },
+    "CNTT_HN": {
+      "classes": 9,
+      "n": 352,
+      "forecastPct": 79.6,
+      "hardAbs20": 18,
+      "hardAbs20Pct": 5.1
+    },
+    "CNTT_HCM": {
+      "classes": 5,
+      "n": 211,
+      "forecastPct": 75.3,
+      "hardAbs20": 14,
+      "hardAbs20Pct": 6.6
+    },
+    "QTKD_HN": {
+      "classes": 5,
+      "n": 212,
+      "forecastPct": 85.2,
+      "hardAbs20": 24,
+      "hardAbs20Pct": 11.3
+    },
+    "QTKD_HCM": {
+      "classes": 1,
+      "n": 22,
+      "forecastPct": 97.7,
+      "hardAbs20": 0,
+      "hardAbs20Pct": 0.0
+    }
+  },
+  "survey": {
+    "responseRatePct": 99.6,
+    "responded": 234,
+    "total": 235,
+    "topThemes": [
+      {
+        "label": "Cơ sở vật chất (WiFi, ổ điện phòng học)",
+        "count": 26
+      },
+      {
+        "label": "Nhịp độ thực hành & hỗ trợ môn khó (Backend)",
+        "count": 19
+      },
+      {
+        "label": "Đốc thúc lịch học & phản hồi thủ tục học vụ",
+        "count": 14
+      }
+    ]
+  }
+}
