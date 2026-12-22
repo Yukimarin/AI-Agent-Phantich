@@ -997,14 +997,17 @@ def build_bi_suite() -> dict[str, Path]:
     payload = build_live_data_payload()
     # 1. Build NEW Chart-First Visual Cockpit 00 (index.html & 00_Cong_Bao_Cao_QLDT.html)
     idx = build_overview_visual_cockpit(payload)
-    # 2. Build PTIT Dashboard v2 (5 Pillars · Toàn hệ PTIT -> HN vs HCM -> CNTT vs QTKD) + Shortterm Cockpit
+    # 2. Build PTIT Dashboard v2 (5 Pillars · Toàn hệ PTIT -> HN vs HCM -> CNTT vs QTKD) + CEO Executive + Shortterm
     from pmo.exporters.build_ptit_dashboard_v2 import build_ptit_dashboard_v2
+    from pmo.exporters.export_ptit_ceo_report import build_ceo_ptit_html, compute_ceo_ptit_payload
     p1, _ = build_ptit_dashboard_v2()
+    p_ceo, _ = build_ceo_ptit_html(compute_ceo_ptit_payload())
     p2 = build_shortterm_visual_cockpit(payload)
     return {
         "live_data": DIST_DIR / "live_data.json",
         "index": idx,
         "ptit": p1,
+        "ptit_ceo": p_ceo,
         "shortterm": p2,
     }
 
