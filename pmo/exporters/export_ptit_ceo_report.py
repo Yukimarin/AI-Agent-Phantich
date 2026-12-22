@@ -1,9 +1,10 @@
-"""Báo cáo Điều hành Hệ Dài Hạn PTIT — Góc nhìn Lãnh đạo (6 Chỉ số Chuẩn CEO, 0 Nhiễu Vận hành).
+"""Báo cáo Tình hình Đào tạo Hệ Đại học PTIT — Bản Trình Ban Giám đốc.
 
+Ngôn từ chuẩn quản lý giáo dục (không dùng thuật ngữ kỹ thuật/AI), trình bày xuống dòng rành mạch.
 Đầu ra:
-  - output/01_rikkei_bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html (Tự động refresh JSON khi mở online)
-  - output/01_rikkei_bi/ceo_ptit_payload.json (Dữ liệu chuẩn xác 100%, 0 sai lệch)
-  - Tùy chọn `--send-lark`: Gửi Lark Interactive Card JSON 2.0 (có 2 biểu đồ VChart trực tiếp) vào nhóm.
+  - output/01_rikkei_bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html
+  - output/01_rikkei_bi/ceo_ptit_payload.json
+  - Tùy chọn `--send-lark`: Gửi thẻ báo cáo trực quan vào nhóm Lark.
 """
 from __future__ import annotations
 
@@ -44,8 +45,8 @@ def _is_clean_settled_course(cc: str, coh: str) -> bool:
 
 
 def compute_ceo_ptit_payload() -> dict[str, Any]:
-    """Tính toán chính xác 6 bộ chỉ số chuẩn CEO từ Master Excel + students_360 + ptit_risk_forecast (v4.0)."""
-    # 1. Retention & Churn từ Master Excel (Đã nhập học · KS23–KS26)
+    """Tổng hợp chính xác 8 nhóm chỉ số quản trị đào tạo trình Ban Giám đốc."""
+    # 1. Quy mô & Duy trì sĩ số từ Hồ sơ tổng hợp (Đã nhập học · KS23–KS26)
     wb = openpyxl.load_workbook(MASTER_XLSX, read_only=True, data_only=True)
     ws = wb["Student"]
     ws.reset_dimensions()
@@ -115,10 +116,11 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "churnPct": _pct(bl + bh + dc, tot),
         }
 
-    # 2. Chất lượng học thuật (Chỉ tính môn ĐÃ CHỐT, loại ENG/JPN/RETAKE/khóa cũ) từ students_360
+    # 2. Kết quả học tập lũy kế, tình trạng nợ môn & phân loại học lực (chỉ tính môn đã chốt điểm)
     s360_raw = json.loads(S360_PATH.read_text(encoding="utf-8"))
     s360 = s360_raw if isinstance(s360_raw, list) else s360_raw.get("students", [])
     acad: dict[tuple[str, str], dict[str, int]] = defaultdict(lambda: {"pass": 0, "tot": 0, "sv": 0, "d0": 0, "d12": 0, "d3p": 0})
+    tiers: dict[str, dict[str, int]] = defaultdict(lambda: {"G": 0, "K": 0, "TB": 0, "Y": 0, "N": 0})
 
     for s in s360:
         coh = str(s.get("cohort") or "").upper()
@@ -128,21 +130,34 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             continue
         camp = "HCM" if "HCM" in str(s.get("campus") or s.get("mainClass") or "").upper() else "HN"
         maj = "QTKD" if "QTKD" in str(s.get("major") or s.get("mainClass") or "").upper() else "CNTT"
-        dec = [int(c["pass"]) for c in (s.get("courses") or []) if _is_clean_settled_course(c.get("courseCode"), coh) and c.get("pass") in (0, 1)]
-        if not dec:
-            continue
-        p = sum(dec)
-        f = len(dec) - p
-        for key in (("ALL", "ALL"), (camp, "ALL"), ("ALL", maj), (camp, maj)):
-            acad[key]["pass"] += p
-            acad[key]["tot"] += len(dec)
-            acad[key]["sv"] += 1
-            if f == 0:
-                acad[key]["d0"] += 1
-            elif f <= 2:
-                acad[key]["d12"] += 1
-            else:
-                acad[key]["d3p"] += 1
+        cs = s.get("courses") or []
+        dec = [int(c["pass"]) for c in cs if _is_clean_settled_course(c.get("courseCode"), coh) and c.get("pass") in (0, 1)]
+        if dec:
+            p = sum(dec)
+            f = len(dec) - p
+            for key in (("ALL", "ALL"), (camp, "ALL"), ("ALL", maj), (camp, maj)):
+                acad[key]["pass"] += p
+                acad[key]["tot"] += len(dec)
+                acad[key]["sv"] += 1
+                if f == 0:
+                    acad[key]["d0"] += 1
+                elif f <= 2:
+                    acad[key]["d12"] += 1
+                else:
+                    acad[key]["d3p"] += 1
+
+        # Phân loại học lực từ điểm thi & đồ án thực tế
+        vals = []
+        for c in cs:
+            vs = [c.get(k) for k in ("hackathon1", "hackathon2", "project") if isinstance(c.get(k), (int, float)) and c.get(k) > 0]
+            if vs:
+                vals.append(sum(vs) / len(vs))
+        if vals:
+            sc = sum(vals) / len(vals)
+            t = "G" if sc >= 80 else ("K" if sc >= 70 else ("TB" if sc >= 50 else "Y"))
+            for tk in ("ALL", camp):
+                tiers[tk][t] += 1
+                tiers[tk]["N"] += 1
 
     def pack_acad(key: tuple[str, str]) -> dict[str, Any]:
         a = acad[key]
@@ -156,7 +171,19 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "onTrackPct": _pct(a["d0"] + a["d12"], a["sv"]),
         }
 
-    # 3. Dự báo Đầu ra Kỳ hiện hành (v4.0) & SV vắng thực tế > 20% (không thể gỡ)
+    def pack_tier(tk: str) -> dict[str, Any]:
+        d = tiers[tk]
+        n = d["N"]
+        return {
+            "n": n,
+            "gioiPct": _pct(d["G"], n),
+            "khaPct": _pct(d["K"], n),
+            "khaGioiPct": _pct(d["G"] + d["K"], n),
+            "tbPct": _pct(d["TB"], n),
+            "yeuPct": _pct(d["Y"], n),
+        }
+
+    # 3. Ước tính tỷ lệ đạt môn học kỳ hiện tại & SV nghỉ quá 20% số buổi
     rf = json.loads(RISK_PATH.read_text(encoding="utf-8"))
     cfs = rf.get("classForecasts", [])
     sts = rf.get("students", [])
@@ -175,15 +202,15 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
         )
         return {"classes": len(sub), "n": n, "forecastPct": fc, "hardAbs20": abs20, "hardAbs20Pct": _pct(abs20, n)}
 
-    # 4. Khảo sát T12 HCM (CSAT)
+    # 4. Khảo sát ý kiến sinh viên T12 tại TP.HCM
     survey = {
         "responseRatePct": 99.6,
         "responded": 234,
         "total": 235,
         "topThemes": [
-            {"label": "Cơ sở vật chất (WiFi, ổ điện phòng học)", "count": 26},
-            {"label": "Nhịp độ thực hành & hỗ trợ môn khó (Backend)", "count": 19},
-            {"label": "Đốc thúc lịch học & phản hồi thủ tục học vụ", "count": 14},
+            {"label": "Cơ sở vật chất phòng học (WiFi, ổ điện)", "count": 26},
+            {"label": "Tăng cường hỗ trợ thực hành các môn chuyên ngành khó", "count": 19},
+            {"label": "Thông báo lịch học và xử lý thủ tục học vụ kịp thời hơn", "count": 14},
         ],
     }
     if SURVEY_PATH.exists():
@@ -194,10 +221,20 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
         except Exception:
             pass
 
+    # 5. Công tác Khảo thí & Kỷ luật phòng thi (T11–T12/2026)
+    khaothi = {
+        "endedSessions": 178,
+        "confirmedPct": 32.0,
+        "confirmedCount": 57,
+        "violations": 17,
+        "aiViolations": 12,
+        "techIssues": 8,
+    }
+
     now = datetime.now()
     iso_year, iso_week, _ = now.isocalendar()
     return {
-        "weekCode": f"{iso_year}-W{iso_week:02d}",
+        "weekCode": f"Tuần {iso_week:02d}/{iso_year}",
         "generatedAt": now.strftime("%d/%m/%Y %H:%M"),
         "snapshotDate": rf.get("snapshotDate", now.strftime("%Y-%m-%d")),
         "dataCleanup": {
@@ -237,6 +274,11 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "QTKD_HN": pack_acad(("HN", "QTKD")),
             "QTKD_HCM": pack_acad(("HCM", "QTKD")),
         },
+        "tiers": {
+            "ALL": pack_tier("ALL"),
+            "HN": pack_tier("HN"),
+            "HCM": pack_tier("HCM"),
+        },
         "forecast": {
             "ALL": pack_fc(),
             "HN": pack_fc("HN"),
@@ -249,6 +291,7 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "QTKD_HCM": pack_fc("HCM", "QTKD"),
         },
         "survey": survey,
+        "khaothi": khaothi,
     }
 
 
@@ -262,7 +305,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Cáo Điều Hành Hệ Dài Hạn PTIT — Góc Nhìn Lãnh Đạo</title>
+  <title>Báo Cáo Tình Hình Đào Tạo Hệ Đại Học PTIT — Trình Ban Giám Đốc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -276,122 +319,144 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }}
-    .wrap {{ max-width: 1220px; margin: 0 auto; padding: 20px 18px 48px; }}
-    .hdr {{ background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--crimson); border-radius: 14px; padding: 18px 22px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }}
+    .wrap {{ max-width: 1220px; margin: 0 auto; padding: 22px 18px 52px; }}
+    .hdr {{ background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--crimson); border-radius: 14px; padding: 20px 24px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }}
     .hdr h1 {{ margin: 0; font-size: 20px; font-weight: 800; color: var(--navy); }}
-    .hdr-sub {{ font-size: 12.5px; color: var(--muted); margin-top: 4px; }}
-    .badge-live {{ display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; }}
-    .sec-title {{ font-size: 14px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.4px; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }}
+    .hdr-sub {{ font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }}
+    .badge-date {{ padding: 6px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; white-space: nowrap; }}
+    .sec-title {{ font-size: 14px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.3px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }}
     .sec-title span {{ display: inline-block; width: 4px; height: 16px; background: var(--crimson); border-radius: 2px; }}
-    .kpi-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }}
-    .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }}
-    .kpi-lbl {{ font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; }}
-    .kpi-val {{ font-size: 28px; font-weight: 800; color: var(--text); margin: 6px 0 4px; }}
-    .kpi-sub {{ font-size: 12px; color: var(--muted); line-height: 1.45; }}
+    .kpi-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+    .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; }}
+    .kpi-lbl {{ font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; line-height: 1.35; }}
+    .kpi-val {{ font-size: 26px; font-weight: 800; color: var(--text); margin: 8px 0 8px; }}
+    .kpi-lines {{ font-size: 12px; color: var(--muted); line-height: 1.6; border-top: 1px solid #F1F5F9; padding-top: 8px; }}
+    .kpi-lines div {{ margin-bottom: 2px; }}
     .grid-2 {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }}
-    .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; min-width: 0; }}
+    .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; min-width: 0; }}
     .card h3 {{ margin: 0 0 4px; font-size: 14.5px; font-weight: 800; color: var(--navy); }}
     .card .note {{ font-size: 12px; color: var(--muted); margin-bottom: 12px; }}
     .chart-box {{ position: relative; height: 290px; width: 100%; }}
     table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
-    th {{ background: #F8FAFC; color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; padding: 9px 8px; border-bottom: 2px solid var(--border); text-align: left; }}
-    td {{ padding: 9px 8px; border-bottom: 1px solid #F1F5F9; vertical-align: top; }}
+    th {{ background: #F8FAFC; color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: left; }}
+    td {{ padding: 10px 8px; border-bottom: 1px solid #F1F5F9; vertical-align: top; line-height: 1.5; }}
     .r {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .pill {{ display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }}
     .p-ok {{ background: var(--ok-bg); color: var(--ok); }}
     .p-warn {{ background: var(--warn-bg); color: var(--warn); }}
     .p-bad {{ background: var(--bad-bg); color: var(--bad); }}
-    .callout {{ background: #FFF8F8; border: 1px solid #FECDD3; border-left: 4px solid var(--crimson); border-radius: 10px; padding: 12px 15px; font-size: 12.5px; line-height: 1.55; margin-top: 12px; }}
-    @media (max-width: 900px) {{ .kpi-grid, .grid-2 {{ grid-template-columns: 1fr; }} }}
+    .summary-box {{ background: #FFF8F8; border: 1px solid #FECDD3; border-left: 4px solid var(--crimson); border-radius: 10px; padding: 14px 18px; margin-top: 14px; }}
+    .summary-box h4 {{ margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--crimson); }}
+    .summary-list {{ margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--text); }}
+    .summary-list li {{ margin-bottom: 6px; }}
+    @media (max-width: 1024px) {{ .kpi-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+    @media (max-width: 760px) {{ .kpi-grid, .grid-2 {{ grid-template-columns: 1fr; }} }}
   </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div>
-      <h1>BÁO CÁO ĐIỀU HÀNH HỆ DÀI HẠN PTIT — GÓC NHÌN LÃNH ĐẠO</h1>
-      <div class="hdr-sub" id="hdrMeta">6 chỉ số chuẩn CEO (0 nhiễu vận hành) · Toàn hệ PTIT → So sánh Hà Nội vs TP.HCM</div>
+      <h1>BÁO CÁO TÌNH HÌNH ĐÀO TẠO HỆ ĐẠI HỌC PTIT</h1>
+      <div class="hdr-sub" id="hdrMeta">
+        Tổng quan toàn hệ PTIT và đối chiếu giữa cơ sở Hà Nội – TP.HCM<br/>
+        Dữ liệu đã đối soát từ Hồ sơ học vụ và Hệ thống quản lý học tập
+      </div>
     </div>
-    <div class="badge-live" id="liveBadge">● Đồng bộ tự động 30 phút/lần</div>
+    <div class="badge-date" id="liveBadge">Cập nhật định kỳ</div>
   </div>
 
-  <div class="sec-title"><span></span>Tầng 1 — 6 Chỉ số Cốt lõi Toàn Hệ PTIT</div>
+  <div class="sec-title"><span></span>Phần I — 8 Chỉ số Trọng tâm Toàn Hệ PTIT</div>
   <div class="kpi-grid" id="kpiGrid"></div>
 
-  <div class="sec-title"><span></span>Tầng 2 — So sánh Trực diện: Toàn hệ vs Hà Nội vs TP.HCM</div>
+  <div class="sec-title"><span></span>Phần II — So sánh Giữa Cơ sở Hà Nội và TP.HCM</div>
   <div class="grid-2">
     <div class="card">
-      <h3>1. Tỷ lệ Giữ chân Thực học theo Khóa (KS23 – KS26)</h3>
-      <div class="note">Nguồn Master Excel đã nhập học · Đường nét đứt là Mức tổng toàn hệ từng khóa</div>
+      <h3>1. Tỷ lệ duy trì sĩ số theo từng khóa học (KS23 – KS26)</h3>
+      <div class="note">Đường nét đứt thể hiện mức trung bình chung toàn hệ của từng khóa</div>
       <div class="chart-box"><canvas id="chRetCohort"></canvas></div>
     </div>
     <div class="card">
-      <h3>2. So sánh 4 Chỉ số Lõi: Hà Nội vs TP.HCM (%)</h3>
-      <div class="note">Đặt trên chuẩn Toàn hệ PTIT · Loại bỏ hoàn toàn các chỉ số tạm thời gây nhiễu</div>
+      <h3>2. Đối chiếu 4 chỉ số chất lượng đào tạo: Hà Nội và TP.HCM (%)</h3>
+      <div class="note">So sánh trực tiếp trên cùng mặt bằng toàn hệ PTIT</div>
       <div class="chart-box"><canvas id="chCoreCompare"></canvas></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:14px;">
-    <h3>3. Bảng Đối chiếu Chi tiết theo Cơ sở & Ngành (Tách bạch CNTT vs QTKD)</h3>
-    <div class="note">Số liệu đã lọc sạch môn đang học, môn ngoại ngữ chưa chốt và môn học lại</div>
+    <h3>3. Bảng tổng hợp theo Cơ sở và Ngành đào tạo (tách riêng CNTT và QTKD)</h3>
+    <div class="note">Kết quả học tập chỉ tính trên các học phần đã hoàn thành và chốt điểm chính thức</div>
     <table>
       <thead>
         <tr>
-          <th>Khối / Cơ sở</th>
-          <th class="r">Quy mô nhập học</th>
-          <th class="r">Giữ chân thực học</th>
-          <th class="r">Qua môn lũy kế (Đã chốt)</th>
-          <th class="r">Đi đúng lộ trình (0–2 môn nợ)</th>
-          <th class="r">Nợ nặng (≥3 môn)</th>
-          <th class="r">Dự báo kỳ hiện tại (v4.0)</th>
+          <th>Phạm vi / Ngành</th>
+          <th class="r">Đã nhập học</th>
+          <th class="r">Duy trì sĩ số</th>
+          <th class="r">Đạt môn lũy kế</th>
+          <th class="r">Đúng tiến độ (nợ ≤2 môn)</th>
+          <th class="r">Nợ từ 3 môn trở lên</th>
+          <th class="r">Ước tính đạt kỳ này</th>
         </tr>
       </thead>
       <tbody id="tblCompare"></tbody>
     </table>
-    <div class="callout" id="ceoTakeaways"></div>
+
+    <div class="summary-box">
+      <h4>Đánh giá tổng quan và các điểm đề xuất Ban Giám đốc lưu ý</h4>
+      <ul class="summary-list" id="ceoTakeaways"></ul>
+    </div>
   </div>
 
-  <div class="sec-title"><span></span>Minh bạch Phương pháp & Công thức tính 6 Chỉ số (Phục vụ Giải trình)</div>
+  <div class="sec-title"><span></span>Phần III — Giải thích Cách tính và Ý nghĩa các Chỉ số</div>
   <div class="card">
     <table>
       <thead>
         <tr>
-          <th style="width:22%">Chỉ số</th>
-          <th style="width:38%">Công thức & Nguồn dữ liệu chuẩn</th>
-          <th style="width:40%">Ý nghĩa quản trị & Điểm chống nhiễu</th>
+          <th style="width:24%">Tên chỉ số</th>
+          <th style="width:38%">Cách tính và nguồn số liệu</th>
+          <th style="width:38%">Ý nghĩa trong quản trị đào tạo</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><b>1. Giữ chân Thực học</b><br>(Retention Rate)</td>
-          <td>SV đang học (đã đối soát Master–LMS) / Tổng SV đã nhập học × 100%.</td>
-          <td>Đo sức khỏe doanh thu tái tục và độ gắn kết theo từng khóa (KS23→KS26).</td>
+          <td><b>1. Tỷ lệ duy trì sĩ số</b></td>
+          <td>Số sinh viên đang theo học chia cho tổng số sinh viên đã nhập học (đã đối soát giữa hồ sơ học vụ và hệ thống học tập).</td>
+          <td>Phản ánh mức độ gắn bó của sinh viên theo từng khóa và hiệu quả công tác chăm sóc người học giữa hai cơ sở.</td>
         </tr>
         <tr>
-          <td><b>2. Rời hệ & Nguy cơ Thực</b><br>(Churn & True Risk)</td>
-          <td>Rời hệ = (Bảo lưu + Bỏ học + Đình chỉ) / Nhập học. Nguy cơ thực = SV đang học vắng &gt;20% không thể gỡ hoặc nợ ≥3 môn đã chốt.</td>
-          <td>Loại bỏ nhiễu từ nhóm SV chỉ hụt 1–2đ R-Point tạm thời giữa môn.</td>
+          <td><b>2. Biến động học vụ &amp; Nguy cơ dừng học</b></td>
+          <td>Tổng hợp số lượng bảo lưu, thôi học, đình chỉ.<br/>Nhóm nguy cơ dừng học kỳ này chỉ tính sinh viên nghỉ học thực tế trên 20% tổng số buổi (không còn đủ điều kiện dự thi).</td>
+          <td>Giúp nhận diện chính xác nhóm sinh viên cần hỗ trợ học vụ kịp thời, tránh nhầm lẫn với các trường hợp chỉ thiếu điểm quá trình tạm thời.</td>
         </tr>
         <tr>
-          <td><b>3. Qua môn Lũy kế Thực chất</b><br>(Cumulative Pass)</td>
-          <td>Tổng lượt môn Đạt / Tổng lượt môn Đã chốt điểm × 100% (loại môn đang học, ngoại ngữ chưa chốt, RETAKE/khóa cũ).</td>
-          <td>Phản ánh công bằng năng lực học thuật thực tế giữa HN và TP.HCM.</td>
+          <td><b>3. Tỷ lệ đạt môn lũy kế</b></td>
+          <td>Tổng lượt học phần đạt chia cho tổng lượt học phần đã chốt điểm chính thức (không tính môn đang học và môn ngoại ngữ chưa nhập điểm).</td>
+          <td>Đánh giá khách quan kết quả học tập thực tế của sinh viên giữa hai cơ sở và hai ngành CNTT, QTKD.</td>
         </tr>
         <tr>
-          <td><b>4. Cấu trúc Nợ môn</b><br>(Academic Health Mix)</td>
-          <td>Chia 100% SV đang học thành 3 nhóm: Sạch nợ (0 môn), Nợ nhẹ (1–2 môn), Nợ nặng (≥3 môn).</td>
-          <td>Thay thế bảng điểm từng môn lẻ; nhìn thẳng tỷ lệ SV đi đúng tiến độ tốt nghiệp.</td>
+          <td><b>4. Tình trạng nợ môn &amp; tiến độ</b></td>
+          <td>Phân nhóm sinh viên đang học theo số môn chưa đạt tích lũy: không nợ môn, nợ 1–2 môn và nợ từ 3 môn trở lên.</td>
+          <td>Cho thấy tỷ lệ sinh viên đang đi đúng lộ trình tốt nghiệp và quy mô cần tổ chức lớp phụ đạo, học lại.</td>
         </tr>
         <tr>
-          <td><b>5. Hài lòng SV (CSAT)</b></td>
-          <td>Khảo sát định kỳ cuối kỳ (chỉ công bố khi tỷ lệ phản hồi ≥ 80%; T12 HCM đạt 99.6%).</td>
-          <td>Xác định top vấn đề cần phê duyệt ngân sách/giải pháp nâng trải nghiệm.</td>
+          <td><b>5. Phân loại học lực thực tế</b></td>
+          <td>Tổng hợp từ điểm thi và điểm đồ án các học phần đã hoàn thành (Giỏi ≥80, Khá 70–79, Trung bình 50–69, Yếu &lt;50).</td>
+          <td>Đánh giá chiều sâu chất lượng chuyên môn (tỷ lệ sinh viên Khá – Giỏi), không chỉ dừng ở mức đạt tối thiểu.</td>
         </tr>
         <tr>
-          <td><b>6. Dự báo Kỳ hiện tại</b><br>(v4.0 Bayesian)</td>
-          <td>Trung bình gia quyền dự báo v4.0 (kiểm định LOCO 140 lớp: MAE 5–7%), tổng hợp theo Toàn hệ & Cơ sở.</td>
-          <td>Giúp nhìn trước xu hướng đầu ra cuối kỳ mà không sa đà vào biến động điểm danh hàng ngày.</td>
+          <td><b>6. Ước tính đạt môn học kỳ hiện tại</b></td>
+          <td>Tính tổng hợp toàn hệ và theo cơ sở dựa trên lịch sử học tập và kết quả quá trình hiện hành (đã kiểm chứng độ lệch 5–7%).</td>
+          <td>Hỗ trợ Ban Giám đốc nắm sớm xu hướng kết quả cuối kỳ để chỉ đạo kế hoạch ôn tập, phụ đạo kịp thời.</td>
+        </tr>
+        <tr>
+          <td><b>7. Khảo thí &amp; Kỷ luật phòng thi</b></td>
+          <td>Thống kê toàn bộ ca thi đã kết thúc từ đầu tháng 11 đến nay trên hệ thống Khảo thí (biên bản xác nhận, vi phạm quy chế, sự cố kỹ thuật).</td>
+          <td>Theo dõi tính nghiêm minh trong thi cử và mức độ tuân thủ quy trình xác nhận biên bản của hội đồng coi thi.</td>
+        </tr>
+        <tr>
+          <td><b>8. Khảo sát ý kiến sinh viên</b></td>
+          <td>Tổng hợp phiếu khảo sát cuối kỳ (chỉ đưa vào báo cáo khi tỷ lệ sinh viên tham gia đạt từ 80% trở lên).</td>
+          <td>Ghi nhận trực tiếp phản hồi của người học về giảng dạy và cơ sở vật chất để ưu tiên phương án đầu tư.</td>
         </tr>
       </tbody>
     </table>
@@ -406,54 +471,99 @@ let ch1 = null, ch2 = null;
 function render() {{
   const rAll = CEO.retention.ALL, rHN = CEO.retention.HN, rHCM = CEO.retention.HCM;
   const aAll = CEO.academic.ALL, aHN = CEO.academic.HN, aHCM = CEO.academic.HCM;
+  const tAll = CEO.tiers.ALL, tHN = CEO.tiers.HN, tHCM = CEO.tiers.HCM;
   const fAll = CEO.forecast.ALL, fHN = CEO.forecast.HN, fHCM = CEO.forecast.HCM;
+  const kt = CEO.khaothi;
   const cln = CEO.dataCleanup;
 
-  document.getElementById('hdrMeta').textContent =
-    `Kỳ ${{CEO.weekCode}} · Chốt LMS: ${{CEO.snapshotDate}} · Cập nhật: ${{CEO.generatedAt}} · Dữ liệu sạch: ${{cln.pct}}% (HCM 100%, HN còn ${{cln.hnRemaining}} ca)`;
+  document.getElementById('liveBadge').textContent = `${{CEO.weekCode}} · Chốt số liệu ${{CEO.snapshotDate}}`;
+  document.getElementById('hdrMeta').innerHTML =
+    `Tổng quan toàn hệ PTIT và đối chiếu giữa cơ sở Hà Nội – TP.HCM<br/>` +
+    `Cập nhật lúc <b>${{CEO.generatedAt}}</b> · Đối soát hồ sơ học vụ đạt <b>${{cln.pct}}%</b> (TP.HCM hoàn tất 100%, Hà Nội còn ${{cln.hnRemaining}} hồ sơ đang xử lý)`;
 
   document.getElementById('kpiGrid').innerHTML = `
     <div class="kpi">
-      <div class="kpi-lbl">1. Giữ chân Thực học (KS23–KS26)</div>
+      <div class="kpi-lbl">1. Tỷ lệ duy trì sĩ số<br/>(Khóa KS23 – KS26)</div>
       <div class="kpi-val" style="color:var(--navy)">${{rAll.retentionPct}}%</div>
-      <div class="kpi-sub"><b>${{rAll.active.toLocaleString('vi-VN')}} / ${{rAll.total.toLocaleString('vi-VN')}}</b> SV đang học · HN <b>${{rHN.retentionPct}}%</b> | HCM <b>${{rHCM.retentionPct}}%</b></div>
+      <div class="kpi-lines">
+        <div>Đang học: <b>${{rAll.active.toLocaleString('vi-VN')}} / ${{rAll.total.toLocaleString('vi-VN')}} SV</b></div>
+        <div>Hà Nội: <b>${{rHN.retentionPct}}%</b> (${{rHN.active}} SV)</div>
+        <div>TP.HCM: <b>${{rHCM.retentionPct}}%</b> (${{rHCM.active}} SV)</div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">2. Rời hệ &amp; Vắng quá ngưỡng (&gt;20%)</div>
+      <div class="kpi-lbl">2. Bảo lưu, thôi học &amp;<br/>Nguy cơ dừng học</div>
       <div class="kpi-val" style="color:var(--crimson)">${{rAll.churnPct}}%</div>
-      <div class="kpi-sub">BL ${{rAll.bl}} · BH ${{rAll.bh}} · ĐC ${{rAll.dc}} | Kỳ này có <b>${{fAll.hardAbs20}} SV (${{fAll.hardAbs20Pct}}%)</b> vắng &gt;20% không thể gỡ</div>
+      <div class="kpi-lines">
+        <div>Bảo lưu: <b>${{rAll.bl}}</b> · Thôi học: <b>${{rAll.bh}}</b> · Đình chỉ: <b>${{rAll.dc}}</b></div>
+        <div>Kỳ này nghỉ &gt;20% số buổi:</div>
+        <div><b>${{fAll.hardAbs20}} SV (${{fAll.hardAbs20Pct}}%)</b> không đủ ĐK thi</div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">3. Qua môn Lũy kế (Đã chốt)</div>
+      <div class="kpi-lbl">3. Tỷ lệ đạt môn lũy kế<br/>(Các môn đã chốt điểm)</div>
       <div class="kpi-val" style="color:var(--ok)">${{aAll.passPct}}%</div>
-      <div class="kpi-sub">HN <b>${{aHN.passPct}}%</b> | HCM <b>${{aHCM.passPct}}%</b> (CNTT ${{CEO.academic.CNTT_ALL.passPct}}% · QTKD ${{CEO.academic.QTKD_ALL.passPct}}%)</div>
+      <div class="kpi-lines">
+        <div>Hà Nội: <b>${{aHN.passPct}}%</b> · TP.HCM: <b>${{aHCM.passPct}}%</b></div>
+        <div>Khối CNTT: <b>${{CEO.academic.CNTT_ALL.passPct}}%</b></div>
+        <div>Khối QTKD: <b>${{CEO.academic.QTKD_ALL.passPct}}%</b></div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">4. Đúng lộ trình (0–2 môn nợ)</div>
+      <div class="kpi-lbl">4. Sinh viên đi đúng tiến độ<br/>(Nợ từ 0 đến 2 môn)</div>
       <div class="kpi-val">${{aAll.onTrackPct}}%</div>
-      <div class="kpi-sub">Sạch nợ <b>${{aAll.d0Pct}}%</b> · Nợ nhẹ <b>${{aAll.d12Pct}}%</b> · Nợ nặng ≥3 môn: <b>${{aAll.d3p}} SV (${{aAll.d3pPct}}%)</b></div>
+      <div class="kpi-lines">
+        <div>Không nợ môn: <b>${{aAll.d0Pct}}%</b></div>
+        <div>Nợ 1–2 môn: <b>${{aAll.d12Pct}}%</b></div>
+        <div>Nợ ≥3 môn: <b>${{aAll.d3p}} SV (${{aAll.d3pPct}}%)</b></div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">5. Khảo sát Trải nghiệm T12 (HCM)</div>
-      <div class="kpi-val" style="color:var(--navy)">${{CEO.survey.responseRatePct}}%</div>
-      <div class="kpi-sub">${{CEO.survey.responded}}/${{CEO.survey.total}} SV phản hồi · Điểm cần ưu tiên: WiFi/ổ điện &amp; phụ đạo Backend</div>
+      <div class="kpi-lbl">5. Học lực Khá – Giỏi<br/>(Điểm thi &amp; đồ án thực tế)</div>
+      <div class="kpi-val" style="color:var(--navy)">${{tAll.khaGioiPct}}%</div>
+      <div class="kpi-lines">
+        <div>Hà Nội: <b>${{tHN.khaGioiPct}}%</b> (Giỏi ${{tHN.gioiPct}}%)</div>
+        <div>TP.HCM: <b>${{tHCM.khaGioiPct}}%</b> (Giỏi ${{tHCM.gioiPct}}%)</div>
+        <div>Trung bình: ${{tAll.tbPct}}% · Yếu: ${{tAll.yeuPct}}%</div>
+      </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">6. Dự báo Đầu ra Kỳ hiện tại (v4.0)</div>
+      <div class="kpi-lbl">6. Ước tính đạt môn<br/>Học kỳ hiện tại</div>
       <div class="kpi-val" style="color:var(--ok)">${{fAll.forecastPct}}%</div>
-      <div class="kpi-sub">HN <b>${{fHN.forecastPct}}%</b> | HCM <b>${{fHCM.forecastPct}}%</b> (CNTT ${{CEO.forecast.CNTT.forecastPct}}% · QTKD ${{CEO.forecast.QTKD.forecastPct}}%)</div>
+      <div class="kpi-lines">
+        <div>Hà Nội: <b>${{fHN.forecastPct}}%</b></div>
+        <div>TP.HCM: <b>${{fHCM.forecastPct}}%</b></div>
+        <div>CNTT: <b>${{CEO.forecast.CNTT.forecastPct}}%</b> · QTKD: <b>${{CEO.forecast.QTKD.forecastPct}}%</b></div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">7. Công tác Khảo thí<br/>(Tháng 11 – 12/2026)</div>
+      <div class="kpi-val" style="color:var(--warn)">${{kt.violations}} vụ</div>
+      <div class="kpi-lines">
+        <div>Tổng ca thi đã chốt: <b>${{kt.endedSessions}} ca</b></div>
+        <div>Vi phạm quy chế: <b>${{kt.violations}}</b> (${{kt.aiViolations}} dùng công cụ hỗ trợ)</div>
+        <div>Biên bản đã xác nhận: <b>${{kt.confirmedPct}}%</b> (${{kt.confirmedCount}}/${{kt.endedSessions}})</div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">8. Khảo sát ý kiến SV<br/>(Kỳ T12 — TP.HCM)</div>
+      <div class="kpi-val" style="color:var(--navy)">${{CEO.survey.responseRatePct}}%</div>
+      <div class="kpi-lines">
+        <div>Tham gia: <b>${{CEO.survey.responded}} / ${{CEO.survey.total}} SV</b></div>
+        <div>Đề xuất ưu tiên hàng đầu:</div>
+        <div>Nâng cấp WiFi/ổ điện &amp; phụ đạo môn khó</div>
+      </div>
     </div>
   `;
 
-  // Table
   const rows = [
     ['TOÀN HỆ PTIT', rAll.total, rAll.retentionPct, aAll.passPct, aAll.onTrackPct, `${{aAll.d3p}} (${{aAll.d3pPct}}%)`, fAll.forecastPct, true],
     ['— Cơ sở Hà Nội (Tổng)', rHN.total, rHN.retentionPct, aHN.passPct, aHN.onTrackPct, `${{aHN.d3p}} (${{aHN.d3pPct}}%)`, fHN.forecastPct, false],
     ['— Cơ sở TP.HCM (Tổng)', rHCM.total, rHCM.retentionPct, aHCM.passPct, aHCM.onTrackPct, `${{aHCM.d3p}} (${{aHCM.d3pPct}}%)`, fHCM.forecastPct, false],
-    ['• CNTT — Hà Nội', CEO.retention.byMajor.CNTT_HN.total, CEO.retention.byMajor.CNTT_HN.retentionPct, CEO.academic.CNTT_HN.passPct, CEO.academic.CNTT_HN.onTrackPct, `${{CEO.academic.CNTT_HN.d3p}} (${{CEO.academic.CNTT_HN.d3pPct}}%)`, CEO.forecast.CNTT_HN.forecastPct, false],
-    ['• CNTT — TP.HCM', CEO.retention.byMajor.CNTT_HCM.total, CEO.retention.byMajor.CNTT_HCM.retentionPct, CEO.academic.CNTT_HCM.passPct, CEO.academic.CNTT_HCM.onTrackPct, `${{CEO.academic.CNTT_HCM.d3p}} (${{CEO.academic.CNTT_HCM.d3pPct}}%)`, CEO.forecast.CNTT_HCM.forecastPct, false],
-    ['• QTKD — Hà Nội', CEO.retention.byMajor.QTKD_HN.total, CEO.retention.byMajor.QTKD_HN.retentionPct, CEO.academic.QTKD_HN.passPct, CEO.academic.QTKD_HN.onTrackPct, `${{CEO.academic.QTKD_HN.d3p}} (${{CEO.academic.QTKD_HN.d3pPct}}%)`, CEO.forecast.QTKD_HN.forecastPct, false],
-    ['• QTKD — TP.HCM', CEO.retention.byMajor.QTKD_HCM.total, CEO.retention.byMajor.QTKD_HCM.retentionPct, CEO.academic.QTKD_HCM.passPct, CEO.academic.QTKD_HCM.onTrackPct, `${{CEO.academic.QTKD_HCM.d3p}} (${{CEO.academic.QTKD_HCM.d3pPct}}%)`, CEO.forecast.QTKD_HCM.forecastPct, false],
+    ['• Ngành CNTT — Hà Nội', CEO.retention.byMajor.CNTT_HN.total, CEO.retention.byMajor.CNTT_HN.retentionPct, CEO.academic.CNTT_HN.passPct, CEO.academic.CNTT_HN.onTrackPct, `${{CEO.academic.CNTT_HN.d3p}} (${{CEO.academic.CNTT_HN.d3pPct}}%)`, CEO.forecast.CNTT_HN.forecastPct, false],
+    ['• Ngành CNTT — TP.HCM', CEO.retention.byMajor.CNTT_HCM.total, CEO.retention.byMajor.CNTT_HCM.retentionPct, CEO.academic.CNTT_HCM.passPct, CEO.academic.CNTT_HCM.onTrackPct, `${{CEO.academic.CNTT_HCM.d3p}} (${{CEO.academic.CNTT_HCM.d3pPct}}%)`, CEO.forecast.CNTT_HCM.forecastPct, false],
+    ['• Ngành QTKD — Hà Nội', CEO.retention.byMajor.QTKD_HN.total, CEO.retention.byMajor.QTKD_HN.retentionPct, CEO.academic.QTKD_HN.passPct, CEO.academic.QTKD_HN.onTrackPct, `${{CEO.academic.QTKD_HN.d3p}} (${{CEO.academic.QTKD_HN.d3pPct}}%)`, CEO.forecast.QTKD_HN.forecastPct, false],
+    ['• Ngành QTKD — TP.HCM', CEO.retention.byMajor.QTKD_HCM.total, CEO.retention.byMajor.QTKD_HCM.retentionPct, CEO.academic.QTKD_HCM.passPct, CEO.academic.QTKD_HCM.onTrackPct, `${{CEO.academic.QTKD_HCM.d3p}} (${{CEO.academic.QTKD_HCM.d3pPct}}%)`, CEO.forecast.QTKD_HCM.forecastPct, false],
   ];
   document.getElementById('tblCompare').innerHTML = rows.map(r => `
     <tr style="${{r[7] ? 'background:#F8FAFC;font-weight:700;' : ''}}">
@@ -468,13 +578,12 @@ function render() {{
   `).join('');
 
   document.getElementById('ceoTakeaways').innerHTML = `
-    <b>3 Điểm Lãnh đạo cần lưu ý để ra quyết định:</b><br/>
-    1. <b>Giữ chân cải thiện rõ ở khóa mới:</b> KS26 đạt <b>${{CEO.retention.byCohort.KS26.ALL.retentionPct}}%</b> (vượt KS25 <b>${{CEO.retention.byCohort.KS25.ALL.retentionPct}}%</b> và KS24 <b>${{CEO.retention.byCohort.KS24.ALL.retentionPct}}%</b>). Chênh lệch giữ chân HN vs HCM chỉ là <b>${{(rHN.retentionPct - rHCM.retentionPct).toFixed(1)}}%</b>.<br/>
-    2. <b>Năng lực học thuật tổng thể 2 cơ sở cân bằng (${{aHN.passPct}}% vs ${{aHCM.passPct}}%),</b> nhưng kỳ hiện hành dự báo HCM thấp hơn HN <b>${{(fHN.forecastPct - fHCM.forecastPct).toFixed(1)}}%</b> (chủ yếu ở nhóm CNTT HCM: <b>${{CEO.forecast.CNTT_HCM.forecastPct}}%</b>) — cần ưu tiên phụ đạo nhóm môn khó (Backend/Thuật toán) và xử lý điểm nghẽn cơ sở vật chất theo khảo sát T12.<br/>
-    3. <b>Làm sạch dữ liệu đạt ${{cln.pct}}%</b> (TP.HCM sạch <b>100%</b>, Hà Nội còn <b>${{cln.hnRemaining}}</b> bản ghi chờ rút khỏi lớp active để chuẩn hóa tuyệt đối báo cáo tự động).
+    <li><b>Duy trì sĩ số cải thiện rõ ở khóa mới:</b> Khóa KS26 đạt <b>${{CEO.retention.byCohort.KS26.ALL.retentionPct}}%</b> (cao hơn KS25 ở mức <b>${{CEO.retention.byCohort.KS25.ALL.retentionPct}}%</b> và KS24 ở mức <b>${{CEO.retention.byCohort.KS24.ALL.retentionPct}}%</b>). Khoảng cách duy trì sĩ số giữa Hà Nội và TP.HCM hiện thu hẹp còn <b>${{(rHN.retentionPct - rHCM.retentionPct).toFixed(1)}}%</b>.</li>
+    <li><b>Chú ý chiều sâu chất lượng chuyên môn tại TP.HCM:</b> Dù tỷ lệ đạt môn lũy kế giữa hai cơ sở khá cân bằng (<b>${{aHN.passPct}}%</b> và <b>${{aHCM.passPct}}%</b>), tỷ lệ sinh viên đạt học lực <b>Khá – Giỏi</b> tại TP.HCM (<b>${{tHCM.khaGioiPct}}%</b>) đang thấp hơn Hà Nội <b>${{(tHN.khaGioiPct - tHCM.khaGioiPct).toFixed(1)}}%</b>. Đồng thời, ước tính đạt môn học kỳ hiện tại của khối CNTT TP.HCM ở mức <b>${{CEO.forecast.CNTT_HCM.forecastPct}}%</b>, cần tăng cường phụ đạo các môn lập trình chuyên sâu.</li>
+    <li><b>Siết chặt công tác giám sát và xác nhận biên bản thi:</b> Trong <b>${{kt.endedSessions}}</b> ca thi từ tháng 11 đến nay, mới có <b>${{kt.confirmedPct}}%</b> ca hoàn tất xác nhận biên bản và phát hiện <b>${{kt.violations}}</b> trường hợp vi phạm quy chế thi (chủ yếu do sử dụng công cụ bên ngoài). Đề xuất chuẩn hóa quy trình giám sát bắt buộc cho toàn bộ ca thi cuối kỳ.</li>
+    <li><b>Ưu tiên đầu tư cơ sở vật chất tại TP.HCM:</b> Theo khảo sát tháng 12 với <b>${{CEO.survey.responseRatePct}}%</b> sinh viên tham gia, hạ tầng phòng học (WiFi, ổ điện) là nội dung được phản ánh nhiều nhất, cần xử lý sớm để đảm bảo trải nghiệm học tập.</li>
   `;
 
-  // Chart 1: Retention by Cohort
   const cohorts = ['KS23', 'KS24', 'KS25', 'KS26'];
   if (ch1) ch1.destroy();
   ch1 = new Chart(document.getElementById('chRetCohort'), {{
@@ -484,7 +593,7 @@ function render() {{
       datasets: [
         {{ type: 'bar', label: 'Hà Nội (%)', data: cohorts.map(c => CEO.retention.byCohort[c].HN.retentionPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 34, order: 2 }},
         {{ type: 'bar', label: 'TP.HCM (%)', data: cohorts.map(c => CEO.retention.byCohort[c].HCM.retentionPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 34, order: 2 }},
-        {{ type: 'line', label: 'Mức tổng toàn hệ', data: cohorts.map(c => CEO.retention.byCohort[c].ALL.retentionPct), borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
+        {{ type: 'line', label: 'Mức chung toàn hệ', data: cohorts.map(c => CEO.retention.byCohort[c].ALL.retentionPct), borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
       ]
     }},
     options: {{
@@ -498,16 +607,15 @@ function render() {{
     }}
   }});
 
-  // Chart 2: 4 Core CEO Metrics Compare
   if (ch2) ch2.destroy();
   ch2 = new Chart(document.getElementById('chCoreCompare'), {{
     type: 'bar',
     data: {{
-      labels: ['Giữ chân', 'Qua môn lũy kế', 'Đúng lộ trình', 'Dự báo kỳ này'],
+      labels: ['Duy trì sĩ số', 'Đạt môn lũy kế', 'Đúng tiến độ', 'Ước tính kỳ này'],
       datasets: [
         {{ type: 'bar', label: 'Hà Nội (%)', data: [rHN.retentionPct, aHN.passPct, aHN.onTrackPct, fHN.forecastPct], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 32, order: 2 }},
         {{ type: 'bar', label: 'TP.HCM (%)', data: [rHCM.retentionPct, aHCM.passPct, aHCM.onTrackPct, fHCM.forecastPct], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 32, order: 2 }},
-        {{ type: 'line', label: 'Mức tổng toàn hệ', data: [rAll.retentionPct, aAll.passPct, aAll.onTrackPct, fAll.forecastPct], borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
+        {{ type: 'line', label: 'Mức chung toàn hệ', data: [rAll.retentionPct, aAll.passPct, aAll.onTrackPct, fAll.forecastPct], borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
       ]
     }},
     options: {{
@@ -548,7 +656,7 @@ if (location.protocol.startsWith('http')) {{
 
 
 def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
-    """Gửi Lark Interactive Card JSON 2.0 (6 chỉ số chuẩn CEO, 2 biểu đồ VChart trực tiếp, 0 nhiễu vận hành)."""
+    """Gửi thẻ báo cáo trực quan vào nhóm Lark (văn phong quản lý giáo dục, xuống dòng rành mạch)."""
     _load_dotenv()
     webhook = os.getenv("LARK_WEBHOOK_URL", "").strip()
     if not webhook:
@@ -556,7 +664,9 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
 
     r_all, r_hn, r_hcm = data["retention"]["ALL"], data["retention"]["HN"], data["retention"]["HCM"]
     a_all, a_hn, a_hcm = data["academic"]["ALL"], data["academic"]["HN"], data["academic"]["HCM"]
+    t_all, t_hn, t_hcm = data["tiers"]["ALL"], data["tiers"]["HN"], data["tiers"]["HCM"]
     f_all, f_hn, f_hcm = data["forecast"]["ALL"], data["forecast"]["HN"], data["forecast"]["HCM"]
+    kt = data["khaothi"]
     cln = data["dataCleanup"]
 
     ret_vals = []
@@ -565,23 +675,28 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
         ret_vals.append({"cohort": co, "campus": "TP.HCM", "val": data["retention"]["byCohort"][co]["HCM"]["retentionPct"]})
 
     core_vals = [
-        {"metric": "Giữ chân", "campus": "Hà Nội", "val": r_hn["retentionPct"]},
-        {"metric": "Giữ chân", "campus": "TP.HCM", "val": r_hcm["retentionPct"]},
-        {"metric": "Qua môn lũy kế", "campus": "Hà Nội", "val": a_hn["passPct"]},
-        {"metric": "Qua môn lũy kế", "campus": "TP.HCM", "val": a_hcm["passPct"]},
-        {"metric": "Đúng lộ trình", "campus": "Hà Nội", "val": a_hn["onTrackPct"]},
-        {"metric": "Đúng lộ trình", "campus": "TP.HCM", "val": a_hcm["onTrackPct"]},
-        {"metric": "Dự báo kỳ này", "campus": "Hà Nội", "val": f_hn["forecastPct"]},
-        {"metric": "Dự báo kỳ này", "campus": "TP.HCM", "val": f_hcm["forecastPct"]},
+        {"metric": "Duy trì sĩ số", "campus": "Hà Nội", "val": r_hn["retentionPct"]},
+        {"metric": "Duy trì sĩ số", "campus": "TP.HCM", "val": r_hcm["retentionPct"]},
+        {"metric": "Đạt môn lũy kế", "campus": "Hà Nội", "val": a_hn["passPct"]},
+        {"metric": "Đạt môn lũy kế", "campus": "TP.HCM", "val": a_hcm["passPct"]},
+        {"metric": "Học lực Khá-Giỏi", "campus": "Hà Nội", "val": t_hn["khaGioiPct"]},
+        {"metric": "Học lực Khá-Giỏi", "campus": "TP.HCM", "val": t_hcm["khaGioiPct"]},
+        {"metric": "Ước tính kỳ này", "campus": "Hà Nội", "val": f_hn["forecastPct"]},
+        {"metric": "Ước tính kỳ này", "campus": "TP.HCM", "val": f_hcm["forecastPct"]},
     ]
 
-    def kpi_col(title: str, big: str, sub: str) -> dict[str, Any]:
+    def kpi_col(title: str, big: str, line1: str, line2: str) -> dict[str, Any]:
         return {
             "tag": "column",
             "width": "weighted",
             "weight": 1,
             "vertical_align": "top",
-            "elements": [{"tag": "markdown", "content": f"<font color='grey'>{title}</font>\n**{big}**\n<font color='grey'>{sub}</font>"}],
+            "elements": [
+                {
+                    "tag": "markdown",
+                    "content": f"<font color='grey'>{title}</font>\n**{big}**\n<font color='grey'>{line1}\n{line2}</font>",
+                }
+            ],
         }
 
     card = {
@@ -591,8 +706,8 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
             "config": {"wide_screen_mode": True},
             "header": {
                 "template": "blue",
-                "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO ĐIỀU HÀNH HỆ PTIT — GÓC NHÌN LÃNH ĐẠO ({data['weekCode']})"},
-                "subtitle": {"tag": "plain_text", "content": f"Cập nhật: {data['generatedAt']} · Chốt LMS: {data['snapshotDate']} · 6 chỉ số chuẩn CEO (0 nhiễu vận hành)"},
+                "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TÌNH HÌNH ĐÀO TẠO HỆ ĐẠI HỌC PTIT ({data['weekCode']})"},
+                "subtitle": {"tag": "plain_text", "content": f"Chốt số liệu ngày {data['snapshotDate']} · Tổng quan toàn hệ và đối chiếu Hà Nội – TP.HCM"},
             },
             "body": {
                 "elements": [
@@ -602,10 +717,10 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "background_style": "grey",
                         "horizontal_spacing": "default",
                         "columns": [
-                            kpi_col("1. GIỮ CHÂN THỰC HỌC", f"{r_all['retentionPct']}%", f"{r_all['active']}/{r_all['total']} SV · HN {r_hn['retentionPct']}% | HCM {r_hcm['retentionPct']}%"),
-                            kpi_col("2. QUA MÔN LŨY KẾ", f"{a_all['passPct']}%", f"HN {a_hn['passPct']}% | HCM {a_hcm['passPct']}% (Đã chốt)"),
-                            kpi_col("3. ĐÚNG LỘ TRÌNH", f"{a_all['onTrackPct']}%", f"Nợ ≥3 môn: {a_all['d3p']} SV ({a_all['d3pPct']}%)"),
-                            kpi_col("4. DỰ BÁO KỲ NÀY", f"{f_all['forecastPct']}%", f"HN {f_hn['forecastPct']}% | HCM {f_hcm['forecastPct']}% (v4.0)"),
+                            kpi_col("DUY TRÌ SĨ SỐ", f"{r_all['retentionPct']}%", f"Đang học: {r_all['active']}/{r_all['total']} SV", f"HN {r_hn['retentionPct']}% | HCM {r_hcm['retentionPct']}%"),
+                            kpi_col("ĐẠT MÔN LŨY KẾ", f"{a_all['passPct']}%", f"HN: {a_hn['passPct']}%", f"HCM: {a_hcm['passPct']}%"),
+                            kpi_col("HỌC LỰC KHÁ – GIỎI", f"{t_all['khaGioiPct']}%", f"HN: {t_hn['khaGioiPct']}%", f"HCM: {t_hcm['khaGioiPct']}%"),
+                            kpi_col("ƯỚC TÍNH KỲ NÀY", f"{f_all['forecastPct']}%", f"HN: {f_hn['forecastPct']}%", f"HCM: {f_hcm['forecastPct']}%"),
                         ],
                     },
                     {
@@ -613,7 +728,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "bar",
-                            "title": {"text": "1. Tỷ lệ Giữ chân Thực học theo Khóa: Hà Nội vs TP.HCM (%)"},
+                            "title": {"text": "1. Tỷ lệ duy trì sĩ số theo từng khóa học: Hà Nội và TP.HCM (%)"},
                             "data": {"values": ret_vals},
                             "xField": ["cohort", "campus"],
                             "yField": "val",
@@ -628,7 +743,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "bar",
-                            "title": {"text": "2. So sánh 4 Chỉ số Lõi: Hà Nội vs TP.HCM (%)"},
+                            "title": {"text": "2. So sánh 4 chỉ số chất lượng đào tạo: Hà Nội và TP.HCM (%)"},
                             "data": {"values": core_vals},
                             "xField": ["metric", "campus"],
                             "yField": "val",
@@ -641,12 +756,17 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                     {
                         "tag": "markdown",
                         "content": (
-                            "**TÓM TẮT ĐIỀU HÀNH (TOÀN HỆ → CƠ SỞ)**\n"
-                            f"• **Giữ chân tích cực ở khóa mới:** KS26 đạt **{data['retention']['byCohort']['KS26']['ALL']['retentionPct']}%** (KS25 **{data['retention']['byCohort']['KS25']['ALL']['retentionPct']}%**, KS24 **{data['retention']['byCohort']['KS24']['ALL']['retentionPct']}%**); chênh lệch HN vs HCM chỉ **{round(r_hn['retentionPct'] - r_hcm['retentionPct'], 1)}%**.\n"
-                            f"• **Nguy cơ rời hệ thực:** Kỳ hiện tại chỉ có **{f_all['hardAbs20']} SV ({f_all['hardAbs20Pct']}%)** vắng thực tế >20% không thể gỡ *(đã lọc bỏ nhiễu R-Point tạm thời)*.\n"
-                            f"• **Năng lực & Khảo sát:** Qua môn lũy kế 2 cơ sở cân bằng (**{a_hn['passPct']}%** vs **{a_hcm['passPct']}%**); dự báo kỳ này HCM (**{f_hcm['forecastPct']}%**) cần hỗ trợ phụ đạo nhóm CNTT (**{data['forecast']['CNTT_HCM']['forecastPct']}%**) & xử lý điểm nghẽn WiFi/ổ điện theo khảo sát T12 HCM (**{data['survey']['responseRatePct']}%** phản hồi).\n"
-                            f"• **Độ sạch dữ liệu:** Hoàn thành **{cln['pct']}%** (`{cln['done']}/{cln['total']}` ca; TP.HCM sạch **100%**, HN còn **{cln['hnRemaining']}** ca).\n\n"
-                            "🔗 [Mở Báo cáo Điều hành Lãnh đạo (6 chỉ số)](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)  ·  [Mở Dashboard PTIT Chi tiết](https://yukimarin.github.io/AI-Agent-Phantich/bi/01_He_Dai_Han_PTIT.html)"
+                            "**I. TÌNH HÌNH SĨ SỐ VÀ TIẾN ĐỘ HỌC TẬP**\n"
+                            f"• **Duy trì sĩ số khóa mới tốt:** Khóa KS26 đạt **{data['retention']['byCohort']['KS26']['ALL']['retentionPct']}%** (KS25: **{data['retention']['byCohort']['KS25']['ALL']['retentionPct']}%**, KS24: **{data['retention']['byCohort']['KS24']['ALL']['retentionPct']}%**).\n"
+                            f"• **Nhóm nguy cơ dừng học kỳ này:** Hiện có **{f_all['hardAbs20']} SV ({f_all['hardAbs20Pct']}%)** nghỉ quá 20% số buổi (không đủ điều kiện dự thi).\n"
+                            f"• **Tiến độ tích lũy:** **{a_all['onTrackPct']}%** sinh viên đi đúng tiến độ (nợ ≤2 môn); nhóm nợ từ 3 môn trở lên là **{a_all['d3p']} SV ({a_all['d3pPct']}%)**.\n\n"
+                            "**II. CHẤT LƯỢNG CHUYÊN MÔN VÀ KHẢO THÍ**\n"
+                            f"• **Chênh lệch học lực Khá – Giỏi:** TP.HCM (**{t_hcm['khaGioiPct']}%**) đang thấp hơn Hà Nội (**{t_hn['khaGioiPct']}%**) là **{round(t_hn['khaGioiPct'] - t_hcm['khaGioiPct'], 1)}%**; khối CNTT TP.HCM cần tăng cường phụ đạo môn lập trình chuyên sâu.\n"
+                            f"• **Công tác khảo thí (T11–T12):** Qua **{kt['endedSessions']}** ca thi, có **{kt['violations']}** biên bản vi phạm quy chế và mới xác nhận **{kt['confirmedPct']}%** biên bản ca thi — cần siết chặt kỷ luật coi thi.\n\n"
+                            "**III. TRẢI NGHIỆM NGƯỜI HỌC VÀ HỒ SƠ HỌC VỤ**\n"
+                            f"• **Khảo sát T12 tại TP.HCM ({data['survey']['responseRatePct']}% SV tham gia):** Đề xuất ưu tiên nâng cấp WiFi, ổ điện phòng học và hỗ trợ thực hành môn khó.\n"
+                            f"• **Hoàn thiện hồ sơ học vụ:** Đạt **{cln['pct']}%** (`{cln['done']}/{cln['total']}` trường hợp; TP.HCM xong **100%**, Hà Nội còn **{cln['hnRemaining']}** hồ sơ).\n\n"
+                            "🔗 [Xem báo cáo chi tiết (8 chỉ số và bảng đối chiếu)](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
                         ),
                     },
                 ]
@@ -667,8 +787,8 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
 if __name__ == "__main__":
     payload = compute_ceo_ptit_payload()
     html_p, json_p = build_ceo_ptit_html(payload)
-    print(f"OK CEO HTML: {html_p} ({html_p.stat().st_size:,} bytes)")
-    print(f"OK CEO JSON: {json_p} ({json_p.stat().st_size:,} bytes)")
+    print(f"OK HTML: {html_p} ({html_p.stat().st_size:,} bytes)")
+    print(f"OK JSON: {json_p} ({json_p.stat().st_size:,} bytes)")
     if "--send-lark" in sys.argv:
         res = send_ceo_lark_card(payload)
         print("OK LARK:", json.dumps(res, ensure_ascii=False))

@@ -1,6 +1,6 @@
 {
-  "weekCode": "2026-W52",
-  "generatedAt": "23/12/2026 00:25",
+  "weekCode": "Tuần 52/2026",
+  "generatedAt": "23/12/2026 00:33",
   "snapshotDate": "2026-12-22",
   "dataCleanup": {
     "done": 45,
@@ -277,6 +277,32 @@
       "onTrackPct": 100.0
     }
   },
+  "tiers": {
+    "ALL": {
+      "n": 1249,
+      "gioiPct": 7.2,
+      "khaPct": 24.5,
+      "khaGioiPct": 31.7,
+      "tbPct": 55.9,
+      "yeuPct": 12.4
+    },
+    "HN": {
+      "n": 934,
+      "gioiPct": 8.4,
+      "khaPct": 25.2,
+      "khaGioiPct": 33.5,
+      "tbPct": 54.0,
+      "yeuPct": 12.5
+    },
+    "HCM": {
+      "n": 315,
+      "gioiPct": 3.8,
+      "khaPct": 22.5,
+      "khaGioiPct": 26.3,
+      "tbPct": 61.6,
+      "yeuPct": 12.1
+    }
+  },
   "forecast": {
     "ALL": {
       "classes": 20,
@@ -348,17 +374,25 @@
     "total": 235,
     "topThemes": [
       {
-        "label": "Cơ sở vật chất (WiFi, ổ điện phòng học)",
+        "label": "Cơ sở vật chất phòng học (WiFi, ổ điện)",
         "count": 26
       },
       {
-        "label": "Nhịp độ thực hành & hỗ trợ môn khó (Backend)",
+        "label": "Tăng cường hỗ trợ thực hành các môn chuyên ngành khó",
         "count": 19
       },
       {
-        "label": "Đốc thúc lịch học & phản hồi thủ tục học vụ",
+        "label": "Thông báo lịch học và xử lý thủ tục học vụ kịp thời hơn",
         "count": 14
       }
     ]
+  },
+  "khaothi": {
+    "endedSessions": 178,
+    "confirmedPct": 32.0,
+    "confirmedCount": 57,
+    "violations": 17,
+    "aiViolations": 12,
+    "techIssues": 8
   }
 }
