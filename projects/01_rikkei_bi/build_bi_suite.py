@@ -997,8 +997,9 @@ def build_bi_suite() -> dict[str, Path]:
     payload = build_live_data_payload()
     # 1. Build NEW Chart-First Visual Cockpit 00 (index.html & 00_Cong_Bao_Cao_QLDT.html)
     idx = build_overview_visual_cockpit(payload)
-    # 2. Build NEW Chart-First Visual Cockpits 01 & 02 directly into output/01_rikkei_bi/
-    p1 = build_ptit_visual_cockpit(payload)
+    # 2. Build PTIT Dashboard v2 (5 Pillars · Toàn hệ PTIT -> HN vs HCM -> CNTT vs QTKD) + Shortterm Cockpit
+    from pmo.exporters.build_ptit_dashboard_v2 import build_ptit_dashboard_v2
+    p1, _ = build_ptit_dashboard_v2()
     p2 = build_shortterm_visual_cockpit(payload)
     return {
         "live_data": DIST_DIR / "live_data.json",

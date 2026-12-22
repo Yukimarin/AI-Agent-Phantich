@@ -17,6 +17,7 @@ from typing import Any
 from pmo.config import OUTPUT_DIR, ROOT
 
 OUT_HTML = OUTPUT_DIR / "01_rikkei_bi" / "01_He_Dai_Han_PTIT.html"
+OUT_PUBLIC_PAYLOAD = OUTPUT_DIR / "01_rikkei_bi" / "ptit_dashboard_v2_payload.json"
 OUT_PAYLOAD = ROOT / "data" / "processed" / "ptit_dashboard_v2_payload.json"
 S360_PATH = ROOT / "data" / "crm" / "students_360.json"
 RISK_PATH = ROOT / "data" / "processed" / "ptit_risk_forecast.json"
@@ -257,8 +258,11 @@ def _build_payload() -> dict[str, Any]:
 
 def build_ptit_dashboard_v2() -> tuple[Path, Path]:
     payload = _build_payload()
+    payload_text = json.dumps(payload, ensure_ascii=False, indent=2)
     OUT_PAYLOAD.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PAYLOAD.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    OUT_PAYLOAD.write_text(payload_text, encoding="utf-8")
+    OUT_PUBLIC_PAYLOAD.parent.mkdir(parents=True, exist_ok=True)
+    OUT_PUBLIC_PAYLOAD.write_text(payload_text, encoding="utf-8")
 
     payload_js = json.dumps(payload, ensure_ascii=False)
     html_doc = f"""<!DOCTYPE html>
@@ -1254,6 +1258,23 @@ def build_ptit_dashboard_v2() -> tuple[Path, Path]:
     bindSeg('segMajor', 'major');
 
     renderAll();
+
+    // Auto-refresh live payload every 5 min when hosted online (synced every 30 min by GitHub Actions)
+    async function syncLivePayload() {{
+      try {{
+        const res = await fetch('ptit_dashboard_v2_payload.json?t=' + Date.now(), {{ cache: 'no-store' }});
+        if (!res.ok) return;
+        const fresh = await res.json();
+        if (fresh && fresh.generatedAt && fresh.generatedAt !== PTIT.generatedAt) {{
+          Object.assign(PTIT, fresh);
+          renderAll();
+        }}
+      }} catch (e) {{ /* offline file:// mode uses embedded snapshot */ }}
+    }}
+    if (location.protocol.startsWith('http')) {{
+      syncLivePayload();
+      setInterval(syncLivePayload, 300000);
+    }}
   </script>
 </body>
 </html>
