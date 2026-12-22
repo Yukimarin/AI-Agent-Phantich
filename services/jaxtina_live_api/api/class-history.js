@@ -29,6 +29,52 @@ function getVnTodayIso() {
   return `${y}-${m}-${d}`;
 }
 
+function fmtTime12h(hhmm) {
+  if (!hhmm || !hhmm.includes(':')) return hhmm || '';
+  const [hs, ms] = hhmm.split(':');
+  const h = Number(hs);
+  const ampm = h < 12 ? 'am' : 'pm';
+  const h12 = h >= 1 && h <= 12 ? h : (h === 0 ? 12 : h - 12);
+  return `${String(h12).padStart(2, '0')}:${ms}${ampm}`;
+}
+
+function extractLevel(className) {
+  const m = String(className || '').match(/LV\s*([0-9]+(?:\.[0-9]+)?)/i);
+  return m ? `LV${m[1]}` : 'ENG';
+}
+
+function generatePlannedSessions(weeklySlots, plannedCount, startIso) {
+  if (!weeklySlots.length) return [];
+  const slots = [...weeklySlots].sort(
+    (a, b) => (DOW_ORDER[a.dayOfWeek] ?? 9) - (DOW_ORDER[b.dayOfWeek] ?? 9) || a.startTime.localeCompare(b.startTime)
+  );
+  const [sy, sm, sd] = startIso.split('-').map(Number);
+  const startDt = new Date(Date.UTC(sy, sm - 1, sd));
+  const cur = new Date(startDt.getTime());
+  const sessions = [];
+  for (let day = 0; day < 220 && sessions.length < plannedCount; day++) {
+    const dow = DOW_VN_LIST[cur.getUTCDay()];
+    for (const sl of slots) {
+      if (sl.dayOfWeek === dow && sessions.length < plannedCount) {
+        const y = cur.getUTCFullYear();
+        const m = String(cur.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(cur.getUTCDate()).padStart(2, '0');
+        const weekIdx = Math.floor((cur.getTime() - startDt.getTime()) / (7 * 86400 * 1000)) + 1;
+        sessions.push({
+          index: sessions.length + 1,
+          date: `${y}-${m}-${d}`,
+          dayOfWeek: dow,
+          weekLabel: `W${weekIdx} (${dow})`,
+          dateTimeLabel: `${d}/${m} ${fmtTime12h(sl.startTime)}`,
+          slot: `${sl.startTime}-${sl.endTime}`,
+        });
+      }
+    }
+    cur.setUTCDate(cur.getUTCDate() + 1);
+  }
+  return sessions;
+}
+
 async function callLms(token, name, args = {}) {
   const body = JSON.stringify({
     jsonrpc: '2.0',
@@ -65,35 +111,6 @@ async function callLms(token, name, args = {}) {
     return JSON.parse(text);
   }
   throw new Error(`LMS ${name} failed after retries`);
-}
-
-function enumerateScheduledDates(weeklySlots, startIso, endIso) {
-  const dowSet = new Set(weeklySlots.map((s) => s.dayOfWeek));
-  const slotByDow = new Map();
-  for (const s of weeklySlots) {
-    if (!slotByDow.has(s.dayOfWeek)) slotByDow.set(s.dayOfWeek, s);
-  }
-  const dates = [];
-  const [sy, sm, sd] = startIso.split('-').map(Number);
-  const [ey, em, ed] = endIso.split('-').map(Number);
-  const cur = new Date(Date.UTC(sy, sm - 1, sd));
-  const end = new Date(Date.UTC(ey, em - 1, ed));
-  while (cur <= end && dates.length < 40) {
-    const dow = DOW_VN_LIST[cur.getUTCDay()];
-    if (dowSet.has(dow)) {
-      const y = cur.getUTCFullYear();
-      const m = String(cur.getUTCMonth() + 1).padStart(2, '0');
-      const d = String(cur.getUTCDate()).padStart(2, '0');
-      const sl = slotByDow.get(dow);
-      dates.push({
-        date: `${y}-${m}-${d}`,
-        label: `${dow} ${d}/${m}`,
-        slot: sl ? `${sl.startTime}-${sl.endTime}` : '',
-      });
-    }
-    cur.setUTCDate(cur.getUTCDate() + 1);
-  }
-  return dates;
 }
 
 export default async function handler(req, res) {
@@ -151,12 +168,18 @@ export default async function handler(req, res) {
     }
     weeklySlots.sort((a, b) => (DOW_ORDER[a.dayOfWeek] ?? 9) - (DOW_ORDER[b.dayOfWeek] ?? 9) || a.startTime.localeCompare(b.startTime));
 
-    const sessions = enumerateScheduledDates(weeklySlots, COURSE_START_DATE, toIso);
+    const rawStudents = stRes.students || [];
+    let plannedSessions = String(cc.courseCode || '').includes('105') ? 32 : 24;
+    if (rawStudents.length && Number(rawStudents[0]?.absence?.plannedSessions) > 0) {
+      plannedSessions = Number(rawStudents[0].absence.plannedSessions);
+    }
 
-    // Quét điểm danh song song tất cả các ngày có lịch từ 14/12 đến hôm nay (bao gồm 21/12, 22/12...)
+    const sessions = generatePlannedSessions(weeklySlots, plannedSessions, COURSE_START_DATE);
+    const pastSessions = sessions.filter((s) => s.date <= toIso);
+
     const attResults = [];
-    for (let i = 0; i < sessions.length; i += 4) {
-      const batch = sessions.slice(i, i + 4);
+    for (let i = 0; i < pastSessions.length; i += 4) {
+      const batch = pastSessions.slice(i, i + 4);
       const resBatch = await Promise.all(
         batch.map((s) =>
           callLms(token, 'lms_attendance_by_student', {
@@ -184,13 +207,12 @@ export default async function handler(req, res) {
       attByDate.set(r.date, m);
     }
 
-    const rawStudents = stRes.students || [];
     const students = rawStudents
       .map((s) => {
         const sid = s.studentId;
         const att = {};
         let p = 0, l = 0, e = 0, a = 0;
-        for (const sess of sessions) {
+        for (const sess of pastSessions) {
           const code = attByDate.get(sess.date)?.get(sid) || '-';
           att[sess.date] = code;
           if (code === 'P') p++;
@@ -211,16 +233,29 @@ export default async function handler(req, res) {
           ratePct: rec > 0 ? Number((((p + l) / rec) * 100).toFixed(1)) : null,
         };
       })
-      .sort((x, y) => x.fullName.localeCompare(y.fullName, 'vi'));
+      .sort((x, y) => {
+        const lx = x.fullName.split(/\s+/).slice(-1)[0].toLowerCase();
+        const ly = y.fullName.split(/\s+/).slice(-1)[0].toLowerCase();
+        return lx.localeCompare(ly, 'vi') || x.fullName.localeCompare(y.fullName, 'vi');
+      });
+
+    const courseStart = sessions.length ? sessions[0].date : COURSE_START_DATE;
+    const courseEnd = sessions.length ? sessions[sessions.length - 1].date : toIso;
 
     return res.status(200).json({
       ok: true,
       className: cls.name,
       courseCode: cc.courseCode || '',
+      courseName: cc.courseName || '',
+      level: extractLevel(cls.name),
       region: cls.name.startsWith('HCM-') ? 'TP.HCM' : 'Hà Nội',
+      campus: [...new Set(weeklySlots.map((s) => s.campus).filter(Boolean))].join(', '),
       teacherName,
       rooms: [...new Set(weeklySlots.map((s) => s.room).filter(Boolean))].join(', '),
       timing: weeklySlots.map((s) => `${s.dayOfWeek} (${s.startTime}–${s.endTime})`).join(', '),
+      plannedSessions,
+      courseStart,
+      courseEnd,
       fromDate: COURSE_START_DATE,
       toDate: toIso,
       sessions,

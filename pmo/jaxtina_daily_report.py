@@ -766,13 +766,23 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
         for c in marked_today
     )
 
-    # Bản đồ SĐT SV & phụ huynh (để giữ nguyên khi cập nhật live từ API)
+    # Bản đồ hồ sơ SV (SĐT, Gender, Birthdate, Email, Join Date) để xuất Excel đúng chuẩn mẫu Attendance Register
     phone_map: dict[str, list[str]] = {}
+    student_meta_map: dict[str, list[str]] = {}
     for c in classes:
         for sv in c.get("students") or []:
             sc = str(sv.get("studentCode") or "").strip()
-            if sc and (sv.get("phone") or sv.get("parentPhone")):
+            if not sc:
+                continue
+            if sv.get("phone") or sv.get("parentPhone"):
                 phone_map[sc] = [sv.get("phone") or "—", sv.get("parentPhone") or "—"]
+            student_meta_map[sc] = [
+                str(sv.get("gender") or ""),
+                str(sv.get("birthdate") or ""),
+                str(sv.get("phone") or ""),
+                str(sv.get("email") or ""),
+                str(sv.get("joinDate") or ""),
+            ]
 
     # Render JSON nhẹ cho dữ liệu ngày (hỗ trợ mở rộng nhiều ngày sau này)
     html_doc = f"""<!DOCTYPE html>
@@ -784,7 +794,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
   :root {{
     --crimson: #C8102E;
@@ -1112,6 +1122,7 @@ function filterAbsent() {{
 const LIVE_API_URL = 'https://jaxtina-live-api.vercel.app/api/live';
 const HISTORY_API_URL = 'https://jaxtina-live-api.vercel.app/api/class-history';
 const PHONE_MAP = {json.dumps(phone_map, ensure_ascii=False)};
+const STUDENT_META_MAP = {json.dumps(student_meta_map, ensure_ascii=False)};
 let LAST_LIVE_DATA = null;
 let CURRENT_META = {json.dumps({
     "reportDate": rep_date,
@@ -1405,9 +1416,20 @@ async function syncLiveNow(isManual) {{
   }}
 }}
 
+function colToLetter(colNum) {{
+  let s = '';
+  let n = colNum;
+  while (n > 0) {{
+    const rem = (n - 1) % 26;
+    s = String.fromCharCode(65 + rem) + s;
+    n = Math.floor((n - 1) / 26);
+  }}
+  return s;
+}}
+
 async function downloadClassExcel(className, fallbackHref, btnEl) {{
   const origTxt = btnEl ? btnEl.textContent : 'Tải Excel';
-  if (typeof window.XLSX !== 'undefined') {{
+  if (typeof window.ExcelJS !== 'undefined') {{
     try {{
       if (btnEl) {{ btnEl.disabled = true; btnEl.textContent = '⏳ Đang xuất...'; }}
       const inp = document.getElementById('inpReportDate');
@@ -1418,42 +1440,195 @@ async function downloadClassExcel(className, fallbackHref, btnEl) {{
       if (!r.ok || !hist.ok || !Array.isArray(hist.students)) {{
         throw new Error(hist.error || ('HTTP ' + r.status));
       }}
+
       const sessions = hist.sessions || [];
-      const rows = [
-        ['SỔ ĐIỂM DANH LỚP TIẾNG ANH JAXTINA (DỮ LIỆU TRỰC TIẾP TỪ LMS)'],
-        ['Lớp:', hist.className, 'Cơ sở:', hist.region, 'Khoảng ngày:', hist.fromDate + ' → ' + hist.toDate],
-        ['Giảng viên:', hist.teacherName || '', 'Phòng:', hist.rooms || '', 'Lịch tuần:', hist.timing || ''],
-        ['Quy ước:', 'P = Có mặt · L = Đi muộn · E = Vắng có phép · A = Vắng không phép · - = Chưa chốt'],
-        [],
-        ['STT', 'Mã SV', 'Họ và tên', 'SĐT SV', 'SĐT Phụ huynh', ...sessions.map(s => s.label), 'Có mặt/Muộn', 'Vắng KP (A)', 'Vắng CP (E)', 'Tỷ lệ đi học (%)'],
-      ];
-      hist.students.forEach((sv, idx) => {{
-        const phones = PHONE_MAP[sv.studentCode] || ['', ''];
-        const dayVals = sessions.map(s => (sv.attendance && sv.attendance[s.date]) ? sv.attendance[s.date] : '-');
-        rows.push([
-          idx + 1,
-          sv.studentCode || '',
-          sv.fullName || '',
-          phones[0] === '—' ? '' : phones[0],
-          phones[1] === '—' ? '' : phones[1],
-          ...dayVals,
-          sv.present || 0,
-          sv.absentUnexcused || 0,
-          sv.excused || 0,
-          sv.ratePct !== null && sv.ratePct !== undefined ? (sv.ratePct + '%') : '—',
-        ]);
+      const nSess = sessions.length;
+      const firstSessCol = 10; // Col J
+      const lastSessCol = firstSessCol + Math.max(nSess, 1) - 1;
+      const overallCol = lastSessCol + 2;
+
+      const wb = new ExcelJS.Workbook();
+      const sheetName = `${{hist.courseCode || 'ENG'}}_${{hist.level || ''}}`.slice(0, 31).replace(/-/g, '_');
+      const ws = wb.addWorksheet(sheetName, {{
+        views: [{{ state: 'frozen', xSplit: 3, ySplit: 11 }}],
+        pageSetup: {{ orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 }}
       }});
-      const ws = XLSX.utils.aoa_to_sheet(rows);
-      ws['!cols'] = [
-        {{ wch: 5 }}, {{ wch: 15 }}, {{ wch: 25 }}, {{ wch: 14 }}, {{ wch: 14 }},
-        ...sessions.map(() => ({{ wch: 11 }})),
-        {{ wch: 13 }}, {{ wch: 12 }}, {{ wch: 12 }}, {{ wch: 15 }},
+
+      const thinBorder = {{
+        top: {{ style: 'thin', color: {{ argb: 'FFBFBFBF' }} }},
+        left: {{ style: 'thin', color: {{ argb: 'FFBFBFBF' }} }},
+        bottom: {{ style: 'thin', color: {{ argb: 'FFBFBFBF' }} }},
+        right: {{ style: 'thin', color: {{ argb: 'FFBFBFBF' }} }},
+      }};
+      const fillSolid = (hex) => ({{ type: 'pattern', pattern: 'solid', fgColor: {{ argb: 'FF' + hex }} }});
+      const alignC = {{ horizontal: 'center', vertical: 'center', wrapText: true }};
+      const alignL = {{ horizontal: 'left', vertical: 'center', wrapText: true }};
+
+      // Row 2: Title
+      ws.mergeCells(2, 1, 2, overallCol);
+      const tCell = ws.getCell(2, 1);
+      tCell.value = 'Attendance Register';
+      tCell.font = {{ name: 'Arial', size: 18, bold: true, color: {{ argb: 'FF000000' }} }};
+      tCell.alignment = alignL;
+      ws.getRow(2).height = 28;
+
+      // Rows 3..8: Metadata (đúng chuẩn mẫu Jaxtina)
+      const metaRows = [
+        [3, 'Class Code:', `RIKKEI-${{hist.courseCode}}-${{hist.className}}`, 'Attendance:'],
+        [4, 'Class Name:', `${{hist.className}} (${{hist.courseName || ''}})`, 'P: Present · L: Late · E: Excused · A: Absent'],
+        [5, 'Teacher:', hist.teacherName || '', 'Lateness Policy:'],
+        [6, 'Course Date:', `${{hist.courseStart || ''}}  →  ${{hist.courseEnd || ''}}`, "Under 10 mins - teacher's discretion"],
+        [7, 'Timing:', `Schedule: ${{hist.timing || ''}} (${{hist.plannedSessions || nSess}} buổi)`, 'Over 10 mins - absent for the hour'],
+        [8, 'Room:', `${{hist.rooms || ''}} - ${{hist.campus || ''}} (${{hist.region || ''}})`, `Updated: ${{hist.toDate}} (LMS Live)`],
       ];
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Attendance_Register');
+      for (const [rIdx, lbl, val, pol] of metaRows) {{
+        ws.getRow(rIdx).height = 20;
+        ws.mergeCells(rIdx, 1, rIdx, 2);
+        ws.mergeCells(rIdx, 3, rIdx, 10);
+        ws.mergeCells(rIdx, 12, rIdx, 20);
+        const cLbl = ws.getCell(rIdx, 1);
+        cLbl.value = lbl;
+        cLbl.font = {{ name: 'Arial', size: 10, bold: true, color: {{ argb: 'FF000000' }} }};
+        cLbl.fill = fillSolid('FFF2CC');
+        cLbl.alignment = alignL;
+
+        const cVal = ws.getCell(rIdx, 3);
+        cVal.value = val;
+        cVal.font = {{ name: 'Arial', size: 10, color: {{ argb: 'FF000000' }} }};
+        cVal.alignment = alignL;
+
+        const cPol = ws.getCell(rIdx, 12);
+        cPol.value = pol;
+        cPol.font = pol.endsWith(':')
+          ? {{ name: 'Arial', size: 10, bold: true, color: {{ argb: 'FF000000' }} }}
+          : {{ name: 'Arial', size: 9, color: {{ argb: 'FF1F2937' }} }};
+        cPol.alignment = alignL;
+      }}
+
+      // Row 9: Session indices 1..N
+      ws.getRow(9).height = 18;
+      sessions.forEach((sess, i) => {{
+        const c = ws.getCell(9, firstSessCol + i);
+        c.value = sess.index;
+        c.font = {{ name: 'Arial', size: 10, bold: true }};
+        c.alignment = alignC;
+      }});
+
+      // Rows 10-11: Table headers
+      ws.getRow(10).height = 22;
+      ws.getRow(11).height = 22;
+      const infoHeaders = [
+        [1, 'No.', 5], [2, 'ID number', 14], [3, "Student's Name", 24], [4, 'Nick-name', 11],
+        [5, 'Gen.', 7], [6, 'Birthdate', 12], [7, 'Phone Mobile', 14], [8, 'Email', 26], [9, 'Join Date', 12],
+      ];
+      for (const [col, title, width] of infoHeaders) {{
+        ws.mergeCells(10, col, 11, col);
+        const c = ws.getCell(10, col);
+        c.value = title;
+        c.font = {{ name: 'Arial', size: 10, bold: true }};
+        c.fill = fillSolid('F3F4F6');
+        c.alignment = alignC;
+        c.border = thinBorder;
+        ws.getCell(11, col).border = thinBorder;
+        ws.getColumn(col).width = width;
+      }}
+
+      sessions.forEach((sess, i) => {{
+        const col = firstSessCol + i;
+        const c10 = ws.getCell(10, col);
+        c10.value = sess.weekLabel || '';
+        c10.font = {{ name: 'Arial', size: 10, bold: true }};
+        c10.fill = fillSolid('9FC5E8');
+        c10.alignment = alignC;
+        c10.border = thinBorder;
+
+        const c11 = ws.getCell(11, col);
+        c11.value = sess.dateTimeLabel || '';
+        c11.font = {{ name: 'Arial', size: 9, color: {{ argb: 'FF1F2937' }} }};
+        c11.fill = fillSolid('9FC5E8');
+        c11.alignment = alignC;
+        c11.border = thinBorder;
+        ws.getColumn(col).width = 13;
+      }});
+
+      ws.getColumn(lastSessCol + 1).width = 3;
+      ws.mergeCells(10, overallCol, 11, overallCol);
+      const cOv = ws.getCell(10, overallCol);
+      cOv.value = 'Overall Atd %';
+      cOv.font = {{ name: 'Arial', size: 10, bold: true }};
+      cOv.fill = fillSolid('F3F4F6');
+      cOv.alignment = alignC;
+      cOv.border = thinBorder;
+      ws.getCell(11, overallCol).border = thinBorder;
+      ws.getColumn(overallCol).width = 14;
+
+      // Rows 12+: Students
+      const sColLtr = colToLetter(firstSessCol);
+      const eColLtr = colToLetter(lastSessCol);
+      hist.students.forEach((sv, idx) => {{
+        const r = 12 + idx;
+        ws.getRow(r).height = 20;
+        const meta = STUDENT_META_MAP[sv.studentCode] || ['', '', '', '', ''];
+        const rowVals = [idx + 1, sv.studentCode || '', sv.fullName || '', '', meta[0], meta[1], meta[2], meta[3], meta[4]];
+        rowVals.forEach((val, i) => {{
+          const col = i + 1;
+          const c = ws.getCell(r, col);
+          c.value = val;
+          c.font = {{ name: 'Arial', size: 10 }};
+          c.alignment = [1, 2, 5, 6, 9].includes(col) ? alignC : alignL;
+          c.border = thinBorder;
+        }});
+
+        const attMap = sv.attendance || {{}};
+        sessions.forEach((sess, i) => {{
+          const col = firstSessCol + i;
+          const code = attMap[sess.date] || '-';
+          const c = ws.getCell(r, col);
+          c.value = code;
+          c.alignment = alignC;
+          c.border = thinBorder;
+          if (code === 'P') {{ c.fill = fillSolid('42E780'); c.font = {{ name: 'Arial', size: 10, bold: true }}; }}
+          else if (code === 'L') {{ c.fill = fillSolid('9FC5E8'); c.font = {{ name: 'Arial', size: 10, bold: true }}; }}
+          else if (code === 'E') {{ c.fill = fillSolid('FFD966'); c.font = {{ name: 'Arial', size: 10, bold: true }}; }}
+          else if (code === 'A') {{ c.fill = fillSolid('FF3B30'); c.font = {{ name: 'Arial', size: 10, bold: true, color: {{ argb: 'FFFFFFFF' }} }}; }}
+          else {{ c.fill = fillSolid('F8FAFC'); c.font = {{ name: 'Arial', size: 10, color: {{ argb: 'FF9CA3AF' }} }}; }}
+        }});
+
+        const rng = `${{sColLtr}}${{r}}:${{eColLtr}}${{r}}`;
+        const formula = `IF((COUNTIF(${{rng}},"P")+COUNTIF(${{rng}},"L")+COUNTIF(${{rng}},"E")+COUNTIF(${{rng}},"A"))=0,"-",(COUNTIF(${{rng}},"P")+COUNTIF(${{rng}},"L"))/(COUNTIF(${{rng}},"P")+COUNTIF(${{rng}},"L")+COUNTIF(${{rng}},"E")+COUNTIF(${{rng}},"A")))`;
+        const cPct = ws.getCell(r, overallCol);
+        cPct.value = {{ formula, result: sv.ratePct !== null && sv.ratePct !== undefined ? (sv.ratePct / 100) : '-' }};
+        cPct.numFmt = '0.0%';
+        cPct.alignment = alignC;
+        cPct.border = thinBorder;
+        cPct.font = {{ name: 'Arial', size: 10, bold: true }};
+        if (sv.ratePct === null || sv.ratePct === undefined) cPct.fill = fillSolid('F8FAFC');
+        else if (sv.ratePct >= 80) cPct.fill = fillSolid('D1FAE5');
+        else if (sv.ratePct >= 60) cPct.fill = fillSolid('FEF3C7');
+        else cPct.fill = fillSolid('FEE2E2');
+      }});
+
+      // Signature footer
+      const sigRow = 12 + hist.students.length + 4;
+      ws.getCell(sigRow, 2).value = 'Prepared';
+      ws.getCell(sigRow, 2).font = {{ name: 'Arial', size: 10, bold: true }};
+      ws.getCell(sigRow, 5).value = 'Checked';
+      ws.getCell(sigRow, 5).font = {{ name: 'Arial', size: 10, bold: true }};
+      ws.getCell(sigRow, 8).value = 'Approval';
+      ws.getCell(sigRow, 8).font = {{ name: 'Arial', size: 10, bold: true }};
+
+      const buf = await wb.xlsx.writeBuffer();
+      const blob = new Blob([buf], {{ type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }});
+      const dlUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = dlUrl;
       const safeName = className.replace(/[^A-Za-z0-9.]+/g, '_');
-      XLSX.writeFile(wb, `Report_Diem_Danh_${{safeName}}_den_${{hist.toDate}}.xlsx`);
-      showUpdateBanner('ok', `✅ <b>Đã xuất sổ điểm danh trực tiếp từ LMS cho lớp ${{escHtml(className)}}</b> (đủ ${{sessions.length}} buổi học từ ${{hist.fromDate}} đến ${{hist.toDate}}).`);
+      a.download = `Report_Diem_Danh_${{safeName}}.xlsx`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(dlUrl), 3000);
+      showUpdateBanner('ok', `✅ <b>Đã xuất file Attendance Register chuẩn mẫu Jaxtina (dữ liệu live LMS đến ${{hist.toDate}})</b> cho lớp <b>${{escHtml(className)}}</b>.`);
       return;
     }} catch (err) {{
       showUpdateBanner('warn', '⚠️ Không xuất được bản live (' + escHtml(err.message) + '), đang tải file mẫu dự phòng...');
