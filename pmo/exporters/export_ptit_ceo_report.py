@@ -34,8 +34,8 @@ SNAPSHOT_HIST_PATH = ROOT / "data" / "history" / "ptit_ceo_snapshots.json"
 OUT_HTML = OUTPUT_DIR / "01_rikkei_bi" / "06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html"
 OUT_JSON = OUTPUT_DIR / "01_rikkei_bi" / "ceo_ptit_payload.json"
 
-# Thứ tự chuẩn thời gian từ khóa cũ đến khóa mới
-COHORTS = ("KS23", "KS24", "KS25", "KS26")
+# 3 khóa đang vận hành theo đúng trình tự thời gian từ cũ đến mới (KS23 đã hoàn tất)
+COHORTS = ("KS24", "KS25", "KS26")
 
 
 def _pct(a: float, b: float) -> float:
@@ -123,18 +123,26 @@ def _build_weekly_ops(rf: dict[str, Any]) -> dict[str, Any]:
 
 
 def _build_weekly_trend() -> dict[str, list[dict[str, Any]]]:
-    """Chuỗi biến thiên thực tế theo ngày/tuần trên cùng 20 lớp môn chuyên ngành (loại ngoại ngữ để đồng nhất mẫu)."""
+    """Gom chuỗi thực tế theo từng TUẦN (lấy mốc chốt mới nhất của mỗi tuần ISO) trên cùng 20 lớp môn chuyên ngành."""
     if not DAILY_HIST_PATH.exists():
         return {"ALL": [], "KS25": [], "KS26": []}
     raw = json.loads(DAILY_HIST_PATH.read_text(encoding="utf-8"))
-    out: dict[str, list[dict[str, Any]]] = {"ALL": [], "KS25": [], "KS26": []}
 
+    # Gom theo (iso_year, iso_week) -> chọn ngày mới nhất của tuần đó để so sánh giữa các tuần
+    latest_by_week: dict[tuple[int, int], str] = {}
     for dt in sorted(raw.keys()):
-        core = {k: v for k, v in raw[dt].items() if not ("|ENG" in k.upper() or "|JPN" in k.upper())}
         try:
-            label = datetime.strptime(dt, "%Y-%m-%d").strftime("%d/%m")
+            d_obj = datetime.strptime(dt, "%Y-%m-%d")
         except ValueError:
-            label = dt
+            continue
+        iy, iw, _ = d_obj.isocalendar()
+        latest_by_week[(iy, iw)] = dt
+
+    out: dict[str, list[dict[str, Any]]] = {"ALL": [], "KS25": [], "KS26": []}
+    for (iy, iw), dt in sorted(latest_by_week.items()):
+        core = {k: v for k, v in raw[dt].items() if not ("|ENG" in k.upper() or "|JPN" in k.upper())}
+        d_short = datetime.strptime(dt, "%Y-%m-%d").strftime("%d/%m")
+        label = f"Tuần {iw:02d} ({d_short})"
         for coh in ("ALL", "KS25", "KS26"):
             sub = {
                 k: v
@@ -151,6 +159,7 @@ def _build_weekly_trend() -> dict[str, list[dict[str, Any]]]:
             hcm_cc = round(sum(100.0 - float(x.get("cc", 0)) for x in hcm) / len(hcm), 1)
             out[coh].append(
                 {
+                    "week": f"Tuần {iw:02d}/{iy}",
                     "date": dt,
                     "label": label,
                     "hnElig": hn_el,
@@ -487,13 +496,12 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
 
   <div class="filter-bar">
     <div class="seg" id="segCohort">
-      <button class="active" data-coh="ALL">Tổng quan 4 khóa</button>
-      <button data-coh="KS23">Khóa KS23</button>
+      <button class="active" data-coh="ALL">Tổng quan 3 khóa</button>
       <button data-coh="KS24">Khóa KS24</button>
       <button data-coh="KS25">Khóa KS25</button>
       <button data-coh="KS26">Khóa KS26</button>
     </div>
-    <div style="font-size:12px;color:var(--muted);">Phân bổ theo khóa gốc nhập học · Trình tự KS23 đến KS26</div>
+    <div style="font-size:12px;color:var(--muted);">Phân bổ theo khóa gốc nhập học · Trình tự KS24 đến KS26</div>
   </div>
 
   <div class="sec-head" id="secWeeklyHead">
@@ -507,8 +515,8 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div class="card" style="margin-bottom:0;">
       <div class="card-head">
         <div>
-          <h3 id="chW1Title">1. Biến thiên tỷ lệ đủ điều kiện dự thi</h3>
-          <div class="note" id="chW1Note">Tỷ lệ sinh viên đạt ngưỡng chuyên cần và bài tập để dự thi các môn đang học</div>
+          <h3 id="chW1Title">1. Tỷ lệ đủ điều kiện dự thi theo tuần</h3>
+          <div class="note" id="chW1Note">Tỷ lệ sinh viên đạt ngưỡng chuyên cần và bài tập để dự thi qua các tuần</div>
         </div>
       </div>
       <div class="chart-box"><canvas id="chW1"></canvas></div>
@@ -516,8 +524,8 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div class="card" style="margin-bottom:0;">
       <div class="card-head">
         <div>
-          <h3 id="chW2Title">2. Biến thiên tỷ lệ chuyên cần đạt chuẩn</h3>
-          <div class="note" id="chW2Note">Tỷ lệ sinh viên đảm bảo số buổi đi học theo quy định của môn đang học</div>
+          <h3 id="chW2Title">2. Tỷ lệ chuyên cần đạt chuẩn theo tuần</h3>
+          <div class="note" id="chW2Note">Tỷ lệ sinh viên đảm bảo số buổi đi học theo quy định qua các tuần</div>
         </div>
       </div>
       <div class="chart-box"><canvas id="chW2"></canvas></div>
@@ -535,8 +543,8 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div class="card" style="margin-bottom:0;">
       <div class="card-head">
         <div>
-          <h3 id="chM1Title">3. Tỷ lệ duy trì sĩ số theo tiến trình khóa</h3>
-          <div class="note" id="chM1Note">Tỷ lệ sinh viên đang học trên tổng sinh viên đã nhập học từ KS23 đến KS26</div>
+          <h3 id="chM1Title">3. Tỷ lệ duy trì sĩ số (KS24 → KS26)</h3>
+          <div class="note" id="chM1Note">Tỷ lệ sinh viên đang học trên tổng sinh viên đã nhập học theo khóa gốc</div>
         </div>
       </div>
       <div class="chart-box"><canvas id="chM1"></canvas></div>
@@ -544,8 +552,8 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div class="card" style="margin-bottom:0;">
       <div class="card-head">
         <div>
-          <h3 id="chM2Title">4. Tỷ lệ qua môn chính thức từng khóa</h3>
-          <div class="note" id="chM2Note">Tỷ lệ lượt môn đạt trên tổng lượt môn đã chốt điểm từ KS24 đến KS26</div>
+          <h3 id="chM2Title">4. Tỷ lệ qua môn chính thức (KS24 → KS26)</h3>
+          <div class="note" id="chM2Note">Tỷ lệ lượt môn đạt trên tổng lượt môn đã chốt điểm giữa Hà Nội và TP.HCM</div>
         </div>
       </div>
       <div class="chart-box"><canvas id="chM2"></canvas></div>
@@ -566,7 +574,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div class="card-head">
       <div>
         <h3 id="tblTitle">6. Chi tiết theo từng Cơ sở</h3>
-        <div class="note" id="tblNote">Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS23 đến KS26</div>
+        <div class="note" id="tblNote">Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS24 đến KS26</div>
       </div>
     </div>
     <div class="campus-split" id="campusTables"></div>
@@ -611,6 +619,13 @@ function renderHeader() {{
     `Hệ Đại học PTIT — So sánh cơ sở Hà Nội và TP.HCM · Xuất bản lúc <b>${{DATA.generatedAt}}</b>`;
 }}
 
+function deltaTxt(curr, prev) {{
+  if (curr == null || prev == null) return '';
+  const d = Number((curr - prev).toFixed(1));
+  const sign = d > 0 ? '+' : '';
+  return ` · So tuần trước: ${{sign}}${{d.toFixed(1)}}%`;
+}}
+
 function renderKpis() {{
   const wHead = document.getElementById('secWeeklyHead');
   const wGrid = document.getElementById('kpiWeekly');
@@ -626,6 +641,11 @@ function renderKpis() {{
     const rHN = activeCoh === 'ALL' ? DATA.summary.HN.ret : DATA.cohorts[activeCoh].ret.HN;
     const rHCM = activeCoh === 'ALL' ? DATA.summary.HCM.ret : DATA.cohorts[activeCoh].ret.HCM;
     const wAll = w.ALL, wHN = w.HN, wHCM = w.HCM;
+    const tr = DATA.weeklyTrend[activeCoh] || [];
+    const curTr = tr.length >= 2 ? tr[tr.length - 1] : null;
+    const prevTr = tr.length >= 2 ? tr[tr.length - 2] : null;
+    const elSub = curTr ? `${{wAll.elig}}/${{wAll.total}} SV${{deltaTxt((curTr.hnElig + curTr.hcmElig)/2, (prevTr.hnElig + prevTr.hcmElig)/2)}}` : `${{wAll.elig}} / ${{wAll.total}} SV môn đang học`;
+    const ccSub = curTr ? `SV đi học đúng quy định${{deltaTxt((curTr.hnCc + curTr.hcmCc)/2, (prevTr.hnCc + prevTr.hcmCc)/2)}}` : 'SV đi học đúng quy định tuần này';
 
     wGrid.innerHTML = `
       <div class="kpi">
@@ -640,7 +660,7 @@ function renderKpis() {{
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Đủ điều kiện dự thi</div></div>
         <div class="kpi-val">${{pct(wAll.eligPct)}}</div>
-        <div class="kpi-sub">${{wAll.elig}} / ${{wAll.total}} SV môn đang học</div>
+        <div class="kpi-sub">${{elSub}}</div>
         <div class="c-lines">
           ${{mRow('Hà Nội', `${{pct(wHN.eligPct)}} · ${{wHN.elig}}/${{wHN.total}}`)}}
           ${{mRow('TP.HCM', `${{pct(wHCM.eligPct)}} · ${{wHCM.elig}}/${{wHCM.total}}`, wHCM.eligPct < wHN.eligPct - 2)}}
@@ -649,7 +669,7 @@ function renderKpis() {{
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Chuyên cần đạt chuẩn</div></div>
         <div class="kpi-val">${{pct(wAll.ccOkPct)}}</div>
-        <div class="kpi-sub">SV đi học đúng quy định tuần này</div>
+        <div class="kpi-sub">${{ccSub}}</div>
         <div class="c-lines">
           ${{mRow('Hà Nội', pct(wHN.ccOkPct))}}
           ${{mRow('TP.HCM', pct(wHCM.ccOkPct), wHCM.ccOkPct < wHN.ccOkPct - 3)}}
@@ -658,7 +678,7 @@ function renderKpis() {{
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">SV nhóm nguy cơ cao</div></div>
         <div class="kpi-val accent">${{wAll.red}} SV</div>
-        <div class="kpi-sub">Chiếm ${{pct(wAll.redPct)}} tổng SV đang học môn</div>
+        <div class="kpi-sub">Chiếm ${{pct(wAll.redPct)}} tổng SV môn đang học</div>
         <div class="c-lines">
           ${{mRow('Hà Nội', `${{wHN.red}} SV · ${{pct(wHN.redPct)}}`)}}
           ${{mRow('TP.HCM', `${{wHCM.red}} SV · ${{pct(wHCM.redPct)}}`, wHCM.redPct > wHN.redPct + 3)}}
@@ -724,6 +744,7 @@ function renderKpis() {{
 
 function makeLineChart(canvasId, labels, hnData, hcmData, yMin, yMax) {{
   destroyChart(canvasId);
+  const safeMax = Math.max(yMax, 108);
   charts[canvasId] = new Chart(document.getElementById(canvasId), {{
     type: 'line',
     data: {{
@@ -735,9 +756,9 @@ function makeLineChart(canvasId, labels, hnData, hcmData, yMin, yMax) {{
           borderColor: COL_HN,
           backgroundColor: COL_HN,
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: 4.5,
           pointHoverRadius: 6,
-          tension: 0.25,
+          tension: 0.2,
           fill: false
         }},
         {{
@@ -746,16 +767,16 @@ function makeLineChart(canvasId, labels, hnData, hcmData, yMin, yMax) {{
           borderColor: COL_HCM,
           backgroundColor: COL_HCM,
           borderWidth: 2.5,
-          pointRadius: 4,
+          pointRadius: 4.5,
           pointHoverRadius: 6,
-          tension: 0.25,
+          tension: 0.2,
           fill: false
         }}
       ]
     }},
     options: {{
       responsive: true, maintainAspectRatio: false,
-      layout: {{ padding: {{ top: 22, right: 16 }} }},
+      layout: {{ padding: {{ top: 26, bottom: 10, left: 18, right: 24 }} }},
       plugins: {{
         legend: {{
           position: 'top', align: 'start',
@@ -765,19 +786,31 @@ function makeLineChart(canvasId, labels, hnData, hcmData, yMin, yMax) {{
           }}
         }},
         datalabels: {{
-          align: (ctx) => ctx.datasetIndex === 0 ? 'top' : 'bottom',
-          offset: 5,
+          align: (ctx) => {{
+            const i = ctx.dataIndex;
+            const v0 = ctx.chart.data.datasets[0].data[i];
+            const v1 = ctx.chart.data.datasets[1].data[i];
+            if (ctx.datasetIndex === 0) return v0 >= v1 ? 'top' : 'bottom';
+            return v1 > v0 ? 'top' : 'bottom';
+          }},
+          offset: 7,
+          clamp: true,
           color: (ctx) => ctx.datasetIndex === 0 ? COL_HN : COL_HCM,
           font: {{ size: 10.5, weight: '700' }},
-          formatter: (v, ctx) => {{
-            const len = ctx.dataset.data.length;
-            if (len > 5 && ctx.dataIndex !== 0 && ctx.dataIndex !== len - 1 && ctx.dataIndex % 2 !== 0) return '';
-            return v.toFixed(1) + '%';
-          }}
+          formatter: (v) => v.toFixed(1) + '%'
         }}
       }},
       scales: {{
-        y: {{ min: yMin, max: yMax, ticks: {{ callback: v => v + '%', color: '#64748B', font: {{ size: 11 }} }}, grid: {{ color: '#F1F5F9' }} }},
+        y: {{
+          min: yMin,
+          max: safeMax,
+          ticks: {{
+            callback: v => v <= 100 ? v + '%' : '',
+            color: '#64748B',
+            font: {{ size: 11 }}
+          }},
+          grid: {{ color: '#F1F5F9' }}
+        }},
         x: {{ grid: {{ display: false }}, ticks: {{ color: '#334155', font: {{ size: 11.5, weight: '600' }} }} }}
       }}
     }}
@@ -839,7 +872,7 @@ function makeStackedHorizontalBar(canvasId, labels, datasets) {{
         datalabels: {{
           color: (ctx) => ctx.dataset.labelColor || '#FFFFFF',
           font: {{ size: 10.5, weight: '700' }},
-          formatter: v => v >= 6.5 ? v.toFixed(1) + '%' : ''
+          formatter: v => v >= 8.0 ? v.toFixed(1) + '%' : ''
         }}
       }},
       scales: {{
@@ -851,55 +884,54 @@ function makeStackedHorizontalBar(canvasId, labels, datasets) {{
 }}
 
 function renderCharts() {{
-  // TẦNG I: BIỂU ĐỒ ĐƯỜNG VẬN HÀNH TUẦN
+  // TẦNG I: BIỂU ĐỒ ĐƯỜNG VẬN HÀNH THEO TUẦN
   const wRow = document.getElementById('weeklyChartsRow');
   const trend = DATA.weeklyTrend[activeCoh] || [];
   if (trend.length >= 2) {{
     wRow.style.display = 'grid';
     const scopeTxt = activeCoh === 'ALL' ? '20 lớp môn chuyên ngành KS25 và KS26' : `Khóa ${{activeCoh}}`;
-    document.getElementById('chW1Title').textContent = '1. Biến thiên tỷ lệ đủ điều kiện dự thi';
-    document.getElementById('chW1Note').textContent = `Tỷ lệ sinh viên đạt ngưỡng chuyên cần và bài tập để dự thi trên ${{scopeTxt}}`;
-    document.getElementById('chW2Title').textContent = '2. Biến thiên tỷ lệ chuyên cần đạt chuẩn';
-    document.getElementById('chW2Note').textContent = `Tỷ lệ sinh viên đảm bảo số buổi đi học theo quy định trên ${{scopeTxt}}`;
+    document.getElementById('chW1Title').textContent = '1. Tỷ lệ đủ điều kiện dự thi theo tuần';
+    document.getElementById('chW1Note').textContent = `So sánh qua các tuần trên ${{scopeTxt}} giữa Hà Nội và TP.HCM`;
+    document.getElementById('chW2Title').textContent = '2. Tỷ lệ chuyên cần đạt chuẩn theo tuần';
+    document.getElementById('chW2Note').textContent = `So sánh qua các tuần trên ${{scopeTxt}} giữa Hà Nội và TP.HCM`;
 
     const lbls = trend.map(x => x.label);
     const allEl = trend.flatMap(x => [x.hnElig, x.hcmElig]);
-    const elMin = Math.max(40, Math.floor((Math.min(...allEl) - 8) / 5) * 5);
-    makeLineChart('chW1', lbls, trend.map(x => x.hnElig), trend.map(x => x.hcmElig), elMin, 100);
+    const elMin = Math.max(40, Math.floor((Math.min(...allEl) - 10) / 5) * 5);
+    makeLineChart('chW1', lbls, trend.map(x => x.hnElig), trend.map(x => x.hcmElig), elMin, 108);
 
     const allCc = trend.flatMap(x => [x.hnCc, x.hcmCc]);
-    const ccMin = Math.max(40, Math.floor((Math.min(...allCc) - 8) / 5) * 5);
-    makeLineChart('chW2', lbls, trend.map(x => x.hnCc), trend.map(x => x.hcmCc), ccMin, 100);
+    const ccMin = Math.max(40, Math.floor((Math.min(...allCc) - 10) / 5) * 5);
+    makeLineChart('chW2', lbls, trend.map(x => x.hnCc), trend.map(x => x.hcmCc), ccMin, 108);
   }} else {{
     wRow.style.display = 'none';
     destroyChart('chW1');
     destroyChart('chW2');
   }}
 
-  // TẦNG II: CHẤT LƯỢNG ĐÀO TẠO & ĐẦU RA (Trục chuẩn KS23 → KS26)
+  // TẦNG II: CHẤT LƯỢNG ĐÀO TẠO & ĐẦU RA (3 khóa đang vận hành: KS24 → KS26)
   const mRow = document.getElementById('monthlyChartsRow');
   const m3Wrap = document.getElementById('chM3Wrap');
 
   if (activeCoh === 'ALL') {{
     mRow.style.display = 'grid';
-    const cAll = ['KS23', 'KS24', 'KS25', 'KS26'];
-    document.getElementById('chM1Title').textContent = '3. Tỷ lệ duy trì sĩ số theo tiến trình khóa (KS23 → KS26)';
+    const cAll = ['KS24', 'KS25', 'KS26'];
+    document.getElementById('chM1Title').textContent = '3. Tỷ lệ duy trì sĩ số (KS24 → KS26)';
     document.getElementById('chM1Note').textContent = 'Tỷ lệ sinh viên đang học trên tổng sinh viên đã nhập học theo khóa gốc';
     makeLineChart(
       'chM1', cAll,
       cAll.map(c => DATA.cohorts[c].ret.HN.retentionPct),
       cAll.map(c => DATA.cohorts[c].ret.HCM.retentionPct),
-      40, 105
+      60, 108
     );
 
-    const cAcad = ['KS24', 'KS25', 'KS26'];
-    document.getElementById('chM2Title').textContent = '4. Tỷ lệ qua môn chính thức từng khóa (KS24 → KS26)';
+    document.getElementById('chM2Title').textContent = '4. Tỷ lệ qua môn chính thức (KS24 → KS26)';
     document.getElementById('chM2Note').textContent = 'Tỷ lệ lượt môn đạt trên tổng lượt môn đã chốt điểm giữa Hà Nội và TP.HCM';
     makeGroupedBarChart(
-      'chM2', cAcad,
-      cAcad.map(c => DATA.cohorts[c].acad.HN.passPct),
-      cAcad.map(c => DATA.cohorts[c].acad.HCM.passPct),
-      105
+      'chM2', cAll,
+      cAll.map(c => DATA.cohorts[c].acad.HN.passPct),
+      cAll.map(c => DATA.cohorts[c].acad.HCM.passPct),
+      110
     );
 
     m3Wrap.className = 'chart-box-tall';
@@ -973,7 +1005,7 @@ function renderCharts() {{
 function buildCampusPanel(campusKey, title, hdrClass) {{
   const rows = [];
   if (activeCoh === 'ALL') {{
-    for (const co of ['KS23', 'KS24', 'KS25', 'KS26']) {{
+    for (const co of ['KS24', 'KS25', 'KS26']) {{
       const c = DATA.cohorts[co];
       const r = c.ret[campusKey], a = c.acad[campusKey], t = c.tiers[campusKey];
       const retCls = r.retentionPct < 75 ? ' txt-alert' : '';
@@ -1035,7 +1067,7 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
     <div class="campus-panel">
       <div class="campus-hdr ${{hdrClass}}">
         <span>Cơ sở ${{title}}</span>
-        <span style="font-weight:500;font-size:11.5px;opacity:0.9;">${{activeCoh === 'ALL' ? 'KS23 → KS26' : activeCoh}}</span>
+        <span style="font-weight:500;font-size:11.5px;opacity:0.9;">${{activeCoh === 'ALL' ? 'KS24 → KS26' : activeCoh}}</span>
       </div>
       <div class="tbl-wrap">
         <table>
@@ -1061,19 +1093,19 @@ function renderTablesAndSummary() {{
     activeCoh === 'ALL' ? '6. Chi tiết theo từng Cơ sở' : `6. Chi tiết Khóa ${{activeCoh}} theo Cơ sở và Ngành`;
   document.getElementById('tblNote').textContent =
     activeCoh === 'ALL'
-      ? 'Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS23 đến KS26'
+      ? 'Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS24 đến KS26'
       : 'Tách riêng Cụm Hà Nội và Cụm TP.HCM theo hai ngành CNTT và QTKD';
 
   document.getElementById('campusTables').innerHTML =
     buildCampusPanel('HN', 'Hà Nội', 'hn') + buildCampusPanel('HCM', 'TP.HCM', 'hcm');
 
-  const k23 = DATA.cohorts.KS23, k24 = DATA.cohorts.KS24, k25 = DATA.cohorts.KS25, k26 = DATA.cohorts.KS26;
+  const k24 = DATA.cohorts.KS24, k25 = DATA.cohorts.KS25, k26 = DATA.cohorts.KS26;
   const wAll = DATA.weeklyOps.ALL;
   if (activeCoh === 'ALL') {{
     document.getElementById('sumTitle').textContent = 'Tóm tắt thực trạng số liệu';
     document.getElementById('sumList').innerHTML = `
       <li><b>Chỉ số vận hành tuần hiện tại:</b><br/>Tỷ lệ đủ điều kiện dự thi đạt <b>${{pct(wAll.ALL.eligPct)}}</b> — Hà Nội <b>${{pct(wAll.HN.eligPct)}}</b>, TP.HCM <b>${{pct(wAll.HCM.eligPct)}}</b>.<br/>Tỷ lệ chuyên cần đạt chuẩn là <b>${{pct(wAll.ALL.ccOkPct)}}</b>; số sinh viên thuộc nhóm nguy cơ cao là <b>${{wAll.ALL.red}} SV</b> — Hà Nội <b>${{wAll.HN.red}} SV</b>, TP.HCM <b>${{wAll.HCM.red}} SV</b>.</li>
-      <li><b>Duy trì sĩ số theo tiến trình khóa:</b><br/>Tăng dần từ KS23 <b>${{pct(k23.ret.ALL.retentionPct)}}</b> lên KS24 <b>${{pct(k24.ret.ALL.retentionPct)}}</b>, KS25 <b>${{pct(k25.ret.ALL.retentionPct)}}</b> và KS26 <b>${{pct(k26.ret.ALL.retentionPct)}}</b>.</li>
+      <li><b>Tỷ lệ duy trì sĩ số 3 khóa đang vận hành:</b><br/>KS24 <b>${{pct(k24.ret.ALL.retentionPct)}}</b> → KS25 <b>${{pct(k25.ret.ALL.retentionPct)}}</b> → KS26 <b>${{pct(k26.ret.ALL.retentionPct)}}</b>.</li>
       <li><b>Chênh lệch chất lượng giữa hai cơ sở:</b><br/>Tại KS25, tỷ lệ học lực Khá – Giỏi của TP.HCM đạt <b>${{pct(k25.tiers.HCM.khaGioiPct)}}</b> so với Hà Nội <b>${{pct(k25.tiers.HN.khaGioiPct)}}</b>.<br/>Tại KS24, số sinh viên nợ từ 3 môn trở lên là <b>${{k24.acad.ALL.d3p}} SV</b> — Hà Nội <b>${{k24.acad.HN.d3p}} SV</b>, TP.HCM <b>${{k24.acad.HCM.d3p}} SV</b>.</li>
     `;
   }} else {{
@@ -1136,21 +1168,21 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
 
     s_all = data["summary"]["ALL"]["ret"]
     w_all = data["weeklyOps"]["ALL"]
-    k23, k24, k25, k26 = data["cohorts"]["KS23"], data["cohorts"]["KS24"], data["cohorts"]["KS25"], data["cohorts"]["KS26"]
+    k24, k25, k26 = data["cohorts"]["KS24"], data["cohorts"]["KS25"], data["cohorts"]["KS26"]
 
-    # Chart 1 (Line): Chu kỳ Tuần — Biến thiên Đủ điều kiện dự thi
+    # Chart 1 (Line): Chu kỳ Tuần — Tỷ lệ đủ điều kiện dự thi theo tuần
     el_trend_vals = []
     for pt in data["weeklyTrend"].get("ALL", []):
-        el_trend_vals.append({"date": pt["label"], "campus": "Hà Nội", "val": pt["hnElig"]})
-        el_trend_vals.append({"date": pt["label"], "campus": "TP.HCM", "val": pt["hcmElig"]})
+        el_trend_vals.append({"week": pt["label"], "campus": "Hà Nội", "val": pt["hnElig"]})
+        el_trend_vals.append({"week": pt["label"], "campus": "TP.HCM", "val": pt["hcmElig"]})
 
-    # Chart 2 (Line): Chu kỳ Tháng — Duy trì sĩ số theo tiến trình KS23 → KS26
+    # Chart 2 (Line): Chu kỳ Tháng — Tỷ lệ duy trì sĩ số (KS24 → KS26)
     ret_line_vals = []
-    for co in ("KS23", "KS24", "KS25", "KS26"):
+    for co in ("KS24", "KS25", "KS26"):
         ret_line_vals.append({"cohort": co, "campus": "Hà Nội", "val": data["cohorts"][co]["ret"]["HN"]["retentionPct"]})
         ret_line_vals.append({"cohort": co, "campus": "TP.HCM", "val": data["cohorts"][co]["ret"]["HCM"]["retentionPct"]})
 
-    # Chart 3 (Bar): Chu kỳ Tháng — Tỷ lệ qua môn từng khóa KS24 → KS26
+    # Chart 3 (Bar): Chu kỳ Tháng — Tỷ lệ qua môn chính thức (KS24 → KS26)
     pass_vals = []
     for co in ("KS24", "KS25", "KS26"):
         pass_vals.append({"cohort": co, "campus": "Hà Nội", "val": data["cohorts"][co]["acad"]["HN"]["passPct"]})
@@ -1194,15 +1226,15 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "line",
-                            "title": {"text": "1. Chu kỳ Tuần — Biến thiên tỷ lệ đủ điều kiện dự thi"},
+                            "title": {"text": "1. Chu kỳ Tuần — Tỷ lệ đủ điều kiện dự thi theo tuần"},
                             "data": {"values": el_trend_vals},
-                            "xField": "date",
+                            "xField": "week",
                             "yField": "val",
                             "seriesField": "campus",
                             "color": ["#1E293B", "#B91C1C"],
                             "legends": {"visible": True, "orient": "top"},
                             "point": {"visible": True},
-                            "label": {"visible": True},
+                            "label": {"visible": True, "overlap": {"hideOnHit": True}},
                         },
                     },
                     {
@@ -1210,7 +1242,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "line",
-                            "title": {"text": "2. Chu kỳ Tháng — Tỷ lệ duy trì sĩ số (KS23 → KS26)"},
+                            "title": {"text": "2. Chu kỳ Tháng — Tỷ lệ duy trì sĩ số (KS24 → KS26)"},
                             "data": {"values": ret_line_vals},
                             "xField": "cohort",
                             "yField": "val",
@@ -1218,7 +1250,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                             "color": ["#1E293B", "#B91C1C"],
                             "legends": {"visible": True, "orient": "top"},
                             "point": {"visible": True},
-                            "label": {"visible": True},
+                            "label": {"visible": True, "overlap": {"hideOnHit": True}},
                         },
                     },
                     {
@@ -1233,18 +1265,18 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                             "seriesField": "campus",
                             "color": ["#1E293B", "#B91C1C"],
                             "legends": {"visible": True, "orient": "top"},
-                            "label": {"visible": True},
+                            "label": {"visible": True, "overlap": {"hideOnHit": True}},
                         },
                     },
                     {
                         "tag": "markdown",
                         "content": (
-                            "**TÓM TẮT THỰC TRẠNG SỐ LIỆU**\n\n"
+                            "**TÓM TẮT THỰC TRẠNG SỐ LIỆU (KS24 – KS26)**\n\n"
                             f"**1. Vận hành tuần**\n"
                             f"• Đủ điều kiện dự thi: **{w_all['ALL']['eligPct']:.1f}%** — Hà Nội **{w_all['HN']['eligPct']:.1f}%**, TP.HCM **{w_all['HCM']['eligPct']:.1f}%**.\n"
                             f"• Chuyên cần đạt chuẩn: **{w_all['ALL']['ccOkPct']:.1f}%**; nhóm nguy cơ cao: **{w_all['ALL']['red']} SV** — Hà Nội **{w_all['HN']['red']} SV**, TP.HCM **{w_all['HCM']['red']} SV**.\n\n"
-                            f"**2. Duy trì sĩ số theo tiến trình khóa**\n"
-                            f"• KS23 **{k23['ret']['ALL']['retentionPct']:.1f}%** → KS24 **{k24['ret']['ALL']['retentionPct']:.1f}%** → KS25 **{k25['ret']['ALL']['retentionPct']:.1f}%** → KS26 **{k26['ret']['ALL']['retentionPct']:.1f}%**.\n\n"
+                            f"**2. Tỷ lệ duy trì sĩ số 3 khóa đang vận hành**\n"
+                            f"• KS24 **{k24['ret']['ALL']['retentionPct']:.1f}%** → KS25 **{k25['ret']['ALL']['retentionPct']:.1f}%** → KS26 **{k26['ret']['ALL']['retentionPct']:.1f}%**.\n\n"
                             f"**3. Kết quả học tập chốt theo tháng**\n"
                             f"• Học lực Khá – Giỏi KS25: Hà Nội **{k25['tiers']['HN']['khaGioiPct']:.1f}%**, TP.HCM **{k25['tiers']['HCM']['khaGioiPct']:.1f}%**.\n"
                             f"• Sinh viên nợ từ 3 môn trở lên tại KS24: **{k24['acad']['ALL']['d3p']} SV** — Hà Nội **{k24['acad']['HN']['d3p']} SV**, TP.HCM **{k24['acad']['HCM']['d3p']} SV**.\n\n"
