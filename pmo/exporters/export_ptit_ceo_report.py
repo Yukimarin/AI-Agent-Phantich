@@ -113,6 +113,9 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "bh": bh,
             "dc": dc,
             "retentionPct": _pct(act, tot),
+            "dropoutPct": _pct(bh, tot),
+            "reservePct": _pct(bl, tot),
+            "suspendedPct": _pct(dc, tot),
             "churnPct": _pct(bl + bh + dc, tot),
         }
 
@@ -326,7 +329,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     .badge-date {{ padding: 6px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; white-space: nowrap; }}
     .sec-title {{ font-size: 14px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.3px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }}
     .sec-title span {{ display: inline-block; width: 4px; height: 16px; background: var(--crimson); border-radius: 2px; }}
-    .kpi-grid {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
+    .kpi-grid {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }}
     .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; }}
     .kpi-lbl {{ font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; line-height: 1.35; }}
     .kpi-val {{ font-size: 26px; font-weight: 800; color: var(--text); margin: 8px 0 8px; }}
@@ -366,7 +369,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div class="badge-date" id="liveBadge">Cập nhật định kỳ</div>
   </div>
 
-  <div class="sec-title"><span></span>Phần I — 8 Chỉ số Trọng tâm Toàn Hệ PTIT</div>
+  <div class="sec-title"><span></span>Phần I — 6 Nhóm Chỉ số Trọng tâm Toàn Hệ PTIT</div>
   <div class="kpi-grid" id="kpiGrid"></div>
 
   <div class="sec-title"><span></span>Phần II — So sánh Giữa Cơ sở Hà Nội và TP.HCM</div>
@@ -424,9 +427,9 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
           <td>Phản ánh mức độ gắn bó của sinh viên theo từng khóa và hiệu quả công tác chăm sóc người học giữa hai cơ sở.</td>
         </tr>
         <tr>
-          <td><b>2. Biến động học vụ &amp; Nguy cơ dừng học</b></td>
-          <td>Tổng hợp số lượng bảo lưu, thôi học, đình chỉ.<br/>Nhóm nguy cơ dừng học kỳ này chỉ tính sinh viên nghỉ học thực tế trên 20% tổng số buổi (không còn đủ điều kiện dự thi).</td>
-          <td>Giúp nhận diện chính xác nhóm sinh viên cần hỗ trợ học vụ kịp thời, tránh nhầm lẫn với các trường hợp chỉ thiếu điểm quá trình tạm thời.</td>
+          <td><b>2. Thôi học thực &amp; Bảo lưu (Tách bạch)</b></td>
+          <td>Tách riêng <b>Tỷ lệ thôi học</b> (mất vĩnh viễn) và <b>Tỷ lệ bảo lưu</b> (nhóm có thể quay lại học).<br/>Kỳ này theo dõi thêm nhóm SV nghỉ thực tế trên 20% số buổi (không đủ điều kiện dự thi).</td>
+          <td>Giúp Ban Giám đốc phân biệt rõ lượng sinh viên mất hẳn với lượng sinh viên có thể chăm sóc để quay lại học.</td>
         </tr>
         <tr>
           <td><b>3. Tỷ lệ đạt môn lũy kế</b></td>
@@ -444,19 +447,14 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
           <td>Đánh giá chiều sâu chất lượng chuyên môn (tỷ lệ sinh viên Khá – Giỏi), không chỉ dừng ở mức đạt tối thiểu.</td>
         </tr>
         <tr>
-          <td><b>6. Ước tính đạt môn học kỳ hiện tại</b></td>
-          <td>Tính tổng hợp toàn hệ và theo cơ sở dựa trên lịch sử học tập và kết quả quá trình hiện hành (đã kiểm chứng độ lệch 5–7%).</td>
-          <td>Hỗ trợ Ban Giám đốc nắm sớm xu hướng kết quả cuối kỳ để chỉ đạo kế hoạch ôn tập, phụ đạo kịp thời.</td>
+          <td><b>6. Xu hướng học kỳ hiện tại &amp; Khảo sát ý kiến SV</b></td>
+          <td>Ước tính đạt môn toàn hệ/cơ sở (chỉ dùng tham khảo xu hướng, không dùng đánh giá kết quả cuối cùng) kèm kết quả khảo sát định kỳ (khi tỷ lệ tham gia ≥ 80%).</td>
+          <td>Hỗ trợ Ban Giám đốc nắm sớm xu hướng cuối kỳ và phản hồi thực tế của người học để ưu tiên nguồn lực hỗ trợ.</td>
         </tr>
-        <tr>
-          <td><b>7. Khảo thí &amp; Kỷ luật phòng thi</b></td>
-          <td>Thống kê toàn bộ ca thi đã kết thúc từ đầu tháng 11 đến nay trên hệ thống Khảo thí (biên bản xác nhận, vi phạm quy chế, sự cố kỹ thuật).</td>
-          <td>Theo dõi tính nghiêm minh trong thi cử và mức độ tuân thủ quy trình xác nhận biên bản của hội đồng coi thi.</td>
-        </tr>
-        <tr>
-          <td><b>8. Khảo sát ý kiến sinh viên</b></td>
-          <td>Tổng hợp phiếu khảo sát cuối kỳ (chỉ đưa vào báo cáo khi tỷ lệ sinh viên tham gia đạt từ 80% trở lên).</td>
-          <td>Ghi nhận trực tiếp phản hồi của người học về giảng dạy và cơ sở vật chất để ưu tiên phương án đầu tư.</td>
+        <tr style="background:#F8FAFC;">
+          <td><b>Đề xuất bổ sung kỳ tới</b></td>
+          <td>(1) Tiến độ chuẩn đầu ra Ngoại ngữ (Tiếng Anh / Tiếng Nhật).<br/>(2) Tỷ lệ Thực tập doanh nghiệp (OJT) đúng hạn &amp; Tốt nghiệp khóa KS23–KS24.</td>
+          <td>Hoàn thiện bức tranh đầu ra toàn diện của chương trình 4 năm, phục vụ trực tiếp mục tiêu tuyển sinh các khóa kế tiếp.</td>
         </tr>
       </tbody>
     </table>
@@ -492,12 +490,12 @@ function render() {{
       </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">2. Bảo lưu, thôi học &amp;<br/>Nguy cơ dừng học</div>
-      <div class="kpi-val" style="color:var(--crimson)">${{rAll.churnPct}}%</div>
+      <div class="kpi-lbl">2. Thôi học thực &amp; Bảo lưu<br/>(Tách bạch hai nhóm)</div>
+      <div class="kpi-val" style="color:var(--crimson)">${{rAll.dropoutPct}}% <span style="font-size:14px;font-weight:700;color:var(--warn)">(BL ${{rAll.reservePct}}%)</span></div>
       <div class="kpi-lines">
-        <div>Bảo lưu: <b>${{rAll.bl}}</b> · Thôi học: <b>${{rAll.bh}}</b> · Đình chỉ: <b>${{rAll.dc}}</b></div>
-        <div>Kỳ này nghỉ &gt;20% số buổi:</div>
-        <div><b>${{fAll.hardAbs20}} SV (${{fAll.hardAbs20Pct}}%)</b> không đủ ĐK thi</div>
+        <div>Thôi học (mất hẳn): <b>${{rAll.bh}} SV</b> (HN ${{rHN.bh}} · HCM ${{rHCM.bh}})</div>
+        <div>Bảo lưu (chờ quay lại): <b>${{rAll.bl}} SV</b> (HN ${{rHN.bl}} · HCM ${{rHCM.bl}})</div>
+        <div>Kỳ này nghỉ &gt;20% buổi: <b>${{fAll.hardAbs20}} SV (${{fAll.hardAbs20Pct}}%)</b></div>
       </div>
     </div>
     <div class="kpi">
@@ -528,30 +526,12 @@ function render() {{
       </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">6. Ước tính đạt môn<br/>Học kỳ hiện tại</div>
+      <div class="kpi-lbl">6. Xu hướng kỳ hiện tại &amp;<br/>Khảo sát ý kiến SV</div>
       <div class="kpi-val" style="color:var(--ok)">${{fAll.forecastPct}}%</div>
       <div class="kpi-lines">
-        <div>Hà Nội: <b>${{fHN.forecastPct}}%</b></div>
-        <div>TP.HCM: <b>${{fHCM.forecastPct}}%</b></div>
-        <div>CNTT: <b>${{CEO.forecast.CNTT.forecastPct}}%</b> · QTKD: <b>${{CEO.forecast.QTKD.forecastPct}}%</b></div>
-      </div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-lbl">7. Công tác Khảo thí<br/>(Tháng 11 – 12/2026)</div>
-      <div class="kpi-val" style="color:var(--warn)">${{kt.violations}} vụ</div>
-      <div class="kpi-lines">
-        <div>Tổng ca thi đã chốt: <b>${{kt.endedSessions}} ca</b></div>
-        <div>Vi phạm quy chế: <b>${{kt.violations}}</b> (${{kt.aiViolations}} dùng công cụ hỗ trợ)</div>
-        <div>Biên bản đã xác nhận: <b>${{kt.confirmedPct}}%</b> (${{kt.confirmedCount}}/${{kt.endedSessions}})</div>
-      </div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-lbl">8. Khảo sát ý kiến SV<br/>(Kỳ T12 — TP.HCM)</div>
-      <div class="kpi-val" style="color:var(--navy)">${{CEO.survey.responseRatePct}}%</div>
-      <div class="kpi-lines">
-        <div>Tham gia: <b>${{CEO.survey.responded}} / ${{CEO.survey.total}} SV</b></div>
-        <div>Đề xuất ưu tiên hàng đầu:</div>
-        <div>Nâng cấp WiFi/ổ điện &amp; phụ đạo môn khó</div>
+        <div>Ước tính đạt (tham khảo): HN <b>${{fHN.forecastPct}}%</b> · HCM <b>${{fHCM.forecastPct}}%</b></div>
+        <div>Khảo sát T12 HCM: <b>${{CEO.survey.responseRatePct}}%</b> (${{CEO.survey.responded}}/${{CEO.survey.total}} SV)</div>
+        <div>Ưu tiên: WiFi/ổ điện phòng học &amp; phụ đạo môn khó</div>
       </div>
     </div>
   `;
@@ -579,9 +559,9 @@ function render() {{
 
   document.getElementById('ceoTakeaways').innerHTML = `
     <li><b>Duy trì sĩ số cải thiện rõ ở khóa mới:</b> Khóa KS26 đạt <b>${{CEO.retention.byCohort.KS26.ALL.retentionPct}}%</b> (cao hơn KS25 ở mức <b>${{CEO.retention.byCohort.KS25.ALL.retentionPct}}%</b> và KS24 ở mức <b>${{CEO.retention.byCohort.KS24.ALL.retentionPct}}%</b>). Khoảng cách duy trì sĩ số giữa Hà Nội và TP.HCM hiện thu hẹp còn <b>${{(rHN.retentionPct - rHCM.retentionPct).toFixed(1)}}%</b>.</li>
-    <li><b>Chú ý chiều sâu chất lượng chuyên môn tại TP.HCM:</b> Dù tỷ lệ đạt môn lũy kế giữa hai cơ sở khá cân bằng (<b>${{aHN.passPct}}%</b> và <b>${{aHCM.passPct}}%</b>), tỷ lệ sinh viên đạt học lực <b>Khá – Giỏi</b> tại TP.HCM (<b>${{tHCM.khaGioiPct}}%</b>) đang thấp hơn Hà Nội <b>${{(tHN.khaGioiPct - tHCM.khaGioiPct).toFixed(1)}}%</b>. Đồng thời, ước tính đạt môn học kỳ hiện tại của khối CNTT TP.HCM ở mức <b>${{CEO.forecast.CNTT_HCM.forecastPct}}%</b>, cần tăng cường phụ đạo các môn lập trình chuyên sâu.</li>
-    <li><b>Siết chặt công tác giám sát và xác nhận biên bản thi:</b> Trong <b>${{kt.endedSessions}}</b> ca thi từ tháng 11 đến nay, mới có <b>${{kt.confirmedPct}}%</b> ca hoàn tất xác nhận biên bản và phát hiện <b>${{kt.violations}}</b> trường hợp vi phạm quy chế thi (chủ yếu do sử dụng công cụ bên ngoài). Đề xuất chuẩn hóa quy trình giám sát bắt buộc cho toàn bộ ca thi cuối kỳ.</li>
-    <li><b>Ưu tiên đầu tư cơ sở vật chất tại TP.HCM:</b> Theo khảo sát tháng 12 với <b>${{CEO.survey.responseRatePct}}%</b> sinh viên tham gia, hạ tầng phòng học (WiFi, ổ điện) là nội dung được phản ánh nhiều nhất, cần xử lý sớm để đảm bảo trải nghiệm học tập.</li>
+    <li><b>Tập trung chăm sóc nhóm bảo lưu để kéo quay lại học:</b> Toàn hệ hiện có <b>${{rAll.bl}} SV bảo lưu (${{rAll.reservePct}}%)</b> — lớn hơn số thôi học thực tế (<b>${{rAll.bh}} SV = ${{rAll.dropoutPct}}%</b>). Đây là nguồn giữ chân quan trọng cần có kịch bản chăm sóc trước kỳ học mới.</li>
+    <li><b>Nâng chiều sâu chất lượng chuyên môn tại TP.HCM:</b> Dù tỷ lệ đạt môn lũy kế giữa hai cơ sở cân bằng (<b>${{aHN.passPct}}%</b> và <b>${{aHCM.passPct}}%</b>), tỷ lệ sinh viên đạt học lực <b>Khá – Giỏi</b> tại TP.HCM (<b>${{tHCM.khaGioiPct}}%</b>) đang thấp hơn Hà Nội <b>${{(tHN.khaGioiPct - tHCM.khaGioiPct).toFixed(1)}}%</b>. Khối CNTT TP.HCM cần tăng cường phụ đạo các môn lập trình chuyên sâu.</li>
+    <li><b>Ưu tiên nâng cấp cơ sở vật chất phòng học tại TP.HCM:</b> Theo khảo sát tháng 12 với <b>${{CEO.survey.responseRatePct}}%</b> sinh viên tham gia, hạ tầng WiFi và ổ điện phòng học là nội dung được phản ánh nhiều nhất, cần xử lý sớm để đảm bảo trải nghiệm học tập.</li>
   `;
 
   const cohorts = ['KS23', 'KS24', 'KS25', 'KS26'];
@@ -756,17 +736,17 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                     {
                         "tag": "markdown",
                         "content": (
-                            "**I. TÌNH HÌNH SĨ SỐ VÀ TIẾN ĐỘ HỌC TẬP**\n"
+                            "**I. TÌNH HÌNH SĨ SỐ VÀ BIẾN ĐỘNG HỌC VỤ**\n"
                             f"• **Duy trì sĩ số khóa mới tốt:** Khóa KS26 đạt **{data['retention']['byCohort']['KS26']['ALL']['retentionPct']}%** (KS25: **{data['retention']['byCohort']['KS25']['ALL']['retentionPct']}%**, KS24: **{data['retention']['byCohort']['KS24']['ALL']['retentionPct']}%**).\n"
-                            f"• **Nhóm nguy cơ dừng học kỳ này:** Hiện có **{f_all['hardAbs20']} SV ({f_all['hardAbs20Pct']}%)** nghỉ quá 20% số buổi (không đủ điều kiện dự thi).\n"
-                            f"• **Tiến độ tích lũy:** **{a_all['onTrackPct']}%** sinh viên đi đúng tiến độ (nợ ≤2 môn); nhóm nợ từ 3 môn trở lên là **{a_all['d3p']} SV ({a_all['d3pPct']}%)**.\n\n"
-                            "**II. CHẤT LƯỢNG CHUYÊN MÔN VÀ KHẢO THÍ**\n"
-                            f"• **Chênh lệch học lực Khá – Giỏi:** TP.HCM (**{t_hcm['khaGioiPct']}%**) đang thấp hơn Hà Nội (**{t_hn['khaGioiPct']}%**) là **{round(t_hn['khaGioiPct'] - t_hcm['khaGioiPct'], 1)}%**; khối CNTT TP.HCM cần tăng cường phụ đạo môn lập trình chuyên sâu.\n"
-                            f"• **Công tác khảo thí (T11–T12):** Qua **{kt['endedSessions']}** ca thi, có **{kt['violations']}** biên bản vi phạm quy chế và mới xác nhận **{kt['confirmedPct']}%** biên bản ca thi — cần siết chặt kỷ luật coi thi.\n\n"
+                            f"• **Tách bạch thôi học và bảo lưu:** Thôi học thực tế là **{r_all['bh']} SV ({r_all['dropoutPct']}%)**; đang bảo lưu là **{r_all['bl']} SV ({r_all['reservePct']}%)** *(nhóm cần chăm sóc kéo quay lại học)*.\n"
+                            f"• **Nguy cơ dừng học kỳ này:** Hiện có **{f_all['hardAbs20']} SV ({f_all['hardAbs20Pct']}%)** nghỉ quá 20% số buổi.\n\n"
+                            "**II. CHẤT LƯỢNG CHUYÊN MÔN VÀ TIẾN ĐỘ HỌC TẬP**\n"
+                            f"• **Tiến độ tích lũy:** **{a_all['onTrackPct']}%** sinh viên đi đúng tiến độ (nợ ≤2 môn); nhóm nợ từ 3 môn trở lên là **{a_all['d3p']} SV ({a_all['d3pPct']}%)**.\n"
+                            f"• **Chênh lệch học lực Khá – Giỏi:** TP.HCM (**{t_hcm['khaGioiPct']}%**) đang thấp hơn Hà Nội (**{t_hn['khaGioiPct']}%**) là **{round(t_hn['khaGioiPct'] - t_hcm['khaGioiPct'], 1)}%**; khối CNTT TP.HCM cần tăng cường phụ đạo môn lập trình chuyên sâu.\n\n"
                             "**III. TRẢI NGHIỆM NGƯỜI HỌC VÀ HỒ SƠ HỌC VỤ**\n"
                             f"• **Khảo sát T12 tại TP.HCM ({data['survey']['responseRatePct']}% SV tham gia):** Đề xuất ưu tiên nâng cấp WiFi, ổ điện phòng học và hỗ trợ thực hành môn khó.\n"
                             f"• **Hoàn thiện hồ sơ học vụ:** Đạt **{cln['pct']}%** (`{cln['done']}/{cln['total']}` trường hợp; TP.HCM xong **100%**, Hà Nội còn **{cln['hnRemaining']}** hồ sơ).\n\n"
-                            "🔗 [Xem báo cáo chi tiết (8 chỉ số và bảng đối chiếu)](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
+                            "🔗 [Xem báo cáo chi tiết (6 nhóm chỉ số và bảng đối chiếu)](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
                         ),
                     },
                 ]

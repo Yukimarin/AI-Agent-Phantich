@@ -1,6 +1,6 @@
 {
   "weekCode": "Tuần 52/2026",
-  "generatedAt": "23/12/2026 00:33",
+  "generatedAt": "23/12/2026 07:53",
   "snapshotDate": "2026-12-22",
   "dataCleanup": {
     "done": 45,
@@ -17,6 +17,9 @@
       "bh": 77,
       "dc": 20,
       "retentionPct": 82.8,
+      "dropoutPct": 6.0,
+      "reservePct": 9.7,
+      "suspendedPct": 1.6,
       "churnPct": 17.2
     },
     "HN": {
@@ -26,6 +29,9 @@
       "bh": 48,
       "dc": 17,
       "retentionPct": 83.3,
+      "dropoutPct": 5.1,
+      "reservePct": 9.8,
+      "suspendedPct": 1.8,
       "churnPct": 16.7
     },
     "HCM": {
@@ -35,6 +41,9 @@
       "bh": 29,
       "dc": 3,
       "retentionPct": 81.2,
+      "dropoutPct": 8.5,
+      "reservePct": 9.4,
+      "suspendedPct": 0.9,
       "churnPct": 18.8
     },
     "byCohort": {
@@ -46,6 +55,9 @@
           "bh": 13,
           "dc": 3,
           "retentionPct": 56.1,
+          "dropoutPct": 22.8,
+          "reservePct": 15.8,
+          "suspendedPct": 5.3,
           "churnPct": 43.9
         },
         "HN": {
@@ -55,6 +67,9 @@
           "bh": 8,
           "dc": 0,
           "retentionPct": 68.1,
+          "dropoutPct": 17.0,
+          "reservePct": 14.9,
+          "suspendedPct": 0.0,
           "churnPct": 31.9
         },
         "HCM": {
@@ -64,6 +79,9 @@
           "bh": 5,
           "dc": 3,
           "retentionPct": 0.0,
+          "dropoutPct": 50.0,
+          "reservePct": 20.0,
+          "suspendedPct": 30.0,
           "churnPct": 100.0
         }
       },
@@ -75,6 +93,9 @@
           "bh": 32,
           "dc": 0,
           "retentionPct": 72.2,
+          "dropoutPct": 12.4,
+          "reservePct": 15.4,
+          "suspendedPct": 0.0,
           "churnPct": 27.8
         },
         "HN": {
@@ -84,6 +105,9 @@
           "bh": 20,
           "dc": 0,
           "retentionPct": 74.2,
+          "dropoutPct": 10.1,
+          "reservePct": 15.7,
+          "suspendedPct": 0.0,
           "churnPct": 25.8
         },
         "HCM": {
@@ -93,6 +117,9 @@
           "bh": 12,
           "dc": 0,
           "retentionPct": 65.6,
+          "dropoutPct": 19.7,
+          "reservePct": 14.8,
+          "suspendedPct": 0.0,
           "churnPct": 34.4
         }
       },
@@ -104,6 +131,9 @@
           "bh": 30,
           "dc": 17,
           "retentionPct": 80.8,
+          "dropoutPct": 5.3,
+          "reservePct": 10.9,
+          "suspendedPct": 3.0,
           "churnPct": 19.2
         },
         "HN": {
@@ -113,6 +143,9 @@
           "bh": 19,
           "dc": 17,
           "retentionPct": 79.8,
+          "dropoutPct": 4.6,
+          "reservePct": 11.5,
+          "suspendedPct": 4.1,
           "churnPct": 20.2
         },
         "HCM": {
@@ -122,6 +155,9 @@
           "bh": 11,
           "dc": 0,
           "retentionPct": 83.4,
+          "dropoutPct": 7.0,
+          "reservePct": 9.6,
+          "suspendedPct": 0.0,
           "churnPct": 16.6
         }
       },
@@ -133,6 +169,9 @@
           "bh": 2,
           "dc": 0,
           "retentionPct": 96.0,
+          "dropoutPct": 0.5,
+          "reservePct": 3.5,
+          "suspendedPct": 0.0,
           "churnPct": 4.0
         },
         "HN": {
@@ -142,6 +181,9 @@
           "bh": 1,
           "dc": 0,
           "retentionPct": 96.9,
+          "dropoutPct": 0.3,
+          "reservePct": 2.7,
+          "suspendedPct": 0.0,
           "churnPct": 3.1
         },
         "HCM": {
@@ -151,6 +193,9 @@
           "bh": 1,
           "dc": 0,
           "retentionPct": 93.8,
+          "dropoutPct": 0.9,
+          "reservePct": 5.3,
+          "suspendedPct": 0.0,
           "churnPct": 6.2
         }
       }
@@ -163,6 +208,9 @@
         "bh": 43,
         "dc": 17,
         "retentionPct": 79.7,
+        "dropoutPct": 6.0,
+        "reservePct": 11.9,
+        "suspendedPct": 2.4,
         "churnPct": 20.3
       },
       "CNTT_HCM": {
@@ -172,6 +220,9 @@
         "bh": 29,
         "dc": 3,
         "retentionPct": 79.9,
+        "dropoutPct": 9.1,
+        "reservePct": 10.0,
+        "suspendedPct": 0.9,
         "churnPct": 20.1
       },
       "QTKD_HN": {
@@ -181,6 +232,9 @@
         "bh": 5,
         "dc": 0,
         "retentionPct": 94.4,
+        "dropoutPct": 2.2,
+        "reservePct": 3.5,
+        "suspendedPct": 0.0,
         "churnPct": 5.6
       },
       "QTKD_HCM": {
@@ -190,6 +244,9 @@
         "bh": 0,
         "dc": 0,
         "retentionPct": 100.0,
+        "dropoutPct": 0.0,
+        "reservePct": 0.0,
+        "suspendedPct": 0.0,
         "churnPct": 0.0
       }
     }
