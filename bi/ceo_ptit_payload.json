@@ -1,7 +1,7 @@
 {
   "weekCode": "Tuần 52/2026",
   "monthCode": "Tháng 12/2026",
-  "generatedAt": "23/12/2026 13:50",
+  "generatedAt": "23/12/2026 15:56",
   "snapshotDate": "2026-12-23",
   "sourceDates": {
     "master": "09/12/2026",
@@ -162,6 +162,86 @@
         "ccOkPct": 91.7,
         "red": 23,
         "redPct": 21.3
+      }
+    }
+  },
+  "statusRisk": {
+    "ALL": {
+      "ALL": {
+        "total": 795,
+        "risk": 87,
+        "riskPct": 10.9,
+        "heavyAbs": 38,
+        "freqLeave": 38,
+        "chronic": 50
+      },
+      "HN": {
+        "total": 563,
+        "risk": 69,
+        "riskPct": 12.3,
+        "heavyAbs": 28,
+        "freqLeave": 29,
+        "chronic": 40
+      },
+      "HCM": {
+        "total": 232,
+        "risk": 18,
+        "riskPct": 7.8,
+        "heavyAbs": 10,
+        "freqLeave": 9,
+        "chronic": 10
+      }
+    },
+    "KS25": {
+      "ALL": {
+        "total": 415,
+        "risk": 55,
+        "riskPct": 13.3,
+        "heavyAbs": 22,
+        "freqLeave": 38,
+        "chronic": 18
+      },
+      "HN": {
+        "total": 291,
+        "risk": 42,
+        "riskPct": 14.4,
+        "heavyAbs": 14,
+        "freqLeave": 29,
+        "chronic": 13
+      },
+      "HCM": {
+        "total": 124,
+        "risk": 13,
+        "riskPct": 10.5,
+        "heavyAbs": 8,
+        "freqLeave": 9,
+        "chronic": 5
+      }
+    },
+    "KS26": {
+      "ALL": {
+        "total": 380,
+        "risk": 32,
+        "riskPct": 8.4,
+        "heavyAbs": 16,
+        "freqLeave": 0,
+        "chronic": 32
+      },
+      "HN": {
+        "total": 272,
+        "risk": 27,
+        "riskPct": 9.9,
+        "heavyAbs": 14,
+        "freqLeave": 0,
+        "chronic": 27
+      },
+      "HCM": {
+        "total": 108,
+        "risk": 5,
+        "riskPct": 4.6,
+        "heavyAbs": 2,
+        "freqLeave": 0,
+        "chronic": 5
       }
     }
   },
