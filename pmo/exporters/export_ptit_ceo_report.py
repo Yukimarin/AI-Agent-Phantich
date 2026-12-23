@@ -198,8 +198,15 @@ def _build_academic_status_risk(
     return out
 
 
-def _build_weekly_ops(rf: dict[str, Any]) -> dict[str, Any]:
-    """Tổng hợp chỉ số vận hành tuần hiện tại (Đủ ĐK dự thi · Chuyên cần đạt chuẩn · SV nguy cơ cao)."""
+def _build_weekly_ops(
+    rf: dict[str, Any],
+    s360: list[dict[str, Any]],
+    master_coh_by_code: dict[str, str],
+    master_coh_by_name: dict[str, str],
+    master_st_by_code: dict[str, str],
+    master_st_by_name: dict[str, str],
+) -> dict[str, Any]:
+    """Tổng hợp chỉ số vận hành cho đủ cả 3 khóa (KS24, KS25, KS26) và tổng hệ."""
     buckets: dict[tuple[str, str], dict[str, float]] = defaultdict(
         lambda: {"total": 0.0, "elig": 0.0, "red": 0.0, "cc_ok_weighted": 0.0}
     )
@@ -218,6 +225,36 @@ def _build_weekly_ops(rf: dict[str, Any]) -> dict[str, Any]:
             buckets[k]["red"] += red
             buckets[k]["cc_ok_weighted"] += cc_ok * tot
 
+    # Bổ sung KS24 từ môn học gần nhất trong students_360 (chỉ tính SV đang học) để giao diện đồng nhất 100%
+    seen_k24: set[str] = set()
+    for s in s360:
+        sc = str(s.get("studentCode") or "").strip().upper()
+        nm = _norm_name(str(s.get("fullName") or ""))
+        coh = master_coh_by_code.get(sc) or master_coh_by_name.get(nm) or _parse_cohort(sc) or str(s.get("cohort") or "").upper()
+        if coh != "KS24":
+            continue
+        m_st = master_st_by_code.get(sc) or master_st_by_name.get(nm)
+        if m_st and m_st != "DANG_HOC":
+            continue
+        if not m_st and str(s.get("status") or "").upper() != "ĐANG HỌC":
+            continue
+        uid = sc or nm
+        if uid in seen_k24:
+            continue
+        seen_k24.add(uid)
+        camp = "HCM" if "HCM" in str(s.get("campus") or s.get("mainClass") or "").upper() else "HN"
+        cs = s.get("courses") or []
+        abs_rates = [float(c["absenceRate"]) for c in cs if isinstance(c.get("absenceRate"), (int, float))]
+        if not abs_rates:
+            continue
+        last_abs = abs_rates[-1]
+        is_elig = 1.0 if last_abs <= 20.0 else 0.0
+        cc_ok = max(0.0, 100.0 - last_abs)
+        for k in (("KS24", "ALL"), ("KS24", camp)):
+            buckets[k]["total"] += 1.0
+            buckets[k]["elig"] += is_elig
+            buckets[k]["cc_ok_weighted"] += cc_ok
+
     def pack(coh: str, camp: str) -> dict[str, Any] | None:
         b = buckets.get((coh, camp))
         if not b or b["total"] <= 0:
@@ -235,7 +272,7 @@ def _build_weekly_ops(rf: dict[str, Any]) -> dict[str, Any]:
         }
 
     out: dict[str, Any] = {}
-    for coh in ("ALL", "KS25", "KS26"):
+    for coh in ("ALL", "KS24", "KS25", "KS26"):
         out[coh] = {
             "ALL": pack(coh, "ALL"),
             "HN": pack(coh, "HN"),
@@ -526,7 +563,7 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "HN": {"ret": pack_ret(("ALL", "HN", "ALL")), "acad": pack_acad(("ALL", "HN", "ALL")), "tiers": pack_tier(("ALL", "HN", "ALL"))},
             "HCM": {"ret": pack_ret(("ALL", "HCM", "ALL")), "acad": pack_acad(("ALL", "HCM", "ALL")), "tiers": pack_tier(("ALL", "HCM", "ALL"))},
         },
-        "weeklyOps": _build_weekly_ops(rf),
+        "weeklyOps": _build_weekly_ops(rf, s360, master_coh_by_code, master_coh_by_name, master_st_by_code, master_st_by_name),
         "statusRisk": _build_academic_status_risk(rf, s360, master_coh_by_code, master_coh_by_name, master_st_by_code, master_st_by_name),
         "weeklyTrend": _build_weekly_trend(),
         "cohorts": by_cohort,
@@ -771,7 +808,7 @@ function renderKpis() {{
   const wGrid = document.getElementById('kpiWeekly');
   const mGrid = document.getElementById('kpiMonthly');
 
-  const hasWeekly = (activeCoh === 'ALL' || activeCoh === 'KS25' || activeCoh === 'KS26') && DATA.weeklyOps[activeCoh] && DATA.weeklyOps[activeCoh].ALL;
+  const hasWeekly = DATA.weeklyOps[activeCoh] && DATA.weeklyOps[activeCoh].ALL;
 
   if (hasWeekly) {{
     wHead.style.display = 'flex';
@@ -1081,6 +1118,8 @@ function renderCharts() {{
     destroyChart('chW2');
   }}
 
+  const hasWCharts = trend.length >= 2;
+  const nOff = hasWCharts ? 2 : 0;
   // TẦNG II: CHẤT LƯỢNG ĐÀO TẠO & ĐẦU RA (3 khóa đang vận hành: KS24 → KS26)
   const mRow = document.getElementById('monthlyChartsRow');
   const m3Wrap = document.getElementById('chM3Wrap');
@@ -1088,7 +1127,7 @@ function renderCharts() {{
   if (activeCoh === 'ALL') {{
     mRow.style.display = 'grid';
     const cAll = ['KS24', 'KS25', 'KS26'];
-    document.getElementById('chM1Title').textContent = '3. Tỷ lệ duy trì sĩ số (KS24 → KS26)';
+    document.getElementById('chM1Title').textContent = `${{nOff + 1}}. Tỷ lệ duy trì sĩ số (KS24 → KS26)`;
     document.getElementById('chM1Note').textContent = 'Tỷ lệ sinh viên đang học trên tổng sinh viên đã nhập học theo khóa gốc';
     makeLineChart(
       'chM1', cAll,
@@ -1097,7 +1136,7 @@ function renderCharts() {{
       60, 108
     );
 
-    document.getElementById('chM2Title').textContent = '4. Tỷ lệ qua môn chính thức (KS24 → KS26)';
+    document.getElementById('chM2Title').textContent = `${{nOff + 2}}. Tỷ lệ qua môn chính thức (KS24 → KS26)`;
     document.getElementById('chM2Note').textContent = 'Tỷ lệ lượt môn đạt trên tổng lượt môn đã chốt điểm giữa Hà Nội và TP.HCM';
     makeGroupedBarChart(
       'chM2', cAll,
@@ -1106,7 +1145,7 @@ function renderCharts() {{
       110
     );
 
-    document.getElementById('chM4Title').textContent = '5. Số lượng Bảo lưu, Thôi học và Dự báo nguy cơ học vụ';
+    document.getElementById('chM4Title').textContent = `${{nOff + 3}}. Số lượng Bảo lưu, Thôi học và Dự báo nguy cơ học vụ`;
     document.getElementById('chM4Note').textContent = 'Tổng hợp số sinh viên bảo lưu, thôi học thực tế và dự báo nguy cơ học vụ theo từng khóa và toàn hệ';
     const cList = ['KS24', 'KS25', 'KS26'];
     const srFor = (co) => (DATA.statusRisk[co] && DATA.statusRisk[co].ALL) ? DATA.statusRisk[co].ALL.risk : 0;
@@ -1117,7 +1156,7 @@ function renderCharts() {{
     ]);
 
     m3Wrap.className = 'chart-box-tall';
-    document.getElementById('chM3Title').textContent = '6. Cơ cấu học lực từng khóa theo cơ sở (KS24 → KS26)';
+    document.getElementById('chM3Title').textContent = `${{nOff + 4}}. Cơ cấu học lực từng khóa theo cơ sở (KS24 → KS26)`;
     document.getElementById('chM3Note').textContent = 'Tỷ trọng 4 mức Giỏi, Khá, Trung bình và Yếu trên thang 100% tính từ điểm thi và đồ án';
     const rowSpecs = [
       ['KS24 · Hà Nội', DATA.cohorts.KS24.tiers.HN],
@@ -1137,7 +1176,7 @@ function renderCharts() {{
     const c = DATA.cohorts[activeCoh];
     if (c.acad.ALL && c.tiers.ALL) {{
       mRow.style.display = 'grid';
-      document.getElementById('chM1Title').textContent = `3. Đối chiếu 3 chỉ số đầu ra Khóa ${{activeCoh}}`;
+      document.getElementById('chM1Title').textContent = `${{nOff + 1}}. Đối chiếu 3 chỉ số đầu ra Khóa ${{activeCoh}}`;
       document.getElementById('chM1Note').textContent = 'So sánh trực diện Hà Nội và TP.HCM về duy trì sĩ số, qua môn và học lực Khá – Giỏi';
       makeGroupedBarChart(
         'chM1', ['Duy trì sĩ số', 'Tỷ lệ qua môn', 'Học lực Khá – Giỏi'],
@@ -1146,7 +1185,7 @@ function renderCharts() {{
         110
       );
 
-      document.getElementById('chM2Title').textContent = `4. Tỷ lệ qua môn theo ngành Khóa ${{activeCoh}}`;
+      document.getElementById('chM2Title').textContent = `${{nOff + 2}}. Tỷ lệ qua môn theo ngành Khóa ${{activeCoh}}`;
       document.getElementById('chM2Note').textContent = 'Đối chiếu ngành CNTT và ngành QTKD giữa hai cơ sở';
       const mLbls = [], mHN = [], mHCM = [];
       for (const mj of ['CNTT', 'QTKD']) {{
@@ -1160,7 +1199,7 @@ function renderCharts() {{
       makeGroupedBarChart('chM2', mLbls, mHN, mHCM, 110);
 
       const srC = DATA.statusRisk[activeCoh];
-      document.getElementById('chM4Title').textContent = `5. Bảo lưu, Thôi học và Dự báo nguy cơ Khóa ${{activeCoh}}`;
+      document.getElementById('chM4Title').textContent = `${{nOff + 3}}. Bảo lưu, Thôi học và Dự báo nguy cơ Khóa ${{activeCoh}}`;
       document.getElementById('chM4Note').textContent = 'Đối chiếu số lượng giữa cơ sở Hà Nội, TP.HCM và tổng khóa';
       makeCountBarChart('chM4', ['Hà Nội', 'TP.HCM', `Tổng ${{activeCoh}}`], [
         {{ label: 'Đang bảo lưu', data: [c.ret.HN.bl, c.ret.HCM.bl, c.ret.ALL.bl], backgroundColor: '#94A3B8', borderRadius: 4, maxBarThickness: 32 }},
@@ -1169,7 +1208,7 @@ function renderCharts() {{
       ]);
 
       m3Wrap.className = 'chart-box-sm';
-      document.getElementById('chM3Title').textContent = `6. Cơ cấu học lực Khóa ${{activeCoh}}`;
+      document.getElementById('chM3Title').textContent = `${{nOff + 4}}. Cơ cấu học lực Khóa ${{activeCoh}}`;
       document.getElementById('chM3Note').textContent = 'Tỷ trọng 4 mức học lực trên thang 100% giữa hai cơ sở';
       makeStackedHorizontalBar('chM3', ['Cơ sở Hà Nội', 'Cơ sở TP.HCM'], [
         {{ label: 'Giỏi', data: [c.tiers.HN.gioiPct, c.tiers.HCM.gioiPct], backgroundColor: '#0F172A', labelColor: '#FFFFFF', barThickness: 26 }},
@@ -1293,8 +1332,10 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
 }}
 
 function renderTablesAndSummary() {{
+  const hasWCharts = (DATA.weeklyTrend[activeCoh] || []).length >= 2;
+  const tblNum = hasWCharts ? 7 : 5;
   document.getElementById('tblTitle').textContent =
-    activeCoh === 'ALL' ? '7. Chi tiết theo từng Cơ sở' : `7. Chi tiết Khóa ${{activeCoh}} theo Cơ sở và Ngành`;
+    activeCoh === 'ALL' ? `${{tblNum}}. Chi tiết theo từng Cơ sở` : `${{tblNum}}. Chi tiết Khóa ${{activeCoh}} theo Cơ sở và Ngành`;
   document.getElementById('tblNote').textContent =
     activeCoh === 'ALL'
       ? 'Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS24 đến KS26'
