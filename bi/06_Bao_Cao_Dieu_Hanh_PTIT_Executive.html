@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Báo Cáo Tình Hình Đào Tạo Hệ Đại Học PTIT — Theo Từng Khóa</title>
+  <title>Báo Cáo Tuần Hệ Đại Học PTIT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -17,74 +17,60 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 20px 18px 48px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 18px 48px; }
     .hdr { background: var(--card); border: 1px solid var(--border); border-top: 4px solid var(--crimson); border-radius: 14px; padding: 18px 22px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
     .hdr h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--navy); }
-    .hdr-sub { font-size: 12.5px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+    .hdr-sub { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
     .badge-date { padding: 6px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .headcount-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
-    .hc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
-    .hc-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .hc-val { font-size: 19px; font-weight: 800; color: var(--navy); margin-top: 2px; }
     .filter-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; position: sticky; top: 8px; z-index: 20; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
     .seg { display: inline-flex; gap: 6px; flex-wrap: wrap; }
     .seg button { border: 1px solid var(--border); background: #F8FAFC; color: var(--text); font-family: inherit; font-size: 12.5px; font-weight: 700; padding: 7px 14px; border-radius: 8px; cursor: pointer; transition: all .15s; }
     .seg button:hover { border-color: var(--navy); }
     .seg button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .filter-hint { font-size: 12px; color: var(--muted); }
-    .sec-title { font-size: 14px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.3px; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
-    .sec-title span { display: inline-block; width: 4px; height: 16px; background: var(--crimson); border-radius: 2px; }
-    .cohort-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .c-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
+    .seg-sm button { font-size: 11.5px; padding: 5px 10px; }
+    .cohort-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .c-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color .15s, box-shadow .15s; }
     .c-card:hover { border-color: var(--navy); box-shadow: 0 4px 12px rgba(27,54,93,0.08); }
-    .c-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .c-top { display: flex; justify-content: space-between; align-items: baseline; }
     .c-name { font-size: 16px; font-weight: 800; color: var(--navy); }
-    .c-stage { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-    .c-big { font-size: 26px; font-weight: 800; margin: 10px 0 2px; }
-    .c-big-lbl { font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-    .c-lines { font-size: 12px; color: var(--muted); border-top: 1px solid #F1F5F9; padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }
+    .c-stage { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .c-big { font-size: 28px; font-weight: 800; margin: 10px 0 2px; }
+    .c-big-lbl { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+    .c-lines { font-size: 12.5px; border-top: 1px solid #F1F5F9; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
     .m-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
     .m-row span { color: var(--muted); }
     .m-row b { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
-    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }
-    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; line-height: 1.35; }
-    .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 8px 0 6px; }
-    .kpi-lines { font-size: 12px; color: var(--muted); border-top: 1px solid #F1F5F9; padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; min-width: 0; }
-    .card h3 { margin: 0 0 4px; font-size: 14.5px; font-weight: 800; color: var(--navy); }
-    .card .note { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .card h3 { margin: 0; font-size: 14.5px; font-weight: 800; color: var(--navy); }
+    .card .note { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .chart-box { position: relative; height: 290px; width: 100%; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     th { background: #F8FAFC; color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; padding: 10px 8px; border-bottom: 2px solid var(--border); text-align: left; }
-    td { padding: 9px 8px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.45; }
+    td { padding: 10px 8px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.5; }
     .r { text-align: right; font-variant-numeric: tabular-nums; }
-    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; }
     .p-ok { background: var(--ok-bg); color: var(--ok); }
     .p-warn { background: var(--warn-bg); color: var(--warn); }
     .p-bad { background: var(--bad-bg); color: var(--bad); }
-    .summary-box { background: #FFF8F8; border: 1px solid #FECDD3; border-left: 4px solid var(--crimson); border-radius: 10px; padding: 14px 18px; margin-top: 14px; }
+    .summary-box { background: #FFF8F8; border: 1px solid #FECDD3; border-left: 4px solid var(--crimson); border-radius: 10px; padding: 14px 18px; margin-top: 16px; }
     .summary-box h4 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; color: var(--crimson); }
-    .summary-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.7; color: var(--text); }
+    .summary-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.75; color: var(--text); }
     .summary-list li { margin-bottom: 6px; }
-    @media (max-width: 1024px) { .cohort-grid, .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .headcount-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (max-width: 720px) { .cohort-grid, .kpi-grid-4, .grid-2 { grid-template-columns: 1fr; } .headcount-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 980px) { .cohort-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 720px) { .cohort-grid, .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hdr">
     <div>
-      <h1>BÁO CÁO TÌNH HÌNH ĐÀO TẠO HỆ ĐẠI HỌC PTIT</h1>
-      <div class="hdr-sub" id="hdrMeta">
-        Tổng quan theo từng khóa đào tạo và đối chiếu cơ sở Hà Nội – TP.HCM
-      </div>
+      <h1>BÁO CÁO TUẦN HỆ ĐẠI HỌC PTIT</h1>
+      <div class="hdr-sub" id="hdrMeta">Đang tải dữ liệu...</div>
     </div>
     <div class="badge-date" id="liveBadge">Cập nhật định kỳ</div>
   </div>
-
-  <div class="headcount-bar" id="headcountBar"></div>
 
   <div class="filter-bar">
     <div class="seg" id="segCohort">
@@ -94,36 +80,45 @@
       <button data-coh="KS24">Khóa KS24</button>
       <button data-coh="KS23">Khóa KS23</button>
     </div>
-    <div class="filter-hint" id="filterHint">Chọn từng khóa để xem chi tiết Hà Nội – TP.HCM và CNTT – QTKD</div>
+    <div style="font-size:12px;color:var(--muted);">Số liệu tính theo khóa gốc nhập học</div>
   </div>
 
-  <div class="sec-title"><span></span><div id="sec1Title">Phần I — Tình hình theo từng khóa đào tạo</div></div>
-  <div id="cardsContainer"></div>
+  <div class="cohort-grid" id="cardsGrid"></div>
 
-  <div class="sec-title"><span></span><div id="sec2Title">Phần II — Đối chiếu cơ sở Hà Nội và TP.HCM</div></div>
   <div class="grid-2">
     <div class="card">
-      <h3 id="ch1Title">1. Tỷ lệ duy trì sĩ số từng khóa</h3>
-      <div class="note" id="ch1Note">So sánh cơ sở Hà Nội và TP.HCM trên mức chung của từng khóa</div>
+      <div class="card-head">
+        <div>
+          <h3 id="ch1Title">1. Cơ cấu sĩ số từng khóa gốc</h3>
+          <div class="note" id="ch1Note">Tách bạch học đúng khóa, học xuống khóa, bảo lưu và thôi học</div>
+        </div>
+      </div>
       <div class="chart-box"><canvas id="ch1"></canvas></div>
     </div>
     <div class="card">
-      <h3 id="ch2Title">2. Tỷ lệ học lực Khá – Giỏi từng khóa</h3>
-      <div class="note" id="ch2Note">Tổng hợp từ điểm thi và đồ án các học phần đã hoàn thành</div>
+      <div class="card-head">
+        <div>
+          <h3 id="ch2Title">2. So sánh Hà Nội và TP.HCM</h3>
+          <div class="note" id="ch2Note">Chọn chỉ số để đối chiếu trực tiếp hai cơ sở</div>
+        </div>
+        <div class="seg seg-sm" id="segMetric">
+          <button class="active" data-m="ret">Duy trì sĩ số</button>
+          <button data-m="pass">Đạt môn</button>
+          <button data-m="kg">Khá – Giỏi</button>
+        </div>
+      </div>
       <div class="chart-box"><canvas id="ch2"></canvas></div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:14px;">
-    <h3 id="tblTitle">3. Bảng đối chiếu theo Khóa và Cơ sở</h3>
-    <div class="note" id="tblNote">Số liệu học tập tính trên các học phần đã chốt điểm chính thức</div>
+  <div class="card">
+    <h3 id="tblTitle">3. Bảng tổng hợp theo Khóa gốc và Cơ sở</h3>
     <table>
       <thead id="tblHead"></thead>
       <tbody id="tblBody"></tbody>
     </table>
-
     <div class="summary-box">
-      <h4 id="sumTitle">Nhận định chính theo từng khóa</h4>
+      <h4 id="sumTitle">Điểm chính cần lưu ý</h4>
       <ul class="summary-list" id="sumList"></ul>
     </div>
   </div>
@@ -131,8 +126,9 @@
 
 <script>
 Chart.register(ChartDataLabels);
-const DATA = {"weekCode": "Tuần 52/2026", "generatedAt": "23/12/2026 09:16", "snapshotDate": "2026-12-22", "headcount": {"ALL": {"total": 1287, "active": 1065, "bl": 125, "bh": 77, "dc": 20, "retentionPct": 82.8, "dropoutPct": 6.0, "reservePct": 9.7}, "HN": {"total": 946, "active": 788, "bl": 93, "bh": 48, "dc": 17, "retentionPct": 83.3, "dropoutPct": 5.1, "reservePct": 9.8}, "HCM": {"total": 341, "active": 277, "bl": 32, "bh": 29, "dc": 3, "retentionPct": 81.2, "dropoutPct": 8.5, "reservePct": 9.4}}, "dataCleanup": {"done": 45, "total": 51, "pct": 88.2, "hcmDonePct": 100.0, "hnRemaining": 6}, "cohorts": {"KS26": {"stage": "Năm 1", "focus": "Duy trì sĩ số năm đầu và kết quả học kỳ nền tảng", "ret": {"ALL": {"total": 404, "active": 388, "bl": 14, "bh": 2, "dc": 0, "retentionPct": 96.0, "dropoutPct": 0.5, "reservePct": 3.5}, "HN": {"total": 291, "active": 282, "bl": 8, "bh": 1, "dc": 0, "retentionPct": 96.9, "dropoutPct": 0.3, "reservePct": 2.7}, "HCM": {"total": 113, "active": 106, "bl": 6, "bh": 1, "dc": 0, "retentionPct": 93.8, "dropoutPct": 0.9, "reservePct": 5.3}, "CNTT_HN": {"total": 158, "active": 152, "bl": 5, "bh": 1, "dc": 0, "retentionPct": 96.2, "dropoutPct": 0.6, "reservePct": 3.2}, "CNTT_HCM": {"total": 91, "active": 84, "bl": 6, "bh": 1, "dc": 0, "retentionPct": 92.3, "dropoutPct": 1.1, "reservePct": 6.6}, "QTKD_HN": {"total": 133, "active": 130, "bl": 3, "bh": 0, "dc": 0, "retentionPct": 97.7, "dropoutPct": 0.0, "reservePct": 2.3}, "QTKD_HCM": {"total": 22, "active": 22, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 100.0, "dropoutPct": 0.0, "reservePct": 0.0}}, "acad": {"ALL": {"sv": 400, "passPct": 78.5, "d0Pct": 59.8, "d12Pct": 31.0, "d3p": 37, "d3pPct": 9.2, "onTrackPct": 90.8}, "HN": {"sv": 286, "passPct": 78.1, "d0Pct": 59.8, "d12Pct": 29.7, "d3p": 30, "d3pPct": 10.5, "onTrackPct": 89.5}, "HCM": {"sv": 114, "passPct": 80.1, "d0Pct": 59.6, "d12Pct": 34.2, "d3p": 7, "d3pPct": 6.1, "onTrackPct": 93.9}, "CNTT_HN": {"sv": 153, "passPct": 80.5, "d0Pct": 61.4, "d12Pct": 33.3, "d3p": 8, "d3pPct": 5.2, "onTrackPct": 94.8}, "CNTT_HCM": {"sv": 90, "passPct": 74.7, "d0Pct": 52.2, "d12Pct": 40.0, "d3p": 7, "d3pPct": 7.8, "onTrackPct": 92.2}, "QTKD_HN": {"sv": 133, "passPct": 76.6, "d0Pct": 57.9, "d12Pct": 25.6, "d3p": 22, "d3pPct": 16.5, "onTrackPct": 83.5}, "QTKD_HCM": {"sv": 24, "passPct": 96.7, "d0Pct": 87.5, "d12Pct": 12.5, "d3p": 0, "d3pPct": 0.0, "onTrackPct": 100.0}}, "tiers": {"ALL": {"n": 398, "gioiPct": 1.3, "khaPct": 13.3, "khaGioiPct": 14.6, "tbPct": 65.8, "yeuPct": 19.6}, "HN": {"n": 286, "gioiPct": 0.7, "khaPct": 11.9, "khaGioiPct": 12.6, "tbPct": 67.1, "yeuPct": 20.3}, "HCM": {"n": 112, "gioiPct": 2.7, "khaPct": 17.0, "khaGioiPct": 19.6, "tbPct": 62.5, "yeuPct": 17.9}, "CNTT_HN": {"n": 153, "gioiPct": 1.3, "khaPct": 13.1, "khaGioiPct": 14.4, "tbPct": 55.6, "yeuPct": 30.1}, "CNTT_HCM": {"n": 90, "gioiPct": 3.3, "khaPct": 14.4, "khaGioiPct": 17.8, "tbPct": 61.1, "yeuPct": 21.1}, "QTKD_HN": {"n": 133, "gioiPct": 0.0, "khaPct": 10.5, "khaGioiPct": 10.5, "tbPct": 80.5, "yeuPct": 9.0}, "QTKD_HCM": {"n": 22, "gioiPct": 0.0, "khaPct": 27.3, "khaGioiPct": 27.3, "tbPct": 68.2, "yeuPct": 4.5}}, "fc": {"ALL": {"classes": 10, "n": 380, "forecastPct": 84.9, "hardAbs20": 31, "hardAbs20Pct": 8.2}, "HN": {"classes": 7, "n": 272, "forecastPct": 85.0, "hardAbs20": 27, "hardAbs20Pct": 9.9}, "HCM": {"classes": 3, "n": 108, "forecastPct": 84.7, "hardAbs20": 4, "hardAbs20Pct": 3.7}, "CNTT_HN": {"classes": 4, "n": 144, "forecastPct": 88.2, "hardAbs20": 4, "hardAbs20Pct": 2.8}, "CNTT_HCM": {"classes": 2, "n": 86, "forecastPct": 81.4, "hardAbs20": 4, "hardAbs20Pct": 4.7}, "QTKD_HN": {"classes": 3, "n": 128, "forecastPct": 81.3, "hardAbs20": 23, "hardAbs20Pct": 18.0}, "QTKD_HCM": {"classes": 1, "n": 22, "forecastPct": 97.7, "hardAbs20": 0, "hardAbs20Pct": 0.0}}}, "KS25": {"stage": "Năm 2", "focus": "Chất lượng chuyên ngành giữa Hà Nội và TP.HCM", "ret": {"ALL": {"total": 567, "active": 458, "bl": 62, "bh": 30, "dc": 17, "retentionPct": 80.8, "dropoutPct": 5.3, "reservePct": 10.9}, "HN": {"total": 410, "active": 327, "bl": 47, "bh": 19, "dc": 17, "retentionPct": 79.8, "dropoutPct": 4.6, "reservePct": 11.5}, "HCM": {"total": 157, "active": 131, "bl": 15, "bh": 11, "dc": 0, "retentionPct": 83.4, "dropoutPct": 7.0, "reservePct": 9.6}, "CNTT_HN": {"total": 312, "active": 239, "bl": 42, "bh": 14, "dc": 17, "retentionPct": 76.6, "dropoutPct": 4.5, "reservePct": 13.5}, "CNTT_HCM": {"total": 157, "active": 131, "bl": 15, "bh": 11, "dc": 0, "retentionPct": 83.4, "dropoutPct": 7.0, "reservePct": 9.6}, "QTKD_HN": {"total": 98, "active": 88, "bl": 5, "bh": 5, "dc": 0, "retentionPct": 89.8, "dropoutPct": 5.1, "reservePct": 5.1}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "dropoutPct": 0.0, "reservePct": 0.0}}, "acad": {"ALL": {"sv": 585, "passPct": 74.1, "d0Pct": 21.7, "d12Pct": 28.7, "d3p": 290, "d3pPct": 49.6, "onTrackPct": 50.4}, "HN": {"sv": 438, "passPct": 74.3, "d0Pct": 22.4, "d12Pct": 26.9, "d3p": 222, "d3pPct": 50.7, "onTrackPct": 49.3}, "HCM": {"sv": 147, "passPct": 73.7, "d0Pct": 19.7, "d12Pct": 34.0, "d3p": 68, "d3pPct": 46.3, "onTrackPct": 53.7}, "CNTT_HN": {"sv": 328, "passPct": 67.2, "d0Pct": 17.1, "d12Pct": 26.5, "d3p": 185, "d3pPct": 56.4, "onTrackPct": 43.6}, "CNTT_HCM": {"sv": 147, "passPct": 73.7, "d0Pct": 19.7, "d12Pct": 34.0, "d3p": 68, "d3pPct": 46.3, "onTrackPct": 53.7}, "QTKD_HN": {"sv": 110, "passPct": 86.9, "d0Pct": 38.2, "d12Pct": 28.2, "d3p": 37, "d3pPct": 33.6, "onTrackPct": 66.4}, "QTKD_HCM": null}, "tiers": {"ALL": {"n": 581, "gioiPct": 8.8, "khaPct": 28.1, "khaGioiPct": 36.8, "tbPct": 52.3, "yeuPct": 10.8}, "HN": {"n": 434, "gioiPct": 11.1, "khaPct": 31.1, "khaGioiPct": 42.2, "tbPct": 47.2, "yeuPct": 10.6}, "HCM": {"n": 147, "gioiPct": 2.0, "khaPct": 19.0, "khaGioiPct": 21.1, "tbPct": 67.3, "yeuPct": 11.6}, "CNTT_HN": {"n": 324, "gioiPct": 5.2, "khaPct": 21.3, "khaGioiPct": 26.5, "tbPct": 59.3, "yeuPct": 14.2}, "CNTT_HCM": {"n": 147, "gioiPct": 2.0, "khaPct": 19.0, "khaGioiPct": 21.1, "tbPct": 67.3, "yeuPct": 11.6}, "QTKD_HN": {"n": 110, "gioiPct": 28.2, "khaPct": 60.0, "khaGioiPct": 88.2, "tbPct": 11.8, "yeuPct": 0.0}, "QTKD_HCM": null}, "fc": {"ALL": {"classes": 10, "n": 417, "forecastPct": 76.4, "hardAbs20": 25, "hardAbs20Pct": 6.0}, "HN": {"classes": 7, "n": 292, "forecastPct": 78.7, "hardAbs20": 15, "hardAbs20Pct": 5.1}, "HCM": {"classes": 3, "n": 125, "forecastPct": 71.1, "hardAbs20": 10, "hardAbs20Pct": 8.0}, "CNTT_HN": {"classes": 5, "n": 208, "forecastPct": 73.6, "hardAbs20": 14, "hardAbs20Pct": 6.7}, "CNTT_HCM": {"classes": 3, "n": 125, "forecastPct": 71.1, "hardAbs20": 10, "hardAbs20Pct": 8.0}, "QTKD_HN": {"classes": 2, "n": 84, "forecastPct": 91.2, "hardAbs20": 1, "hardAbs20Pct": 1.2}, "QTKD_HCM": null}}, "KS24": {"stage": "Năm 3", "focus": "Tiến độ hoàn thành học phần và xử lý nhóm nợ từ 3 môn trở lên", "ret": {"ALL": {"total": 259, "active": 187, "bl": 40, "bh": 32, "dc": 0, "retentionPct": 72.2, "dropoutPct": 12.4, "reservePct": 15.4}, "HN": {"total": 198, "active": 147, "bl": 31, "bh": 20, "dc": 0, "retentionPct": 74.2, "dropoutPct": 10.1, "reservePct": 15.7}, "HCM": {"total": 61, "active": 40, "bl": 9, "bh": 12, "dc": 0, "retentionPct": 65.6, "dropoutPct": 19.7, "reservePct": 14.8}, "CNTT_HN": {"total": 198, "active": 147, "bl": 31, "bh": 20, "dc": 0, "retentionPct": 74.2, "dropoutPct": 10.1, "reservePct": 15.7}, "CNTT_HCM": {"total": 61, "active": 40, "bl": 9, "bh": 12, "dc": 0, "retentionPct": 65.6, "dropoutPct": 19.7, "reservePct": 14.8}, "QTKD_HN": {"total": 0, "active": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "dropoutPct": 0.0, "reservePct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "dropoutPct": 0.0, "reservePct": 0.0}}, "acad": {"ALL": {"sv": 273, "passPct": 83.2, "d0Pct": 29.7, "d12Pct": 28.9, "d3p": 113, "d3pPct": 41.4, "onTrackPct": 58.6}, "HN": {"sv": 217, "passPct": 82.7, "d0Pct": 33.2, "d12Pct": 24.0, "d3p": 93, "d3pPct": 42.9, "onTrackPct": 57.1}, "HCM": {"sv": 56, "passPct": 85.1, "d0Pct": 16.1, "d12Pct": 48.2, "d3p": 20, "d3pPct": 35.7, "onTrackPct": 64.3}, "CNTT_HN": {"sv": 217, "passPct": 82.7, "d0Pct": 33.2, "d12Pct": 24.0, "d3p": 93, "d3pPct": 42.9, "onTrackPct": 57.1}, "CNTT_HCM": {"sv": 56, "passPct": 85.1, "d0Pct": 16.1, "d12Pct": 48.2, "d3p": 20, "d3pPct": 35.7, "onTrackPct": 64.3}, "QTKD_HN": null, "QTKD_HCM": null}, "tiers": {"ALL": {"n": 270, "gioiPct": 12.6, "khaPct": 33.3, "khaGioiPct": 45.9, "tbPct": 48.9, "yeuPct": 5.2}, "HN": {"n": 214, "gioiPct": 13.1, "khaPct": 30.8, "khaGioiPct": 43.9, "tbPct": 50.0, "yeuPct": 6.1}, "HCM": {"n": 56, "gioiPct": 10.7, "khaPct": 42.9, "khaGioiPct": 53.6, "tbPct": 44.6, "yeuPct": 1.8}, "CNTT_HN": {"n": 214, "gioiPct": 13.1, "khaPct": 30.8, "khaGioiPct": 43.9, "tbPct": 50.0, "yeuPct": 6.1}, "CNTT_HCM": {"n": 56, "gioiPct": 10.7, "khaPct": 42.9, "khaGioiPct": 53.6, "tbPct": 44.6, "yeuPct": 1.8}, "QTKD_HN": null, "QTKD_HCM": null}, "fc": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}}, "KS23": {"stage": "Năm cuối", "focus": "Sĩ số đang học và tiến độ hoàn tất tốt nghiệp", "ret": {"ALL": {"total": 57, "active": 32, "bl": 9, "bh": 13, "dc": 3, "retentionPct": 56.1, "dropoutPct": 22.8, "reservePct": 15.8}, "HN": {"total": 47, "active": 32, "bl": 7, "bh": 8, "dc": 0, "retentionPct": 68.1, "dropoutPct": 17.0, "reservePct": 14.9}, "HCM": {"total": 10, "active": 0, "bl": 2, "bh": 5, "dc": 3, "retentionPct": 0.0, "dropoutPct": 50.0, "reservePct": 20.0}, "CNTT_HN": {"total": 47, "active": 32, "bl": 7, "bh": 8, "dc": 0, "retentionPct": 68.1, "dropoutPct": 17.0, "reservePct": 14.9}, "CNTT_HCM": {"total": 10, "active": 0, "bl": 2, "bh": 5, "dc": 3, "retentionPct": 0.0, "dropoutPct": 50.0, "reservePct": 20.0}, "QTKD_HN": {"total": 0, "active": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "dropoutPct": 0.0, "reservePct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "dropoutPct": 0.0, "reservePct": 0.0}}, "acad": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}, "tiers": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}, "fc": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}}}, "survey": {"responseRatePct": 99.6, "responded": 234, "total": 235}};
+const DATA = {"weekCode": "Tuần 52/2026", "generatedAt": "23/12/2026 10:17", "snapshotDate": "2026-12-22", "headcount": {"ALL": {"total": 1287, "active": 1065, "onTrack": 926, "downCohort": 139, "bl": 125, "bh": 77, "dc": 20, "retentionPct": 82.8, "onTrackPct": 72.0, "downCohortPct": 10.8, "reservePct": 9.7, "dropoutPct": 7.5, "pureDropoutPct": 6.0}, "HN": {"total": 946, "active": 788, "onTrack": 681, "downCohort": 107, "bl": 93, "bh": 48, "dc": 17, "retentionPct": 83.3, "onTrackPct": 72.0, "downCohortPct": 11.3, "reservePct": 9.8, "dropoutPct": 6.9, "pureDropoutPct": 5.1}, "HCM": {"total": 341, "active": 277, "onTrack": 245, "downCohort": 32, "bl": 32, "bh": 29, "dc": 3, "retentionPct": 81.2, "onTrackPct": 71.8, "downCohortPct": 9.4, "reservePct": 9.4, "dropoutPct": 9.4, "pureDropoutPct": 8.5}}, "cohorts": {"KS26": {"stage": "Năm 1", "ret": {"ALL": {"total": 329, "active": 327, "onTrack": 327, "downCohort": 0, "bl": 1, "bh": 1, "dc": 0, "retentionPct": 99.4, "onTrackPct": 99.4, "downCohortPct": 0.0, "reservePct": 0.3, "dropoutPct": 0.3, "pureDropoutPct": 0.3}, "HN": {"total": 234, "active": 233, "onTrack": 233, "downCohort": 0, "bl": 0, "bh": 1, "dc": 0, "retentionPct": 99.6, "onTrackPct": 99.6, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.4, "pureDropoutPct": 0.4}, "HCM": {"total": 95, "active": 94, "onTrack": 94, "downCohort": 0, "bl": 1, "bh": 0, "dc": 0, "retentionPct": 98.9, "onTrackPct": 98.9, "downCohortPct": 0.0, "reservePct": 1.1, "dropoutPct": 0.0, "pureDropoutPct": 0.0}, "CNTT_HN": {"total": 123, "active": 122, "onTrack": 122, "downCohort": 0, "bl": 0, "bh": 1, "dc": 0, "retentionPct": 99.2, "onTrackPct": 99.2, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.8, "pureDropoutPct": 0.8}, "CNTT_HCM": {"total": 74, "active": 73, "onTrack": 73, "downCohort": 0, "bl": 1, "bh": 0, "dc": 0, "retentionPct": 98.6, "onTrackPct": 98.6, "downCohortPct": 0.0, "reservePct": 1.4, "dropoutPct": 0.0, "pureDropoutPct": 0.0}, "QTKD_HN": {"total": 111, "active": 111, "onTrack": 111, "downCohort": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 100.0, "onTrackPct": 100.0, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}, "QTKD_HCM": {"total": 21, "active": 21, "onTrack": 21, "downCohort": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 100.0, "onTrackPct": 100.0, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}}, "acad": {"ALL": {"sv": 329, "passPct": 88.7, "d3p": 7, "d3pPct": 2.1}, "HN": {"sv": 234, "passPct": 88.1, "d3p": 7, "d3pPct": 3.0}, "HCM": {"sv": 95, "passPct": 90.1, "d3p": 0, "d3pPct": 0.0}, "CNTT_HN": {"sv": 123, "passPct": 88.6, "d3p": 2, "d3pPct": 1.6}, "CNTT_HCM": {"sv": 73, "passPct": 86.8, "d3p": 0, "d3pPct": 0.0}, "QTKD_HN": {"sv": 111, "passPct": 87.8, "d3p": 5, "d3pPct": 4.5}, "QTKD_HCM": {"sv": 22, "passPct": 98.8, "d3p": 0, "d3pPct": 0.0}}, "tiers": {"ALL": {"n": 328, "gioiPct": 1.5, "khaPct": 15.9, "khaGioiPct": 17.4, "tbPct": 72.3, "yeuPct": 10.4}, "HN": {"n": 234, "gioiPct": 0.9, "khaPct": 14.1, "khaGioiPct": 15.0, "tbPct": 73.5, "yeuPct": 11.5}, "HCM": {"n": 94, "gioiPct": 3.2, "khaPct": 20.2, "khaGioiPct": 23.4, "tbPct": 69.1, "yeuPct": 7.4}, "CNTT_HN": {"n": 123, "gioiPct": 1.6, "khaPct": 16.3, "khaGioiPct": 17.9, "tbPct": 65.9, "yeuPct": 16.3}, "CNTT_HCM": {"n": 73, "gioiPct": 4.1, "khaPct": 17.8, "khaGioiPct": 21.9, "tbPct": 68.5, "yeuPct": 9.6}, "QTKD_HN": {"n": 111, "gioiPct": 0.0, "khaPct": 11.7, "khaGioiPct": 11.7, "tbPct": 82.0, "yeuPct": 6.3}, "QTKD_HCM": {"n": 21, "gioiPct": 0.0, "khaPct": 28.6, "khaGioiPct": 28.6, "tbPct": 71.4, "yeuPct": 0.0}}}, "KS25": {"stage": "Năm 2", "ret": {"ALL": {"total": 536, "active": 443, "onTrack": 388, "downCohort": 55, "bl": 68, "bh": 25, "dc": 0, "retentionPct": 82.6, "onTrackPct": 72.4, "downCohortPct": 10.3, "reservePct": 12.7, "dropoutPct": 4.7, "pureDropoutPct": 4.7}, "HN": {"total": 385, "active": 320, "onTrack": 277, "downCohort": 43, "bl": 50, "bh": 15, "dc": 0, "retentionPct": 83.1, "onTrackPct": 71.9, "downCohortPct": 11.2, "reservePct": 13.0, "dropoutPct": 3.9, "pureDropoutPct": 3.9}, "HCM": {"total": 151, "active": 123, "onTrack": 111, "downCohort": 12, "bl": 18, "bh": 10, "dc": 0, "retentionPct": 81.5, "onTrackPct": 73.5, "downCohortPct": 7.9, "reservePct": 11.9, "dropoutPct": 6.6, "pureDropoutPct": 6.6}, "CNTT_HN": {"total": 265, "active": 213, "onTrack": 189, "downCohort": 24, "bl": 42, "bh": 10, "dc": 0, "retentionPct": 80.4, "onTrackPct": 71.3, "downCohortPct": 9.1, "reservePct": 15.8, "dropoutPct": 3.8, "pureDropoutPct": 3.8}, "CNTT_HCM": {"total": 150, "active": 122, "onTrack": 111, "downCohort": 11, "bl": 18, "bh": 10, "dc": 0, "retentionPct": 81.3, "onTrackPct": 74.0, "downCohortPct": 7.3, "reservePct": 12.0, "dropoutPct": 6.7, "pureDropoutPct": 6.7}, "QTKD_HN": {"total": 120, "active": 107, "onTrack": 88, "downCohort": 19, "bl": 8, "bh": 5, "dc": 0, "retentionPct": 89.2, "onTrackPct": 73.3, "downCohortPct": 15.8, "reservePct": 6.7, "dropoutPct": 4.2, "pureDropoutPct": 4.2}, "QTKD_HCM": {"total": 1, "active": 1, "onTrack": 0, "downCohort": 1, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 100.0, "onTrackPct": 0.0, "downCohortPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}}, "acad": {"ALL": {"sv": 570, "passPct": 73.5, "d3p": 292, "d3pPct": 51.2}, "HN": {"sv": 420, "passPct": 74.0, "d3p": 219, "d3pPct": 52.1}, "HCM": {"sv": 150, "passPct": 72.1, "d3p": 73, "d3pPct": 48.7}, "CNTT_HN": {"sv": 288, "passPct": 68.1, "d3p": 161, "d3pPct": 55.9}, "CNTT_HCM": {"sv": 149, "passPct": 72.3, "d3p": 72, "d3pPct": 48.3}, "QTKD_HN": {"sv": 132, "passPct": 82.0, "d3p": 58, "d3pPct": 43.9}, "QTKD_HCM": {"sv": 1, "passPct": 50.0, "d3p": 1, "d3pPct": 100.0}}, "tiers": {"ALL": {"n": 566, "gioiPct": 8.8, "khaPct": 28.3, "khaGioiPct": 37.1, "tbPct": 50.0, "yeuPct": 12.9}, "HN": {"n": 416, "gioiPct": 11.3, "khaPct": 31.7, "khaGioiPct": 43.0, "tbPct": 44.2, "yeuPct": 12.7}, "HCM": {"n": 150, "gioiPct": 2.0, "khaPct": 18.7, "khaGioiPct": 20.7, "tbPct": 66.0, "yeuPct": 13.3}, "CNTT_HN": {"n": 284, "gioiPct": 5.6, "khaPct": 22.9, "khaGioiPct": 28.5, "tbPct": 54.6, "yeuPct": 16.9}, "CNTT_HCM": {"n": 149, "gioiPct": 2.0, "khaPct": 18.8, "khaGioiPct": 20.8, "tbPct": 66.4, "yeuPct": 12.8}, "QTKD_HN": {"n": 132, "gioiPct": 23.5, "khaPct": 50.8, "khaGioiPct": 74.2, "tbPct": 22.0, "yeuPct": 3.8}, "QTKD_HCM": {"n": 1, "gioiPct": 0.0, "khaPct": 0.0, "khaGioiPct": 0.0, "tbPct": 0.0, "yeuPct": 100.0}}}, "KS24": {"stage": "Năm 3", "ret": {"ALL": {"total": 342, "active": 251, "onTrack": 179, "downCohort": 72, "bl": 44, "bh": 30, "dc": 17, "retentionPct": 73.4, "onTrackPct": 52.3, "downCohortPct": 21.1, "reservePct": 12.9, "dropoutPct": 13.7, "pureDropoutPct": 8.8}, "HN": {"total": 259, "active": 191, "onTrack": 139, "downCohort": 52, "bl": 33, "bh": 18, "dc": 17, "retentionPct": 73.7, "onTrackPct": 53.7, "downCohortPct": 20.1, "reservePct": 12.7, "dropoutPct": 13.5, "pureDropoutPct": 6.9}, "HCM": {"total": 83, "active": 60, "onTrack": 40, "downCohort": 20, "bl": 11, "bh": 12, "dc": 0, "retentionPct": 72.3, "onTrackPct": 48.2, "downCohortPct": 24.1, "reservePct": 13.3, "dropoutPct": 14.5, "pureDropoutPct": 14.5}, "CNTT_HN": {"total": 259, "active": 191, "onTrack": 139, "downCohort": 52, "bl": 33, "bh": 18, "dc": 17, "retentionPct": 73.7, "onTrackPct": 53.7, "downCohortPct": 20.1, "reservePct": 12.7, "dropoutPct": 13.5, "pureDropoutPct": 6.9}, "CNTT_HCM": {"total": 83, "active": 60, "onTrack": 40, "downCohort": 20, "bl": 11, "bh": 12, "dc": 0, "retentionPct": 72.3, "onTrackPct": 48.2, "downCohortPct": 24.1, "reservePct": 13.3, "dropoutPct": 14.5, "pureDropoutPct": 14.5}, "QTKD_HN": {"total": 0, "active": 0, "onTrack": 0, "downCohort": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "onTrackPct": 0.0, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "onTrack": 0, "downCohort": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "onTrackPct": 0.0, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}}, "acad": {"ALL": {"sv": 335, "passPct": 75.3, "d3p": 177, "d3pPct": 52.8}, "HN": {"sv": 264, "passPct": 75.4, "d3p": 143, "d3pPct": 54.2}, "HCM": {"sv": 71, "passPct": 74.8, "d3p": 34, "d3pPct": 47.9}, "CNTT_HN": {"sv": 264, "passPct": 75.4, "d3p": 143, "d3pPct": 54.2}, "CNTT_HCM": {"sv": 70, "passPct": 74.9, "d3p": 34, "d3pPct": 48.6}, "QTKD_HN": null, "QTKD_HCM": {"sv": 1, "passPct": 0.0, "d3p": 0, "d3pPct": 0.0}}, "tiers": {"ALL": {"n": 331, "gioiPct": 10.6, "khaPct": 27.8, "khaGioiPct": 38.4, "tbPct": 48.3, "yeuPct": 13.3}, "HN": {"n": 261, "gioiPct": 11.1, "khaPct": 26.1, "khaGioiPct": 37.2, "tbPct": 50.2, "yeuPct": 12.6}, "HCM": {"n": 70, "gioiPct": 8.6, "khaPct": 34.3, "khaGioiPct": 42.9, "tbPct": 41.4, "yeuPct": 15.7}, "CNTT_HN": {"n": 261, "gioiPct": 11.1, "khaPct": 26.1, "khaGioiPct": 37.2, "tbPct": 50.2, "yeuPct": 12.6}, "CNTT_HCM": {"n": 70, "gioiPct": 8.6, "khaPct": 34.3, "khaGioiPct": 42.9, "tbPct": 41.4, "yeuPct": 15.7}, "QTKD_HN": null, "QTKD_HCM": null}}, "KS23": {"stage": "Năm cuối", "ret": {"ALL": {"total": 80, "active": 44, "onTrack": 32, "downCohort": 12, "bl": 12, "bh": 21, "dc": 3, "retentionPct": 55.0, "onTrackPct": 40.0, "downCohortPct": 15.0, "reservePct": 15.0, "dropoutPct": 30.0, "pureDropoutPct": 26.2}, "HN": {"total": 68, "active": 44, "onTrack": 32, "downCohort": 12, "bl": 10, "bh": 14, "dc": 0, "retentionPct": 64.7, "onTrackPct": 47.1, "downCohortPct": 17.6, "reservePct": 14.7, "dropoutPct": 20.6, "pureDropoutPct": 20.6}, "HCM": {"total": 12, "active": 0, "onTrack": 0, "downCohort": 0, "bl": 2, "bh": 7, "dc": 3, "retentionPct": 0.0, "onTrackPct": 0.0, "downCohortPct": 0.0, "reservePct": 16.7, "dropoutPct": 83.3, "pureDropoutPct": 58.3}, "CNTT_HN": {"total": 68, "active": 44, "onTrack": 32, "downCohort": 12, "bl": 10, "bh": 14, "dc": 0, "retentionPct": 64.7, "onTrackPct": 47.1, "downCohortPct": 17.6, "reservePct": 14.7, "dropoutPct": 20.6, "pureDropoutPct": 20.6}, "CNTT_HCM": {"total": 12, "active": 0, "onTrack": 0, "downCohort": 0, "bl": 2, "bh": 7, "dc": 3, "retentionPct": 0.0, "onTrackPct": 0.0, "downCohortPct": 0.0, "reservePct": 16.7, "dropoutPct": 83.3, "pureDropoutPct": 58.3}, "QTKD_HN": {"total": 0, "active": 0, "onTrack": 0, "downCohort": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "onTrackPct": 0.0, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "onTrack": 0, "downCohort": 0, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 0.0, "onTrackPct": 0.0, "downCohortPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0, "pureDropoutPct": 0.0}}, "acad": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}, "tiers": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}}}};
 let activeCoh = 'ALL';
+let activeMetric = 'ret';
 let chart1 = null, chart2 = null;
 
 function pillHtml(val, hi, mid) {
@@ -146,283 +142,123 @@ function mRow(label, value, color) {
   return `<div class="m-row"><span>${label}</span><b${st}>${value}</b></div>`;
 }
 
-function renderHeadcount() {
-  const hAll = DATA.headcount.ALL, hHN = DATA.headcount.HN, hHCM = DATA.headcount.HCM;
+function renderHeader() {
+  const h = DATA.headcount.ALL, hHN = DATA.headcount.HN, hHCM = DATA.headcount.HCM;
   document.getElementById('liveBadge').textContent = `${DATA.weekCode} · Chốt ${DATA.snapshotDate}`;
   document.getElementById('hdrMeta').innerHTML =
-    `Tổng quan theo từng khóa đào tạo và đối chiếu cơ sở Hà Nội – TP.HCM<br/>Cập nhật lúc <b>${DATA.generatedAt}</b>`;
-
-  document.getElementById('headcountBar').innerHTML = `
-    <div class="hc"><div class="hc-lbl">Tổng đã nhập học</div><div class="hc-val">${hAll.total.toLocaleString('vi-VN')} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Tổng đang theo học</div><div class="hc-val" style="color:var(--ok)">${hAll.active.toLocaleString('vi-VN')} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Đang học tại Hà Nội</div><div class="hc-val">${hHN.active.toLocaleString('vi-VN')} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Đang học tại TP.HCM</div><div class="hc-val" style="color:var(--crimson)">${hHCM.active.toLocaleString('vi-VN')} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Đang bảo lưu</div><div class="hc-val" style="color:var(--warn)">${hAll.bl} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Đã thôi học</div><div class="hc-val" style="color:var(--bad)">${hAll.bh} SV</div></div>
-  `;
+    `Tổng nhập học: <b>${h.total.toLocaleString('vi-VN')} SV</b> · Đang theo học: <b>${h.active.toLocaleString('vi-VN')} SV</b><br/>` +
+    `Hà Nội: <b>${hHN.active} SV</b> · TP.HCM: <b>${hHCM.active} SV</b> · Bảo lưu: <b>${h.bl} SV</b> · Thôi học: <b>${h.bh} SV</b>`;
 }
 
-function renderAllCohortsView() {
-  document.getElementById('sec1Title').textContent = 'Phần I — Tình hình theo từng khóa đào tạo';
-  document.getElementById('sec2Title').textContent = 'Phần II — Đối chiếu cơ sở Hà Nội và TP.HCM';
-
-  const order = ['KS26', 'KS25', 'KS24', 'KS23'];
-  const cardsHtml = order.map(co => {
-    const c = DATA.cohorts[co];
-    const r = c.ret.ALL, rHN = c.ret.HN, rHCM = c.ret.HCM;
-    const a = c.acad.ALL, f = c.fc.ALL;
-    const retColor = r.retentionPct >= 90 ? 'var(--ok)' : (r.retentionPct >= 75 ? 'var(--navy)' : 'var(--warn)');
-    let rows = [
-      mRow('Đang học / Nhập học', `${r.active} / ${r.total} SV`),
-      mRow('Duy trì tại Hà Nội', `${rHN.retentionPct}%`),
-      mRow('Duy trì tại TP.HCM', `${rHCM.retentionPct}%`),
-      mRow('Đã thôi học', `${r.bh} SV — ${r.dropoutPct}%`),
-      mRow('Đang bảo lưu', `${r.bl} SV — ${r.reservePct}%`),
-    ];
-    if (co === 'KS26') {
-      rows.push(
-        mRow('Đạt môn kỳ đầu', `${a.passPct}%`),
-        mRow('Đi đúng tiến độ', `${a.onTrackPct}%`),
-        mRow('Ước tính kỳ này', `${f.forecastPct}%`)
-      );
-    } else if (co === 'KS25') {
-      rows.push(
-        mRow('Đạt môn lũy kế', `${a.passPct}%`),
-        mRow('Nợ từ 3 môn trở lên', `${a.d3p} SV — ${a.d3pPct}%`),
-        mRow('Khá – Giỏi Hà Nội', `${c.tiers.HN.khaGioiPct}%`),
-        mRow('Khá – Giỏi TP.HCM', `${c.tiers.HCM.khaGioiPct}%`, 'var(--crimson)'),
-        mRow('Ước tính kỳ này', `${f.forecastPct}%`)
-      );
-    } else if (co === 'KS24') {
-      rows.push(
-        mRow('Đạt môn lũy kế', `${a.passPct}%`),
-        mRow('Nợ từ 3 môn trở lên', `${a.d3p} SV — ${a.d3pPct}%`, 'var(--crimson)'),
-        mRow('Khá – Giỏi Hà Nội', `${c.tiers.HN.khaGioiPct}%`),
-        mRow('Khá – Giỏi TP.HCM', `${c.tiers.HCM.khaGioiPct}%`)
-      );
-    } else {
-      rows.push(
-        mRow('Hà Nội đang học', `${rHN.active} / ${rHN.total} SV`),
-        mRow('TP.HCM đang học', `${rHCM.active} / ${rHCM.total} SV`)
-      );
-    }
-    return `
-      <div class="c-card" onclick="selectCohort('${co}')">
-        <div>
-          <div class="c-top"><div class="c-name">${co}</div><span class="pill p-ok" style="font-size:10.5px;">Chi tiết →</span></div>
-          <div class="c-stage">${c.stage}</div>
-          <div class="c-big" style="color:${retColor}">${r.retentionPct}%</div>
-          <div class="c-big-lbl">Tỷ lệ duy trì sĩ số</div>
+function renderCards() {
+  if (activeCoh === 'ALL') {
+    const order = ['KS26', 'KS25', 'KS24', 'KS23'];
+    document.getElementById('cardsGrid').innerHTML = order.map(co => {
+      const c = DATA.cohorts[co];
+      const r = c.ret.ALL;
+      const col = r.retentionPct >= 90 ? 'var(--ok)' : (r.retentionPct >= 75 ? 'var(--navy)' : 'var(--warn)');
+      return `
+        <div class="c-card" onclick="selectCohort('${co}')">
+          <div class="c-top"><div class="c-name">${co}</div><div class="c-stage">${c.stage}</div></div>
+          <div class="c-big" style="color:${col}">${r.retentionPct}%</div>
+          <div class="c-big-lbl">Duy trì sĩ số · ${r.active} / ${r.total} SV</div>
+          <div class="c-lines">
+            ${mRow('Học đúng khóa', `${r.onTrackPct}%`, 'var(--ok)')}
+            ${mRow('Học xuống khóa', `${r.downCohortPct}%`, r.downCohortPct >= 15 ? 'var(--warn)' : '')}
+            ${mRow('Đã thôi học', `${r.pureDropoutPct}%`, r.pureDropoutPct >= 10 ? 'var(--crimson)' : '')}
+          </div>
         </div>
-        <div class="c-lines">${rows.join('')}</div>
+      `;
+    }).join('');
+  } else {
+    const c = DATA.cohorts[activeCoh];
+    const r = c.ret.ALL, a = c.acad.ALL, t = c.tiers.ALL;
+    document.getElementById('cardsGrid').innerHTML = `
+      <div class="c-card">
+        <div class="c-top"><div class="c-name">Duy trì sĩ số</div><div class="c-stage">${activeCoh}</div></div>
+        <div class="c-big" style="color:var(--navy)">${r.retentionPct}%</div>
+        <div class="c-big-lbl">${r.active} / ${r.total} SV đang học</div>
+        <div class="c-lines">
+          ${mRow('Học đúng khóa', `${r.onTrack} SV — ${r.onTrackPct}%`, 'var(--ok)')}
+          ${mRow('Học xuống khóa', `${r.downCohort} SV — ${r.downCohortPct}%`, 'var(--warn)')}
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-top"><div class="c-name">Rời hệ &amp; Bảo lưu</div><div class="c-stage">${activeCoh}</div></div>
+        <div class="c-big" style="color:var(--crimson)">${r.pureDropoutPct}%</div>
+        <div class="c-big-lbl">Tỷ lệ thôi học thực tế</div>
+        <div class="c-lines">
+          ${mRow('Đã thôi học', `${r.bh} SV`)}
+          ${mRow('Đang bảo lưu', `${r.bl} SV — ${r.reservePct}%`)}
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-top"><div class="c-name">Đạt môn lũy kế</div><div class="c-stage">${activeCoh}</div></div>
+        <div class="c-big" style="color:var(--ok)">${a ? a.passPct + '%' : '—'}</div>
+        <div class="c-big-lbl">Các học phần đã chốt điểm</div>
+        <div class="c-lines">
+          ${a ? mRow('Hà Nội / TP.HCM', `${c.acad.HN.passPct}% / ${c.acad.HCM.passPct}%`) : mRow('Trạng thái', 'Năm cuối')}
+          ${a ? mRow('Nợ từ 3 môn trở lên', `${a.d3p} SV — ${a.d3pPct}%`, 'var(--crimson)') : ''}
+        </div>
+      </div>
+      <div class="c-card">
+        <div class="c-top"><div class="c-name">Học lực Khá – Giỏi</div><div class="c-stage">${activeCoh}</div></div>
+        <div class="c-big" style="color:var(--navy)">${t ? t.khaGioiPct + '%' : '—'}</div>
+        <div class="c-big-lbl">Điểm thi và đồ án thực tế</div>
+        <div class="c-lines">
+          ${t ? mRow('Hà Nội', `${c.tiers.HN.khaGioiPct}%`) : mRow('Trạng thái', 'Theo dõi tốt nghiệp')}
+          ${t ? mRow('TP.HCM', `${c.tiers.HCM.khaGioiPct}%`, 'var(--crimson)') : ''}
+        </div>
       </div>
     `;
-  }).join('');
-  document.getElementById('cardsContainer').innerHTML = `<div class="cohort-grid">${cardsHtml}</div>`;
-
-  // Chart 1: Retention across 4 cohorts
-  document.getElementById('ch1Title').textContent = '1. Tỷ lệ duy trì sĩ số từng khóa';
-  document.getElementById('ch1Note').textContent = 'So sánh Hà Nội và TP.HCM cùng đường mức chung của từng khóa';
-  const cLabels = ['KS23', 'KS24', 'KS25', 'KS26'];
-  if (chart1) chart1.destroy();
-  chart1 = new Chart(document.getElementById('ch1'), {
-    type: 'bar',
-    data: {
-      labels: cLabels,
-      datasets: [
-        { type: 'bar', label: 'Hà Nội', data: cLabels.map(c => DATA.cohorts[c].ret.HN.retentionPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 34, order: 2 },
-        { type: 'bar', label: 'TP.HCM', data: cLabels.map(c => DATA.cohorts[c].ret.HCM.retentionPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 34, order: 2 },
-        { type: 'line', label: 'Mức chung từng khóa', data: cLabels.map(c => DATA.cohorts[c].ret.ALL.retentionPct), borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: { display: false } },
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
-      plugins: {
-        legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
-        datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' }, formatter: v => v.toFixed(1) + '%' }
-      },
-      scales: { y: { beginAtZero: true, max: 110, ticks: { callback: v => v + '%', stepSize: 20 }, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
-    }
-  });
-
-  // Chart 2: Academic Tier Khá-Giỏi across KS24, KS25, KS26
-  document.getElementById('ch2Title').textContent = '2. Tỷ lệ học lực Khá – Giỏi từng khóa';
-  document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án các học phần đã hoàn thành';
-  const tLabels = ['KS24', 'KS25', 'KS26'];
-  if (chart2) chart2.destroy();
-  chart2 = new Chart(document.getElementById('ch2'), {
-    type: 'bar',
-    data: {
-      labels: tLabels,
-      datasets: [
-        { type: 'bar', label: 'Hà Nội', data: tLabels.map(c => DATA.cohorts[c].tiers.HN.khaGioiPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36, order: 2 },
-        { type: 'bar', label: 'TP.HCM', data: tLabels.map(c => DATA.cohorts[c].tiers.HCM.khaGioiPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36, order: 2 },
-        { type: 'line', label: 'Mức chung từng khóa', data: tLabels.map(c => DATA.cohorts[c].tiers.ALL.khaGioiPct), borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: { display: false } },
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
-      plugins: {
-        legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
-        datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' }, formatter: v => v.toFixed(1) + '%' }
-      },
-      scales: { y: { beginAtZero: true, max: 70, ticks: { callback: v => v + '%', stepSize: 10 }, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
-    }
-  });
-
-  // Table: 4 Cohorts x 2 Campuses
-  document.getElementById('tblTitle').textContent = '3. Bảng đối chiếu theo Khóa và Cơ sở';
-  document.getElementById('tblHead').innerHTML = `
-    <tr>
-      <th>Khóa và Cơ sở</th>
-      <th class="r">Đang học / Nhập học</th>
-      <th class="r">Duy trì sĩ số</th>
-      <th class="r">Thôi học</th>
-      <th class="r">Bảo lưu</th>
-      <th class="r">Đạt môn lũy kế</th>
-      <th class="r">Nợ từ 3 môn</th>
-      <th class="r">Khá – Giỏi</th>
-      <th class="r">Ước tính kỳ này</th>
-    </tr>`;
-  const rowsHtml = [];
-  for (const co of order) {
-    const c = DATA.cohorts[co];
-    for (const camp of ['HN', 'HCM']) {
-      const r = c.ret[camp], a = c.acad[camp], t = c.tiers[camp], f = c.fc[camp];
-      rowsHtml.push(`
-        <tr>
-          <td><b>${co}</b> — ${camp === 'HN' ? 'Hà Nội' : 'TP.HCM'}</td>
-          <td class="r">${r.active} / ${r.total}</td>
-          <td class="r">${pillHtml(r.retentionPct, 85, 75)}</td>
-          <td class="r">${r.bh} SV<br/><span style="font-size:11px;color:var(--muted)">${r.dropoutPct}%</span></td>
-          <td class="r">${r.bl} SV<br/><span style="font-size:11px;color:var(--muted)">${r.reservePct}%</span></td>
-          <td class="r">${a ? a.passPct + '%' : '—'}</td>
-          <td class="r">${a ? `${a.d3p} SV<br/><span style="font-size:11px;color:var(--muted)">${a.d3pPct}%</span>` : '—'}</td>
-          <td class="r">${t ? t.khaGioiPct + '%' : '—'}</td>
-          <td class="r">${f ? pillHtml(f.forecastPct, 80, 75) : '—'}</td>
-        </tr>
-      `);
-    }
   }
-  document.getElementById('tblBody').innerHTML = rowsHtml.join('');
-
-  const k26 = DATA.cohorts.KS26, k25 = DATA.cohorts.KS25, k24 = DATA.cohorts.KS24;
-  document.getElementById('sumTitle').textContent = 'Nhận định chính theo từng khóa';
-  document.getElementById('sumList').innerHTML = `
-    <li><b>Khóa KS26:</b><br/>Tỷ lệ duy trì sĩ số đạt <b>${k26.ret.ALL.retentionPct}%</b>, thôi học ở mức thấp <b>${k26.ret.ALL.dropoutPct}%</b>.<br/>Tỷ lệ đi đúng tiến độ đạt <b>${k26.acad.ALL.onTrackPct}%</b> ở cả hai cơ sở.</li>
-    <li><b>Khóa KS25:</b><br/>Chênh lệch chất lượng giữa hai cơ sở tập trung tại khóa này.<br/>Học lực Khá – Giỏi tại TP.HCM đạt <b>${k25.tiers.HCM.khaGioiPct}%</b>, thấp hơn Hà Nội ở mức <b>${k25.tiers.HN.khaGioiPct}%</b>.<br/>Cần tăng cường phụ đạo các môn lập trình chuyên sâu cho KS25 TP.HCM.</li>
-    <li><b>Khóa KS24:</b><br/>Hiện có <b>${k24.acad.ALL.d3p} SV</b> chiếm <b>${k24.acad.ALL.d3pPct}%</b> đang nợ từ 3 môn trở lên, gồm <b>${k24.acad.HN.d3p} SV</b> tại Hà Nội và <b>${k24.acad.HCM.d3p} SV</b> tại TP.HCM.<br/>Cần sớm chốt kế hoạch học lại và thi lại để đảm bảo tiến độ tốt nghiệp.</li>
-    <li><b>Chăm sóc bảo lưu và hạ tầng TP.HCM:</b><br/>Toàn hệ có <b>${DATA.headcount.ALL.bl} SV</b> đang bảo lưu cần chăm sóc để quay lại học.<br/>Tại TP.HCM, khảo sát tháng 12 ghi nhận ưu tiên hàng đầu là nâng cấp WiFi và ổ điện phòng học.</li>
-  `;
 }
 
-function renderSingleCohortView(co) {
-  const c = DATA.cohorts[co];
-  const r = c.ret.ALL, rHN = c.ret.HN, rHCM = c.ret.HCM;
-  const a = c.acad.ALL, t = c.tiers.ALL, f = c.fc.ALL;
-
-  document.getElementById('sec1Title').textContent = `Phần I — Chi tiết Khóa ${co} — ${c.stage}`;
-  document.getElementById('sec2Title').textContent = `Phần II — Đối chiếu Hà Nội và TP.HCM riêng Khóa ${co}`;
-
-  document.getElementById('cardsContainer').innerHTML = `
-    <div class="kpi-grid-4">
-      <div class="kpi">
-        <div class="kpi-lbl">1. Duy trì sĩ số ${co}</div>
-        <div class="kpi-val" style="color:var(--navy)">${r.retentionPct}%</div>
-        <div class="kpi-lines">
-          ${mRow('Đang học / Nhập học', `${r.active} / ${r.total} SV`)}
-          ${mRow('Hà Nội', `${rHN.retentionPct}% — ${rHN.active}/${rHN.total}`)}
-          ${mRow('TP.HCM', `${rHCM.retentionPct}% — ${rHCM.active}/${rHCM.total}`)}
-        </div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">2. Biến động học vụ ${co}</div>
-        <div class="kpi-val" style="color:var(--crimson)">${r.dropoutPct}%</div>
-        <div class="kpi-lines">
-          ${mRow('Thôi học toàn khóa', `${r.bh} SV`)}
-          ${mRow('Thôi học HN / HCM', `${rHN.bh} / ${rHCM.bh} SV`)}
-          ${mRow('Đang bảo lưu', `${r.bl} SV — ${r.reservePct}%`)}
-          ${f ? mRow('Nghỉ >20% kỳ này', `${f.hardAbs20} SV — ${f.hardAbs20Pct}%`) : mRow('Đình chỉ', `${r.dc} SV`)}
-        </div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">3. Đạt môn và Tiến độ ${co}</div>
-        <div class="kpi-val" style="color:var(--ok)">${a ? a.passPct + '%' : '—'}</div>
-        <div class="kpi-lines">
-          ${a ? [
-            mRow('Đạt môn Hà Nội', `${c.acad.HN.passPct}%`),
-            mRow('Đạt môn TP.HCM', `${c.acad.HCM.passPct}%`),
-            mRow('Đi đúng tiến độ', `${a.onTrackPct}%`),
-            mRow('Nợ từ 3 môn trở lên', `${a.d3p} SV — ${a.d3pPct}%`)
-          ].join('') : '<div>Khóa năm cuối đang hoàn tất tốt nghiệp</div>'}
-        </div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-lbl">4. Học lực Khá – Giỏi ${co}</div>
-        <div class="kpi-val" style="color:var(--navy)">${t ? t.khaGioiPct + '%' : '—'}</div>
-        <div class="kpi-lines">
-          ${t ? [
-            mRow('Khá – Giỏi Hà Nội', `${c.tiers.HN.khaGioiPct}%`),
-            mRow('Khá – Giỏi TP.HCM', `${c.tiers.HCM.khaGioiPct}%`),
-            mRow('Trung bình / Yếu', `${t.tbPct}% / ${t.yeuPct}%`)
-          ].join('') : '<div>Theo dõi tiến độ tốt nghiệp</div>'}
-          ${f ? mRow('Ước tính kỳ này', `${f.forecastPct}%`) : ''}
-        </div>
-      </div>
-    </div>
-  `;
-
-  // Chart 1: Compare HN vs HCM for this cohort
-  document.getElementById('ch1Title').textContent = `1. So sánh chỉ số Khóa ${co}: Hà Nội và TP.HCM`;
-  document.getElementById('ch1Note').textContent = `Đối chiếu hai cơ sở trên mức chung của Khóa ${co}`;
-  const labels1 = ['Duy trì sĩ số'];
-  const hn1 = [rHN.retentionPct], hcm1 = [rHCM.retentionPct], all1 = [r.retentionPct];
-  if (a) {
-    labels1.push('Đạt môn lũy kế', 'Đúng tiến độ');
-    hn1.push(c.acad.HN.passPct, c.acad.HN.onTrackPct);
-    hcm1.push(c.acad.HCM.passPct, c.acad.HCM.onTrackPct);
-    all1.push(a.passPct, a.onTrackPct);
-  }
-  if (t) {
-    labels1.push('Khá – Giỏi');
-    hn1.push(c.tiers.HN.khaGioiPct); hcm1.push(c.tiers.HCM.khaGioiPct); all1.push(t.khaGioiPct);
-  }
-  if (f) {
-    labels1.push('Ước tính kỳ này');
-    hn1.push(c.fc.HN.forecastPct); hcm1.push(c.fc.HCM.forecastPct); all1.push(f.forecastPct);
-  }
+function renderCharts() {
   if (chart1) chart1.destroy();
-  chart1 = new Chart(document.getElementById('ch1'), {
-    type: 'bar',
-    data: {
-      labels: labels1,
-      datasets: [
-        { type: 'bar', label: 'Hà Nội', data: hn1, backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 32, order: 2 },
-        { type: 'bar', label: 'TP.HCM', data: hcm1, backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 32, order: 2 },
-        { type: 'line', label: `Mức chung ${co}`, data: all1, borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: { display: false } },
-      ]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
-      plugins: {
-        legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
-        datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' }, formatter: v => v.toFixed(1) + '%' }
-      },
-      scales: { y: { beginAtZero: true, max: 110, ticks: { callback: v => v + '%', stepSize: 20 }, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
-    }
-  });
-
   if (chart2) chart2.destroy();
-  if (t) {
-    document.getElementById('ch2Title').textContent = `2. Phân bố học lực Khóa ${co}`;
-    document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án thực tế';
+
+  if (activeCoh === 'ALL') {
+    const labels = ['KS23', 'KS24', 'KS25', 'KS26'];
+    document.getElementById('ch1Title').textContent = '1. Cơ cấu sĩ số từng khóa gốc';
+    document.getElementById('ch1Note').textContent = 'Xanh đậm là học đúng khóa, xanh nhạt là học xuống khóa';
+    chart1 = new Chart(document.getElementById('ch1'), {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          { label: 'Học đúng khóa', data: labels.map(c => DATA.cohorts[c].ret.ALL.onTrackPct), backgroundColor: '#1B365D', borderRadius: 4 },
+          { label: 'Học xuống khóa', data: labels.map(c => DATA.cohorts[c].ret.ALL.downCohortPct), backgroundColor: '#60A5FA', borderRadius: 4 },
+          { label: 'Bảo lưu', data: labels.map(c => DATA.cohorts[c].ret.ALL.reservePct), backgroundColor: '#F59E0B', borderRadius: 4 },
+          { label: 'Thôi học', data: labels.map(c => DATA.cohorts[c].ret.ALL.dropoutPct), backgroundColor: '#C8102E', borderRadius: 4 },
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
+          datalabels: { color: '#fff', font: { size: 10.5, weight: '700' }, formatter: v => v >= 8 ? v.toFixed(0) + '%' : '' }
+        },
+        scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, max: 100, ticks: { callback: v => v + '%', stepSize: 20 }, grid: { color: '#EEF2F6' } } }
+      }
+    });
+
+    document.getElementById('segMetric').style.display = 'inline-flex';
+    const mCfg = {
+      ret: { title: '2. Duy trì sĩ số: Hà Nội và TP.HCM', labels: ['KS23', 'KS24', 'KS25', 'KS26'], fn: (co, cp) => DATA.cohorts[co].ret[cp].retentionPct, max: 110 },
+      pass: { title: '2. Đạt môn lũy kế: Hà Nội và TP.HCM', labels: ['KS24', 'KS25', 'KS26'], fn: (co, cp) => DATA.cohorts[co].acad[cp].passPct, max: 100 },
+      kg: { title: '2. Học lực Khá – Giỏi: Hà Nội và TP.HCM', labels: ['KS24', 'KS25', 'KS26'], fn: (co, cp) => DATA.cohorts[co].tiers[cp].khaGioiPct, max: 70 },
+    }[activeMetric];
+    document.getElementById('ch2Title').textContent = mCfg.title;
+    document.getElementById('ch2Note').textContent = 'Đường nét đứt thể hiện mức chung của từng khóa';
     chart2 = new Chart(document.getElementById('ch2'), {
       type: 'bar',
       data: {
-        labels: ['Giỏi', 'Khá', 'Trung bình', 'Yếu'],
+        labels: mCfg.labels,
         datasets: [
-          { label: 'Hà Nội', data: [c.tiers.HN.gioiPct, c.tiers.HN.khaPct, c.tiers.HN.tbPct, c.tiers.HN.yeuPct], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 },
-          { label: 'TP.HCM', data: [c.tiers.HCM.gioiPct, c.tiers.HCM.khaPct, c.tiers.HCM.tbPct, c.tiers.HCM.yeuPct], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 },
+          { type: 'bar', label: 'Hà Nội', data: mCfg.labels.map(c => mCfg.fn(c, 'HN')), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 34, order: 2 },
+          { type: 'bar', label: 'TP.HCM', data: mCfg.labels.map(c => mCfg.fn(c, 'HCM')), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 34, order: 2 },
+          { type: 'line', label: 'Mức chung từng khóa', data: mCfg.labels.map(c => mCfg.fn(c, 'ALL')), borderColor: '#0F172A', borderWidth: 2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: { display: false } },
         ]
       },
       options: {
@@ -431,95 +267,174 @@ function renderSingleCohortView(co) {
           legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
           datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' }, formatter: v => v.toFixed(1) + '%' }
         },
-        scales: { y: { beginAtZero: true, max: 80, ticks: { callback: v => v + '%', stepSize: 20 }, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
+        scales: { y: { beginAtZero: true, max: mCfg.max, ticks: { callback: v => v + '%' }, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
       }
     });
   } else {
-    document.getElementById('ch2Title').textContent = `2. Cơ cấu trạng thái học vụ Khóa ${co}`;
-    document.getElementById('ch2Note').textContent = 'Số lượng sinh viên theo cơ sở Hà Nội và TP.HCM';
-    chart2 = new Chart(document.getElementById('ch2'), {
+    const c = DATA.cohorts[activeCoh];
+    document.getElementById('segMetric').style.display = 'none';
+    document.getElementById('ch1Title').textContent = `1. Cơ cấu sĩ số Khóa ${activeCoh}: Hà Nội và TP.HCM`;
+    document.getElementById('ch1Note').textContent = 'Tỷ trọng theo từng trạng thái học vụ';
+    chart1 = new Chart(document.getElementById('ch1'), {
       type: 'bar',
       data: {
-        labels: ['Đang học', 'Bảo lưu', 'Thôi học', 'Đình chỉ'],
+        labels: ['Hà Nội', 'TP.HCM'],
         datasets: [
-          { label: 'Hà Nội', data: [rHN.active, rHN.bl, rHN.bh, rHN.dc], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 },
-          { label: 'TP.HCM', data: [rHCM.active, rHCM.bl, rHCM.bh, rHCM.dc], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 },
+          { label: 'Học đúng khóa', data: [c.ret.HN.onTrackPct, c.ret.HCM.onTrackPct], backgroundColor: '#1B365D', borderRadius: 4 },
+          { label: 'Học xuống khóa', data: [c.ret.HN.downCohortPct, c.ret.HCM.downCohortPct], backgroundColor: '#60A5FA', borderRadius: 4 },
+          { label: 'Bảo lưu', data: [c.ret.HN.reservePct, c.ret.HCM.reservePct], backgroundColor: '#F59E0B', borderRadius: 4 },
+          { label: 'Thôi học', data: [c.ret.HN.dropoutPct, c.ret.HCM.dropoutPct], backgroundColor: '#C8102E', borderRadius: 4 },
         ]
       },
       options: {
-        responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
+        responsive: true, maintainAspectRatio: false,
         plugins: {
           legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
-          datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' } }
+          datalabels: { color: '#fff', font: { size: 11, weight: '700' }, formatter: v => v >= 7 ? v.toFixed(0) + '%' : '' }
         },
-        scales: { y: { beginAtZero: true, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
+        scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, max: 100, ticks: { callback: v => v + '%', stepSize: 20 }, grid: { color: '#EEF2F6' } } }
       }
     });
-  }
 
-  document.getElementById('tblTitle').textContent = `3. Chi tiết Khóa ${co} theo Ngành và Cơ sở`;
+    if (c.tiers.ALL) {
+      document.getElementById('ch2Title').textContent = `2. Phân bố học lực Khóa ${activeCoh}`;
+      document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án thực tế';
+      chart2 = new Chart(document.getElementById('ch2'), {
+        type: 'bar',
+        data: {
+          labels: ['Giỏi', 'Khá', 'Trung bình', 'Yếu'],
+          datasets: [
+            { label: 'Hà Nội', data: [c.tiers.HN.gioiPct, c.tiers.HN.khaPct, c.tiers.HN.tbPct, c.tiers.HN.yeuPct], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 },
+            { label: 'TP.HCM', data: [c.tiers.HCM.gioiPct, c.tiers.HCM.khaPct, c.tiers.HCM.tbPct, c.tiers.HCM.yeuPct], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 },
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
+            datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' }, formatter: v => v.toFixed(1) + '%' }
+          },
+          scales: { y: { beginAtZero: true, max: 80, ticks: { callback: v => v + '%', stepSize: 20 }, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
+        }
+      });
+    } else {
+      document.getElementById('ch2Title').textContent = `2. Số lượng sinh viên Khóa ${activeCoh}`;
+      document.getElementById('ch2Note').textContent = 'Phân bổ theo hai cơ sở';
+      chart2 = new Chart(document.getElementById('ch2'), {
+        type: 'bar',
+        data: {
+          labels: ['Đúng khóa', 'Xuống khóa', 'Bảo lưu', 'Thôi học'],
+          datasets: [
+            { label: 'Hà Nội', data: [c.ret.HN.onTrack, c.ret.HN.downCohort, c.ret.HN.bl, c.ret.HN.bh], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 },
+            { label: 'TP.HCM', data: [c.ret.HCM.onTrack, c.ret.HCM.downCohort, c.ret.HCM.bl, c.ret.HCM.bh], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 },
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { position: 'top', align: 'start', labels: { usePointStyle: true, boxWidth: 9, font: { size: 11.5, weight: '600' } } },
+            datalabels: { anchor: 'end', align: 'top', offset: 2, font: { size: 10.5, weight: '700' } }
+          },
+          scales: { y: { beginAtZero: true, grid: { color: '#EEF2F6' } }, x: { grid: { display: false } } }
+        }
+      });
+    }
+  }
+}
+
+function renderTableAndSummary() {
   document.getElementById('tblHead').innerHTML = `
     <tr>
-      <th>Ngành và Cơ sở</th>
-      <th class="r">Đang học / Nhập học</th>
+      <th>${activeCoh === 'ALL' ? 'Khóa gốc và Cơ sở' : 'Ngành và Cơ sở'}</th>
       <th class="r">Duy trì sĩ số</th>
-      <th class="r">Thôi học</th>
-      <th class="r">Bảo lưu</th>
+      <th class="r">Đúng khóa / Xuống khóa</th>
       <th class="r">Đạt môn lũy kế</th>
       <th class="r">Nợ từ 3 môn</th>
-      <th class="r">Khá – Giỏi</th>
-      <th class="r">Ước tính kỳ này</th>
+      <th class="r">Học lực Khá – Giỏi</th>
     </tr>`;
-  const slices = [
-    ['Tổng Khóa ' + co, 'ALL', true],
-    ['Ngành CNTT — Hà Nội', 'CNTT_HN', false],
-    ['Ngành CNTT — TP.HCM', 'CNTT_HCM', false],
-    ['Ngành QTKD — Hà Nội', 'QTKD_HN', false],
-    ['Ngành QTKD — TP.HCM', 'QTKD_HCM', false],
-  ];
-  const rHtml = [];
-  for (const [lbl, key, isTot] of slices) {
-    const sr = c.ret[key];
-    if (!sr || sr.total === 0) continue;
-    const sa = c.acad[key], st = c.tiers[key], sf = c.fc[key];
-    rHtml.push(`
-      <tr style="${isTot ? 'background:#F8FAFC;font-weight:700;' : ''}">
-        <td>${lbl}</td>
-        <td class="r">${sr.active} / ${sr.total}</td>
-        <td class="r">${pillHtml(sr.retentionPct, 85, 75)}</td>
-        <td class="r">${sr.bh} SV<br/><span style="font-size:11px;color:var(--muted)">${sr.dropoutPct}%</span></td>
-        <td class="r">${sr.bl} SV<br/><span style="font-size:11px;color:var(--muted)">${sr.reservePct}%</span></td>
-        <td class="r">${sa ? sa.passPct + '%' : '—'}</td>
-        <td class="r">${sa ? `${sa.d3p} SV<br/><span style="font-size:11px;color:var(--muted)">${sa.d3pPct}%</span>` : '—'}</td>
-        <td class="r">${st ? st.khaGioiPct + '%' : '—'}</td>
-        <td class="r">${sf ? pillHtml(sf.forecastPct, 80, 75) : '—'}</td>
-      </tr>
-    `);
-  }
-  document.getElementById('tblBody').innerHTML = rHtml.join('');
 
-  document.getElementById('sumTitle').textContent = `Nhận định riêng Khóa ${co}`;
-  document.getElementById('sumList').innerHTML = `
-    <li><b>Trọng tâm giai đoạn:</b><br/>${c.focus}.</li>
-    <li><b>Sĩ số và duy trì:</b><br/>Đang theo học <b>${r.active} / ${r.total} SV</b>, đạt <b>${r.retentionPct}%</b>.<br/>Hà Nội đạt <b>${rHN.retentionPct}%</b>, TP.HCM đạt <b>${rHCM.retentionPct}%</b>.</li>
-    ${a ? `<li><b>Tiến độ học tập:</b><br/>Tỷ lệ đạt môn lũy kế đạt <b>${a.passPct}%</b>.<br/>Nhóm nợ từ 3 môn trở lên gồm <b>${a.d3p} SV</b>, trong đó Hà Nội <b>${c.acad.HN.d3p} SV</b> và TP.HCM <b>${c.acad.HCM.d3p} SV</b>.</li>` : ''}
-    ${t ? `<li><b>Chất lượng học lực:</b><br/>Tỷ lệ Khá – Giỏi tại Hà Nội là <b>${c.tiers.HN.khaGioiPct}%</b>.<br/>Tỷ lệ Khá – Giỏi tại TP.HCM là <b>${c.tiers.HCM.khaGioiPct}%</b>.</li>` : ''}
-  `;
+  const rows = [];
+  if (activeCoh === 'ALL') {
+    document.getElementById('tblTitle').textContent = '3. Bảng đối chiếu gọn 6 cột theo Khóa gốc và Cơ sở';
+    for (const co of ['KS26', 'KS25', 'KS24', 'KS23']) {
+      const c = DATA.cohorts[co];
+      for (const cp of ['HN', 'HCM']) {
+        const r = c.ret[cp], a = c.acad[cp], t = c.tiers[cp];
+        rows.push(`
+          <tr>
+            <td><b>${co}</b> — ${cp === 'HN' ? 'Hà Nội' : 'TP.HCM'}</td>
+            <td class="r">${pillHtml(r.retentionPct, 85, 75)}<br/><span style="font-size:11px;color:var(--muted)">${r.active} / ${r.total} SV</span></td>
+            <td class="r">${r.onTrackPct}% / ${r.downCohortPct}%<br/><span style="font-size:11px;color:var(--muted)">${r.onTrack} / ${r.downCohort} SV</span></td>
+            <td class="r">${a ? a.passPct + '%' : '—'}</td>
+            <td class="r">${a ? `${a.d3p} SV<br/><span style="font-size:11px;color:var(--muted)">${a.d3pPct}%</span>` : '—'}</td>
+            <td class="r">${t ? t.khaGioiPct + '%' : '—'}</td>
+          </tr>
+        `);
+      }
+    }
+    const k26 = DATA.cohorts.KS26, k25 = DATA.cohorts.KS25, k24 = DATA.cohorts.KS24;
+    document.getElementById('sumTitle').textContent = '3 Điểm chính cần lưu ý';
+    document.getElementById('sumList').innerHTML = `
+      <li><b>Khóa KS26 giữ chân rất tốt:</b><br/>Tính đúng theo khóa gốc, tỷ lệ duy trì đạt <b>${k26.ret.ALL.retentionPct}%</b> với <b>${k26.ret.ALL.active} / ${k26.ret.ALL.total} SV</b> đang học đúng khóa.</li>
+      <li><b>Khóa KS25 là tâm điểm chênh lệch giữa hai cơ sở:</b><br/>Học lực Khá – Giỏi tại TP.HCM đạt <b>${k25.tiers.HCM.khaGioiPct}%</b>, thấp hơn Hà Nội ở mức <b>${k25.tiers.HN.khaGioiPct}%</b>.<br/>Toàn khóa KS25 có <b>${k25.ret.ALL.downCohort} SV</b> đang học xuống khóa.</li>
+      <li><b>Khóa KS24 cần phương án cho nhóm chậm tiến độ:</b><br/>Tỷ lệ học đúng khóa là <b>${k24.ret.ALL.onTrackPct}%</b>, có <b>${k24.ret.ALL.downCohort} SV</b> đã xuống khóa dưới và <b>${k24.acad.ALL.d3p} SV</b> đang nợ từ 3 môn trở lên.</li>
+    `;
+  } else {
+    const c = DATA.cohorts[activeCoh];
+    document.getElementById('tblTitle').textContent = `3. Chi tiết Khóa ${activeCoh} theo Ngành và Cơ sở`;
+    for (const [lbl, key, isTot] of [
+      ['Tổng Khóa ' + activeCoh, 'ALL', true],
+      ['Ngành CNTT — Hà Nội', 'CNTT_HN', false],
+      ['Ngành CNTT — TP.HCM', 'CNTT_HCM', false],
+      ['Ngành QTKD — Hà Nội', 'QTKD_HN', false],
+      ['Ngành QTKD — TP.HCM', 'QTKD_HCM', false],
+    ]) {
+      const r = c.ret[key];
+      if (!r || r.total === 0) continue;
+      const a = c.acad[key], t = c.tiers[key];
+      rows.push(`
+        <tr style="${isTot ? 'background:#F8FAFC;font-weight:700;' : ''}">
+          <td>${lbl}</td>
+          <td class="r">${pillHtml(r.retentionPct, 85, 75)}<br/><span style="font-size:11px;color:var(--muted)">${r.active} / ${r.total} SV</span></td>
+          <td class="r">${r.onTrackPct}% / ${r.downCohortPct}%<br/><span style="font-size:11px;color:var(--muted)">${r.onTrack} / ${r.downCohort} SV</span></td>
+          <td class="r">${a ? a.passPct + '%' : '—'}</td>
+          <td class="r">${a ? `${a.d3p} SV<br/><span style="font-size:11px;color:var(--muted)">${a.d3pPct}%</span>` : '—'}</td>
+          <td class="r">${t ? t.khaGioiPct + '%' : '—'}</td>
+        </tr>
+      `);
+    }
+    const r = c.ret.ALL, a = c.acad.ALL, t = c.tiers.ALL;
+    document.getElementById('sumTitle').textContent = `Tóm tắt Khóa ${activeCoh}`;
+    document.getElementById('sumList').innerHTML = `
+      <li><b>Sĩ số gốc:</b><br/>Tổng nhập học <b>${r.total} SV</b>, đang học đúng khóa <b>${r.onTrack} SV</b> và học xuống khóa <b>${r.downCohort} SV</b>.</li>
+      ${a ? `<li><b>Tiến độ học tập:</b><br/>Tỷ lệ đạt môn lũy kế đạt <b>${a.passPct}%</b>, hiện có <b>${a.d3p} SV</b> nợ từ 3 môn trở lên.</li>` : ''}
+      ${t ? `<li><b>Học lực Khá – Giỏi:</b><br/>Hà Nội đạt <b>${c.tiers.HN.khaGioiPct}%</b> và TP.HCM đạt <b>${c.tiers.HCM.khaGioiPct}%</b>.</li>` : ''}
+    `;
+  }
+  document.getElementById('tblBody').innerHTML = rows.join('');
 }
 
 function selectCohort(co) {
   activeCoh = co;
   document.querySelectorAll('#segCohort button').forEach(b => b.classList.toggle('active', b.getAttribute('data-coh') === co));
-  if (co === 'ALL') renderAllCohortsView();
-  else renderSingleCohortView(co);
+  renderCards();
+  renderCharts();
+  renderTableAndSummary();
 }
 
 document.querySelectorAll('#segCohort button').forEach(btn => {
   btn.addEventListener('click', () => selectCohort(btn.getAttribute('data-coh')));
 });
+document.querySelectorAll('#segMetric button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeMetric = btn.getAttribute('data-m');
+    document.querySelectorAll('#segMetric button').forEach(b => b.classList.toggle('active', b === btn));
+    renderCharts();
+  });
+});
 
-renderHeadcount();
-renderAllCohortsView();
+renderHeader();
+selectCohort('ALL');
 
 async function syncLive() {
   try {
@@ -528,7 +443,7 @@ async function syncLive() {
     const fresh = await res.json();
     if (fresh && fresh.generatedAt && fresh.generatedAt !== DATA.generatedAt) {
       Object.assign(DATA, fresh);
-      renderHeadcount();
+      renderHeader();
       selectCohort(activeCoh);
     }
   } catch (e) {}
