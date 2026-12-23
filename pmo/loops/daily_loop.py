@@ -38,6 +38,7 @@ BASELINE_LOCK_FILE = ROOT / "config" / "pass_forecast_baseline_lock.json"
 ACTIVE_MAP_CACHE = ROOT / "data" / "processed" / "active_20_course_classes.json"
 ACTIVE_KS26_LANG_CACHE = ROOT / "data" / "processed" / "active_ks26_lang_course_classes.json"
 LAST_HASH_FILE = ROOT / "data" / "processed" / "last_lark_report_hash.json"
+SUBMISSION_HOURS_FILE = ROOT / "data" / "processed" / "khung_gio_nop_bai_ks25_ks26.json"
 AI_REPORT_HTML = ROOT / "output" / "01_rikkei_bi" / "05_Bang_Chi_So_Sau_Diem_Danh_AI_Report.html"
 
 
@@ -564,6 +565,87 @@ def build_ai_report_tables_html() -> Path:
           </table>
         </div>"""
 
+    def render_submission_hours_section() -> str:
+        if not SUBMISSION_HOURS_FILE.exists():
+            return ""
+        try:
+            kg = json.loads(SUBMISSION_HOURS_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            return ""
+        by_cls = kg.get("byClass") or []
+        if not by_cls:
+            return ""
+        band_keys = [
+            ("05:00 – 07:59 (Sáng sớm)", "05–08h"),
+            ("08:00 – 11:59 (Buổi sáng)", "08–12h"),
+            ("12:00 – 17:59 (Trưa – Chiều)", "12–18h"),
+            ("18:00 – 21:59 (Buổi tối)", "18–22h"),
+            ("22:00 – 23:59 (Khuya sát hạn)", "22–24h"),
+            ("00:00 – 04:59 (Rạng sáng)", "00–05h"),
+        ]
+        by_cls_sorted = sorted(by_cls, key=lambda x: (str(x.get("cohort", "")), str(x.get("block", "")), str(x.get("className", ""))))
+        rows_html = []
+        tot_sub_all = 0
+        tot_bands = {k: 0 for k, _ in band_keys}
+        for c in by_cls_sorted:
+            tot = int(c.get("totalSubmissions") or 0)
+            if tot <= 0:
+                continue
+            tot_sub_all += tot
+            bands = c.get("bands") or {}
+            cells = []
+            for bk, _ in band_keys:
+                cnt = int(bands.get(bk) or 0)
+                tot_bands[bk] += cnt
+                pct_b = cnt * 100.0 / tot
+                cells.append(f'<td class="c">{pct_b:.1f}%</td>')
+            late_cnt = int(bands.get("22:00 – 23:59 (Khuya sát hạn)") or 0) + int(bands.get("00:00 – 04:59 (Rạng sáng)") or 0)
+            late_pct = late_cnt * 100.0 / tot
+            late_cls = "p-red" if late_pct >= 40.0 else ("p-amb" if late_pct >= 25.0 else "p-grn")
+            rows_html.append(
+                f"""<tr>
+                  <td><b>{html.escape(str(c.get('cohort', '')))}</b></td>
+                  <td><b>{html.escape(str(c.get('className', '')))}</b><div class="sub">{html.escape(str(c.get('courseCode', '')))} · {html.escape(str(c.get('block', '')))}</div></td>
+                  <td class="c">{tot:,}</td>
+                  {''.join(cells)}
+                  <td class="c"><span class="pill {late_cls}">{late_pct:.1f}%</span></td>
+                </tr>"""
+            )
+        if tot_sub_all > 0:
+            tot_cells = "".join(f'<td class="c"><b>{tot_bands[bk] * 100.0 / tot_sub_all:.1f}%</b></td>' for bk, _ in band_keys)
+            tot_late = (tot_bands["22:00 – 23:59 (Khuya sát hạn)"] + tot_bands["00:00 – 04:59 (Rạng sáng)"]) * 100.0 / tot_sub_all
+            rows_html.append(
+                f"""<tr style="background:#F8FAFC;font-weight:700;border-top:2px solid #CBD5E1;">
+                  <td colspan="2"><b>Tổng 20 lớp ({tot_sub_all:,} lượt nộp)</b></td>
+                  <td class="c"><b>{tot_sub_all:,}</b></td>
+                  {tot_cells}
+                  <td class="c"><b>{tot_late:.1f}%</b></td>
+                </tr>"""
+            )
+        rng_txt = html.escape(str(kg.get("range") or ""))
+        return f"""
+        <div class="coh">2. Tỷ lệ sinh viên từng lớp nộp BTVN theo khung giờ hàng ngày</div>
+        <div class="blk">
+          <div class="blk-title">• Phân bổ khung giờ nộp bài (UTC+7 · Chuỗi ghi nhận: {rng_txt})</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:6%">Khóa</th>
+                <th style="width:20%">Lớp &amp; Môn</th>
+                <th style="width:8%" class="c">Lượt nộp</th>
+                <th style="width:9%" class="c">05–08h<div class="sub">Sáng sớm</div></th>
+                <th style="width:9%" class="c">08–12h<div class="sub">Buổi sáng</div></th>
+                <th style="width:9%" class="c">12–18h<div class="sub">Trưa-Chiều</div></th>
+                <th style="width:9%" class="c">18–22h<div class="sub">Buổi tối</div></th>
+                <th style="width:10%" class="c">22–24h<div class="sub">Sát hạn</div></th>
+                <th style="width:9%" class="c">00–05h<div class="sub">Rạng sáng</div></th>
+                <th style="width:11%" class="c">Nộp khuya<div class="sub">22h–05h</div></th>
+              </tr>
+            </thead>
+            <tbody>{''.join(rows_html)}</tbody>
+          </table>
+        </div>"""
+
     doc = f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -610,6 +692,7 @@ def build_ai_report_tables_html() -> Path:
   {render_block('CNTT (IT103A-K26)', groups['KS26_CNTT'])}
   {render_block('QTKD (MKT101)', groups['KS26_QTKD'])}
   {render_block('Ngoại ngữ KS26 (Tiếng Nhật JPN105-K26 · Basic Listening ENG205-K26)', groups['KS26_NGOAI_NGU']) if groups.get('KS26_NGOAI_NGU') else ''}
+  {render_submission_hours_section()}
 </div>
 </body>
 </html>"""

@@ -1,7 +1,19 @@
 const LMS_API_URL = 'https://lmsapi.rikkeiedu.com/v1/mcp/analytics';
 const COURSE_START_DATE = '2026-12-14';
 const COURSE_START_WEEK_END = '2026-12-20';
-const CACHE_TTL_MS = 20_000;
+const CACHE_TTL_MS = 60_000;
+
+function compareStudentsStable(a, b) {
+  const ca = String(a?.studentCode || '').trim().toUpperCase();
+  const cb = String(b?.studentCode || '').trim().toUpperCase();
+  if (ca && cb && ca !== cb) {
+    return ca.localeCompare(cb, 'en', { numeric: true, sensitivity: 'base' });
+  }
+  const na = String(a?.fullName || '').trim();
+  const nb = String(b?.fullName || '').trim();
+  if (na !== nb) return na.localeCompare(nb, 'vi');
+  return String(a?.studentId || '').localeCompare(String(b?.studentId || ''));
+}
 
 const DOW_VN_LIST = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
 const DOW_ORDER = { T2: 0, T3: 1, T4: 2, T5: 3, T6: 4, T7: 5, CN: 6 };
@@ -63,7 +75,8 @@ async function callLms(token, name, args = {}) {
     method: 'tools/call',
     params: { name, arguments: args },
   });
-  for (let attempt = 0; attempt < 3; attempt++) {
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 5; attempt++) {
     const resp = await fetch(LMS_API_URL, {
       method: 'POST',
       headers: {
@@ -74,8 +87,9 @@ async function callLms(token, name, args = {}) {
       },
       body,
     });
+    lastStatus = resp.status;
     if (resp.status === 429 || resp.status >= 500) {
-      await new Promise((r) => setTimeout(r, 1200 * (attempt + 1)));
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1) + Math.floor(Math.random() * 400)));
       continue;
     }
     if (!resp.ok) {
@@ -93,7 +107,7 @@ async function callLms(token, name, args = {}) {
     const text = payload?.result?.content?.[0]?.text || '{}';
     return JSON.parse(text);
   }
-  throw new Error(`LMS ${name} failed after retries`);
+  throw new Error(`LMS ${name} failed after retries (HTTP ${lastStatus})`);
 }
 
 async function fetchClassData(token, cls, targetIso, targetDow) {
@@ -208,9 +222,15 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
   const absentTotal = excused + absentUnexcused;
   const attendanceRate = marked > 0 ? Number((((present + late) / marked) * 100).toFixed(1)) : null;
   const absenceRate = marked > 0 ? Number(((absentTotal / marked) * 100).toFixed(1)) : null;
+  const absRates = rawStudents
+    .map((s) => (typeof s?.absence?.rate === 'number' ? Number(s.absence.rate) : null))
+    .filter((v) => v !== null && !Number.isNaN(v));
+  const overallAttendanceRate = absRates.length > 0
+    ? Number((100.0 - absRates.reduce((acc, v) => acc + v, 0) / absRates.length).toFixed(1))
+    : attendanceRate;
   const excelFile = `Report_Diem_Danh_${className.replace(/[^A-Za-z0-9.]+/g, '_')}.xlsx`;
   const students = [...studentById.values()]
-    .sort((a, b) => a.fullName.localeCompare(b.fullName, 'vi'))
+    .sort(compareStudentsStable)
     .map(({ studentCode, fullName, status }) => ({ studentCode, fullName, status }));
 
   return {
@@ -223,6 +243,7 @@ async function fetchClassData(token, cls, targetIso, targetDow) {
     timing,
     teacherName,
     totalStudents,
+    overallAttendanceRate,
     excelFile,
     students,
     daySummary: {
@@ -272,13 +293,16 @@ export default async function handler(req, res) {
       .filter((c) => String(c.name || '').toLowerCase().includes('jaxtina'))
       .sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
 
-    // Chạy theo đợt 4 lớp song song để vừa cực nhanh (~4s) vừa không chạm rate limit 429 của LMS
+    // Chạy theo đợt 2 lớp song song (giãn nhịp 250ms) để tránh rate limit 429 của LMS
     const classes = [];
-    for (let i = 0; i < clsItems.length; i += 4) {
-      const batch = clsItems.slice(i, i + 4);
+    for (let i = 0; i < clsItems.length; i += 2) {
+      const batch = clsItems.slice(i, i + 2);
       const resBatch = await Promise.all(batch.map((c) => fetchClassData(token, c, qDate, dtInfo.dow)));
       for (const item of resBatch) {
         if (item) classes.push(item);
+      }
+      if (i + 2 < clsItems.length) {
+        await new Promise((r) => setTimeout(r, 250));
       }
     }
 

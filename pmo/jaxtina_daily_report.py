@@ -271,6 +271,15 @@ def fetch_jaxtina_attendance(target_date: str | None = None) -> dict[str, Any]:
                 }
             )
 
+        # Khóa cố định thứ tự sinh viên theo Mã SV tăng dần (bất biến qua mọi lần xuất)
+        students_out.sort(
+            key=lambda x: (
+                str(x.get("studentCode") or "").strip().upper(),
+                str(x.get("fullName") or "").strip().lower(),
+                str(x.get("studentId") or ""),
+            )
+        )
+
         # Tóm tắt theo ngày cho từng ngày trong scan_dates
         day_summaries: dict[str, dict[str, Any]] = {}
         for d_iso in scan_dates:
@@ -483,9 +492,17 @@ def export_class_excels(data: dict[str, Any]) -> list[Path]:
         ws.cell(11, overall_col).border = border_all
         ws.column_dimensions[get_column_letter(overall_col)].width = 14
 
-        # Rows 12+: Students
+        # Rows 12+: Students (khóa cố định thứ tự theo Mã SV)
         start_row = 12
-        for idx, sv in enumerate(cls["students"], start=1):
+        sorted_students = sorted(
+            cls["students"],
+            key=lambda x: (
+                str(x.get("studentCode") or "").strip().upper(),
+                str(x.get("fullName") or "").strip().lower(),
+                str(x.get("studentId") or ""),
+            ),
+        )
+        for idx, sv in enumerate(sorted_students, start=1):
             r = start_row + idx - 1
             ws.row_dimensions[r].height = 20
             row_vals = [
@@ -681,16 +698,20 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
         unexc = int(ds.get("absentUnexcused") or 0)
         atd_pct = ds.get("attendanceRate")
         abs_pct = ds.get("absenceRate")
+        ov_vals = [sv["overallAtdPct"] for sv in c.get("students", []) if sv.get("overallAtdPct") is not None]
+        ov_atd_pct = round(sum(ov_vals) / len(ov_vals), 1) if ov_vals else atd_pct
+        ov_cls = "txt-green" if (ov_atd_pct is not None and ov_atd_pct >= 80.0) else ("txt-amber" if (ov_atd_pct is not None and ov_atd_pct >= 65.0) else "txt-red")
+        ov_line = f'<div class="cls-sub">Lũy kế: <b class="{ov_cls}">{ov_atd_pct:.1f}%</b></div>' if ov_atd_pct is not None else ''
 
         if not has_sched:
             status_badge = '<span class="badge badge-muted">Không lịch hôm nay</span>'
-            metric_cell = '<span class="muted">—</span>'
-            rate_cell = '<span class="muted">—</span>'
+            metric_cell = '<span class="muted">Nghỉ theo TKB</span>'
+            rate_cell = f'<b class="{ov_cls}">{ov_atd_pct:.1f}%</b><div class="cls-sub">Lũy kế khóa</div>' if ov_atd_pct is not None else '<span class="muted">—</span>'
             flag_attr = "off"
         elif marked == 0:
             status_badge = '<span class="badge badge-red">Chưa điểm danh</span>'
             metric_cell = f'<span class="txt-red">0/{tot} đã chốt</span>'
-            rate_cell = '<span class="txt-red">—</span>'
+            rate_cell = f'<b class="{ov_cls}">{ov_atd_pct:.1f}%</b><div class="cls-sub">Lũy kế khóa</div>' if ov_atd_pct is not None else '<span class="txt-red">—</span>'
             flag_attr = "alert"
         else:
             if (abs_pct or 0) >= 35.0:
@@ -706,10 +727,10 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
                 rate_cls = "txt-green"
                 flag_attr = "ok"
             metric_cell = f"<b>{pres}</b> CM · <span class='txt-red'>{unexc} KP</span> · <span class='txt-amber'>{exc} CP</span>"
-            rate_cell = f'<b class="{rate_cls}">{atd_pct:.1f}%</b>'
+            rate_cell = f'<b class="{rate_cls}">{atd_pct:.1f}%</b>{ov_line}'
 
         excel_rel = f"Jaxtina_Diem_Danh/{c['excelFile']}"
-        slot_txt = ds.get("slot") if has_sched else "Nghỉ T2"
+        slot_txt = ds.get("slot") if has_sched else f"Nghỉ {PY_TO_DOW_VN[rep_dt.weekday()]}"
         class_rows_html.append(
             f"""<tr data-region="{html.escape(c['region'])}" data-sched="{'yes' if has_sched else 'no'}" data-flag="{flag_attr}">
               <td>
@@ -1304,16 +1325,19 @@ function renderLiveReport(data) {{
       const pres = Number(ds.present || 0) + Number(ds.late || 0);
       const exc = Number(ds.excused || 0);
       const unexc = Number(ds.absentUnexcused || 0);
+      const ovPct = c.overallAttendanceRate !== null && c.overallAttendanceRate !== undefined ? Number(c.overallAttendanceRate) : null;
+      const ovCls = ovPct !== null ? (ovPct >= 80 ? 'txt-green' : (ovPct >= 65 ? 'txt-amber' : 'txt-red')) : 'muted';
+      const ovSub = ovPct !== null ? `<div class="cls-sub">Lũy kế: <b class="${{ovCls}}">${{ovPct.toFixed(1)}}%</b></div>` : '';
       let statusBadge, metricCell, rateCell, flagAttr;
       if (!hasSched) {{
         statusBadge = '<span class="badge badge-muted">Không lịch hôm nay</span>';
-        metricCell = '<span class="muted">—</span>';
-        rateCell = '<span class="muted">—</span>';
+        metricCell = '<span class="muted">Nghỉ theo TKB</span>';
+        rateCell = ovPct !== null ? `<b class="${{ovCls}}">${{ovPct.toFixed(1)}}%</b><div class="cls-sub">Lũy kế khóa</div>` : '<span class="muted">—</span>';
         flagAttr = 'off';
       }} else if (marked === 0) {{
         statusBadge = '<span class="badge badge-red">Chưa điểm danh</span>';
         metricCell = `<span class="txt-red">0/${{tot}} đã chốt</span>`;
-        rateCell = '<span class="txt-red">—</span>';
+        rateCell = ovPct !== null ? `<b class="${{ovCls}}">${{ovPct.toFixed(1)}}%</b><div class="cls-sub">Lũy kế khóa</div>` : '<span class="txt-red">—</span>';
         flagAttr = 'alert';
       }} else {{
         const absPct = Number(ds.absenceRate || 0);
@@ -1322,7 +1346,7 @@ function renderLiveReport(data) {{
         else if (absPct >= 20) {{ statusBadge = '<span class="badge badge-amber">Cần đôn đốc</span>'; rateCls = 'txt-amber'; flagAttr = 'alert'; }}
         else {{ statusBadge = '<span class="badge badge-green">Ổn định</span>'; flagAttr = 'ok'; }}
         metricCell = `<b>${{pres}}</b> CM · <span class='txt-red'>${{unexc}} KP</span> · <span class='txt-amber'>${{exc}} CP</span>`;
-        rateCell = `<b class="${{rateCls}}">${{Number(ds.attendanceRate || 0).toFixed(1)}}%</b>`;
+        rateCell = `<b class="${{rateCls}}">${{Number(ds.attendanceRate || 0).toFixed(1)}}%</b>${{ovSub}}`;
       }}
       const slotTxt = hasSched ? (ds.slot || '') : offLbl;
       const excelRel = 'Jaxtina_Diem_Danh/' + (c.excelFile || '');
@@ -1562,10 +1586,16 @@ async function downloadClassExcel(className, fallbackHref, btnEl) {{
       ws.getCell(11, overallCol).border = thinBorder;
       ws.getColumn(overallCol).width = 14;
 
-      // Rows 12+: Students
+      // Rows 12+: Students (khóa cứng thứ tự theo Mã SV tăng dần để không bao giờ đảo hàng giữa các lần xuất)
       const sColLtr = colToLetter(firstSessCol);
       const eColLtr = colToLetter(lastSessCol);
-      hist.students.forEach((sv, idx) => {{
+      const orderedStudents = [...hist.students].sort((a, b) => {{
+        const ca = String(a.studentCode || '').trim().toUpperCase();
+        const cb = String(b.studentCode || '').trim().toUpperCase();
+        if (ca && cb && ca !== cb) return ca.localeCompare(cb, 'en', {{ numeric: true, sensitivity: 'base' }});
+        return String(a.fullName || '').localeCompare(String(b.fullName || ''), 'vi');
+      }});
+      orderedStudents.forEach((sv, idx) => {{
         const r = 12 + idx;
         ws.getRow(r).height = 20;
         const meta = STUDENT_META_MAP[sv.studentCode] || ['', '', '', '', ''];

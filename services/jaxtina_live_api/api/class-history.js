@@ -82,7 +82,8 @@ async function callLms(token, name, args = {}) {
     method: 'tools/call',
     params: { name, arguments: args },
   });
-  for (let attempt = 0; attempt < 3; attempt++) {
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 5; attempt++) {
     const resp = await fetch(LMS_API_URL, {
       method: 'POST',
       headers: {
@@ -93,8 +94,9 @@ async function callLms(token, name, args = {}) {
       },
       body,
     });
+    lastStatus = resp.status;
     if (resp.status === 429 || resp.status >= 500) {
-      await new Promise((r) => setTimeout(r, 1000 * (attempt + 1)));
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1) + Math.floor(Math.random() * 400)));
       continue;
     }
     if (!resp.ok) throw new Error(`LMS ${name} HTTP ${resp.status}`);
@@ -110,7 +112,7 @@ async function callLms(token, name, args = {}) {
     const text = payload?.result?.content?.[0]?.text || '{}';
     return JSON.parse(text);
   }
-  throw new Error(`LMS ${name} failed after retries`);
+  throw new Error(`LMS ${name} failed after retries (HTTP ${lastStatus})`);
 }
 
 export default async function handler(req, res) {
@@ -234,9 +236,12 @@ export default async function handler(req, res) {
         };
       })
       .sort((x, y) => {
-        const lx = x.fullName.split(/\s+/).slice(-1)[0].toLowerCase();
-        const ly = y.fullName.split(/\s+/).slice(-1)[0].toLowerCase();
-        return lx.localeCompare(ly, 'vi') || x.fullName.localeCompare(y.fullName, 'vi');
+        const cx = String(x.studentCode || '').trim().toUpperCase();
+        const cy = String(y.studentCode || '').trim().toUpperCase();
+        if (cx && cy && cx !== cy) {
+          return cx.localeCompare(cy, 'en', { numeric: true, sensitivity: 'base' });
+        }
+        return x.fullName.localeCompare(y.fullName, 'vi');
       });
 
     const courseStart = sessions.length ? sessions[0].date : COURSE_START_DATE;
