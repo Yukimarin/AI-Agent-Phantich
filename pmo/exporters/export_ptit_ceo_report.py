@@ -503,7 +503,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }}
-    .wrap {{ max-width: 1280px; margin: 0 auto; padding: 22px 20px 56px; }}
+    .wrap {{ max-width: 1340px; margin: 0 auto; padding: 22px 20px 56px; }}
     .hdr {{ background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--hcm); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }}
     .hdr h1 {{ margin: 0; font-size: 20px; font-weight: 800; color: var(--hn); letter-spacing: -0.2px; }}
     .hdr-sub {{ font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }}
@@ -542,11 +542,11 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     .campus-hdr.hn {{ background: var(--hn); }}
     .campus-hdr.hcm {{ background: var(--hcm); }}
     .tbl-wrap {{ width: 100%; overflow-x: auto; }}
-    table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
-    th {{ background: #F8FAFC; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2px; font-weight: 700; padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }}
-    td {{ padding: 10px 9px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.4; white-space: nowrap; }}
-    th:first-child, td:first-child {{ padding-left: 14px; }}
-    th:last-child, td:last-child {{ padding-right: 14px; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 12px; }}
+    th {{ background: #F8FAFC; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2px; font-weight: 700; padding: 9px 7px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }}
+    td {{ padding: 9px 7px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.4; white-space: nowrap; }}
+    th:first-child, td:first-child {{ padding-left: 12px; }}
+    th:last-child, td:last-child {{ padding-right: 12px; }}
     tr.tot-row td {{ background: #F8FAFC; font-weight: 700; border-top: 1px solid var(--border-strong); border-bottom: none; }}
     .r {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .txt-alert {{ color: var(--hcm); font-weight: 700; }}
@@ -638,7 +638,17 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
   <div class="card">
     <div class="card-head">
       <div>
-        <h3 id="chM3Title">5. Cơ cấu học lực theo cơ sở</h3>
+        <h3 id="chM4Title">5. Số lượng Bảo lưu, Thôi học và Dự báo nguy cơ học vụ</h3>
+        <div class="note" id="chM4Note">Tổng hợp số sinh viên bảo lưu, thôi học thực tế và dự báo nguy cơ học vụ theo từng khóa và toàn hệ (KS24 → KS26)</div>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="chM4"></canvas></div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div>
+        <h3 id="chM3Title">6. Cơ cấu học lực theo cơ sở</h3>
         <div class="note" id="chM3Note">Tỷ trọng 4 mức Giỏi, Khá, Trung bình và Yếu trên thang 100% tính từ điểm thi và đồ án</div>
       </div>
     </div>
@@ -648,7 +658,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
   <div class="card">
     <div class="card-head">
       <div>
-        <h3 id="tblTitle">6. Chi tiết theo từng Cơ sở</h3>
+        <h3 id="tblTitle">7. Chi tiết theo từng Cơ sở</h3>
         <div class="note" id="tblNote">Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS24 đến KS26</div>
       </div>
     </div>
@@ -930,6 +940,36 @@ function makeGroupedBarChart(canvasId, labels, hnData, hcmData, yMax) {{
   }});
 }}
 
+function makeCountBarChart(canvasId, labels, datasets) {{
+  destroyChart(canvasId);
+  charts[canvasId] = new Chart(document.getElementById(canvasId), {{
+    type: 'bar',
+    data: {{ labels, datasets }},
+    options: {{
+      responsive: true, maintainAspectRatio: false,
+      layout: {{ padding: {{ top: 24 }} }},
+      plugins: {{
+        legend: {{
+          position: 'top', align: 'start',
+          labels: {{
+            usePointStyle: false, boxWidth: 10, boxHeight: 10, padding: 14,
+            color: '#334155', font: {{ size: 11.5, weight: '600' }}
+          }}
+        }},
+        datalabels: {{
+          anchor: 'end', align: 'top', offset: 2,
+          color: '#334155', font: {{ size: 10.5, weight: '700' }},
+          formatter: v => v > 0 ? v + ' SV' : '0'
+        }}
+      }},
+      scales: {{
+        y: {{ beginAtZero: true, grace: '15%', ticks: {{ color: '#64748B', font: {{ size: 11 }} }}, grid: {{ color: '#F1F5F9' }} }},
+        x: {{ grid: {{ display: false }}, ticks: {{ color: '#0F172A', font: {{ size: 12, weight: '600' }} }} }}
+      }}
+    }}
+  }});
+}}
+
 function makeStackedHorizontalBar(canvasId, labels, datasets) {{
   destroyChart(canvasId);
   charts[canvasId] = new Chart(document.getElementById(canvasId), {{
@@ -1011,8 +1051,18 @@ function renderCharts() {{
       110
     );
 
+    document.getElementById('chM4Title').textContent = '5. Số lượng Bảo lưu, Thôi học và Dự báo nguy cơ học vụ';
+    document.getElementById('chM4Note').textContent = 'Tổng hợp số sinh viên bảo lưu, thôi học thực tế và dự báo nguy cơ học vụ theo từng khóa và toàn hệ';
+    const cList = ['KS24', 'KS25', 'KS26'];
+    const srFor = (co) => (DATA.statusRisk[co] && DATA.statusRisk[co].ALL) ? DATA.statusRisk[co].ALL.risk : 0;
+    makeCountBarChart('chM4', ['KS24', 'KS25', 'KS26', 'Tổng hệ'], [
+      {{ label: 'Đang bảo lưu', data: [...cList.map(c => DATA.cohorts[c].ret.ALL.bl), DATA.summary.ALL.ret.bl], backgroundColor: '#94A3B8', borderRadius: 4, maxBarThickness: 30 }},
+      {{ label: 'Đã thôi học', data: [...cList.map(c => DATA.cohorts[c].ret.ALL.th), DATA.summary.ALL.ret.th], backgroundColor: COL_HN, borderRadius: 4, maxBarThickness: 30 }},
+      {{ label: 'Dự báo nguy cơ học vụ', data: [...cList.map(c => srFor(c)), DATA.statusRisk.ALL.ALL.risk], backgroundColor: COL_HCM, borderRadius: 4, maxBarThickness: 30 }}
+    ]);
+
     m3Wrap.className = 'chart-box-tall';
-    document.getElementById('chM3Title').textContent = '5. Cơ cấu học lực từng khóa theo cơ sở (KS24 → KS26)';
+    document.getElementById('chM3Title').textContent = '6. Cơ cấu học lực từng khóa theo cơ sở (KS24 → KS26)';
     document.getElementById('chM3Note').textContent = 'Tỷ trọng 4 mức Giỏi, Khá, Trung bình và Yếu trên thang 100% tính từ điểm thi và đồ án';
     const rowSpecs = [
       ['KS24 · Hà Nội', DATA.cohorts.KS24.tiers.HN],
@@ -1054,8 +1104,17 @@ function renderCharts() {{
       }}
       makeGroupedBarChart('chM2', mLbls, mHN, mHCM, 110);
 
+      const srC = DATA.statusRisk[activeCoh];
+      document.getElementById('chM4Title').textContent = `5. Bảo lưu, Thôi học và Dự báo nguy cơ Khóa ${{activeCoh}}`;
+      document.getElementById('chM4Note').textContent = 'Đối chiếu số lượng giữa cơ sở Hà Nội, TP.HCM và tổng khóa';
+      makeCountBarChart('chM4', ['Hà Nội', 'TP.HCM', `Tổng ${{activeCoh}}`], [
+        {{ label: 'Đang bảo lưu', data: [c.ret.HN.bl, c.ret.HCM.bl, c.ret.ALL.bl], backgroundColor: '#94A3B8', borderRadius: 4, maxBarThickness: 32 }},
+        {{ label: 'Đã thôi học', data: [c.ret.HN.th, c.ret.HCM.th, c.ret.ALL.th], backgroundColor: COL_HN, borderRadius: 4, maxBarThickness: 32 }},
+        {{ label: 'Dự báo nguy cơ học vụ', data: [srC && srC.HN ? srC.HN.risk : 0, srC && srC.HCM ? srC.HCM.risk : 0, srC && srC.ALL ? srC.ALL.risk : 0], backgroundColor: COL_HCM, borderRadius: 4, maxBarThickness: 32 }}
+      ]);
+
       m3Wrap.className = 'chart-box-sm';
-      document.getElementById('chM3Title').textContent = `5. Cơ cấu học lực Khóa ${{activeCoh}}`;
+      document.getElementById('chM3Title').textContent = `6. Cơ cấu học lực Khóa ${{activeCoh}}`;
       document.getElementById('chM3Note').textContent = 'Tỷ trọng 4 mức học lực trên thang 100% giữa hai cơ sở';
       makeStackedHorizontalBar('chM3', ['Cơ sở Hà Nội', 'Cơ sở TP.HCM'], [
         {{ label: 'Giỏi', data: [c.tiers.HN.gioiPct, c.tiers.HCM.gioiPct], backgroundColor: '#0F172A', labelColor: '#FFFFFF', barThickness: 26 }},
@@ -1085,6 +1144,7 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
     for (const co of ['KS24', 'KS25', 'KS26']) {{
       const c = DATA.cohorts[co];
       const r = c.ret[campusKey], a = c.acad[campusKey], t = c.tiers[campusKey];
+      const sr = DATA.statusRisk[co] && DATA.statusRisk[co][campusKey];
       const retCls = r.retentionPct < 75 ? ' txt-alert' : '';
       const kgCls = (t && campusKey === 'HCM' && c.tiers.HN && t.khaGioiPct < c.tiers.HN.khaGioiPct - 8) ? ' txt-alert' : '';
       rows.push(`
@@ -1092,19 +1152,24 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
           <td><b>${{co}}</b></td>
           <td class="r">${{r.active}}/${{r.total}}</td>
           <td class="r${{retCls}}"><b>${{pct(r.retentionPct)}}</b></td>
-          <td class="r">${{r.bl}}/${{r.th}}</td>
+          <td class="r">${{r.bl}}</td>
+          <td class="r">${{r.th}}</td>
+          <td class="r${{sr && sr.riskPct >= 12 ? ' txt-alert' : ''}}">${{sr ? sr.risk + ' SV' : '—'}}</td>
           <td class="r">${{a ? pct(a.passPct) : '—'}}</td>
           <td class="r${{kgCls}}">${{t ? pct(t.khaGioiPct) : '—'}}</td>
         </tr>
       `);
     }}
     const s = DATA.summary[campusKey];
+    const srTot = DATA.statusRisk.ALL[campusKey];
     rows.push(`
       <tr class="tot-row">
         <td>Tổng cộng</td>
         <td class="r">${{s.ret.active}}/${{s.ret.total}}</td>
         <td class="r">${{pct(s.ret.retentionPct)}}</td>
-        <td class="r">${{s.ret.bl}}/${{s.ret.th}}</td>
+        <td class="r">${{s.ret.bl}}</td>
+        <td class="r">${{s.ret.th}}</td>
+        <td class="r">${{srTot ? srTot.risk + ' SV' : '—'}}</td>
         <td class="r">${{pct(s.acad.passPct)}}</td>
         <td class="r">${{pct(s.tiers.khaGioiPct)}}</td>
       </tr>
@@ -1121,19 +1186,24 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
           <td><b>${{maj}}</b></td>
           <td class="r">${{r.active}}/${{r.total}}</td>
           <td class="r"><b>${{pct(r.retentionPct)}}</b></td>
-          <td class="r">${{r.bl}}/${{r.th}}</td>
+          <td class="r">${{r.bl}}</td>
+          <td class="r">${{r.th}}</td>
+          <td class="r">—</td>
           <td class="r">${{a ? pct(a.passPct) : '—'}}</td>
           <td class="r">${{t ? pct(t.khaGioiPct) : '—'}}</td>
         </tr>
       `);
     }}
     const rt = c.ret[campusKey], at = c.acad[campusKey], tt = c.tiers[campusKey];
+    const srTot = DATA.statusRisk[activeCoh] && DATA.statusRisk[activeCoh][campusKey];
     rows.push(`
       <tr class="tot-row">
         <td>Tổng ${{activeCoh}}</td>
         <td class="r">${{rt.active}}/${{rt.total}}</td>
         <td class="r">${{pct(rt.retentionPct)}}</td>
-        <td class="r">${{rt.bl}}/${{rt.th}}</td>
+        <td class="r">${{rt.bl}}</td>
+        <td class="r">${{rt.th}}</td>
+        <td class="r">${{srTot ? srTot.risk + ' SV' : '—'}}</td>
         <td class="r">${{at ? pct(at.passPct) : '—'}}</td>
         <td class="r">${{tt ? pct(tt.khaGioiPct) : '—'}}</td>
       </tr>
@@ -1153,7 +1223,9 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
               <th>${{col1}}</th>
               <th class="r">Sĩ số</th>
               <th class="r">Duy trì</th>
-              <th class="r">BL / TH</th>
+              <th class="r">Bảo lưu</th>
+              <th class="r">Thôi học</th>
+              <th class="r">Nguy cơ HV</th>
               <th class="r">Qua môn</th>
               <th class="r">Khá – Giỏi</th>
             </tr>
@@ -1167,7 +1239,7 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
 
 function renderTablesAndSummary() {{
   document.getElementById('tblTitle').textContent =
-    activeCoh === 'ALL' ? '6. Chi tiết theo từng Cơ sở' : `6. Chi tiết Khóa ${{activeCoh}} theo Cơ sở và Ngành`;
+    activeCoh === 'ALL' ? '7. Chi tiết theo từng Cơ sở' : `7. Chi tiết Khóa ${{activeCoh}} theo Cơ sở và Ngành`;
   document.getElementById('tblNote').textContent =
     activeCoh === 'ALL'
       ? 'Tách riêng Cụm Hà Nội và Cụm TP.HCM theo trình tự khóa KS24 đến KS26'
@@ -1263,11 +1335,17 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
         ret_line_vals.append({"cohort": co, "campus": "Hà Nội", "val": data["cohorts"][co]["ret"]["HN"]["retentionPct"]})
         ret_line_vals.append({"cohort": co, "campus": "TP.HCM", "val": data["cohorts"][co]["ret"]["HCM"]["retentionPct"]})
 
-    # Chart 3 (Bar): Chu kỳ Tháng — Tỷ lệ qua môn chính thức (KS24 → KS26)
-    pass_vals = []
+    # Chart 3 (Bar): Số lượng Bảo lưu, Thôi học và Dự báo nguy cơ học vụ theo từng khóa & Tổng hệ
+    status_bar_vals = []
     for co in ("KS24", "KS25", "KS26"):
-        pass_vals.append({"cohort": co, "campus": "Hà Nội", "val": data["cohorts"][co]["acad"]["HN"]["passPct"]})
-        pass_vals.append({"cohort": co, "campus": "TP.HCM", "val": data["cohorts"][co]["acad"]["HCM"]["passPct"]})
+        rc = data["cohorts"][co]["ret"]["ALL"]
+        sr_co = (data["statusRisk"].get(co) or {}).get("ALL")
+        status_bar_vals.append({"group": co, "type": "Đang bảo lưu", "val": rc["bl"]})
+        status_bar_vals.append({"group": co, "type": "Đã thôi học", "val": rc["th"]})
+        status_bar_vals.append({"group": co, "type": "Dự báo nguy cơ HV", "val": sr_co["risk"] if sr_co else 0})
+    status_bar_vals.append({"group": "Tổng hệ", "type": "Đang bảo lưu", "val": s_all["bl"]})
+    status_bar_vals.append({"group": "Tổng hệ", "type": "Đã thôi học", "val": s_all["th"]})
+    status_bar_vals.append({"group": "Tổng hệ", "type": "Dự báo nguy cơ HV", "val": sr_all["ALL"]["risk"]})
 
     def kpi_col(title: str, big: str, lines: list[str]) -> dict[str, Any]:
         return {
@@ -1339,12 +1417,12 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "bar",
-                            "title": {"text": "3. Chu kỳ Tháng — Tỷ lệ qua môn chính thức (KS24 → KS26)"},
-                            "data": {"values": pass_vals},
-                            "xField": ["cohort", "campus"],
+                            "title": {"text": "3. Bảo lưu, Thôi học và Dự báo nguy cơ học vụ (Từng khóa & Tổng hệ)"},
+                            "data": {"values": status_bar_vals},
+                            "xField": ["group", "type"],
                             "yField": "val",
-                            "seriesField": "campus",
-                            "color": ["#1E293B", "#B91C1C"],
+                            "seriesField": "type",
+                            "color": ["#94A3B8", "#1E293B", "#B91C1C"],
                             "legends": {"visible": True, "orient": "top"},
                             "label": {"visible": True, "overlap": {"hideOnHit": True}},
                         },
@@ -1353,13 +1431,14 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "tag": "markdown",
                         "content": (
                             "**TÓM TẮT THỰC TRẠNG SỐ LIỆU (KS24 – KS26)**\n\n"
-                            f"**1. Vận hành tuần và Dự báo nguy cơ học vụ**\n"
-                            f"• Đủ điều kiện dự thi: **{w_all['ALL']['eligPct']:.1f}%** — Hà Nội **{w_all['HN']['eligPct']:.1f}%**, TP.HCM **{w_all['HCM']['eligPct']:.1f}%**; chuyên cần đạt chuẩn: **{w_all['ALL']['ccOkPct']:.1f}%**.\n"
-                            f"• Dự báo nguy cơ Bảo lưu / Thôi học: **{sr_all['ALL']['risk']} SV** (**{sr_all['ALL']['riskPct']:.1f}%**) — Hà Nội **{sr_all['HN']['risk']} SV**, TP.HCM **{sr_all['HCM']['risk']} SV**.\n"
-                            f"• Tín hiệu hành vi: **{sr_all['ALL']['heavyAbs']} SV** nghỉ ≥ 30% môn hiện tại · **{sr_all['ALL']['freqLeave']} SV** thường xuyên làm đơn phép · **{sr_all['ALL']['chronic']} SV** vắng kéo dài nhiều môn.\n\n"
-                            f"**2. Tỷ lệ duy trì sĩ số 3 khóa đang vận hành**\n"
-                            f"• KS24 **{k24['ret']['ALL']['retentionPct']:.1f}%** → KS25 **{k25['ret']['ALL']['retentionPct']:.1f}%** → KS26 **{k26['ret']['ALL']['retentionPct']:.1f}%**.\n"
-                            f"• Tổng đang bảo lưu: **{s_all['bl']} SV** · Đã thôi học: **{s_all['th']} SV**.\n\n"
+                            f"**1. Bảo lưu, Thôi học và Dự báo nguy cơ học vụ từng khóa**\n"
+                            f"• **KS24:** Đang học **{k24['ret']['ALL']['active']}/{k24['ret']['ALL']['total']}** ({k24['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k24['ret']['ALL']['bl']} SV** · Thôi học **{k24['ret']['ALL']['th']} SV**\n"
+                            f"• **KS25:** Đang học **{k25['ret']['ALL']['active']}/{k25['ret']['ALL']['total']}** ({k25['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k25['ret']['ALL']['bl']} SV** · Thôi học **{k25['ret']['ALL']['th']} SV** · Dự báo nguy cơ **{data['statusRisk']['KS25']['ALL']['risk']} SV**\n"
+                            f"• **KS26:** Đang học **{k26['ret']['ALL']['active']}/{k26['ret']['ALL']['total']}** ({k26['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k26['ret']['ALL']['bl']} SV** · Thôi học **{k26['ret']['ALL']['th']} SV** · Dự báo nguy cơ **{data['statusRisk']['KS26']['ALL']['risk']} SV**\n"
+                            f"• **Tổng hệ (KS24–KS26):** Đang học **{s_all['active']}/{s_all['total']}** ({s_all['retentionPct']:.1f}%) · Bảo lưu **{s_all['bl']} SV** · Thôi học **{s_all['th']} SV** · Dự báo nguy cơ **{sr_all['ALL']['risk']} SV** (**{sr_all['ALL']['riskPct']:.1f}%**)\n\n"
+                            f"**2. Tín hiệu dự báo nguy cơ học vụ tuần hiện tại**\n"
+                            f"• Hà Nội **{sr_all['HN']['risk']} SV** ({sr_all['HN']['riskPct']:.1f}%) · TP.HCM **{sr_all['HCM']['risk']} SV** ({sr_all['HCM']['riskPct']:.1f}%).\n"
+                            f"• Gồm: **{sr_all['ALL']['heavyAbs']} SV** nghỉ ≥ 30% môn hiện tại · **{sr_all['ALL']['freqLeave']} SV** thường xuyên làm đơn phép · **{sr_all['ALL']['chronic']} SV** vắng kéo dài nhiều môn.\n\n"
                             f"**3. Kết quả học tập chốt theo tháng**\n"
                             f"• Tỷ lệ qua môn: KS24 **{k24['acad']['ALL']['passPct']:.1f}%** · KS25 **{k25['acad']['ALL']['passPct']:.1f}%** · KS26 **{k26['acad']['ALL']['passPct']:.1f}%**.\n"
                             f"• Học lực Khá – Giỏi KS25: Hà Nội **{k25['tiers']['HN']['khaGioiPct']:.1f}%**, TP.HCM **{k25['tiers']['HCM']['khaGioiPct']:.1f}%**.\n\n"

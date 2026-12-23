@@ -1,5 +1,5 @@
 {
-  "updatedAt": "16/12/2026 23:53",
+  "updatedAt": "23/12/2026 16:10",
   "monthly": [
     {
       "period": "2026-01",
@@ -80,11 +80,11 @@
     },
     {
       "period": "2026-12",
-      "ptitActive": 979,
+      "ptitActive": 1021,
       "shorttermActive": 1263,
-      "retentionPct": 86.3,
-      "avgEligPct": 89.8,
-      "snapshotDate": "2026-12-16"
+      "retentionPct": 84.6,
+      "avgEligPct": 84.6,
+      "snapshotDate": "2026-12-23"
     }
   ],
   "yearly": [
@@ -108,9 +108,9 @@
       "year": "2026",
       "ptitEnrolled": 458,
       "shorttermEnrolled": 1182,
-      "totalActive": 2242,
-      "retentionPct": 86.3,
-      "avgEligPct": 89.8
+      "totalActive": 2284,
+      "retentionPct": 84.6,
+      "avgEligPct": 84.6
     }
   ]
 }

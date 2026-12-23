@@ -63,12 +63,22 @@ def build_contracts() -> dict[str, Path]:
     st_groups = (master.get("groupCounts") or {}).get("shortterm") or {}
     all_groups = (master.get("groupCounts") or {}).get("all") or {}
 
+    ceo_ptit = _load_json(ROOT / "output" / "01_rikkei_bi" / "ceo_ptit_payload.json", {})
+    ceo_ret = ((ceo_ptit.get("summary") or {}).get("ALL") or {}).get("ret") or {}
+    ceo_sr = ((ceo_ptit.get("statusRisk") or {}).get("ALL") or {}).get("ALL") or {}
+
     enrolled_total = int(master.get("enrolledTotal") or 0)
-    ptit_active = int(ptit_groups.get("DANG_HOC") or 0)
+    ptit_total = int(ceo_ret.get("total") or master.get("ptitTotal") or 0)
+    ptit_active = int(ceo_ret.get("active") or ptit_groups.get("DANG_HOC") or 0)
+    ptit_reserve = int(ceo_ret.get("bl") or ptit_groups.get("BAO_LUU") or 0)
+    ptit_dropout = int(ceo_ret.get("th") or ptit_groups.get("BO_HOC") or 0)
+    ptit_retention_pct = float(ceo_ret.get("retentionPct") or 0.0)
+    ptit_status_risk = int(ceo_sr.get("risk") or 0)
+    ptit_status_risk_pct = float(ceo_sr.get("riskPct") or 0.0)
     st_active = int(st_groups.get("DANG_HOC") or 0)
     bo_hoc = int(all_groups.get("BO_HOC") or 0)
     bao_luu = int(all_groups.get("BAO_LUU") or 0)
-    retention_pct = round((1.0 - (bo_hoc + bao_luu) / max(enrolled_total, 1)) * 100.0, 1)
+    retention_pct = ptit_retention_pct if ptit_retention_pct > 0 else round((1.0 - (bo_hoc + bao_luu) / max(enrolled_total, 1)) * 100.0, 1)
 
     class_forecasts = risk.get("classForecasts") or []
     avg_elig = round(
@@ -119,9 +129,13 @@ def build_contracts() -> dict[str, Path]:
         "updatedAt": now_str,
         "snapshotDate": latest_date,
         "enrolledTotal": enrolled_total,
-        "ptitTotal": int(master.get("ptitTotal") or 0),
+        "ptitTotal": ptit_total,
         "shorttermTotal": int(master.get("shorttermTotal") or 0),
         "ptitActive": ptit_active,
+        "ptitReserve": ptit_reserve,
+        "ptitDropout": ptit_dropout,
+        "ptitStatusRisk": ptit_status_risk,
+        "ptitStatusRiskPct": ptit_status_risk_pct,
         "shorttermActive": st_active,
         "retentionPct": retention_pct,
         "avgEligPct": avg_elig,
