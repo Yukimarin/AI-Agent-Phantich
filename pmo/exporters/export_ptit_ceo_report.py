@@ -347,7 +347,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
       <div class="card-head">
         <div>
           <h3 id="ch1Title">1. Tỷ lệ duy trì sĩ số từng khóa</h3>
-          <div class="note" id="ch1Note">Đối chiếu cơ sở Hà Nội và TP.HCM cùng mức chung từng khóa</div>
+          <div class="note" id="ch1Note">Đối chiếu cơ sở Hà Nội và TP.HCM theo từng khóa</div>
         </div>
       </div>
       <div class="chart-box"><canvas id="ch1"></canvas></div>
@@ -356,7 +356,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
       <div class="card-head">
         <div>
           <h3 id="ch2Title">2. Chất lượng học tập từng khóa</h3>
-          <div class="note" id="ch2Note">Đối chiếu cơ sở Hà Nội và TP.HCM cùng mức chung từng khóa</div>
+          <div class="note" id="ch2Note">Đối chiếu cơ sở Hà Nội và TP.HCM theo từng khóa</div>
         </div>
         <div class="seg seg-sm" id="segMetric">
           <button class="active" data-m="pass">Tỷ lệ qua môn</button>
@@ -392,7 +392,6 @@ let ch1 = null, ch2 = null;
 
 const COL_HN = '#1E293B';
 const COL_HCM = '#B91C1C';
-const COL_LINE = '#64748B';
 
 function mRow(label, value, alert) {{
   const cls = alert ? ' class="txt-alert"' : '';
@@ -491,18 +490,11 @@ function renderKpis() {{
   }}
 }}
 
-function makeUnifiedBarChart(canvasId, labels, hnData, hcmData, allData, yMax) {{
-  const datasets = [];
-  if (allData) {{
-    datasets.push({{
-      label: 'Mức chung', data: allData,
-      backgroundColor: '#CBD5E1', borderRadius: 4, maxBarThickness: 26
-    }});
-  }}
-  datasets.push(
-    {{ label: 'Hà Nội', data: hnData, backgroundColor: COL_HN, borderRadius: 4, maxBarThickness: 26 }},
-    {{ label: 'TP.HCM', data: hcmData, backgroundColor: COL_HCM, borderRadius: 4, maxBarThickness: 26 }}
-  );
+function makeUnifiedBarChart(canvasId, labels, hnData, hcmData, yMax) {{
+  const datasets = [
+    {{ label: 'Hà Nội', data: hnData, backgroundColor: COL_HN, borderRadius: 4, maxBarThickness: 32 }},
+    {{ label: 'TP.HCM', data: hcmData, backgroundColor: COL_HCM, borderRadius: 4, maxBarThickness: 32 }}
+  ];
   return new Chart(document.getElementById(canvasId), {{
     type: 'bar',
     data: {{ labels, datasets }},
@@ -519,7 +511,7 @@ function makeUnifiedBarChart(canvasId, labels, hnData, hcmData, allData, yMax) {
         }},
         datalabels: {{
           anchor: 'end', align: 'top', offset: 2,
-          color: '#334155', font: {{ size: 10, weight: '700' }},
+          color: '#334155', font: {{ size: 10.5, weight: '700' }},
           formatter: v => v.toFixed(1) + '%'
         }}
       }},
@@ -544,7 +536,6 @@ function renderCharts() {{
       'ch1', cAll,
       cAll.map(c => DATA.cohorts[c].ret.HN.retentionPct),
       cAll.map(c => DATA.cohorts[c].ret.HCM.retentionPct),
-      cAll.map(c => DATA.cohorts[c].ret.ALL.retentionPct),
       110
     );
 
@@ -556,7 +547,6 @@ function renderCharts() {{
         'ch2', cAcad,
         cAcad.map(c => DATA.cohorts[c].acad.HN.passPct),
         cAcad.map(c => DATA.cohorts[c].acad.HCM.passPct),
-        cAcad.map(c => DATA.cohorts[c].acad.ALL.passPct),
         110
       );
     }} else {{
@@ -566,7 +556,6 @@ function renderCharts() {{
         'ch2', cAcad,
         cAcad.map(c => DATA.cohorts[c].tiers.HN.khaGioiPct),
         cAcad.map(c => DATA.cohorts[c].tiers.HCM.khaGioiPct),
-        cAcad.map(c => DATA.cohorts[c].tiers.ALL.khaGioiPct),
         80
       );
     }}
@@ -574,18 +563,18 @@ function renderCharts() {{
     const c = DATA.cohorts[activeCoh];
     document.getElementById('segMetric').style.display = 'none';
     document.getElementById('ch1Title').textContent = `1. So sánh chỉ số Khóa ${{activeCoh}}`;
-    document.getElementById('ch1Note').textContent = `Đối chiếu mức chung, Hà Nội và TP.HCM của Khóa ${{activeCoh}}`;
+    document.getElementById('ch1Note').textContent = `Đối chiếu Hà Nội và TP.HCM của Khóa ${{activeCoh}}`;
     const lbl1 = ['Duy trì sĩ số'];
-    const hn1 = [c.ret.HN.retentionPct], hcm1 = [c.ret.HCM.retentionPct], all1 = [c.ret.ALL.retentionPct];
+    const hn1 = [c.ret.HN.retentionPct], hcm1 = [c.ret.HCM.retentionPct];
     if (c.acad.ALL) {{
       lbl1.push('Tỷ lệ qua môn');
-      hn1.push(c.acad.HN.passPct); hcm1.push(c.acad.HCM.passPct); all1.push(c.acad.ALL.passPct);
+      hn1.push(c.acad.HN.passPct); hcm1.push(c.acad.HCM.passPct);
     }}
     if (c.tiers.ALL) {{
       lbl1.push('Học lực Khá – Giỏi');
-      hn1.push(c.tiers.HN.khaGioiPct); hcm1.push(c.tiers.HCM.khaGioiPct); all1.push(c.tiers.ALL.khaGioiPct);
+      hn1.push(c.tiers.HN.khaGioiPct); hcm1.push(c.tiers.HCM.khaGioiPct);
     }}
-    ch1 = makeUnifiedBarChart('ch1', lbl1, hn1, hcm1, all1, 110);
+    ch1 = makeUnifiedBarChart('ch1', lbl1, hn1, hcm1, 110);
 
     if (c.tiers.ALL) {{
       document.getElementById('ch2Title').textContent = `2. Phân bố học lực Khóa ${{activeCoh}}`;
@@ -594,7 +583,7 @@ function renderCharts() {{
         'ch2', ['Giỏi', 'Khá', 'Trung bình', 'Yếu'],
         [c.tiers.HN.gioiPct, c.tiers.HN.khaPct, c.tiers.HN.tbPct, c.tiers.HN.yeuPct],
         [c.tiers.HCM.gioiPct, c.tiers.HCM.khaPct, c.tiers.HCM.tbPct, c.tiers.HCM.yeuPct],
-        null, 80
+        80
       );
     }} else {{
       document.getElementById('ch2Title').textContent = `2. Tỷ trọng trạng thái Khóa ${{activeCoh}}`;
@@ -603,7 +592,7 @@ function renderCharts() {{
         'ch2', ['Đang học', 'Bảo lưu', 'Thôi học'],
         [c.ret.HN.retentionPct, c.ret.HN.reservePct, c.ret.HN.dropoutPct],
         [c.ret.HCM.retentionPct, c.ret.HCM.reservePct, c.ret.HCM.dropoutPct],
-        null, 100
+        100
       );
     }}
   }}
