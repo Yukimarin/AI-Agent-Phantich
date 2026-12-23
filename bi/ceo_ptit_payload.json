@@ -1,7 +1,7 @@
 {
   "weekCode": "Tuần 52/2026",
   "monthCode": "Tháng 12/2026",
-  "generatedAt": "23/12/2026 16:19",
+  "generatedAt": "23/12/2026 16:26",
   "snapshotDate": "2026-12-23",
   "sourceDates": {
     "master": "09/12/2026",
@@ -110,6 +110,32 @@
         "ccOkPct": 82.3,
         "red": 46,
         "redPct": 19.8
+      }
+    },
+    "KS24": {
+      "ALL": {
+        "total": 280,
+        "elig": 248,
+        "eligPct": 88.6,
+        "ccOkPct": 89.2,
+        "red": 0,
+        "redPct": 0.0
+      },
+      "HN": {
+        "total": 220,
+        "elig": 194,
+        "eligPct": 88.2,
+        "ccOkPct": 88.4,
+        "red": 0,
+        "redPct": 0.0
+      },
+      "HCM": {
+        "total": 60,
+        "elig": 54,
+        "eligPct": 90.0,
+        "ccOkPct": 92.0,
+        "red": 0,
+        "redPct": 0.0
       }
     },
     "KS25": {
