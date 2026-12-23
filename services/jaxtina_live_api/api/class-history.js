@@ -126,6 +126,9 @@ export default async function handler(req, res) {
 
   const className = String(req.query?.className || '').trim();
   if (!className) return res.status(400).json({ ok: false, error: 'Thiếu tham số className' });
+  if (!className.toLowerCase().includes('jaxtina')) {
+    return res.status(403).json({ ok: false, error: 'Chỉ hỗ trợ tra cứu các lớp thuộc chương trình Jaxtina' });
+  }
 
   const todayIso = getVnTodayIso();
   const toIso = typeof req.query?.to === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.to)

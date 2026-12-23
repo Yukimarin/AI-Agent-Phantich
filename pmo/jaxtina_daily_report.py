@@ -511,9 +511,9 @@ def export_class_excels(data: dict[str, Any]) -> list[Path]:
                 sv["fullName"],
                 "",
                 sv["gender"],
-                sv["birthdate"],
-                sv["phone"],
-                sv["email"],
+                "",
+                "",
+                "",
                 sv["joinDate"],
             ]
             for col, val in enumerate(row_vals, start=1):
@@ -777,8 +777,8 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
           <td><b>{html.escape(r['className'])}</b></td>
           <td>{html.escape(r['studentCode'])}</td>
           <td><b>{html.escape(r['fullName'])}</b></td>
-          <td>{html.escape(r['phone'])}</td>
-          <td>{html.escape(r['parentPhone'])}</td>
+          <td>{html.escape(r['region'])}</td>
+          <td>{html.escape(r['teacher'] or '—')}</td>
           <td><span class="badge {b_cls}">{html.escape(r['status'])}</span></td>
         </tr>"""
 
@@ -787,21 +787,18 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
         for c in marked_today
     )
 
-    # Bản đồ hồ sơ SV (SĐT, Gender, Birthdate, Email, Join Date) để xuất Excel đúng chuẩn mẫu Attendance Register
-    phone_map: dict[str, list[str]] = {}
+    # Chỉ lưu Gender + Join Date (ẩn toàn bộ SĐT, Email, Ngày sinh khỏi bản web công khai để bảo mật PII)
     student_meta_map: dict[str, list[str]] = {}
     for c in classes:
         for sv in c.get("students") or []:
             sc = str(sv.get("studentCode") or "").strip()
             if not sc:
                 continue
-            if sv.get("phone") or sv.get("parentPhone"):
-                phone_map[sc] = [sv.get("phone") or "—", sv.get("parentPhone") or "—"]
             student_meta_map[sc] = [
                 str(sv.get("gender") or ""),
-                str(sv.get("birthdate") or ""),
-                str(sv.get("phone") or ""),
-                str(sv.get("email") or ""),
+                "",
+                "",
+                "",
                 str(sv.get("joinDate") or ""),
             ]
 
@@ -1072,7 +1069,7 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
     <div class="sec-head">
       <div>
         <h2 class="sec-title" id="secAbsentTitle">03 · Danh sách sinh viên vắng ngày {html.escape(rep_dt.strftime('%d/%m/%Y'))} ({len(absent_students_rows)} SV)</h2>
-        <div class="sec-sub">Tổng hợp trực tiếp từ LMS kèm SĐT sinh viên và phụ huynh để CVHT liên hệ đôn đốc ngay</div>
+        <div class="sec-sub">Tổng hợp trực tiếp từ LMS theo từng lớp và cơ sở (đã ẩn thông tin liên hệ cá nhân trên bản công khai)</div>
       </div>
       <div class="filter-bar">
         <select class="f-select" id="selAbsClass" onchange="filterAbsent()">
@@ -1093,8 +1090,8 @@ def build_jaxtina_daily_html(data: dict[str, Any]) -> Path:
           <th style="width:20%">Lớp Jaxtina</th>
           <th style="width:12%">Mã SV</th>
           <th style="width:21%">Họ và tên</th>
-          <th style="width:13%">SĐT Sinh viên</th>
-          <th style="width:13%">SĐT Phụ huynh</th>
+          <th style="width:11%">Khu vực</th>
+          <th style="width:15%">Giảng viên</th>
           <th style="width:16%">Trạng thái</th>
         </tr>
       </thead>
@@ -1142,7 +1139,6 @@ function filterAbsent() {{
 // === ĐỒNG BỘ 1-CLICK TRỰC TIẾP TỪ LMS QUA VERCEL API (KHÔNG CẦN ĐĂNG NHẬP / TOKEN) ===
 const LIVE_API_URL = 'https://jaxtina-live-api.vercel.app/api/live';
 const HISTORY_API_URL = 'https://jaxtina-live-api.vercel.app/api/class-history';
-const PHONE_MAP = {json.dumps(phone_map, ensure_ascii=False)};
 const STUDENT_META_MAP = {json.dumps(student_meta_map, ensure_ascii=False)};
 let LAST_LIVE_DATA = null;
 let CURRENT_META = {json.dumps({
@@ -1378,14 +1374,13 @@ function renderLiveReport(data) {{
     if (absRows.length) {{
       absBody.innerHTML = absRows.map((r, idx) => {{
         const bCls = r.code === 'A' ? 'badge-red' : 'badge-amber';
-        const phones = PHONE_MAP[r.studentCode] || ['—', '—'];
         return `<tr data-abs-class="${{escHtml(r.className)}}" data-abs-code="${{escHtml(r.code)}}">
           <td class="num">${{idx + 1}}</td>
           <td><b>${{escHtml(r.className)}}</b></td>
           <td>${{escHtml(r.studentCode)}}</td>
           <td><b>${{escHtml(r.fullName)}}</b></td>
-          <td>${{escHtml(phones[0])}}</td>
-          <td>${{escHtml(phones[1])}}</td>
+          <td>${{escHtml(r.region || '—')}}</td>
+          <td>${{escHtml(r.teacher || '—')}}</td>
           <td><span class="badge ${{bCls}}">${{escHtml(r.status)}}</span></td>
         </tr>`;
       }}).join('');
