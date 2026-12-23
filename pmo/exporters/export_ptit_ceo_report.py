@@ -272,7 +272,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }}
-    .wrap {{ max-width: 1180px; margin: 0 auto; padding: 22px 18px 56px; }}
+    .wrap {{ max-width: 1280px; margin: 0 auto; padding: 22px 20px 56px; }}
     .hdr {{ background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--hcm); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }}
     .hdr h1 {{ margin: 0; font-size: 20px; font-weight: 800; color: var(--hn); letter-spacing: -0.2px; }}
     .hdr-sub {{ font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }}
@@ -286,14 +286,14 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     .kpi-grid-4 {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }}
     .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }}
     .kpi-top {{ display: flex; justify-content: space-between; align-items: baseline; }}
-    .kpi-lbl {{ font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }}
+    .kpi-lbl {{ font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }}
     .kpi-val {{ font-size: 28px; font-weight: 800; color: var(--hn); margin: 8px 0 2px; font-variant-numeric: tabular-nums; }}
     .kpi-val.accent {{ color: var(--hcm); }}
     .kpi-sub {{ font-size: 12px; color: var(--muted); margin-bottom: 10px; }}
     .c-lines {{ font-size: 12.5px; border-top: 1px solid #F1F5F9; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }}
     .m-row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }}
-    .m-row span {{ color: var(--muted); }}
-    .m-row b {{ color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }}
+    .m-row span {{ color: var(--muted); white-space: nowrap; }}
+    .m-row b {{ color: var(--text); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }}
     .grid-2 {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }}
     .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; min-width: 0; margin-bottom: 16px; }}
     .card-head {{ display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }}
@@ -301,13 +301,16 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     .card .note {{ font-size: 12px; color: var(--muted); margin-top: 3px; }}
     .chart-box {{ position: relative; height: 280px; width: 100%; }}
     .campus-split {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }}
-    .campus-panel {{ border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #FFFFFF; }}
+    .campus-panel {{ border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #FFFFFF; min-width: 0; }}
     .campus-hdr {{ padding: 10px 14px; font-size: 13px; font-weight: 800; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; }}
     .campus-hdr.hn {{ background: var(--hn); }}
     .campus-hdr.hcm {{ background: var(--hcm); }}
+    .tbl-wrap {{ width: 100%; overflow-x: auto; }}
     table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; }}
-    th {{ background: #F8FAFC; color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }}
-    td {{ padding: 9px 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.45; }}
+    th {{ background: #F8FAFC; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2px; font-weight: 700; padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }}
+    td {{ padding: 10px 9px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.4; white-space: nowrap; }}
+    th:first-child, td:first-child {{ padding-left: 14px; }}
+    th:last-child, td:last-child {{ padding-right: 14px; }}
     tr.tot-row td {{ background: #F8FAFC; font-weight: 700; border-top: 1px solid var(--border-strong); border-bottom: none; }}
     .r {{ text-align: right; font-variant-numeric: tabular-nums; }}
     .txt-alert {{ color: var(--hcm); font-weight: 700; }}
@@ -315,7 +318,8 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     .summary-box h4 {{ margin: 0 0 10px; font-size: 13.5px; font-weight: 800; color: var(--hn); text-transform: uppercase; letter-spacing: 0.3px; }}
     .summary-list {{ margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.75; color: var(--text); }}
     .summary-list li {{ margin-bottom: 8px; }}
-    @media (max-width: 1024px) {{ .kpi-grid-4 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} .campus-split {{ grid-template-columns: 1fr; }} }}
+    @media (max-width: 1120px) {{ .campus-split {{ grid-template-columns: 1fr; }} }}
+    @media (max-width: 1024px) {{ .kpi-grid-4 {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
     @media (max-width: 720px) {{ .kpi-grid-4, .grid-2 {{ grid-template-columns: 1fr; }} }}
   </style>
 </head>
@@ -393,6 +397,10 @@ let ch1 = null, ch2 = null;
 const COL_HN = '#1E293B';
 const COL_HCM = '#B91C1C';
 
+function pct(v) {{
+  return v == null ? '—' : Number(v).toFixed(1) + '%';
+}}
+
 function mRow(label, value, alert) {{
   const cls = alert ? ' class="txt-alert"' : '';
   return `<div class="m-row"><span>${{label}}</span><b${{cls}}>${{value}}</b></div>`;
@@ -440,8 +448,8 @@ function renderKpis() {{
         <div class="kpi-val accent">${{sAll.ret.th}}</div>
         <div class="kpi-sub">Sinh viên đã thôi học</div>
         <div class="c-lines">
-          ${{mRow('Đang bảo lưu', `${{sAll.ret.bl}} SV — ${{sAll.ret.reservePct}}%`)}}
-          ${{mRow('Tỷ lệ thôi học', `${{sAll.ret.dropoutPct}}%`, true)}}
+          ${{mRow('Đang bảo lưu', `${{sAll.ret.bl}} SV · ${{pct(sAll.ret.reservePct)}}`)}}
+          ${{mRow('Tỷ lệ thôi học', pct(sAll.ret.dropoutPct), true)}}
         </div>
       </div>
     `;
@@ -452,38 +460,38 @@ function renderKpis() {{
     document.getElementById('kpiGrid').innerHTML = `
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Duy trì sĩ số ${{activeCoh}}</div></div>
-        <div class="kpi-val">${{r.retentionPct}}%</div>
+        <div class="kpi-val">${{pct(r.retentionPct)}}</div>
         <div class="kpi-sub">${{r.active}} / ${{r.total}} SV đang học</div>
         <div class="c-lines">
-          ${{mRow('Hà Nội', `${{rHN.retentionPct}}% — ${{rHN.active}}/${{rHN.total}}`)}}
-          ${{mRow('TP.HCM', `${{rHCM.retentionPct}}% — ${{rHCM.active}}/${{rHCM.total}}`, rHCM.retentionPct < rHN.retentionPct - 5)}}
+          ${{mRow('Hà Nội', `${{pct(rHN.retentionPct)}} · ${{rHN.active}}/${{rHN.total}}`)}}
+          ${{mRow('TP.HCM', `${{pct(rHCM.retentionPct)}} · ${{rHCM.active}}/${{rHCM.total}}`, rHCM.retentionPct < rHN.retentionPct - 5)}}
         </div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Bảo lưu và Thôi học</div></div>
-        <div class="kpi-val accent">${{r.dropoutPct}}%</div>
+        <div class="kpi-val accent">${{pct(r.dropoutPct)}}</div>
         <div class="kpi-sub">${{r.th}} SV đã thôi học</div>
         <div class="c-lines">
-          ${{mRow('Đang bảo lưu', `${{r.bl}} SV — ${{r.reservePct}}%`)}}
+          ${{mRow('Đang bảo lưu', `${{r.bl}} SV · ${{pct(r.reservePct)}}`)}}
           ${{mRow('Thôi học HN / HCM', `${{rHN.th}} / ${{rHCM.th}} SV`)}}
         </div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Tỷ lệ qua môn</div></div>
-        <div class="kpi-val">${{a ? a.passPct + '%' : '—'}}</div>
+        <div class="kpi-val">${{a ? pct(a.passPct) : '—'}}</div>
         <div class="kpi-sub">Các môn đã có kết quả</div>
         <div class="c-lines">
-          ${{a ? mRow('Hà Nội / TP.HCM', `${{c.acad.HN.passPct}}% / ${{c.acad.HCM.passPct}}%`) : mRow('Giai đoạn', 'Năm cuối')}}
-          ${{a ? mRow('Nợ từ 3 môn trở lên', `${{a.d3p}} SV — ${{a.d3pPct}}%`, a.d3pPct >= 30) : ''}}
+          ${{a ? mRow('HN / TP.HCM', `${{pct(c.acad.HN.passPct)}} / ${{pct(c.acad.HCM.passPct)}}`) : mRow('Giai đoạn', 'Năm cuối')}}
+          ${{a ? mRow('Nợ từ 3 môn', `${{a.d3p}} SV · ${{pct(a.d3pPct)}}`, a.d3pPct >= 30) : ''}}
         </div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Học lực Khá – Giỏi</div></div>
-        <div class="kpi-val">${{t ? t.khaGioiPct + '%' : '—'}}</div>
+        <div class="kpi-val">${{t ? pct(t.khaGioiPct) : '—'}}</div>
         <div class="kpi-sub">Từ điểm thi và đồ án thực tế</div>
         <div class="c-lines">
-          ${{t ? mRow('Hà Nội', `${{c.tiers.HN.khaGioiPct}}%`) : mRow('Giai đoạn', 'Hoàn tất tốt nghiệp')}}
-          ${{t ? mRow('TP.HCM', `${{c.tiers.HCM.khaGioiPct}}%`, c.tiers.HCM.khaGioiPct < c.tiers.HN.khaGioiPct - 8) : ''}}
+          ${{t ? mRow('Hà Nội', pct(c.tiers.HN.khaGioiPct)) : mRow('Giai đoạn', 'Hoàn tất tốt nghiệp')}}
+          ${{t ? mRow('TP.HCM', pct(c.tiers.HCM.khaGioiPct), c.tiers.HCM.khaGioiPct < c.tiers.HN.khaGioiPct - 8) : ''}}
         </div>
       </div>
     `;
@@ -609,23 +617,23 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
       rows.push(`
         <tr>
           <td><b>${{co}}</b></td>
-          <td class="r">${{r.active}} / ${{r.total}}</td>
-          <td class="r${{retCls}}"><b>${{r.retentionPct}}%</b></td>
-          <td class="r">${{r.bl}} / ${{r.th}}</td>
-          <td class="r">${{a ? a.passPct + '%' : '—'}}</td>
-          <td class="r${{kgCls}}">${{t ? t.khaGioiPct + '%' : '—'}}</td>
+          <td class="r">${{r.active}}/${{r.total}}</td>
+          <td class="r${{retCls}}"><b>${{pct(r.retentionPct)}}</b></td>
+          <td class="r">${{r.bl}}/${{r.th}}</td>
+          <td class="r">${{a ? pct(a.passPct) : '—'}}</td>
+          <td class="r${{kgCls}}">${{t ? pct(t.khaGioiPct) : '—'}}</td>
         </tr>
       `);
     }}
     const s = DATA.summary[campusKey];
     rows.push(`
       <tr class="tot-row">
-        <td>Tổng ${{title}}</td>
-        <td class="r">${{s.ret.active}} / ${{s.ret.total}}</td>
-        <td class="r">${{s.ret.retentionPct}}%</td>
-        <td class="r">${{s.ret.bl}} / ${{s.ret.th}}</td>
-        <td class="r">${{s.acad.passPct}}%</td>
-        <td class="r">${{s.tiers.khaGioiPct}}%</td>
+        <td>Tổng cộng</td>
+        <td class="r">${{s.ret.active}}/${{s.ret.total}}</td>
+        <td class="r">${{pct(s.ret.retentionPct)}}</td>
+        <td class="r">${{s.ret.bl}}/${{s.ret.th}}</td>
+        <td class="r">${{pct(s.acad.passPct)}}</td>
+        <td class="r">${{pct(s.tiers.khaGioiPct)}}</td>
       </tr>
     `);
   }} else {{
@@ -637,24 +645,24 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
       const a = c.acad[key], t = c.tiers[key];
       rows.push(`
         <tr>
-          <td><b>Ngành ${{maj}}</b></td>
-          <td class="r">${{r.active}} / ${{r.total}}</td>
-          <td class="r"><b>${{r.retentionPct}}%</b></td>
-          <td class="r">${{r.bl}} / ${{r.th}}</td>
-          <td class="r">${{a ? a.passPct + '%' : '—'}}</td>
-          <td class="r">${{t ? t.khaGioiPct + '%' : '—'}}</td>
+          <td><b>${{maj}}</b></td>
+          <td class="r">${{r.active}}/${{r.total}}</td>
+          <td class="r"><b>${{pct(r.retentionPct)}}</b></td>
+          <td class="r">${{r.bl}}/${{r.th}}</td>
+          <td class="r">${{a ? pct(a.passPct) : '—'}}</td>
+          <td class="r">${{t ? pct(t.khaGioiPct) : '—'}}</td>
         </tr>
       `);
     }}
     const rt = c.ret[campusKey], at = c.acad[campusKey], tt = c.tiers[campusKey];
     rows.push(`
       <tr class="tot-row">
-        <td>Tổng ${{activeCoh}} ${{title}}</td>
-        <td class="r">${{rt.active}} / ${{rt.total}}</td>
-        <td class="r">${{rt.retentionPct}}%</td>
-        <td class="r">${{rt.bl}} / ${{rt.th}}</td>
-        <td class="r">${{at ? at.passPct + '%' : '—'}}</td>
-        <td class="r">${{tt ? tt.khaGioiPct + '%' : '—'}}</td>
+        <td>Tổng ${{activeCoh}}</td>
+        <td class="r">${{rt.active}}/${{rt.total}}</td>
+        <td class="r">${{pct(rt.retentionPct)}}</td>
+        <td class="r">${{rt.bl}}/${{rt.th}}</td>
+        <td class="r">${{at ? pct(at.passPct) : '—'}}</td>
+        <td class="r">${{tt ? pct(tt.khaGioiPct) : '—'}}</td>
       </tr>
     `);
   }}
@@ -665,19 +673,21 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
         <span>Cơ sở ${{title}}</span>
         <span style="font-weight:500;font-size:11.5px;opacity:0.9;">${{activeCoh === 'ALL' ? 'KS26 → KS23' : activeCoh}}</span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>${{col1}}</th>
-            <th class="r">Đang học / Nhập</th>
-            <th class="r">Duy trì</th>
-            <th class="r">BL / TH</th>
-            <th class="r">Qua môn</th>
-            <th class="r">Khá – Giỏi</th>
-          </tr>
-        </thead>
-        <tbody>${{rows.join('')}}</tbody>
-      </table>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>${{col1}}</th>
+              <th class="r">Sĩ số</th>
+              <th class="r">Duy trì</th>
+              <th class="r">BL / TH</th>
+              <th class="r">Qua môn</th>
+              <th class="r">Khá – Giỏi</th>
+            </tr>
+          </thead>
+          <tbody>${{rows.join('')}}</tbody>
+        </table>
+      </div>
     </div>
   `;
 }}
