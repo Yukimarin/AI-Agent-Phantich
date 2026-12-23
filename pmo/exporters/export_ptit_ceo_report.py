@@ -1538,7 +1538,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                             f"**3. Kết quả học tập chốt theo tháng**\n"
                             f"• Tỷ lệ qua môn: KS24 **{k24['acad']['ALL']['passPct']:.1f}%** · KS25 **{k25['acad']['ALL']['passPct']:.1f}%** · KS26 **{k26['acad']['ALL']['passPct']:.1f}%**.\n"
                             f"• Học lực Khá – Giỏi KS25: Hà Nội **{k25['tiers']['HN']['khaGioiPct']:.1f}%**, TP.HCM **{k25['tiers']['HCM']['khaGioiPct']:.1f}%**.\n\n"
-                            "🔗 [Mở báo cáo điều hành chi tiết Hệ Đại học PTIT](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
+                            "🔗 [Mở báo cáo điều hành chi tiết Hệ Đại học PTIT](https://ptit-executive-report-yukimarin1.vercel.app)"
                         ),
                     },
                 ]
