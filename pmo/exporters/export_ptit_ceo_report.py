@@ -33,8 +33,9 @@ LIVE_KS26_PATH = ROOT / "data" / "processed" / "ks26_cntt_live_students.json"
 LIVE_KS25_PATH = ROOT / "data" / "processed" / "ks25_live_students.json"
 DAILY_HIST_PATH = ROOT / "data" / "processed" / "daily_metrics_history.json"
 SNAPSHOT_HIST_PATH = ROOT / "data" / "history" / "ptit_ceo_snapshots.json"
-OUT_HTML = OUTPUT_DIR / "01_rikkei_bi" / "06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html"
+OUT_HTML = OUTPUT_DIR / "01_rikkei_bi" / "CEO_Tuan_Bao_Cao_Dieu_Hanh_PTIT.html"
 OUT_JSON = OUTPUT_DIR / "01_rikkei_bi" / "ceo_ptit_payload.json"
+MASTER_CACHE_PATH = ROOT / "data" / "processed" / "ceo_ptit_master_cache.json"
 
 # 3 khóa đang vận hành theo đúng trình tự thời gian từ cũ đến mới (KS23 đã hoàn tất)
 COHORTS = ("KS24", "KS25", "KS26")
@@ -370,8 +371,129 @@ def _record_weekly_snapshot(payload: dict[str, Any]) -> list[dict[str, Any]]:
     return hist
 
 
-def compute_ceo_ptit_payload() -> dict[str, Any]:
-    """Tổng hợp số liệu sạch 100% Hệ PTIT theo Khóa gốc nhập học (MSSV) và 2 cơ sở Hà Nội – TP.HCM."""
+def _build_academic_status_risk_fast(rf: dict[str, Any], k24_active_abs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Phiên bản nhanh dùng k24_active_abs đã cache theo mtime (khớp 100% logic gốc)."""
+    live_map: dict[str, dict[str, int]] = {}
+    for p in (LIVE_KS26_PATH, LIVE_KS25_PATH):
+        if not p.exists():
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for cdata in (d.get("classes") or {}).values():
+            for st in cdata.get("students") or []:
+                code = str(st.get("studentCode") or "").strip().upper()
+                if code:
+                    ab = st.get("absence") or {}
+                    live_map[code] = {"excused": int(ab.get("excusedSessions") or 0)}
+
+    buckets: dict[tuple[str, str], dict[str, int]] = defaultdict(
+        lambda: {"total": 0, "risk": 0, "heavyAbs": 0, "freqLeave": 0, "chronic": 0}
+    )
+    for s in rf.get("students", []):
+        code = str(s.get("code") or "").strip().upper()
+        coh = str(s.get("cohort") or "").upper()
+        if coh not in ("KS25", "KS26"):
+            continue
+        camp = "HCM" if str(s.get("campus") or "").upper() == "HCM" else "HN"
+        ex_n = live_map.get(code, {}).get("excused", 0)
+        curr_abs = float(s.get("currAbs") or 0)
+        avg_abs = float(s.get("avgAbs") or 0)
+        is_heavy = curr_abs >= 30.0
+        is_leave = (ex_n >= 4) or (ex_n >= 3 and curr_abs >= 20.0)
+        is_chronic = curr_abs >= 20.0 and avg_abs >= 20.0
+        is_risk = is_heavy or is_leave or is_chronic
+        for k in (("ALL", "ALL"), ("ALL", camp), (coh, "ALL"), (coh, camp)):
+            buckets[k]["total"] += 1
+            if is_heavy: buckets[k]["heavyAbs"] += 1
+            if is_leave: buckets[k]["freqLeave"] += 1
+            if is_chronic: buckets[k]["chronic"] += 1
+            if is_risk: buckets[k]["risk"] += 1
+
+    for item in k24_active_abs:
+        camp = item["camp"]
+        last_abs = float(item["lastAbs"])
+        avg_abs = float(item["avgAbs"])
+        is_heavy = last_abs >= 30.0
+        is_chronic = last_abs >= 20.0 and avg_abs >= 20.0
+        is_risk = is_heavy or is_chronic
+        for k in (("ALL", "ALL"), ("ALL", camp), ("KS24", "ALL"), ("KS24", camp)):
+            buckets[k]["total"] += 1
+            if is_heavy: buckets[k]["heavyAbs"] += 1
+            if is_chronic: buckets[k]["chronic"] += 1
+            if is_risk: buckets[k]["risk"] += 1
+
+    def pack(coh: str, camp: str) -> dict[str, Any] | None:
+        b = buckets.get((coh, camp))
+        if not b or b["total"] <= 0:
+            return None
+        return {
+            "total": b["total"], "risk": b["risk"], "riskPct": _pct(b["risk"], b["total"]),
+            "heavyAbs": b["heavyAbs"], "freqLeave": b["freqLeave"], "chronic": b["chronic"],
+        }
+
+    return {coh: {"ALL": pack(coh, "ALL"), "HN": pack(coh, "HN"), "HCM": pack(coh, "HCM")} for coh in ("ALL", "KS24", "KS25", "KS26")}
+
+
+def _build_weekly_ops_fast(rf: dict[str, Any], k24_active_abs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Phiên bản nhanh dùng k24_active_abs đã cache theo mtime."""
+    buckets: dict[tuple[str, str], dict[str, float]] = defaultdict(
+        lambda: {"total": 0.0, "elig": 0.0, "red": 0.0, "cc_ok_weighted": 0.0}
+    )
+    for c in rf.get("classForecasts", []):
+        coh = str(c.get("cohort") or "").upper()
+        camp = "HCM" if str(c.get("campus") or "").upper() == "HCM" else "HN"
+        tot = float(c.get("total") or 0)
+        if tot <= 0:
+            continue
+        elig = float(c.get("elig") or 0)
+        red = float(c.get("red") or 0)
+        cc_ok = max(0.0, 100.0 - float(c.get("cc") or 0))
+        for k in (("ALL", "ALL"), ("ALL", camp), (coh, "ALL"), (coh, camp)):
+            buckets[k]["total"] += tot
+            buckets[k]["elig"] += elig
+            buckets[k]["red"] += red
+            buckets[k]["cc_ok_weighted"] += cc_ok * tot
+
+    for item in k24_active_abs:
+        camp = item["camp"]
+        last_abs = float(item["lastAbs"])
+        is_elig = 1.0 if last_abs <= 20.0 else 0.0
+        cc_ok = max(0.0, 100.0 - last_abs)
+        for k in (("KS24", "ALL"), ("KS24", camp)):
+            buckets[k]["total"] += 1.0
+            buckets[k]["elig"] += is_elig
+            buckets[k]["cc_ok_weighted"] += cc_ok
+
+    def pack(coh: str, camp: str) -> dict[str, Any] | None:
+        b = buckets.get((coh, camp))
+        if not b or b["total"] <= 0:
+            return None
+        tot = int(round(b["total"]))
+        elig = int(round(b["elig"]))
+        red = int(round(b["red"]))
+        return {
+            "total": tot, "elig": elig, "eligPct": _pct(elig, tot),
+            "ccOkPct": round(b["cc_ok_weighted"] / b["total"], 1), "red": red, "redPct": _pct(red, tot),
+        }
+
+    return {coh: {"ALL": pack(coh, "ALL"), "HN": pack(coh, "HN"), "HCM": pack(coh, "HCM")} for coh in ("ALL", "KS24", "KS25", "KS26")}
+
+
+def _load_or_build_master_and_s360_cache() -> dict[str, Any]:
+    """Cache kết quả đọc Master Excel (5.2MB) & students_360 (19.5MB) theo mtime -> build HTML chỉ mất <0.5s."""
+    m_sig = f"{MASTER_XLSX.stat().st_mtime_ns}:{MASTER_XLSX.stat().st_size}" if MASTER_XLSX.exists() else "0"
+    s_sig = f"{S360_PATH.stat().st_mtime_ns}:{S360_PATH.stat().st_size}" if S360_PATH.exists() else "0"
+    sig = f"{m_sig}|{s_sig}|v2"
+    if MASTER_CACHE_PATH.exists():
+        try:
+            cached = json.loads(MASTER_CACHE_PATH.read_text(encoding="utf-8"))
+            if cached.get("sig") == sig:
+                return cached
+        except Exception:
+            pass
+
     wb = openpyxl.load_workbook(MASTER_XLSX, read_only=True, data_only=True)
     ws = wb["Student"]
     ws.reset_dimensions()
@@ -387,7 +509,7 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
     master_coh_by_name: dict[str, str] = {}
     master_st_by_code: dict[str, str] = {}
     master_st_by_name: dict[str, str] = {}
-    ret_b: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
+    ret_b: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
 
     for r in rows[1:]:
         loai = g(r, "Loại hình khóa học")
@@ -426,53 +548,48 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             master_st_by_name[ten_n] = st
 
         for k in (
-            ("ALL", "ALL", "ALL"),
-            ("ALL", camp, "ALL"),
-            (k_orig, "ALL", "ALL"),
-            (k_orig, camp, "ALL"),
-            (k_orig, camp, maj),
+            "ALL|ALL|ALL",
+            f"ALL|{camp}|ALL",
+            f"{k_orig}|ALL|ALL",
+            f"{k_orig}|{camp}|ALL",
+            f"{k_orig}|{camp}|{maj}",
         ):
             ret_b[k][st] += 1
             ret_b[k]["TOTAL"] += 1
 
-    def pack_ret(k: tuple[str, str, str]) -> dict[str, Any]:
-        d = ret_b[k]
-        tot = d.get("TOTAL", 0)
-        act = d.get("DANG_HOC", 0)
-        bl = d.get("BAO_LUU", 0)
-        th = d.get("THOI_HOC", 0)
-        return {
-            "total": tot,
-            "active": act,
-            "bl": bl,
-            "th": th,
-            "retentionPct": _pct(act, tot),
-            "reservePct": _pct(bl, tot),
-            "dropoutPct": _pct(th, tot),
-        }
-
-    # Kết quả học tập & học lực theo Khóa gốc (chốt theo tháng / hết môn)
     s360_raw = json.loads(S360_PATH.read_text(encoding="utf-8"))
     s360 = s360_raw if isinstance(s360_raw, list) else s360_raw.get("students", [])
-    acad_b: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: {"pass": 0, "tot": 0, "sv": 0, "d3p": 0})
-    tier_b: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: {"G": 0, "K": 0, "TB": 0, "Y": 0, "N": 0})
+    acad_b: dict[str, dict[str, int]] = defaultdict(lambda: {"pass": 0, "tot": 0, "sv": 0, "d3p": 0})
+    tier_b: dict[str, dict[str, int]] = defaultdict(lambda: {"G": 0, "K": 0, "TB": 0, "Y": 0, "N": 0})
+    k24_active_abs: list[dict[str, Any]] = []
+    seen_k24: set[str] = set()
 
     for s in s360:
-        if str(s.get("status") or "").upper() != "ĐANG HỌC":
-            continue
         sc = str(s.get("studentCode") or "").strip().upper()
         nm = _norm_name(str(s.get("fullName") or ""))
         coh = master_coh_by_code.get(sc) or master_coh_by_name.get(nm) or _parse_cohort(sc) or str(s.get("cohort") or "").upper()
-        if coh not in ("KS24", "KS25", "KS26"):
-            continue
         camp = "HCM" if "HCM" in str(s.get("campus") or s.get("mainClass") or "").upper() else "HN"
         maj = "QTKD" if "QTKD" in str(s.get("major") or s.get("mainClass") or "").upper() else "CNTT"
         cs = s.get("courses") or []
+
+        # Thu thập tín hiệu chuyên cần KS24 đang học cho statusRisk & weeklyOps
+        if coh == "KS24":
+            m_st = master_st_by_code.get(sc) or master_st_by_name.get(nm)
+            is_act = (m_st == "DANG_HOC") if m_st else (str(s.get("status") or "").upper() == "ĐANG HỌC")
+            uid = sc or nm
+            if is_act and uid not in seen_k24:
+                seen_k24.add(uid)
+                abs_rates = [float(c["absenceRate"]) for c in cs if isinstance(c.get("absenceRate"), (int, float))]
+                if abs_rates:
+                    k24_active_abs.append({"camp": camp, "lastAbs": abs_rates[-1], "avgAbs": sum(abs_rates) / len(abs_rates)})
+
+        if str(s.get("status") or "").upper() != "ĐANG HỌC" or coh not in ("KS24", "KS25", "KS26"):
+            continue
         dec = [int(c["pass"]) for c in cs if _is_clean_settled_course(c.get("courseCode"), coh) and c.get("pass") in (0, 1)]
         if dec:
             p = sum(dec)
             f = len(dec) - p
-            for k in (("ALL", "ALL", "ALL"), ("ALL", camp, "ALL"), (coh, "ALL", "ALL"), (coh, camp, "ALL"), (coh, camp, maj)):
+            for k in ("ALL|ALL|ALL", f"ALL|{camp}|ALL", f"{coh}|ALL|ALL", f"{coh}|{camp}|ALL", f"{coh}|{camp}|{maj}"):
                 acad_b[k]["pass"] += p
                 acad_b[k]["tot"] += len(dec)
                 acad_b[k]["sv"] += 1
@@ -487,21 +604,57 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
         if vals:
             score = sum(vals) / len(vals)
             t = "G" if score >= 80 else ("K" if score >= 70 else ("TB" if score >= 50 else "Y"))
-            for k in (("ALL", "ALL", "ALL"), ("ALL", camp, "ALL"), (coh, "ALL", "ALL"), (coh, camp, "ALL"), (coh, camp, maj)):
+            for k in ("ALL|ALL|ALL", f"ALL|{camp}|ALL", f"{coh}|ALL|ALL", f"{coh}|{camp}|ALL", f"{coh}|{camp}|{maj}"):
                 tier_b[k][t] += 1
                 tier_b[k]["N"] += 1
 
+    cached_out = {
+        "sig": sig,
+        "ret_b": {k: dict(v) for k, v in ret_b.items()},
+        "acad_b": {k: dict(v) for k, v in acad_b.items()},
+        "tier_b": {k: dict(v) for k, v in tier_b.items()},
+        "k24_active_abs": k24_active_abs,
+    }
+    MASTER_CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    MASTER_CACHE_PATH.write_text(json.dumps(cached_out, ensure_ascii=False), encoding="utf-8")
+    return cached_out
+
+
+def compute_ceo_ptit_payload() -> dict[str, Any]:
+    """Tổng hợp số liệu sạch 100% Hệ PTIT theo Khóa gốc nhập học (MSSV) và 2 cơ sở Hà Nội – TP.HCM."""
+    mc = _load_or_build_master_and_s360_cache()
+    ret_b = mc["ret_b"]
+    acad_b = mc["acad_b"]
+    tier_b = mc["tier_b"]
+    k24_active_abs = mc["k24_active_abs"]
+
+    def pack_ret(k: tuple[str, str, str]) -> dict[str, Any]:
+        d = ret_b.get("|".join(k), {})
+        tot = d.get("TOTAL", 0)
+        act = d.get("DANG_HOC", 0)
+        bl = d.get("BAO_LUU", 0)
+        th = d.get("THOI_HOC", 0)
+        return {
+            "total": tot,
+            "active": act,
+            "bl": bl,
+            "th": th,
+            "retentionPct": _pct(act, tot),
+            "reservePct": _pct(bl, tot),
+            "dropoutPct": _pct(th, tot),
+        }
+
     def pack_acad(k: tuple[str, str, str]) -> dict[str, Any] | None:
-        a = acad_b[k]
-        if a["sv"] == 0:
+        a = acad_b.get("|".join(k))
+        if not a or a["sv"] == 0:
             return None
         return {"sv": a["sv"], "passPct": _pct(a["pass"], a["tot"]), "d3p": a["d3p"], "d3pPct": _pct(a["d3p"], a["sv"])}
 
     def pack_tier(k: tuple[str, str, str]) -> dict[str, Any] | None:
-        d = tier_b[k]
-        n = d["N"]
-        if n == 0:
+        d = tier_b.get("|".join(k))
+        if not d or d["N"] == 0:
             return None
+        n = d["N"]
         return {
             "n": n,
             "gioiPct": _pct(d["G"], n),
@@ -563,8 +716,8 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "HN": {"ret": pack_ret(("ALL", "HN", "ALL")), "acad": pack_acad(("ALL", "HN", "ALL")), "tiers": pack_tier(("ALL", "HN", "ALL"))},
             "HCM": {"ret": pack_ret(("ALL", "HCM", "ALL")), "acad": pack_acad(("ALL", "HCM", "ALL")), "tiers": pack_tier(("ALL", "HCM", "ALL"))},
         },
-        "weeklyOps": _build_weekly_ops(rf, s360, master_coh_by_code, master_coh_by_name, master_st_by_code, master_st_by_name),
-        "statusRisk": _build_academic_status_risk(rf, s360, master_coh_by_code, master_coh_by_name, master_st_by_code, master_st_by_name),
+        "weeklyOps": _build_weekly_ops_fast(rf, k24_active_abs),
+        "statusRisk": _build_academic_status_risk_fast(rf, k24_active_abs),
         "weeklyTrend": _build_weekly_trend(),
         "cohorts": by_cohort,
     }

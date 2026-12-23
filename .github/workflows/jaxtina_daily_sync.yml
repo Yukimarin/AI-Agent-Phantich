@@ -41,7 +41,7 @@ jobs:
             uv run python -m pmo.jaxtina_daily_report
           fi
           mkdir -p _jaxtina_dist/Jaxtina_Diem_Danh
-          cp output/03_chuyen_de_va_tai_lieu/03_Bao_Cao_Diem_Danh_Jaxtina_Hang_Ngay.html _jaxtina_dist/index.html
+          cp output/03_chuyen_de_va_tai_lieu/DOITAC_Ngay_Diem_Danh_Jaxtina.html _jaxtina_dist/index.html
           cp output/03_chuyen_de_va_tai_lieu/jaxtina_meta.json _jaxtina_dist/jaxtina_meta.json
           cp output/03_chuyen_de_va_tai_lieu/Jaxtina_Diem_Danh/*.xlsx _jaxtina_dist/Jaxtina_Diem_Danh/
 

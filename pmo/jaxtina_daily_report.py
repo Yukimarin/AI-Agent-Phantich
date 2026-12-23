@@ -33,7 +33,7 @@ HTML_OUT = (
     ROOT
     / "output"
     / "03_chuyen_de_va_tai_lieu"
-    / "03_Bao_Cao_Diem_Danh_Jaxtina_Hang_Ngay.html"
+    / "DOITAC_Ngay_Diem_Danh_Jaxtina.html"
 )
 
 COURSE_START_DATE = date(2026, 12, 14)

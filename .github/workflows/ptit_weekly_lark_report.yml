@@ -40,7 +40,8 @@ jobs:
             uv run python -m pmo.exporters.export_ptit_ceo_report --send-lark
           fi
           mkdir -p _ptit_bi_dist
-          cp output/01_rikkei_bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html _ptit_bi_dist/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html
+          cp output/01_rikkei_bi/CEO_Tuan_Bao_Cao_Dieu_Hanh_PTIT.html _ptit_bi_dist/CEO_Tuan_Bao_Cao_Dieu_Hanh_PTIT.html
+          cp output/01_rikkei_bi/CEO_Tuan_Bao_Cao_Dieu_Hanh_PTIT.html _ptit_bi_dist/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html
           cp output/01_rikkei_bi/ceo_ptit_payload.json _ptit_bi_dist/ceo_ptit_payload.json
 
       - name: Deploy PTIT v2 Dashboard & Weekly Report to gh-pages (/bi/)
