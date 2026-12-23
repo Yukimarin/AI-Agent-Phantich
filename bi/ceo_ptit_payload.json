@@ -1,6 +1,7 @@
 {
   "weekCode": "Tuần 52/2026",
-  "generatedAt": "23/12/2026 11:13",
+  "monthCode": "Tháng 12/2026",
+  "generatedAt": "23/12/2026 11:38",
   "snapshotDate": "2026-12-22",
   "summary": {
     "ALL": {
@@ -78,6 +79,286 @@
         "yeuPct": 12.1
       }
     }
+  },
+  "weeklyOps": {
+    "ALL": {
+      "ALL": {
+        "total": 797,
+        "elig": 667,
+        "eligPct": 83.7,
+        "ccOkPct": 81.3,
+        "red": 137,
+        "redPct": 17.2
+      },
+      "HN": {
+        "total": 564,
+        "elig": 484,
+        "eligPct": 85.8,
+        "ccOkPct": 80.7,
+        "red": 85,
+        "redPct": 15.1
+      },
+      "HCM": {
+        "total": 233,
+        "elig": 183,
+        "eligPct": 78.5,
+        "ccOkPct": 82.8,
+        "red": 52,
+        "redPct": 22.3
+      }
+    },
+    "KS26": {
+      "ALL": {
+        "total": 380,
+        "elig": 323,
+        "eligPct": 85.0,
+        "ccOkPct": 89.5,
+        "red": 58,
+        "redPct": 15.3
+      },
+      "HN": {
+        "total": 272,
+        "elig": 234,
+        "eligPct": 86.0,
+        "ccOkPct": 89.0,
+        "red": 39,
+        "redPct": 14.3
+      },
+      "HCM": {
+        "total": 108,
+        "elig": 89,
+        "eligPct": 82.4,
+        "ccOkPct": 90.7,
+        "red": 19,
+        "redPct": 17.6
+      }
+    },
+    "KS25": {
+      "ALL": {
+        "total": 417,
+        "elig": 344,
+        "eligPct": 82.5,
+        "ccOkPct": 73.9,
+        "red": 79,
+        "redPct": 18.9
+      },
+      "HN": {
+        "total": 292,
+        "elig": 250,
+        "eligPct": 85.6,
+        "ccOkPct": 72.9,
+        "red": 46,
+        "redPct": 15.8
+      },
+      "HCM": {
+        "total": 125,
+        "elig": 94,
+        "eligPct": 75.2,
+        "ccOkPct": 76.0,
+        "red": 33,
+        "redPct": 26.4
+      }
+    }
+  },
+  "weeklyTrend": {
+    "ALL": [
+      {
+        "date": "2026-12-09",
+        "label": "09/12",
+        "hnElig": 92.0,
+        "hcmElig": 89.9,
+        "hnCc": 88.1,
+        "hcmCc": 86.0
+      },
+      {
+        "date": "2026-12-10",
+        "label": "10/12",
+        "hnElig": 92.4,
+        "hcmElig": 89.9,
+        "hnCc": 87.6,
+        "hcmCc": 84.4
+      },
+      {
+        "date": "2026-12-14",
+        "label": "14/12",
+        "hnElig": 89.6,
+        "hcmElig": 88.1,
+        "hnCc": 88.6,
+        "hcmCc": 90.9
+      },
+      {
+        "date": "2026-12-15",
+        "label": "15/12",
+        "hnElig": 91.6,
+        "hcmElig": 89.4,
+        "hnCc": 85.6,
+        "hcmCc": 90.6
+      },
+      {
+        "date": "2026-12-16",
+        "label": "16/12",
+        "hnElig": 90.9,
+        "hcmElig": 88.2,
+        "hnCc": 84.9,
+        "hcmCc": 89.5
+      },
+      {
+        "date": "2026-12-17",
+        "label": "17/12",
+        "hnElig": 90.7,
+        "hcmElig": 86.6,
+        "hnCc": 84.4,
+        "hcmCc": 87.1
+      },
+      {
+        "date": "2026-12-18",
+        "label": "18/12",
+        "hnElig": 87.8,
+        "hcmElig": 83.1,
+        "hnCc": 82.5,
+        "hcmCc": 85.2
+      },
+      {
+        "date": "2026-12-22",
+        "label": "22/12",
+        "hnElig": 85.7,
+        "hcmElig": 82.9,
+        "hnCc": 81.3,
+        "hcmCc": 84.2
+      }
+    ],
+    "KS26": [
+      {
+        "date": "2026-12-09",
+        "label": "09/12",
+        "hnElig": 90.5,
+        "hcmElig": 96.2,
+        "hnCc": 81.3,
+        "hcmCc": 78.5
+      },
+      {
+        "date": "2026-12-10",
+        "label": "10/12",
+        "hnElig": 90.5,
+        "hcmElig": 96.2,
+        "hnCc": 81.3,
+        "hcmCc": 78.5
+      },
+      {
+        "date": "2026-12-14",
+        "label": "14/12",
+        "hnElig": 88.7,
+        "hcmElig": 93.1,
+        "hnCc": 100.0,
+        "hcmCc": 100.0
+      },
+      {
+        "date": "2026-12-15",
+        "label": "15/12",
+        "hnElig": 96.3,
+        "hcmElig": 94.2,
+        "hnCc": 97.6,
+        "hcmCc": 97.7
+      },
+      {
+        "date": "2026-12-16",
+        "label": "16/12",
+        "hnElig": 93.8,
+        "hcmElig": 91.8,
+        "hnCc": 98.2,
+        "hcmCc": 94.2
+      },
+      {
+        "date": "2026-12-17",
+        "label": "17/12",
+        "hnElig": 93.8,
+        "hcmElig": 91.8,
+        "hnCc": 97.0,
+        "hcmCc": 91.9
+      },
+      {
+        "date": "2026-12-18",
+        "label": "18/12",
+        "hnElig": 92.0,
+        "hcmElig": 85.9,
+        "hnCc": 97.0,
+        "hcmCc": 90.8
+      },
+      {
+        "date": "2026-12-22",
+        "label": "22/12",
+        "hnElig": 88.8,
+        "hcmElig": 83.7,
+        "hnCc": 96.3,
+        "hcmCc": 88.5
+      }
+    ],
+    "KS25": [
+      {
+        "date": "2026-12-09",
+        "label": "09/12",
+        "hnElig": 90.7,
+        "hcmElig": 82.4,
+        "hnCc": 87.8,
+        "hcmCc": 86.3
+      },
+      {
+        "date": "2026-12-10",
+        "label": "10/12",
+        "hnElig": 91.6,
+        "hcmElig": 82.4,
+        "hnCc": 87.6,
+        "hcmCc": 83.2
+      },
+      {
+        "date": "2026-12-14",
+        "label": "14/12",
+        "hnElig": 88.4,
+        "hcmElig": 80.9,
+        "hnCc": 80.9,
+        "hcmCc": 81.7
+      },
+      {
+        "date": "2026-12-15",
+        "label": "15/12",
+        "hnElig": 88.4,
+        "hcmElig": 82.6,
+        "hnCc": 78.0,
+        "hcmCc": 82.8
+      },
+      {
+        "date": "2026-12-16",
+        "label": "16/12",
+        "hnElig": 88.4,
+        "hcmElig": 81.8,
+        "hnCc": 76.9,
+        "hcmCc": 82.8
+      },
+      {
+        "date": "2026-12-17",
+        "label": "17/12",
+        "hnElig": 88.0,
+        "hcmElig": 78.7,
+        "hnCc": 76.1,
+        "hcmCc": 79.6
+      },
+      {
+        "date": "2026-12-18",
+        "label": "18/12",
+        "hnElig": 84.2,
+        "hcmElig": 75.6,
+        "hnCc": 73.7,
+        "hcmCc": 76.5
+      },
+      {
+        "date": "2026-12-22",
+        "label": "22/12",
+        "hnElig": 82.8,
+        "hcmElig": 76.7,
+        "hnCc": 73.2,
+        "hcmCc": 76.0
+      }
+    ]
   },
   "cohorts": {
     "KS26": {
@@ -657,5 +938,21 @@
         "QTKD_HCM": null
       }
     }
-  }
+  },
+  "snapshots": [
+    {
+      "weekCode": "Tuần 52/2026",
+      "snapshotDate": "2026-12-22",
+      "retAll": 82.8,
+      "retHN": 83.3,
+      "retHCM": 81.2,
+      "passAll": 75.6,
+      "kgHN": 34.1,
+      "kgHCM": 26.4,
+      "eligHN": 85.8,
+      "eligHCM": 78.5,
+      "ccHN": 80.7,
+      "ccHCM": 82.8
+    }
+  ]
 }
