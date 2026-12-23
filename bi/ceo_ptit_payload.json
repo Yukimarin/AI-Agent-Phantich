@@ -1,779 +1,777 @@
 {
   "weekCode": "Tuần 52/2026",
-  "generatedAt": "23/12/2026 10:17",
+  "generatedAt": "23/12/2026 09:16",
   "snapshotDate": "2026-12-22",
   "headcount": {
     "ALL": {
       "total": 1287,
       "active": 1065,
-      "onTrack": 926,
-      "downCohort": 139,
       "bl": 125,
       "bh": 77,
       "dc": 20,
       "retentionPct": 82.8,
-      "onTrackPct": 72.0,
-      "downCohortPct": 10.8,
-      "reservePct": 9.7,
-      "dropoutPct": 7.5,
-      "pureDropoutPct": 6.0
+      "dropoutPct": 6.0,
+      "reservePct": 9.7
     },
     "HN": {
       "total": 946,
       "active": 788,
-      "onTrack": 681,
-      "downCohort": 107,
       "bl": 93,
       "bh": 48,
       "dc": 17,
       "retentionPct": 83.3,
-      "onTrackPct": 72.0,
-      "downCohortPct": 11.3,
-      "reservePct": 9.8,
-      "dropoutPct": 6.9,
-      "pureDropoutPct": 5.1
+      "dropoutPct": 5.1,
+      "reservePct": 9.8
     },
     "HCM": {
       "total": 341,
       "active": 277,
-      "onTrack": 245,
-      "downCohort": 32,
       "bl": 32,
       "bh": 29,
       "dc": 3,
       "retentionPct": 81.2,
-      "onTrackPct": 71.8,
-      "downCohortPct": 9.4,
-      "reservePct": 9.4,
-      "dropoutPct": 9.4,
-      "pureDropoutPct": 8.5
+      "dropoutPct": 8.5,
+      "reservePct": 9.4
     }
+  },
+  "dataCleanup": {
+    "done": 45,
+    "total": 51,
+    "pct": 88.2,
+    "hcmDonePct": 100.0,
+    "hnRemaining": 6
   },
   "cohorts": {
     "KS26": {
       "stage": "Năm 1",
+      "focus": "Duy trì sĩ số năm đầu và kết quả học kỳ nền tảng",
       "ret": {
         "ALL": {
-          "total": 329,
-          "active": 327,
-          "onTrack": 327,
-          "downCohort": 0,
-          "bl": 1,
-          "bh": 1,
+          "total": 404,
+          "active": 388,
+          "bl": 14,
+          "bh": 2,
           "dc": 0,
-          "retentionPct": 99.4,
-          "onTrackPct": 99.4,
-          "downCohortPct": 0.0,
-          "reservePct": 0.3,
-          "dropoutPct": 0.3,
-          "pureDropoutPct": 0.3
+          "retentionPct": 96.0,
+          "dropoutPct": 0.5,
+          "reservePct": 3.5
         },
         "HN": {
-          "total": 234,
-          "active": 233,
-          "onTrack": 233,
-          "downCohort": 0,
-          "bl": 0,
+          "total": 291,
+          "active": 282,
+          "bl": 8,
           "bh": 1,
           "dc": 0,
-          "retentionPct": 99.6,
-          "onTrackPct": 99.6,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
-          "dropoutPct": 0.4,
-          "pureDropoutPct": 0.4
+          "retentionPct": 96.9,
+          "dropoutPct": 0.3,
+          "reservePct": 2.7
         },
         "HCM": {
-          "total": 95,
-          "active": 94,
-          "onTrack": 94,
-          "downCohort": 0,
-          "bl": 1,
-          "bh": 0,
-          "dc": 0,
-          "retentionPct": 98.9,
-          "onTrackPct": 98.9,
-          "downCohortPct": 0.0,
-          "reservePct": 1.1,
-          "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
-        },
-        "CNTT_HN": {
-          "total": 123,
-          "active": 122,
-          "onTrack": 122,
-          "downCohort": 0,
-          "bl": 0,
+          "total": 113,
+          "active": 106,
+          "bl": 6,
           "bh": 1,
           "dc": 0,
-          "retentionPct": 99.2,
-          "onTrackPct": 99.2,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
-          "dropoutPct": 0.8,
-          "pureDropoutPct": 0.8
+          "retentionPct": 93.8,
+          "dropoutPct": 0.9,
+          "reservePct": 5.3
+        },
+        "CNTT_HN": {
+          "total": 158,
+          "active": 152,
+          "bl": 5,
+          "bh": 1,
+          "dc": 0,
+          "retentionPct": 96.2,
+          "dropoutPct": 0.6,
+          "reservePct": 3.2
         },
         "CNTT_HCM": {
-          "total": 74,
-          "active": 73,
-          "onTrack": 73,
-          "downCohort": 0,
-          "bl": 1,
-          "bh": 0,
+          "total": 91,
+          "active": 84,
+          "bl": 6,
+          "bh": 1,
           "dc": 0,
-          "retentionPct": 98.6,
-          "onTrackPct": 98.6,
-          "downCohortPct": 0.0,
-          "reservePct": 1.4,
-          "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "retentionPct": 92.3,
+          "dropoutPct": 1.1,
+          "reservePct": 6.6
         },
         "QTKD_HN": {
-          "total": 111,
-          "active": 111,
-          "onTrack": 111,
-          "downCohort": 0,
-          "bl": 0,
+          "total": 133,
+          "active": 130,
+          "bl": 3,
           "bh": 0,
           "dc": 0,
-          "retentionPct": 100.0,
-          "onTrackPct": 100.0,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
+          "retentionPct": 97.7,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 2.3
         },
         "QTKD_HCM": {
-          "total": 21,
-          "active": 21,
-          "onTrack": 21,
-          "downCohort": 0,
+          "total": 22,
+          "active": 22,
           "bl": 0,
           "bh": 0,
           "dc": 0,
           "retentionPct": 100.0,
-          "onTrackPct": 100.0,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 0.0
         }
       },
       "acad": {
         "ALL": {
-          "sv": 329,
-          "passPct": 88.7,
-          "d3p": 7,
-          "d3pPct": 2.1
+          "sv": 400,
+          "passPct": 78.5,
+          "d0Pct": 59.8,
+          "d12Pct": 31.0,
+          "d3p": 37,
+          "d3pPct": 9.2,
+          "onTrackPct": 90.8
         },
         "HN": {
-          "sv": 234,
-          "passPct": 88.1,
-          "d3p": 7,
-          "d3pPct": 3.0
+          "sv": 286,
+          "passPct": 78.1,
+          "d0Pct": 59.8,
+          "d12Pct": 29.7,
+          "d3p": 30,
+          "d3pPct": 10.5,
+          "onTrackPct": 89.5
         },
         "HCM": {
-          "sv": 95,
-          "passPct": 90.1,
-          "d3p": 0,
-          "d3pPct": 0.0
+          "sv": 114,
+          "passPct": 80.1,
+          "d0Pct": 59.6,
+          "d12Pct": 34.2,
+          "d3p": 7,
+          "d3pPct": 6.1,
+          "onTrackPct": 93.9
         },
         "CNTT_HN": {
-          "sv": 123,
-          "passPct": 88.6,
-          "d3p": 2,
-          "d3pPct": 1.6
+          "sv": 153,
+          "passPct": 80.5,
+          "d0Pct": 61.4,
+          "d12Pct": 33.3,
+          "d3p": 8,
+          "d3pPct": 5.2,
+          "onTrackPct": 94.8
         },
         "CNTT_HCM": {
-          "sv": 73,
-          "passPct": 86.8,
-          "d3p": 0,
-          "d3pPct": 0.0
+          "sv": 90,
+          "passPct": 74.7,
+          "d0Pct": 52.2,
+          "d12Pct": 40.0,
+          "d3p": 7,
+          "d3pPct": 7.8,
+          "onTrackPct": 92.2
         },
         "QTKD_HN": {
-          "sv": 111,
-          "passPct": 87.8,
-          "d3p": 5,
-          "d3pPct": 4.5
+          "sv": 133,
+          "passPct": 76.6,
+          "d0Pct": 57.9,
+          "d12Pct": 25.6,
+          "d3p": 22,
+          "d3pPct": 16.5,
+          "onTrackPct": 83.5
         },
         "QTKD_HCM": {
-          "sv": 22,
-          "passPct": 98.8,
+          "sv": 24,
+          "passPct": 96.7,
+          "d0Pct": 87.5,
+          "d12Pct": 12.5,
           "d3p": 0,
-          "d3pPct": 0.0
+          "d3pPct": 0.0,
+          "onTrackPct": 100.0
         }
       },
       "tiers": {
         "ALL": {
-          "n": 328,
-          "gioiPct": 1.5,
-          "khaPct": 15.9,
-          "khaGioiPct": 17.4,
-          "tbPct": 72.3,
-          "yeuPct": 10.4
+          "n": 398,
+          "gioiPct": 1.3,
+          "khaPct": 13.3,
+          "khaGioiPct": 14.6,
+          "tbPct": 65.8,
+          "yeuPct": 19.6
         },
         "HN": {
-          "n": 234,
-          "gioiPct": 0.9,
-          "khaPct": 14.1,
-          "khaGioiPct": 15.0,
-          "tbPct": 73.5,
-          "yeuPct": 11.5
+          "n": 286,
+          "gioiPct": 0.7,
+          "khaPct": 11.9,
+          "khaGioiPct": 12.6,
+          "tbPct": 67.1,
+          "yeuPct": 20.3
         },
         "HCM": {
-          "n": 94,
-          "gioiPct": 3.2,
-          "khaPct": 20.2,
-          "khaGioiPct": 23.4,
-          "tbPct": 69.1,
-          "yeuPct": 7.4
+          "n": 112,
+          "gioiPct": 2.7,
+          "khaPct": 17.0,
+          "khaGioiPct": 19.6,
+          "tbPct": 62.5,
+          "yeuPct": 17.9
         },
         "CNTT_HN": {
-          "n": 123,
-          "gioiPct": 1.6,
-          "khaPct": 16.3,
-          "khaGioiPct": 17.9,
-          "tbPct": 65.9,
-          "yeuPct": 16.3
+          "n": 153,
+          "gioiPct": 1.3,
+          "khaPct": 13.1,
+          "khaGioiPct": 14.4,
+          "tbPct": 55.6,
+          "yeuPct": 30.1
         },
         "CNTT_HCM": {
-          "n": 73,
-          "gioiPct": 4.1,
-          "khaPct": 17.8,
-          "khaGioiPct": 21.9,
-          "tbPct": 68.5,
-          "yeuPct": 9.6
+          "n": 90,
+          "gioiPct": 3.3,
+          "khaPct": 14.4,
+          "khaGioiPct": 17.8,
+          "tbPct": 61.1,
+          "yeuPct": 21.1
         },
         "QTKD_HN": {
-          "n": 111,
+          "n": 133,
           "gioiPct": 0.0,
-          "khaPct": 11.7,
-          "khaGioiPct": 11.7,
-          "tbPct": 82.0,
-          "yeuPct": 6.3
+          "khaPct": 10.5,
+          "khaGioiPct": 10.5,
+          "tbPct": 80.5,
+          "yeuPct": 9.0
         },
         "QTKD_HCM": {
-          "n": 21,
+          "n": 22,
           "gioiPct": 0.0,
-          "khaPct": 28.6,
-          "khaGioiPct": 28.6,
-          "tbPct": 71.4,
-          "yeuPct": 0.0
+          "khaPct": 27.3,
+          "khaGioiPct": 27.3,
+          "tbPct": 68.2,
+          "yeuPct": 4.5
+        }
+      },
+      "fc": {
+        "ALL": {
+          "classes": 10,
+          "n": 380,
+          "forecastPct": 84.9,
+          "hardAbs20": 31,
+          "hardAbs20Pct": 8.2
+        },
+        "HN": {
+          "classes": 7,
+          "n": 272,
+          "forecastPct": 85.0,
+          "hardAbs20": 27,
+          "hardAbs20Pct": 9.9
+        },
+        "HCM": {
+          "classes": 3,
+          "n": 108,
+          "forecastPct": 84.7,
+          "hardAbs20": 4,
+          "hardAbs20Pct": 3.7
+        },
+        "CNTT_HN": {
+          "classes": 4,
+          "n": 144,
+          "forecastPct": 88.2,
+          "hardAbs20": 4,
+          "hardAbs20Pct": 2.8
+        },
+        "CNTT_HCM": {
+          "classes": 2,
+          "n": 86,
+          "forecastPct": 81.4,
+          "hardAbs20": 4,
+          "hardAbs20Pct": 4.7
+        },
+        "QTKD_HN": {
+          "classes": 3,
+          "n": 128,
+          "forecastPct": 81.3,
+          "hardAbs20": 23,
+          "hardAbs20Pct": 18.0
+        },
+        "QTKD_HCM": {
+          "classes": 1,
+          "n": 22,
+          "forecastPct": 97.7,
+          "hardAbs20": 0,
+          "hardAbs20Pct": 0.0
         }
       }
     },
     "KS25": {
       "stage": "Năm 2",
+      "focus": "Chất lượng chuyên ngành giữa Hà Nội và TP.HCM",
       "ret": {
         "ALL": {
-          "total": 536,
-          "active": 443,
-          "onTrack": 388,
-          "downCohort": 55,
-          "bl": 68,
-          "bh": 25,
-          "dc": 0,
-          "retentionPct": 82.6,
-          "onTrackPct": 72.4,
-          "downCohortPct": 10.3,
-          "reservePct": 12.7,
-          "dropoutPct": 4.7,
-          "pureDropoutPct": 4.7
+          "total": 567,
+          "active": 458,
+          "bl": 62,
+          "bh": 30,
+          "dc": 17,
+          "retentionPct": 80.8,
+          "dropoutPct": 5.3,
+          "reservePct": 10.9
         },
         "HN": {
-          "total": 385,
-          "active": 320,
-          "onTrack": 277,
-          "downCohort": 43,
-          "bl": 50,
-          "bh": 15,
-          "dc": 0,
-          "retentionPct": 83.1,
-          "onTrackPct": 71.9,
-          "downCohortPct": 11.2,
-          "reservePct": 13.0,
-          "dropoutPct": 3.9,
-          "pureDropoutPct": 3.9
+          "total": 410,
+          "active": 327,
+          "bl": 47,
+          "bh": 19,
+          "dc": 17,
+          "retentionPct": 79.8,
+          "dropoutPct": 4.6,
+          "reservePct": 11.5
         },
         "HCM": {
-          "total": 151,
-          "active": 123,
-          "onTrack": 111,
-          "downCohort": 12,
-          "bl": 18,
-          "bh": 10,
+          "total": 157,
+          "active": 131,
+          "bl": 15,
+          "bh": 11,
           "dc": 0,
-          "retentionPct": 81.5,
-          "onTrackPct": 73.5,
-          "downCohortPct": 7.9,
-          "reservePct": 11.9,
-          "dropoutPct": 6.6,
-          "pureDropoutPct": 6.6
+          "retentionPct": 83.4,
+          "dropoutPct": 7.0,
+          "reservePct": 9.6
         },
         "CNTT_HN": {
-          "total": 265,
-          "active": 213,
-          "onTrack": 189,
-          "downCohort": 24,
+          "total": 312,
+          "active": 239,
           "bl": 42,
-          "bh": 10,
-          "dc": 0,
-          "retentionPct": 80.4,
-          "onTrackPct": 71.3,
-          "downCohortPct": 9.1,
-          "reservePct": 15.8,
-          "dropoutPct": 3.8,
-          "pureDropoutPct": 3.8
+          "bh": 14,
+          "dc": 17,
+          "retentionPct": 76.6,
+          "dropoutPct": 4.5,
+          "reservePct": 13.5
         },
         "CNTT_HCM": {
-          "total": 150,
-          "active": 122,
-          "onTrack": 111,
-          "downCohort": 11,
-          "bl": 18,
-          "bh": 10,
+          "total": 157,
+          "active": 131,
+          "bl": 15,
+          "bh": 11,
           "dc": 0,
-          "retentionPct": 81.3,
-          "onTrackPct": 74.0,
-          "downCohortPct": 7.3,
-          "reservePct": 12.0,
-          "dropoutPct": 6.7,
-          "pureDropoutPct": 6.7
+          "retentionPct": 83.4,
+          "dropoutPct": 7.0,
+          "reservePct": 9.6
         },
         "QTKD_HN": {
-          "total": 120,
-          "active": 107,
-          "onTrack": 88,
-          "downCohort": 19,
-          "bl": 8,
+          "total": 98,
+          "active": 88,
+          "bl": 5,
           "bh": 5,
           "dc": 0,
-          "retentionPct": 89.2,
-          "onTrackPct": 73.3,
-          "downCohortPct": 15.8,
-          "reservePct": 6.7,
-          "dropoutPct": 4.2,
-          "pureDropoutPct": 4.2
+          "retentionPct": 89.8,
+          "dropoutPct": 5.1,
+          "reservePct": 5.1
         },
         "QTKD_HCM": {
-          "total": 1,
-          "active": 1,
-          "onTrack": 0,
-          "downCohort": 1,
+          "total": 0,
+          "active": 0,
           "bl": 0,
           "bh": 0,
           "dc": 0,
-          "retentionPct": 100.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 100.0,
-          "reservePct": 0.0,
+          "retentionPct": 0.0,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 0.0
         }
       },
       "acad": {
         "ALL": {
-          "sv": 570,
-          "passPct": 73.5,
-          "d3p": 292,
-          "d3pPct": 51.2
+          "sv": 585,
+          "passPct": 74.1,
+          "d0Pct": 21.7,
+          "d12Pct": 28.7,
+          "d3p": 290,
+          "d3pPct": 49.6,
+          "onTrackPct": 50.4
         },
         "HN": {
-          "sv": 420,
-          "passPct": 74.0,
-          "d3p": 219,
-          "d3pPct": 52.1
+          "sv": 438,
+          "passPct": 74.3,
+          "d0Pct": 22.4,
+          "d12Pct": 26.9,
+          "d3p": 222,
+          "d3pPct": 50.7,
+          "onTrackPct": 49.3
         },
         "HCM": {
-          "sv": 150,
-          "passPct": 72.1,
-          "d3p": 73,
-          "d3pPct": 48.7
+          "sv": 147,
+          "passPct": 73.7,
+          "d0Pct": 19.7,
+          "d12Pct": 34.0,
+          "d3p": 68,
+          "d3pPct": 46.3,
+          "onTrackPct": 53.7
         },
         "CNTT_HN": {
-          "sv": 288,
-          "passPct": 68.1,
-          "d3p": 161,
-          "d3pPct": 55.9
+          "sv": 328,
+          "passPct": 67.2,
+          "d0Pct": 17.1,
+          "d12Pct": 26.5,
+          "d3p": 185,
+          "d3pPct": 56.4,
+          "onTrackPct": 43.6
         },
         "CNTT_HCM": {
-          "sv": 149,
-          "passPct": 72.3,
-          "d3p": 72,
-          "d3pPct": 48.3
+          "sv": 147,
+          "passPct": 73.7,
+          "d0Pct": 19.7,
+          "d12Pct": 34.0,
+          "d3p": 68,
+          "d3pPct": 46.3,
+          "onTrackPct": 53.7
         },
         "QTKD_HN": {
-          "sv": 132,
-          "passPct": 82.0,
-          "d3p": 58,
-          "d3pPct": 43.9
+          "sv": 110,
+          "passPct": 86.9,
+          "d0Pct": 38.2,
+          "d12Pct": 28.2,
+          "d3p": 37,
+          "d3pPct": 33.6,
+          "onTrackPct": 66.4
         },
-        "QTKD_HCM": {
-          "sv": 1,
-          "passPct": 50.0,
-          "d3p": 1,
-          "d3pPct": 100.0
-        }
+        "QTKD_HCM": null
       },
       "tiers": {
         "ALL": {
-          "n": 566,
+          "n": 581,
           "gioiPct": 8.8,
-          "khaPct": 28.3,
-          "khaGioiPct": 37.1,
-          "tbPct": 50.0,
-          "yeuPct": 12.9
+          "khaPct": 28.1,
+          "khaGioiPct": 36.8,
+          "tbPct": 52.3,
+          "yeuPct": 10.8
         },
         "HN": {
-          "n": 416,
-          "gioiPct": 11.3,
-          "khaPct": 31.7,
-          "khaGioiPct": 43.0,
-          "tbPct": 44.2,
-          "yeuPct": 12.7
+          "n": 434,
+          "gioiPct": 11.1,
+          "khaPct": 31.1,
+          "khaGioiPct": 42.2,
+          "tbPct": 47.2,
+          "yeuPct": 10.6
         },
         "HCM": {
-          "n": 150,
+          "n": 147,
           "gioiPct": 2.0,
-          "khaPct": 18.7,
-          "khaGioiPct": 20.7,
-          "tbPct": 66.0,
-          "yeuPct": 13.3
+          "khaPct": 19.0,
+          "khaGioiPct": 21.1,
+          "tbPct": 67.3,
+          "yeuPct": 11.6
         },
         "CNTT_HN": {
-          "n": 284,
-          "gioiPct": 5.6,
-          "khaPct": 22.9,
-          "khaGioiPct": 28.5,
-          "tbPct": 54.6,
-          "yeuPct": 16.9
+          "n": 324,
+          "gioiPct": 5.2,
+          "khaPct": 21.3,
+          "khaGioiPct": 26.5,
+          "tbPct": 59.3,
+          "yeuPct": 14.2
         },
         "CNTT_HCM": {
-          "n": 149,
+          "n": 147,
           "gioiPct": 2.0,
-          "khaPct": 18.8,
-          "khaGioiPct": 20.8,
-          "tbPct": 66.4,
-          "yeuPct": 12.8
+          "khaPct": 19.0,
+          "khaGioiPct": 21.1,
+          "tbPct": 67.3,
+          "yeuPct": 11.6
         },
         "QTKD_HN": {
-          "n": 132,
-          "gioiPct": 23.5,
-          "khaPct": 50.8,
-          "khaGioiPct": 74.2,
-          "tbPct": 22.0,
-          "yeuPct": 3.8
+          "n": 110,
+          "gioiPct": 28.2,
+          "khaPct": 60.0,
+          "khaGioiPct": 88.2,
+          "tbPct": 11.8,
+          "yeuPct": 0.0
         },
-        "QTKD_HCM": {
-          "n": 1,
-          "gioiPct": 0.0,
-          "khaPct": 0.0,
-          "khaGioiPct": 0.0,
-          "tbPct": 0.0,
-          "yeuPct": 100.0
-        }
+        "QTKD_HCM": null
+      },
+      "fc": {
+        "ALL": {
+          "classes": 10,
+          "n": 417,
+          "forecastPct": 76.4,
+          "hardAbs20": 25,
+          "hardAbs20Pct": 6.0
+        },
+        "HN": {
+          "classes": 7,
+          "n": 292,
+          "forecastPct": 78.7,
+          "hardAbs20": 15,
+          "hardAbs20Pct": 5.1
+        },
+        "HCM": {
+          "classes": 3,
+          "n": 125,
+          "forecastPct": 71.1,
+          "hardAbs20": 10,
+          "hardAbs20Pct": 8.0
+        },
+        "CNTT_HN": {
+          "classes": 5,
+          "n": 208,
+          "forecastPct": 73.6,
+          "hardAbs20": 14,
+          "hardAbs20Pct": 6.7
+        },
+        "CNTT_HCM": {
+          "classes": 3,
+          "n": 125,
+          "forecastPct": 71.1,
+          "hardAbs20": 10,
+          "hardAbs20Pct": 8.0
+        },
+        "QTKD_HN": {
+          "classes": 2,
+          "n": 84,
+          "forecastPct": 91.2,
+          "hardAbs20": 1,
+          "hardAbs20Pct": 1.2
+        },
+        "QTKD_HCM": null
       }
     },
     "KS24": {
       "stage": "Năm 3",
+      "focus": "Tiến độ hoàn thành học phần và xử lý nhóm nợ từ 3 môn trở lên",
       "ret": {
         "ALL": {
-          "total": 342,
-          "active": 251,
-          "onTrack": 179,
-          "downCohort": 72,
-          "bl": 44,
-          "bh": 30,
-          "dc": 17,
-          "retentionPct": 73.4,
-          "onTrackPct": 52.3,
-          "downCohortPct": 21.1,
-          "reservePct": 12.9,
-          "dropoutPct": 13.7,
-          "pureDropoutPct": 8.8
+          "total": 259,
+          "active": 187,
+          "bl": 40,
+          "bh": 32,
+          "dc": 0,
+          "retentionPct": 72.2,
+          "dropoutPct": 12.4,
+          "reservePct": 15.4
         },
         "HN": {
-          "total": 259,
-          "active": 191,
-          "onTrack": 139,
-          "downCohort": 52,
-          "bl": 33,
-          "bh": 18,
-          "dc": 17,
-          "retentionPct": 73.7,
-          "onTrackPct": 53.7,
-          "downCohortPct": 20.1,
-          "reservePct": 12.7,
-          "dropoutPct": 13.5,
-          "pureDropoutPct": 6.9
+          "total": 198,
+          "active": 147,
+          "bl": 31,
+          "bh": 20,
+          "dc": 0,
+          "retentionPct": 74.2,
+          "dropoutPct": 10.1,
+          "reservePct": 15.7
         },
         "HCM": {
-          "total": 83,
-          "active": 60,
-          "onTrack": 40,
-          "downCohort": 20,
-          "bl": 11,
+          "total": 61,
+          "active": 40,
+          "bl": 9,
           "bh": 12,
           "dc": 0,
-          "retentionPct": 72.3,
-          "onTrackPct": 48.2,
-          "downCohortPct": 24.1,
-          "reservePct": 13.3,
-          "dropoutPct": 14.5,
-          "pureDropoutPct": 14.5
+          "retentionPct": 65.6,
+          "dropoutPct": 19.7,
+          "reservePct": 14.8
         },
         "CNTT_HN": {
-          "total": 259,
-          "active": 191,
-          "onTrack": 139,
-          "downCohort": 52,
-          "bl": 33,
-          "bh": 18,
-          "dc": 17,
-          "retentionPct": 73.7,
-          "onTrackPct": 53.7,
-          "downCohortPct": 20.1,
-          "reservePct": 12.7,
-          "dropoutPct": 13.5,
-          "pureDropoutPct": 6.9
+          "total": 198,
+          "active": 147,
+          "bl": 31,
+          "bh": 20,
+          "dc": 0,
+          "retentionPct": 74.2,
+          "dropoutPct": 10.1,
+          "reservePct": 15.7
         },
         "CNTT_HCM": {
-          "total": 83,
-          "active": 60,
-          "onTrack": 40,
-          "downCohort": 20,
-          "bl": 11,
+          "total": 61,
+          "active": 40,
+          "bl": 9,
           "bh": 12,
           "dc": 0,
-          "retentionPct": 72.3,
-          "onTrackPct": 48.2,
-          "downCohortPct": 24.1,
-          "reservePct": 13.3,
-          "dropoutPct": 14.5,
-          "pureDropoutPct": 14.5
+          "retentionPct": 65.6,
+          "dropoutPct": 19.7,
+          "reservePct": 14.8
         },
         "QTKD_HN": {
           "total": 0,
           "active": 0,
-          "onTrack": 0,
-          "downCohort": 0,
           "bl": 0,
           "bh": 0,
           "dc": 0,
           "retentionPct": 0.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 0.0
         },
         "QTKD_HCM": {
           "total": 0,
           "active": 0,
-          "onTrack": 0,
-          "downCohort": 0,
           "bl": 0,
           "bh": 0,
           "dc": 0,
           "retentionPct": 0.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 0.0
         }
       },
       "acad": {
         "ALL": {
-          "sv": 335,
-          "passPct": 75.3,
-          "d3p": 177,
-          "d3pPct": 52.8
+          "sv": 273,
+          "passPct": 83.2,
+          "d0Pct": 29.7,
+          "d12Pct": 28.9,
+          "d3p": 113,
+          "d3pPct": 41.4,
+          "onTrackPct": 58.6
         },
         "HN": {
-          "sv": 264,
-          "passPct": 75.4,
-          "d3p": 143,
-          "d3pPct": 54.2
+          "sv": 217,
+          "passPct": 82.7,
+          "d0Pct": 33.2,
+          "d12Pct": 24.0,
+          "d3p": 93,
+          "d3pPct": 42.9,
+          "onTrackPct": 57.1
         },
         "HCM": {
-          "sv": 71,
-          "passPct": 74.8,
-          "d3p": 34,
-          "d3pPct": 47.9
+          "sv": 56,
+          "passPct": 85.1,
+          "d0Pct": 16.1,
+          "d12Pct": 48.2,
+          "d3p": 20,
+          "d3pPct": 35.7,
+          "onTrackPct": 64.3
         },
         "CNTT_HN": {
-          "sv": 264,
-          "passPct": 75.4,
-          "d3p": 143,
-          "d3pPct": 54.2
+          "sv": 217,
+          "passPct": 82.7,
+          "d0Pct": 33.2,
+          "d12Pct": 24.0,
+          "d3p": 93,
+          "d3pPct": 42.9,
+          "onTrackPct": 57.1
         },
         "CNTT_HCM": {
-          "sv": 70,
-          "passPct": 74.9,
-          "d3p": 34,
-          "d3pPct": 48.6
+          "sv": 56,
+          "passPct": 85.1,
+          "d0Pct": 16.1,
+          "d12Pct": 48.2,
+          "d3p": 20,
+          "d3pPct": 35.7,
+          "onTrackPct": 64.3
         },
         "QTKD_HN": null,
-        "QTKD_HCM": {
-          "sv": 1,
-          "passPct": 0.0,
-          "d3p": 0,
-          "d3pPct": 0.0
-        }
+        "QTKD_HCM": null
       },
       "tiers": {
         "ALL": {
-          "n": 331,
-          "gioiPct": 10.6,
-          "khaPct": 27.8,
-          "khaGioiPct": 38.4,
-          "tbPct": 48.3,
-          "yeuPct": 13.3
+          "n": 270,
+          "gioiPct": 12.6,
+          "khaPct": 33.3,
+          "khaGioiPct": 45.9,
+          "tbPct": 48.9,
+          "yeuPct": 5.2
         },
         "HN": {
-          "n": 261,
-          "gioiPct": 11.1,
-          "khaPct": 26.1,
-          "khaGioiPct": 37.2,
-          "tbPct": 50.2,
-          "yeuPct": 12.6
+          "n": 214,
+          "gioiPct": 13.1,
+          "khaPct": 30.8,
+          "khaGioiPct": 43.9,
+          "tbPct": 50.0,
+          "yeuPct": 6.1
         },
         "HCM": {
-          "n": 70,
-          "gioiPct": 8.6,
-          "khaPct": 34.3,
-          "khaGioiPct": 42.9,
-          "tbPct": 41.4,
-          "yeuPct": 15.7
+          "n": 56,
+          "gioiPct": 10.7,
+          "khaPct": 42.9,
+          "khaGioiPct": 53.6,
+          "tbPct": 44.6,
+          "yeuPct": 1.8
         },
         "CNTT_HN": {
-          "n": 261,
-          "gioiPct": 11.1,
-          "khaPct": 26.1,
-          "khaGioiPct": 37.2,
-          "tbPct": 50.2,
-          "yeuPct": 12.6
+          "n": 214,
+          "gioiPct": 13.1,
+          "khaPct": 30.8,
+          "khaGioiPct": 43.9,
+          "tbPct": 50.0,
+          "yeuPct": 6.1
         },
         "CNTT_HCM": {
-          "n": 70,
-          "gioiPct": 8.6,
-          "khaPct": 34.3,
-          "khaGioiPct": 42.9,
-          "tbPct": 41.4,
-          "yeuPct": 15.7
+          "n": 56,
+          "gioiPct": 10.7,
+          "khaPct": 42.9,
+          "khaGioiPct": 53.6,
+          "tbPct": 44.6,
+          "yeuPct": 1.8
         },
+        "QTKD_HN": null,
+        "QTKD_HCM": null
+      },
+      "fc": {
+        "ALL": null,
+        "HN": null,
+        "HCM": null,
+        "CNTT_HN": null,
+        "CNTT_HCM": null,
         "QTKD_HN": null,
         "QTKD_HCM": null
       }
     },
     "KS23": {
       "stage": "Năm cuối",
+      "focus": "Sĩ số đang học và tiến độ hoàn tất tốt nghiệp",
       "ret": {
         "ALL": {
-          "total": 80,
-          "active": 44,
-          "onTrack": 32,
-          "downCohort": 12,
-          "bl": 12,
-          "bh": 21,
+          "total": 57,
+          "active": 32,
+          "bl": 9,
+          "bh": 13,
           "dc": 3,
-          "retentionPct": 55.0,
-          "onTrackPct": 40.0,
-          "downCohortPct": 15.0,
-          "reservePct": 15.0,
-          "dropoutPct": 30.0,
-          "pureDropoutPct": 26.2
+          "retentionPct": 56.1,
+          "dropoutPct": 22.8,
+          "reservePct": 15.8
         },
         "HN": {
-          "total": 68,
-          "active": 44,
-          "onTrack": 32,
-          "downCohort": 12,
-          "bl": 10,
-          "bh": 14,
+          "total": 47,
+          "active": 32,
+          "bl": 7,
+          "bh": 8,
           "dc": 0,
-          "retentionPct": 64.7,
-          "onTrackPct": 47.1,
-          "downCohortPct": 17.6,
-          "reservePct": 14.7,
-          "dropoutPct": 20.6,
-          "pureDropoutPct": 20.6
+          "retentionPct": 68.1,
+          "dropoutPct": 17.0,
+          "reservePct": 14.9
         },
         "HCM": {
-          "total": 12,
+          "total": 10,
           "active": 0,
-          "onTrack": 0,
-          "downCohort": 0,
           "bl": 2,
-          "bh": 7,
+          "bh": 5,
           "dc": 3,
           "retentionPct": 0.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 0.0,
-          "reservePct": 16.7,
-          "dropoutPct": 83.3,
-          "pureDropoutPct": 58.3
+          "dropoutPct": 50.0,
+          "reservePct": 20.0
         },
         "CNTT_HN": {
-          "total": 68,
-          "active": 44,
-          "onTrack": 32,
-          "downCohort": 12,
-          "bl": 10,
-          "bh": 14,
+          "total": 47,
+          "active": 32,
+          "bl": 7,
+          "bh": 8,
           "dc": 0,
-          "retentionPct": 64.7,
-          "onTrackPct": 47.1,
-          "downCohortPct": 17.6,
-          "reservePct": 14.7,
-          "dropoutPct": 20.6,
-          "pureDropoutPct": 20.6
+          "retentionPct": 68.1,
+          "dropoutPct": 17.0,
+          "reservePct": 14.9
         },
         "CNTT_HCM": {
-          "total": 12,
+          "total": 10,
           "active": 0,
-          "onTrack": 0,
-          "downCohort": 0,
           "bl": 2,
-          "bh": 7,
+          "bh": 5,
           "dc": 3,
           "retentionPct": 0.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 0.0,
-          "reservePct": 16.7,
-          "dropoutPct": 83.3,
-          "pureDropoutPct": 58.3
+          "dropoutPct": 50.0,
+          "reservePct": 20.0
         },
         "QTKD_HN": {
           "total": 0,
           "active": 0,
-          "onTrack": 0,
-          "downCohort": 0,
           "bl": 0,
           "bh": 0,
           "dc": 0,
           "retentionPct": 0.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 0.0
         },
         "QTKD_HCM": {
           "total": 0,
           "active": 0,
-          "onTrack": 0,
-          "downCohort": 0,
           "bl": 0,
           "bh": 0,
           "dc": 0,
           "retentionPct": 0.0,
-          "onTrackPct": 0.0,
-          "downCohortPct": 0.0,
-          "reservePct": 0.0,
           "dropoutPct": 0.0,
-          "pureDropoutPct": 0.0
+          "reservePct": 0.0
         }
       },
       "acad": {
@@ -793,7 +791,21 @@
         "CNTT_HCM": null,
         "QTKD_HN": null,
         "QTKD_HCM": null
+      },
+      "fc": {
+        "ALL": null,
+        "HN": null,
+        "HCM": null,
+        "CNTT_HN": null,
+        "CNTT_HCM": null,
+        "QTKD_HN": null,
+        "QTKD_HCM": null
       }
     }
+  },
+  "survey": {
+    "responseRatePct": 99.6,
+    "responded": 234,
+    "total": 235
   }
 }
