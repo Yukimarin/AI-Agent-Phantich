@@ -29,6 +29,8 @@ from pmo.config import OUTPUT_DIR, ROOT, _load_dotenv
 MASTER_XLSX = ROOT / "data" / "inputs" / "Quan_ly_hoc_vien_Rikkei_Education.xlsx"
 S360_PATH = ROOT / "data" / "crm" / "students_360.json"
 RISK_PATH = ROOT / "data" / "processed" / "ptit_risk_forecast.json"
+LIVE_KS26_PATH = ROOT / "data" / "processed" / "ks26_cntt_live_students.json"
+LIVE_KS25_PATH = ROOT / "data" / "processed" / "ks25_live_students.json"
 DAILY_HIST_PATH = ROOT / "data" / "processed" / "daily_metrics_history.json"
 SNAPSHOT_HIST_PATH = ROOT / "data" / "history" / "ptit_ceo_snapshots.json"
 OUT_HTML = OUTPUT_DIR / "01_rikkei_bi" / "06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html"
@@ -74,6 +76,78 @@ def _file_date(p: Path) -> str:
     if not p.exists():
         return "—"
     return datetime.fromtimestamp(p.stat().st_mtime).strftime("%d/%m/%Y")
+
+
+def _build_academic_status_risk(rf: dict[str, Any]) -> dict[str, Any]:
+    """Dự báo sinh viên có nguy cơ chuyển trạng thái học vụ (Bảo lưu / Thôi học) từ 3 tín hiệu hành vi thực tế:
+      1. Nghỉ học vượt ngưỡng nặng (>= 30% số buổi môn hiện tại).
+      2. Thường xuyên làm đơn xin phép (>= 4 buổi phép, hoặc >= 3 buổi phép kèm vắng >= 20%).
+      3. Vắng kéo dài qua nhiều môn liên tiếp (>= 20% môn hiện tại và >= 20% trung bình các môn).
+    """
+    live_map: dict[str, dict[str, int]] = {}
+    for p in (LIVE_KS26_PATH, LIVE_KS25_PATH):
+        if not p.exists():
+            continue
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for cdata in (d.get("classes") or {}).values():
+            for st in cdata.get("students") or []:
+                code = str(st.get("studentCode") or "").strip().upper()
+                if code:
+                    ab = st.get("absence") or {}
+                    live_map[code] = {
+                        "absent": int(ab.get("absentSessions") or 0),
+                        "excused": int(ab.get("excusedSessions") or 0),
+                        "attended": int(ab.get("attendedSessions") or 0),
+                    }
+
+    buckets: dict[tuple[str, str], dict[str, int]] = defaultdict(
+        lambda: {"total": 0, "risk": 0, "heavyAbs": 0, "freqLeave": 0, "chronic": 0}
+    )
+    for s in rf.get("students", []):
+        code = str(s.get("code") or "").strip().upper()
+        coh = str(s.get("cohort") or "").upper()
+        camp = "HCM" if str(s.get("campus") or "").upper() == "HCM" else "HN"
+        lv = live_map.get(code, {})
+        ex_n = lv.get("excused", 0)
+        curr_abs = float(s.get("currAbs") or 0)
+        avg_abs = float(s.get("avgAbs") or 0)
+
+        is_heavy = curr_abs >= 30.0
+        is_leave = (ex_n >= 4) or (ex_n >= 3 and curr_abs >= 20.0)
+        is_chronic = curr_abs >= 20.0 and avg_abs >= 20.0
+        is_risk = is_heavy or is_leave or is_chronic
+
+        for k in (("ALL", "ALL"), ("ALL", camp), (coh, "ALL"), (coh, camp)):
+            buckets[k]["total"] += 1
+            if is_heavy:
+                buckets[k]["heavyAbs"] += 1
+            if is_leave:
+                buckets[k]["freqLeave"] += 1
+            if is_chronic:
+                buckets[k]["chronic"] += 1
+            if is_risk:
+                buckets[k]["risk"] += 1
+
+    def pack(coh: str, camp: str) -> dict[str, Any] | None:
+        b = buckets.get((coh, camp))
+        if not b or b["total"] <= 0:
+            return None
+        return {
+            "total": b["total"],
+            "risk": b["risk"],
+            "riskPct": _pct(b["risk"], b["total"]),
+            "heavyAbs": b["heavyAbs"],
+            "freqLeave": b["freqLeave"],
+            "chronic": b["chronic"],
+        }
+
+    out: dict[str, Any] = {}
+    for coh in ("ALL", "KS25", "KS26"):
+        out[coh] = {"ALL": pack(coh, "ALL"), "HN": pack(coh, "HN"), "HCM": pack(coh, "HCM")}
+    return out
 
 
 def _build_weekly_ops(rf: dict[str, Any]) -> dict[str, Any]:
@@ -398,6 +472,7 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "HCM": {"ret": pack_ret(("ALL", "HCM", "ALL")), "acad": pack_acad(("ALL", "HCM", "ALL")), "tiers": pack_tier(("ALL", "HCM", "ALL"))},
         },
         "weeklyOps": _build_weekly_ops(rf),
+        "statusRisk": _build_academic_status_risk(rf),
         "weeklyTrend": _build_weekly_trend(),
         "cohorts": by_cohort,
     }
@@ -641,6 +716,8 @@ function renderKpis() {{
     const rHN = activeCoh === 'ALL' ? DATA.summary.HN.ret : DATA.cohorts[activeCoh].ret.HN;
     const rHCM = activeCoh === 'ALL' ? DATA.summary.HCM.ret : DATA.cohorts[activeCoh].ret.HCM;
     const wAll = w.ALL, wHN = w.HN, wHCM = w.HCM;
+    const sr = DATA.statusRisk[activeCoh];
+    const srAll = sr.ALL, srHN = sr.HN, srHCM = sr.HCM;
     const tr = DATA.weeklyTrend[activeCoh] || [];
     const curTr = tr.length >= 2 ? tr[tr.length - 1] : null;
     const prevTr = tr.length >= 2 ? tr[tr.length - 2] : null;
@@ -676,12 +753,12 @@ function renderKpis() {{
         </div>
       </div>
       <div class="kpi">
-        <div class="kpi-top"><div class="kpi-lbl">SV nhóm nguy cơ cao</div></div>
-        <div class="kpi-val accent">${{wAll.red}} SV</div>
-        <div class="kpi-sub">Chiếm ${{pct(wAll.redPct)}} tổng SV môn đang học</div>
+        <div class="kpi-top"><div class="kpi-lbl">Dự báo nguy cơ học vụ</div></div>
+        <div class="kpi-val accent">${{srAll.risk}} SV</div>
+        <div class="kpi-sub">Chiếm ${{pct(srAll.riskPct)}} · Nghỉ nặng, đơn phép, vắng kéo dài</div>
         <div class="c-lines">
-          ${{mRow('Hà Nội', `${{wHN.red}} SV · ${{pct(wHN.redPct)}}`)}}
-          ${{mRow('TP.HCM', `${{wHCM.red}} SV · ${{pct(wHCM.redPct)}}`, wHCM.redPct > wHN.redPct + 3)}}
+          ${{mRow('Hà Nội', `${{srHN.risk}} SV · ${{pct(srHN.riskPct)}}`)}}
+          ${{mRow('TP.HCM', `${{srHCM.risk}} SV · ${{pct(srHCM.riskPct)}}`, srHCM.riskPct > srHN.riskPct + 3)}}
         </div>
       </div>
     `;
@@ -731,12 +808,12 @@ function renderKpis() {{
       </div>
     </div>
     <div class="kpi">
-      <div class="kpi-top"><div class="kpi-lbl">Nợ từ 3 môn trở lên</div></div>
-      <div class="kpi-val accent">${{aA ? aA.d3p + ' SV' : rA.th + ' SV'}}</div>
-      <div class="kpi-sub">${{aA ? 'Chiếm ' + pct(aA.d3pPct) + ' SV có điểm chốt' : 'Tổng sinh viên đã thôi học'}}</div>
+      <div class="kpi-top"><div class="kpi-lbl">Bảo lưu và Thôi học</div></div>
+      <div class="kpi-val accent">${{rA.bl + rA.th}} SV</div>
+      <div class="kpi-sub">Bảo lưu: ${{rA.bl}} SV · Thôi học: ${{rA.th}} SV</div>
       <div class="c-lines">
-        ${{aH ? mRow('Hà Nội', `${{aH.d3p}} SV · ${{pct(aH.d3pPct)}}`) : mRow('Thôi học HN', `${{rH.th}} SV`)}}
-        ${{aM ? mRow('TP.HCM', `${{aM.d3p}} SV · ${{pct(aM.d3pPct)}}`, aH && aM.d3pPct > aH.d3pPct + 5) : mRow('Thôi học HCM', `${{rM.th}} SV`)}}
+        ${{mRow('Hà Nội', `${{rH.bl + rH.th}} SV · ${{pct(rH.reservePct + rH.dropoutPct)}}`)}}
+        ${{mRow('TP.HCM', `${{rM.bl + rM.th}} SV · ${{pct(rM.reservePct + rM.dropoutPct)}}`, (rM.reservePct + rM.dropoutPct) > (rH.reservePct + rH.dropoutPct) + 5)}}
       </div>
     </div>
   `;
@@ -1101,21 +1178,24 @@ function renderTablesAndSummary() {{
 
   const k24 = DATA.cohorts.KS24, k25 = DATA.cohorts.KS25, k26 = DATA.cohorts.KS26;
   const wAll = DATA.weeklyOps.ALL;
+  const srAll = DATA.statusRisk.ALL;
   if (activeCoh === 'ALL') {{
     document.getElementById('sumTitle').textContent = 'Tóm tắt thực trạng số liệu';
     document.getElementById('sumList').innerHTML = `
-      <li><b>Chỉ số vận hành tuần hiện tại:</b><br/>Tỷ lệ đủ điều kiện dự thi đạt <b>${{pct(wAll.ALL.eligPct)}}</b> — Hà Nội <b>${{pct(wAll.HN.eligPct)}}</b>, TP.HCM <b>${{pct(wAll.HCM.eligPct)}}</b>.<br/>Tỷ lệ chuyên cần đạt chuẩn là <b>${{pct(wAll.ALL.ccOkPct)}}</b>; số sinh viên thuộc nhóm nguy cơ cao là <b>${{wAll.ALL.red}} SV</b> — Hà Nội <b>${{wAll.HN.red}} SV</b>, TP.HCM <b>${{wAll.HCM.red}} SV</b>.</li>
-      <li><b>Tỷ lệ duy trì sĩ số 3 khóa đang vận hành:</b><br/>KS24 <b>${{pct(k24.ret.ALL.retentionPct)}}</b> → KS25 <b>${{pct(k25.ret.ALL.retentionPct)}}</b> → KS26 <b>${{pct(k26.ret.ALL.retentionPct)}}</b>.</li>
-      <li><b>Chênh lệch chất lượng giữa hai cơ sở:</b><br/>Tại KS25, tỷ lệ học lực Khá – Giỏi của TP.HCM đạt <b>${{pct(k25.tiers.HCM.khaGioiPct)}}</b> so với Hà Nội <b>${{pct(k25.tiers.HN.khaGioiPct)}}</b>.<br/>Tại KS24, số sinh viên nợ từ 3 môn trở lên là <b>${{k24.acad.ALL.d3p}} SV</b> — Hà Nội <b>${{k24.acad.HN.d3p}} SV</b>, TP.HCM <b>${{k24.acad.HCM.d3p}} SV</b>.</li>
+      <li><b>Chỉ số vận hành tuần hiện tại:</b><br/>Tỷ lệ đủ điều kiện dự thi đạt <b>${{pct(wAll.ALL.eligPct)}}</b> — Hà Nội <b>${{pct(wAll.HN.eligPct)}}</b>, TP.HCM <b>${{pct(wAll.HCM.eligPct)}}</b>; tỷ lệ chuyên cần đạt chuẩn là <b>${{pct(wAll.ALL.ccOkPct)}}</b>.</li>
+      <li><b>Dự báo sinh viên có nguy cơ biến động học vụ (Bảo lưu / Thôi học):</b><br/>Tổng cộng <b>${{srAll.ALL.risk}} SV</b> (chiếm <b>${{pct(srAll.ALL.riskPct)}}</b>) — Hà Nội <b>${{srAll.HN.risk}} SV</b>, TP.HCM <b>${{srAll.HCM.risk}} SV</b>.<br/>Tín hiệu ghi nhận gồm: <b>${{srAll.ALL.heavyAbs}} SV</b> nghỉ vượt 30% số buổi môn hiện tại, <b>${{srAll.ALL.freqLeave}} SV</b> thường xuyên làm đơn xin phép, và <b>${{srAll.ALL.chronic}} SV</b> vắng kéo dài trên 20% qua nhiều môn liên tiếp.</li>
+      <li><b>Duy trì sĩ số và chất lượng chốt theo tháng (KS24 → KS26):</b><br/>Tỷ lệ duy trì sĩ số theo khóa: KS24 <b>${{pct(k24.ret.ALL.retentionPct)}}</b> → KS25 <b>${{pct(k25.ret.ALL.retentionPct)}}</b> → KS26 <b>${{pct(k26.ret.ALL.retentionPct)}}</b>.<br/>Tại KS25, học lực Khá – Giỏi của TP.HCM đạt <b>${{pct(k25.tiers.HCM.khaGioiPct)}}</b> so với Hà Nội <b>${{pct(k25.tiers.HN.khaGioiPct)}}</b>.</li>
     `;
   }} else {{
     const c = DATA.cohorts[activeCoh];
     const wc = DATA.weeklyOps[activeCoh];
+    const src = DATA.statusRisk[activeCoh];
     document.getElementById('sumTitle').textContent = `Thực trạng số liệu Khóa ${{activeCoh}}`;
     document.getElementById('sumList').innerHTML = `
       <li><b>Duy trì sĩ số:</b><br/>Toàn khóa đạt <b>${{pct(c.ret.ALL.retentionPct)}}</b> — Hà Nội <b>${{pct(c.ret.HN.retentionPct)}}</b>, TP.HCM <b>${{pct(c.ret.HCM.retentionPct)}}</b>; bảo lưu <b>${{c.ret.ALL.bl}} SV</b>, thôi học <b>${{c.ret.ALL.th}} SV</b>.</li>
-      ${{wc && wc.ALL ? `<li><b>Chỉ số vận hành tuần:</b><br/>Đủ điều kiện dự thi đạt <b>${{pct(wc.ALL.eligPct)}}</b> — Hà Nội <b>${{pct(wc.HN.eligPct)}}</b>, TP.HCM <b>${{pct(wc.HCM.eligPct)}}</b>; nhóm nguy cơ cao có <b>${{wc.ALL.red}} SV</b>.</li>` : ''}}
-      ${{c.acad.ALL ? `<li><b>Chất lượng đầu ra chốt theo tháng:</b><br/>Tỷ lệ qua môn đạt <b>${{pct(c.acad.ALL.passPct)}}</b>; học lực Khá – Giỏi tại Hà Nội đạt <b>${{pct(c.tiers.HN.khaGioiPct)}}</b>, TP.HCM đạt <b>${{pct(c.tiers.HCM.khaGioiPct)}}</b>; nợ từ 3 môn trở lên có <b>${{c.acad.ALL.d3p}} SV</b>.</li>` : ''}}
+      ${{src && src.ALL ? `<li><b>Dự báo nguy cơ biến động học vụ tuần này:</b><br/>Ghi nhận <b>${{src.ALL.risk}} SV</b> (<b>${{pct(src.ALL.riskPct)}}</b>) — Hà Nội <b>${{src.HN.risk}} SV</b>, TP.HCM <b>${{src.HCM.risk}} SV</b> (nghỉ nặng ≥ 30%: <b>${{src.ALL.heavyAbs}} SV</b>, làm đơn phép nhiều: <b>${{src.ALL.freqLeave}} SV</b>, vắng kéo dài nhiều môn: <b>${{src.ALL.chronic}} SV</b>).</li>` : ''}}
+      ${{wc && wc.ALL ? `<li><b>Chỉ số vận hành tuần:</b><br/>Đủ điều kiện dự thi đạt <b>${{pct(wc.ALL.eligPct)}}</b> — Hà Nội <b>${{pct(wc.HN.eligPct)}}</b>, TP.HCM <b>${{pct(wc.HCM.eligPct)}}</b>; chuyên cần đạt chuẩn <b>${{pct(wc.ALL.ccOkPct)}}</b>.</li>` : ''}}
+      ${{c.acad.ALL ? `<li><b>Chất lượng đầu ra chốt theo tháng:</b><br/>Tỷ lệ qua môn đạt <b>${{pct(c.acad.ALL.passPct)}}</b>; học lực Khá – Giỏi tại Hà Nội đạt <b>${{pct(c.tiers.HN.khaGioiPct)}}</b>, TP.HCM đạt <b>${{pct(c.tiers.HCM.khaGioiPct)}}</b>.</li>` : ''}}
     `;
   }}
 }}
@@ -1168,6 +1248,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
 
     s_all = data["summary"]["ALL"]["ret"]
     w_all = data["weeklyOps"]["ALL"]
+    sr_all = data["statusRisk"]["ALL"]
     k24, k25, k26 = data["cohorts"]["KS24"], data["cohorts"]["KS25"], data["cohorts"]["KS26"]
 
     # Chart 1 (Line): Chu kỳ Tuần — Tỷ lệ đủ điều kiện dự thi theo tuần
@@ -1218,7 +1299,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                             kpi_col("QUY MÔ PTIT", f"{s_all['active']:,} SV", [f"Nhập học: {s_all['total']:,} SV", f"Duy trì: {s_all['retentionPct']:.1f}%"]),
                             kpi_col("ĐỦ ĐK DỰ THI TUẦN", f"{w_all['ALL']['eligPct']:.1f}%", [f"Hà Nội: {w_all['HN']['eligPct']:.1f}%", f"TP.HCM: {w_all['HCM']['eligPct']:.1f}%"]),
                             kpi_col("CHUYÊN CẦN TUẦN", f"{w_all['ALL']['ccOkPct']:.1f}%", [f"Hà Nội: {w_all['HN']['ccOkPct']:.1f}%", f"TP.HCM: {w_all['HCM']['ccOkPct']:.1f}%"]),
-                            kpi_col("SV NGUY CƠ CAO", f"{w_all['ALL']['red']} SV", [f"Hà Nội: {w_all['HN']['red']} SV", f"TP.HCM: {w_all['HCM']['red']} SV"]),
+                            kpi_col("NGUY CƠ HỌC VỤ", f"{sr_all['ALL']['risk']} SV", [f"Hà Nội: {sr_all['HN']['risk']} SV ({sr_all['HN']['riskPct']:.1f}%)", f"TP.HCM: {sr_all['HCM']['risk']} SV ({sr_all['HCM']['riskPct']:.1f}%)"]),
                         ],
                     },
                     {
@@ -1272,14 +1353,16 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "tag": "markdown",
                         "content": (
                             "**TÓM TẮT THỰC TRẠNG SỐ LIỆU (KS24 – KS26)**\n\n"
-                            f"**1. Vận hành tuần**\n"
-                            f"• Đủ điều kiện dự thi: **{w_all['ALL']['eligPct']:.1f}%** — Hà Nội **{w_all['HN']['eligPct']:.1f}%**, TP.HCM **{w_all['HCM']['eligPct']:.1f}%**.\n"
-                            f"• Chuyên cần đạt chuẩn: **{w_all['ALL']['ccOkPct']:.1f}%**; nhóm nguy cơ cao: **{w_all['ALL']['red']} SV** — Hà Nội **{w_all['HN']['red']} SV**, TP.HCM **{w_all['HCM']['red']} SV**.\n\n"
+                            f"**1. Vận hành tuần và Dự báo nguy cơ học vụ**\n"
+                            f"• Đủ điều kiện dự thi: **{w_all['ALL']['eligPct']:.1f}%** — Hà Nội **{w_all['HN']['eligPct']:.1f}%**, TP.HCM **{w_all['HCM']['eligPct']:.1f}%**; chuyên cần đạt chuẩn: **{w_all['ALL']['ccOkPct']:.1f}%**.\n"
+                            f"• Dự báo nguy cơ Bảo lưu / Thôi học: **{sr_all['ALL']['risk']} SV** (**{sr_all['ALL']['riskPct']:.1f}%**) — Hà Nội **{sr_all['HN']['risk']} SV**, TP.HCM **{sr_all['HCM']['risk']} SV**.\n"
+                            f"• Tín hiệu hành vi: **{sr_all['ALL']['heavyAbs']} SV** nghỉ ≥ 30% môn hiện tại · **{sr_all['ALL']['freqLeave']} SV** thường xuyên làm đơn phép · **{sr_all['ALL']['chronic']} SV** vắng kéo dài nhiều môn.\n\n"
                             f"**2. Tỷ lệ duy trì sĩ số 3 khóa đang vận hành**\n"
-                            f"• KS24 **{k24['ret']['ALL']['retentionPct']:.1f}%** → KS25 **{k25['ret']['ALL']['retentionPct']:.1f}%** → KS26 **{k26['ret']['ALL']['retentionPct']:.1f}%**.\n\n"
+                            f"• KS24 **{k24['ret']['ALL']['retentionPct']:.1f}%** → KS25 **{k25['ret']['ALL']['retentionPct']:.1f}%** → KS26 **{k26['ret']['ALL']['retentionPct']:.1f}%**.\n"
+                            f"• Tổng đang bảo lưu: **{s_all['bl']} SV** · Đã thôi học: **{s_all['th']} SV**.\n\n"
                             f"**3. Kết quả học tập chốt theo tháng**\n"
-                            f"• Học lực Khá – Giỏi KS25: Hà Nội **{k25['tiers']['HN']['khaGioiPct']:.1f}%**, TP.HCM **{k25['tiers']['HCM']['khaGioiPct']:.1f}%**.\n"
-                            f"• Sinh viên nợ từ 3 môn trở lên tại KS24: **{k24['acad']['ALL']['d3p']} SV** — Hà Nội **{k24['acad']['HN']['d3p']} SV**, TP.HCM **{k24['acad']['HCM']['d3p']} SV**.\n\n"
+                            f"• Tỷ lệ qua môn: KS24 **{k24['acad']['ALL']['passPct']:.1f}%** · KS25 **{k25['acad']['ALL']['passPct']:.1f}%** · KS26 **{k26['acad']['ALL']['passPct']:.1f}%**.\n"
+                            f"• Học lực Khá – Giỏi KS25: Hà Nội **{k25['tiers']['HN']['khaGioiPct']:.1f}%**, TP.HCM **{k25['tiers']['HCM']['khaGioiPct']:.1f}%**.\n\n"
                             "🔗 [Mở báo cáo điều hành chi tiết Hệ Đại học PTIT](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
                         ),
                     },
