@@ -228,10 +228,10 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
     # Build structured per-cohort blocks
     by_cohort: dict[str, Any] = {}
     stage_meta = {
-        "KS26": {"stage": "Năm 1 · Hòa nhập & Nền tảng", "focus": "Giữ chân đầu vào và kết quả học kỳ nền tảng"},
-        "KS25": {"stage": "Năm 2 · Chuyên ngành lõi", "focus": "Chất lượng chuyên ngành và thu hẹp khoảng cách TP.HCM – Hà Nội"},
-        "KS24": {"stage": "Năm 3 · Chuẩn bị 6 tháng tới tốt nghiệp", "focus": "Giải quyết nhóm nợ ≥3 môn để kịp tiến độ thực tập và tốt nghiệp"},
-        "KS23": {"stage": "Năm cuối · Hoàn tất tốt nghiệp", "focus": "Theo dõi sĩ số về đích và công tác hoàn tất tốt nghiệp"},
+        "KS26": {"stage": "Năm 1", "focus": "Duy trì sĩ số năm đầu và kết quả học kỳ nền tảng"},
+        "KS25": {"stage": "Năm 2", "focus": "Chất lượng chuyên ngành giữa Hà Nội và TP.HCM"},
+        "KS24": {"stage": "Năm 3", "focus": "Tiến độ hoàn thành học phần và xử lý nhóm nợ từ 3 môn trở lên"},
+        "KS23": {"stage": "Năm cuối", "focus": "Sĩ số đang học và tiến độ hoàn tất tốt nghiệp"},
     }
     for coh in COHORTS:
         by_cohort[coh] = {
@@ -350,12 +350,15 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     .c-stage {{ font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }}
     .c-big {{ font-size: 26px; font-weight: 800; margin: 10px 0 2px; }}
     .c-big-lbl {{ font-size: 11px; color: var(--muted); margin-bottom: 8px; }}
-    .c-lines {{ font-size: 12px; color: var(--muted); line-height: 1.65; border-top: 1px solid #F1F5F9; padding-top: 8px; }}
+    .c-lines {{ font-size: 12px; color: var(--muted); border-top: 1px solid #F1F5F9; padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }}
+    .m-row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }}
+    .m-row span {{ color: var(--muted); }}
+    .m-row b {{ color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }}
     .kpi-grid-4 {{ display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }}
     .kpi {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; }}
     .kpi-lbl {{ font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; line-height: 1.35; }}
     .kpi-val {{ font-size: 26px; font-weight: 800; color: var(--text); margin: 8px 0 6px; }}
-    .kpi-lines {{ font-size: 12px; color: var(--muted); line-height: 1.65; border-top: 1px solid #F1F5F9; padding-top: 8px; }}
+    .kpi-lines {{ font-size: 12px; color: var(--muted); border-top: 1px solid #F1F5F9; padding-top: 8px; display: flex; flex-direction: column; gap: 5px; }}
     .grid-2 {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }}
     .card {{ background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; min-width: 0; }}
     .card h3 {{ margin: 0 0 4px; font-size: 14.5px; font-weight: 800; color: var(--navy); }}
@@ -383,54 +386,52 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
     <div>
       <h1>BÁO CÁO TÌNH HÌNH ĐÀO TẠO HỆ ĐẠI HỌC PTIT</h1>
       <div class="hdr-sub" id="hdrMeta">
-        Tách bạch chỉ số theo từng khóa đào tạo (KS26 · KS25 · KS24 · KS23) và đối chiếu Hà Nội – TP.HCM
+        Tổng quan theo từng khóa đào tạo và đối chiếu cơ sở Hà Nội – TP.HCM
       </div>
     </div>
     <div class="badge-date" id="liveBadge">Cập nhật định kỳ</div>
   </div>
 
-  <!-- Dải quy mô tuyệt đối (chỉ cộng số đếm sinh viên, không trộn tỷ lệ %) -->
   <div class="headcount-bar" id="headcountBar"></div>
 
-  <!-- Thanh lọc theo từng khóa -->
   <div class="filter-bar">
     <div class="seg" id="segCohort">
       <button class="active" data-coh="ALL">Tổng quan 4 khóa</button>
-      <button data-coh="KS26">Khóa KS26 (Năm 1)</button>
-      <button data-coh="KS25">Khóa KS25 (Năm 2)</button>
-      <button data-coh="KS24">Khóa KS24 (Năm 3)</button>
-      <button data-coh="KS23">Khóa KS23 (Năm cuối)</button>
+      <button data-coh="KS26">Khóa KS26</button>
+      <button data-coh="KS25">Khóa KS25</button>
+      <button data-coh="KS24">Khóa KS24</button>
+      <button data-coh="KS23">Khóa KS23</button>
     </div>
-    <div class="filter-hint" id="filterHint">Bấm vào từng khóa để xem chi tiết tách riêng Hà Nội – TP.HCM và CNTT – QTKD</div>
+    <div class="filter-hint" id="filterHint">Chọn từng khóa để xem chi tiết Hà Nội – TP.HCM và CNTT – QTKD</div>
   </div>
 
-  <div class="sec-title"><span></span><div id="sec1Title">Phần I — Bức tranh từng khóa đào tạo (Không trộn tỷ lệ giữa các khóa)</div></div>
+  <div class="sec-title"><span></span><div id="sec1Title">Phần I — Tình hình theo từng khóa đào tạo</div></div>
   <div id="cardsContainer"></div>
 
-  <div class="sec-title"><span></span><div id="sec2Title">Phần II — Đối chiếu Hà Nội và TP.HCM theo từng khóa</div></div>
+  <div class="sec-title"><span></span><div id="sec2Title">Phần II — Đối chiếu cơ sở Hà Nội và TP.HCM</div></div>
   <div class="grid-2">
     <div class="card">
-      <h3 id="ch1Title">1. Tỷ lệ duy trì sĩ số từng khóa: Hà Nội và TP.HCM (%)</h3>
-      <div class="note" id="ch1Note">Đang học / Tổng đã nhập học · Đường nét đứt là mức chung của từng khóa</div>
+      <h3 id="ch1Title">1. Tỷ lệ duy trì sĩ số từng khóa</h3>
+      <div class="note" id="ch1Note">So sánh cơ sở Hà Nội và TP.HCM trên mức chung của từng khóa</div>
       <div class="chart-box"><canvas id="ch1"></canvas></div>
     </div>
     <div class="card">
-      <h3 id="ch2Title">2. Học lực Khá – Giỏi từng khóa: Hà Nội và TP.HCM (%)</h3>
-      <div class="note" id="ch2Note">Tính từ điểm thi và đồ án thực tế · Chỉ ra chính xác khóa nào đang lệch chất lượng</div>
+      <h3 id="ch2Title">2. Tỷ lệ học lực Khá – Giỏi từng khóa</h3>
+      <div class="note" id="ch2Note">Tổng hợp từ điểm thi và đồ án các học phần đã hoàn thành</div>
       <div class="chart-box"><canvas id="ch2"></canvas></div>
     </div>
   </div>
 
   <div class="card" style="margin-top:14px;">
-    <h3 id="tblTitle">3. Bảng Ma trận 4 Khóa × 2 Cơ sở (Hà Nội – TP.HCM)</h3>
-    <div class="note" id="tblNote">Kết quả học tập chỉ tính các học phần đã chốt điểm chính thức · Không tính môn đang học và ngoại ngữ chưa nhập điểm</div>
+    <h3 id="tblTitle">3. Bảng đối chiếu theo Khóa và Cơ sở</h3>
+    <div class="note" id="tblNote">Số liệu học tập tính trên các học phần đã chốt điểm chính thức</div>
     <table>
       <thead id="tblHead"></thead>
       <tbody id="tblBody"></tbody>
     </table>
 
     <div class="summary-box">
-      <h4 id="sumTitle">Các điểm trọng tâm đề xuất Ban Giám đốc lưu ý</h4>
+      <h4 id="sumTitle">Nhận định chính theo từng khóa</h4>
       <ul class="summary-list" id="sumList"></ul>
     </div>
   </div>
@@ -448,80 +449,88 @@ function pillHtml(val, hi, mid) {{
   return `<span class="pill ${{cls}}">${{val}}%</span>`;
 }}
 
+function mRow(label, value, color) {{
+  const st = color ? ` style="color:${{color}}"` : '';
+  return `<div class="m-row"><span>${{label}}</span><b${{st}}>${{value}}</b></div>`;
+}}
+
 function renderHeadcount() {{
   const hAll = DATA.headcount.ALL, hHN = DATA.headcount.HN, hHCM = DATA.headcount.HCM;
-  const cln = DATA.dataCleanup;
-  document.getElementById('liveBadge').textContent = `${{DATA.weekCode}} · Chốt số liệu ${{DATA.snapshotDate}}`;
+  document.getElementById('liveBadge').textContent = `${{DATA.weekCode}} · Chốt ${{DATA.snapshotDate}}`;
   document.getElementById('hdrMeta').innerHTML =
-    `Tách bạch chỉ số theo từng khóa đào tạo (KS26 · KS25 · KS24 · KS23) và đối chiếu Hà Nội – TP.HCM<br/>` +
-    `Cập nhật: <b>${{DATA.generatedAt}}</b> · Đối soát hồ sơ học vụ: <b>${{cln.pct}}%</b> (TP.HCM hoàn tất 100%, Hà Nội còn ${{cln.hnRemaining}} hồ sơ)`;
+    `Tổng quan theo từng khóa đào tạo và đối chiếu cơ sở Hà Nội – TP.HCM<br/>Cập nhật lúc <b>${{DATA.generatedAt}}</b>`;
 
   document.getElementById('headcountBar').innerHTML = `
-    <div class="hc"><div class="hc-lbl">Tổng đã nhập học (4 khóa)</div><div class="hc-val">${{hAll.total.toLocaleString('vi-VN')}} SV</div></div>
+    <div class="hc"><div class="hc-lbl">Tổng đã nhập học</div><div class="hc-val">${{hAll.total.toLocaleString('vi-VN')}} SV</div></div>
     <div class="hc"><div class="hc-lbl">Tổng đang theo học</div><div class="hc-val" style="color:var(--ok)">${{hAll.active.toLocaleString('vi-VN')}} SV</div></div>
     <div class="hc"><div class="hc-lbl">Đang học tại Hà Nội</div><div class="hc-val">${{hHN.active.toLocaleString('vi-VN')}} SV</div></div>
     <div class="hc"><div class="hc-lbl">Đang học tại TP.HCM</div><div class="hc-val" style="color:var(--crimson)">${{hHCM.active.toLocaleString('vi-VN')}} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Đang bảo lưu (chờ quay lại)</div><div class="hc-val" style="color:var(--warn)">${{hAll.bl}} SV</div></div>
-    <div class="hc"><div class="hc-lbl">Thôi học thực tế</div><div class="hc-val" style="color:var(--bad)">${{hAll.bh}} SV</div></div>
+    <div class="hc"><div class="hc-lbl">Đang bảo lưu</div><div class="hc-val" style="color:var(--warn)">${{hAll.bl}} SV</div></div>
+    <div class="hc"><div class="hc-lbl">Đã thôi học</div><div class="hc-val" style="color:var(--bad)">${{hAll.bh}} SV</div></div>
   `;
 }}
 
 function renderAllCohortsView() {{
-  document.getElementById('sec1Title').textContent = 'Phần I — Bức tranh từng khóa đào tạo (Đọc riêng từng khóa, không trộn tỷ lệ)';
-  document.getElementById('sec2Title').textContent = 'Phần II — Đối chiếu Hà Nội và TP.HCM theo từng khóa';
+  document.getElementById('sec1Title').textContent = 'Phần I — Tình hình theo từng khóa đào tạo';
+  document.getElementById('sec2Title').textContent = 'Phần II — Đối chiếu cơ sở Hà Nội và TP.HCM';
 
   const order = ['KS26', 'KS25', 'KS24', 'KS23'];
   const cardsHtml = order.map(co => {{
     const c = DATA.cohorts[co];
     const r = c.ret.ALL, rHN = c.ret.HN, rHCM = c.ret.HCM;
-    const a = c.acad.ALL, t = c.tiers.ALL, f = c.fc.ALL;
+    const a = c.acad.ALL, f = c.fc.ALL;
     const retColor = r.retentionPct >= 90 ? 'var(--ok)' : (r.retentionPct >= 75 ? 'var(--navy)' : 'var(--warn)');
-    let extraLines = '';
+    let rows = [
+      mRow('Đang học / Nhập học', `${{r.active}} / ${{r.total}} SV`),
+      mRow('Duy trì tại Hà Nội', `${{rHN.retentionPct}}%`),
+      mRow('Duy trì tại TP.HCM', `${{rHCM.retentionPct}}%`),
+      mRow('Đã thôi học', `${{r.bh}} SV — ${{r.dropoutPct}}%`),
+      mRow('Đang bảo lưu', `${{r.bl}} SV — ${{r.reservePct}}%`),
+    ];
     if (co === 'KS26') {{
-      extraLines = `
-        <div>Đạt môn kỳ đầu: <b>${{a.passPct}}%</b> (HN ${{c.acad.HN.passPct}}% · HCM ${{c.acad.HCM.passPct}}%)</div>
-        <div>Đúng tiến độ (nợ ≤2 môn): <b>${{a.onTrackPct}}%</b></div>
-        <div>Ước tính kỳ này: <b>${{f.forecastPct}}%</b></div>
-      `;
+      rows.push(
+        mRow('Đạt môn kỳ đầu', `${{a.passPct}}%`),
+        mRow('Đi đúng tiến độ', `${{a.onTrackPct}}%`),
+        mRow('Ước tính kỳ này', `${{f.forecastPct}}%`)
+      );
     }} else if (co === 'KS25') {{
-      extraLines = `
-        <div>Đạt môn lũy kế: <b>${{a.passPct}}%</b> · Nợ ≥3 môn: <b>${{a.d3p}} SV (${{a.d3pPct}}%)</b></div>
-        <div>Khá–Giỏi: HN <b>${{c.tiers.HN.khaGioiPct}}%</b> · HCM <b style="color:var(--crimson)">${{c.tiers.HCM.khaGioiPct}}%</b></div>
-        <div>Ước tính kỳ này: HN <b>${{c.fc.HN.forecastPct}}%</b> · HCM <b>${{c.fc.HCM.forecastPct}}%</b></div>
-      `;
+      rows.push(
+        mRow('Đạt môn lũy kế', `${{a.passPct}}%`),
+        mRow('Nợ từ 3 môn trở lên', `${{a.d3p}} SV — ${{a.d3pPct}}%`),
+        mRow('Khá – Giỏi Hà Nội', `${{c.tiers.HN.khaGioiPct}}%`),
+        mRow('Khá – Giỏi TP.HCM', `${{c.tiers.HCM.khaGioiPct}}%`, 'var(--crimson)'),
+        mRow('Ước tính kỳ này', `${{f.forecastPct}}%`)
+      );
     }} else if (co === 'KS24') {{
-      extraLines = `
-        <div>Đạt môn lũy kế: <b>${{a.passPct}}%</b> (HN ${{c.acad.HN.passPct}}% · HCM ${{c.acad.HCM.passPct}}%)</div>
-        <div>Nợ ≥3 môn cần xử lý: <b style="color:var(--crimson)">${{a.d3p}} SV (${{a.d3pPct}}%)</b></div>
-        <div>Khá–Giỏi: HN <b>${{c.tiers.HN.khaGioiPct}}%</b> · HCM <b>${{c.tiers.HCM.khaGioiPct}}%</b></div>
-      `;
+      rows.push(
+        mRow('Đạt môn lũy kế', `${{a.passPct}}%`),
+        mRow('Nợ từ 3 môn trở lên', `${{a.d3p}} SV — ${{a.d3pPct}}%`, 'var(--crimson)'),
+        mRow('Khá – Giỏi Hà Nội', `${{c.tiers.HN.khaGioiPct}}%`),
+        mRow('Khá – Giỏi TP.HCM', `${{c.tiers.HCM.khaGioiPct}}%`)
+      );
     }} else {{
-      extraLines = `
-        <div>Đang theo học: <b>${{r.active}} / ${{r.total}} SV</b></div>
-        <div>Bảo lưu: <b>${{r.bl}} SV</b> · Thôi học: <b>${{r.bh}} SV</b></div>
-        <div>Hà Nội: <b>${{rHN.active}}/${{rHN.total}}</b> · TP.HCM: <b>${{rHCM.active}}/${{rHCM.total}}</b></div>
-      `;
+      rows.push(
+        mRow('Hà Nội đang học', `${{rHN.active}} / ${{rHN.total}} SV`),
+        mRow('TP.HCM đang học', `${{rHCM.active}} / ${{rHCM.total}} SV`)
+      );
     }}
     return `
       <div class="c-card" onclick="selectCohort('${{co}}')">
         <div>
-          <div class="c-top"><div class="c-name">${{co}}</div><span class="pill p-ok" style="font-size:10.5px;">Xem chi tiết →</span></div>
+          <div class="c-top"><div class="c-name">${{co}}</div><span class="pill p-ok" style="font-size:10.5px;">Chi tiết →</span></div>
           <div class="c-stage">${{c.stage}}</div>
           <div class="c-big" style="color:${{retColor}}">${{r.retentionPct}}%</div>
-          <div class="c-big-lbl">Duy trì sĩ số (${{r.active}}/${{r.total}} SV · HN ${{rHN.retentionPct}}% | HCM ${{rHCM.retentionPct}}%)</div>
+          <div class="c-big-lbl">Tỷ lệ duy trì sĩ số</div>
         </div>
-        <div class="c-lines">
-          <div>Thôi học: <b>${{r.bh}} (${{r.dropoutPct}}%)</b> · Bảo lưu: <b>${{r.bl}} (${{r.reservePct}}%)</b></div>
-          ${{extraLines}}
-        </div>
+        <div class="c-lines">${{rows.join('')}}</div>
       </div>
     `;
   }}).join('');
   document.getElementById('cardsContainer').innerHTML = `<div class="cohort-grid">${{cardsHtml}}</div>`;
 
-  // Chart 1: Retention across 4 cohorts (HN vs HCM + Cohort average)
-  document.getElementById('ch1Title').textContent = '1. Tỷ lệ duy trì sĩ số từng khóa: Hà Nội và TP.HCM (%)';
-  document.getElementById('ch1Note').textContent = 'Đang học / Tổng đã nhập học · Đường nét đứt là mức chung của từng khóa';
+  // Chart 1: Retention across 4 cohorts
+  document.getElementById('ch1Title').textContent = '1. Tỷ lệ duy trì sĩ số từng khóa';
+  document.getElementById('ch1Note').textContent = 'So sánh Hà Nội và TP.HCM cùng đường mức chung của từng khóa';
   const cLabels = ['KS23', 'KS24', 'KS25', 'KS26'];
   if (chart1) chart1.destroy();
   chart1 = new Chart(document.getElementById('ch1'), {{
@@ -529,8 +538,8 @@ function renderAllCohortsView() {{
     data: {{
       labels: cLabels,
       datasets: [
-        {{ type: 'bar', label: 'Hà Nội (%)', data: cLabels.map(c => DATA.cohorts[c].ret.HN.retentionPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 34, order: 2 }},
-        {{ type: 'bar', label: 'TP.HCM (%)', data: cLabels.map(c => DATA.cohorts[c].ret.HCM.retentionPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 34, order: 2 }},
+        {{ type: 'bar', label: 'Hà Nội', data: cLabels.map(c => DATA.cohorts[c].ret.HN.retentionPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 34, order: 2 }},
+        {{ type: 'bar', label: 'TP.HCM', data: cLabels.map(c => DATA.cohorts[c].ret.HCM.retentionPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 34, order: 2 }},
         {{ type: 'line', label: 'Mức chung từng khóa', data: cLabels.map(c => DATA.cohorts[c].ret.ALL.retentionPct), borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
       ]
     }},
@@ -544,9 +553,9 @@ function renderAllCohortsView() {{
     }}
   }});
 
-  // Chart 2: Academic Tier Khá-Giỏi across KS24, KS25, KS26 (HN vs HCM)
-  document.getElementById('ch2Title').textContent = '2. Học lực Khá – Giỏi từng khóa: Hà Nội và TP.HCM (%)';
-  document.getElementById('ch2Note').textContent = 'Điểm thi & đồ án thực tế · Tách riêng từng khóa cho thấy độ lệch tập trung tại KS25 TP.HCM';
+  // Chart 2: Academic Tier Khá-Giỏi across KS24, KS25, KS26
+  document.getElementById('ch2Title').textContent = '2. Tỷ lệ học lực Khá – Giỏi từng khóa';
+  document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án các học phần đã hoàn thành';
   const tLabels = ['KS24', 'KS25', 'KS26'];
   if (chart2) chart2.destroy();
   chart2 = new Chart(document.getElementById('ch2'), {{
@@ -554,8 +563,8 @@ function renderAllCohortsView() {{
     data: {{
       labels: tLabels,
       datasets: [
-        {{ type: 'bar', label: 'Hà Nội — Khá & Giỏi (%)', data: tLabels.map(c => DATA.cohorts[c].tiers.HN.khaGioiPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36, order: 2 }},
-        {{ type: 'bar', label: 'TP.HCM — Khá & Giỏi (%)', data: tLabels.map(c => DATA.cohorts[c].tiers.HCM.khaGioiPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36, order: 2 }},
+        {{ type: 'bar', label: 'Hà Nội', data: tLabels.map(c => DATA.cohorts[c].tiers.HN.khaGioiPct), backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36, order: 2 }},
+        {{ type: 'bar', label: 'TP.HCM', data: tLabels.map(c => DATA.cohorts[c].tiers.HCM.khaGioiPct), backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36, order: 2 }},
         {{ type: 'line', label: 'Mức chung từng khóa', data: tLabels.map(c => DATA.cohorts[c].tiers.ALL.khaGioiPct), borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
       ]
     }},
@@ -570,16 +579,17 @@ function renderAllCohortsView() {{
   }});
 
   // Table: 4 Cohorts x 2 Campuses
-  document.getElementById('tblTitle').textContent = '3. Bảng Ma trận 4 Khóa × 2 Cơ sở (Hà Nội – TP.HCM)';
+  document.getElementById('tblTitle').textContent = '3. Bảng đối chiếu theo Khóa và Cơ sở';
   document.getElementById('tblHead').innerHTML = `
     <tr>
-      <th>Khóa &amp; Cơ sở</th>
+      <th>Khóa và Cơ sở</th>
       <th class="r">Đang học / Nhập học</th>
       <th class="r">Duy trì sĩ số</th>
-      <th class="r">Thôi học / Bảo lưu</th>
+      <th class="r">Thôi học</th>
+      <th class="r">Bảo lưu</th>
       <th class="r">Đạt môn lũy kế</th>
-      <th class="r">Nợ ≥3 môn</th>
-      <th class="r">Học lực Khá–Giỏi</th>
+      <th class="r">Nợ từ 3 môn</th>
+      <th class="r">Khá – Giỏi</th>
       <th class="r">Ước tính kỳ này</th>
     </tr>`;
   const rowsHtml = [];
@@ -592,9 +602,10 @@ function renderAllCohortsView() {{
           <td><b>${{co}}</b> — ${{camp === 'HN' ? 'Hà Nội' : 'TP.HCM'}}</td>
           <td class="r">${{r.active}} / ${{r.total}}</td>
           <td class="r">${{pillHtml(r.retentionPct, 85, 75)}}</td>
-          <td class="r">${{r.bh}} (${{r.dropoutPct}}%) / ${{r.bl}} (${{r.reservePct}}%)</td>
+          <td class="r">${{r.bh}} SV<br/><span style="font-size:11px;color:var(--muted)">${{r.dropoutPct}}%</span></td>
+          <td class="r">${{r.bl}} SV<br/><span style="font-size:11px;color:var(--muted)">${{r.reservePct}}%</span></td>
           <td class="r">${{a ? a.passPct + '%' : '—'}}</td>
-          <td class="r">${{a ? `${{a.d3p}} (${{a.d3pPct}}%)` : '—'}}</td>
+          <td class="r">${{a ? `${{a.d3p}} SV<br/><span style="font-size:11px;color:var(--muted)">${{a.d3pPct}}%</span>` : '—'}}</td>
           <td class="r">${{t ? t.khaGioiPct + '%' : '—'}}</td>
           <td class="r">${{f ? pillHtml(f.forecastPct, 80, 75) : '—'}}</td>
         </tr>
@@ -604,12 +615,12 @@ function renderAllCohortsView() {{
   document.getElementById('tblBody').innerHTML = rowsHtml.join('');
 
   const k26 = DATA.cohorts.KS26, k25 = DATA.cohorts.KS25, k24 = DATA.cohorts.KS24;
-  document.getElementById('sumTitle').textContent = '4 Kết luận Trọng tâm theo từng Khóa (Trình Ban Giám đốc)';
+  document.getElementById('sumTitle').textContent = 'Nhận định chính theo từng khóa';
   document.getElementById('sumList').innerHTML = `
-    <li><b>Vấn đề chất lượng của TP.HCM tập trung ở khóa KS25, không phải toàn cơ sở:</b> Ở khóa <b>KS26</b> và <b>KS24</b>, kết quả đạt môn và học lực Khá–Giỏi của TP.HCM đều <b>cao hơn Hà Nội</b> (KS26: 19.6% vs 12.6%; KS24: 53.6% vs 43.9%). Riêng <b>KS25 TP.HCM</b> có tỷ lệ Khá–Giỏi chỉ đạt <b>${{k25.tiers.HCM.khaGioiPct}}%</b> (bằng một nửa KS25 Hà Nội <b>${{k25.tiers.HN.khaGioiPct}}%</b>) và ước tính kỳ này ở mức <b>${{k25.fc.HCM.forecastPct}}%</b> — cần tập trung hỗ trợ học thuật đúng vào khóa này.</li>
-    <li><b>Khóa KS24 (chuẩn bị 6 tháng tới tốt nghiệp):</b> Toàn khóa hiện còn <b>${{k24.acad.ALL.d3p}} SV (${{k24.acad.ALL.d3pPct}}%) đang nợ từ 3 môn trở lên</b> (Hà Nội ${{k24.acad.HN.d3p}} SV, TP.HCM ${{k24.acad.HCM.d3p}} SV), cần sớm chốt phương án mở lớp học lại, thi lại để đảm bảo tiến độ tốt nghiệp.</li>
-    <li><b>Khóa KS26 giữ chân đầu vào rất tốt (${{k26.ret.ALL.retentionPct}}%):</b> Tỷ lệ thôi học chỉ <b>${{k26.ret.ALL.dropoutPct}}%</b> (${{k26.ret.ALL.bh}} SV), tiến độ đúng hạn đạt <b>${{k26.acad.ALL.onTrackPct}}%</b> ở cả hai cơ sở.</li>
-    <li><b>Chăm sóc nhóm bảo lưu và hạ tầng TP.HCM:</b> Toàn hệ có <b>${{DATA.headcount.ALL.bl}} SV đang bảo lưu</b> cần kế hoạch chăm sóc quay lại học; riêng cơ sở TP.HCM cần ưu tiên khắc phục WiFi, ổ điện phòng học theo khảo sát T12 (${{DATA.survey.responseRatePct}}% SV tham gia).</li>
+    <li><b>Khóa KS26:</b><br/>Tỷ lệ duy trì sĩ số đạt <b>${{k26.ret.ALL.retentionPct}}%</b>, thôi học ở mức thấp <b>${{k26.ret.ALL.dropoutPct}}%</b>.<br/>Tỷ lệ đi đúng tiến độ đạt <b>${{k26.acad.ALL.onTrackPct}}%</b> ở cả hai cơ sở.</li>
+    <li><b>Khóa KS25:</b><br/>Chênh lệch chất lượng giữa hai cơ sở tập trung tại khóa này.<br/>Học lực Khá – Giỏi tại TP.HCM đạt <b>${{k25.tiers.HCM.khaGioiPct}}%</b>, thấp hơn Hà Nội ở mức <b>${{k25.tiers.HN.khaGioiPct}}%</b>.<br/>Cần tăng cường phụ đạo các môn lập trình chuyên sâu cho KS25 TP.HCM.</li>
+    <li><b>Khóa KS24:</b><br/>Hiện có <b>${{k24.acad.ALL.d3p}} SV</b> chiếm <b>${{k24.acad.ALL.d3pPct}}%</b> đang nợ từ 3 môn trở lên, gồm <b>${{k24.acad.HN.d3p}} SV</b> tại Hà Nội và <b>${{k24.acad.HCM.d3p}} SV</b> tại TP.HCM.<br/>Cần sớm chốt kế hoạch học lại và thi lại để đảm bảo tiến độ tốt nghiệp.</li>
+    <li><b>Chăm sóc bảo lưu và hạ tầng TP.HCM:</b><br/>Toàn hệ có <b>${{DATA.headcount.ALL.bl}} SV</b> đang bảo lưu cần chăm sóc để quay lại học.<br/>Tại TP.HCM, khảo sát tháng 12 ghi nhận ưu tiên hàng đầu là nâng cấp WiFi và ổ điện phòng học.</li>
   `;
 }}
 
@@ -618,8 +629,8 @@ function renderSingleCohortView(co) {{
   const r = c.ret.ALL, rHN = c.ret.HN, rHCM = c.ret.HCM;
   const a = c.acad.ALL, t = c.tiers.ALL, f = c.fc.ALL;
 
-  document.getElementById('sec1Title').textContent = `Phần I — Chi tiết Khóa ${{co}} (${{c.stage}})`;
-  document.getElementById('sec2Title').textContent = `Phần II — Đối chiếu Hà Nội và TP.HCM riêng Khóa ${{co}} (Tách CNTT – QTKD)`;
+  document.getElementById('sec1Title').textContent = `Phần I — Chi tiết Khóa ${{co}} — ${{c.stage}}`;
+  document.getElementById('sec2Title').textContent = `Phần II — Đối chiếu Hà Nội và TP.HCM riêng Khóa ${{co}}`;
 
   document.getElementById('cardsContainer').innerHTML = `
     <div class="kpi-grid-4">
@@ -627,48 +638,51 @@ function renderSingleCohortView(co) {{
         <div class="kpi-lbl">1. Duy trì sĩ số ${{co}}</div>
         <div class="kpi-val" style="color:var(--navy)">${{r.retentionPct}}%</div>
         <div class="kpi-lines">
-          <div>Đang học: <b>${{r.active}} / ${{r.total}} SV</b></div>
-          <div>Hà Nội: <b>${{rHN.retentionPct}}%</b> (${{rHN.active}}/${{rHN.total}})</div>
-          <div>TP.HCM: <b>${{rHCM.retentionPct}}%</b> (${{rHCM.active}}/${{rHCM.total}})</div>
+          ${{mRow('Đang học / Nhập học', `${{r.active}} / ${{r.total}} SV`)}}
+          ${{mRow('Hà Nội', `${{rHN.retentionPct}}% — ${{rHN.active}}/${{rHN.total}}`)}}
+          ${{mRow('TP.HCM', `${{rHCM.retentionPct}}% — ${{rHCM.active}}/${{rHCM.total}}`)}}
         </div>
       </div>
       <div class="kpi">
-        <div class="kpi-lbl">2. Thôi học thực &amp; Bảo lưu ${{co}}</div>
-        <div class="kpi-val" style="color:var(--crimson)">${{r.dropoutPct}}% <span style="font-size:13px;color:var(--warn)">(BL ${{r.reservePct}}%)</span></div>
+        <div class="kpi-lbl">2. Biến động học vụ ${{co}}</div>
+        <div class="kpi-val" style="color:var(--crimson)">${{r.dropoutPct}}%</div>
         <div class="kpi-lines">
-          <div>Thôi học: <b>${{r.bh}} SV</b> (HN ${{rHN.bh}} · HCM ${{rHCM.bh}})</div>
-          <div>Bảo lưu: <b>${{r.bl}} SV</b> (HN ${{rHN.bl}} · HCM ${{rHCM.bl}})</div>
-          <div>${{f ? `Kỳ này nghỉ >20%: <b>${{f.hardAbs20}} SV (${{f.hardAbs20Pct}}%)</b>` : 'Đình chỉ: ' + r.dc + ' SV'}}</div>
+          ${{mRow('Thôi học toàn khóa', `${{r.bh}} SV`)}}
+          ${{mRow('Thôi học HN / HCM', `${{rHN.bh}} / ${{rHCM.bh}} SV`)}}
+          ${{mRow('Đang bảo lưu', `${{r.bl}} SV — ${{r.reservePct}}%`)}}
+          ${{f ? mRow('Nghỉ >20% kỳ này', `${{f.hardAbs20}} SV — ${{f.hardAbs20Pct}}%`) : mRow('Đình chỉ', `${{r.dc}} SV`)}}
         </div>
       </div>
       <div class="kpi">
-        <div class="kpi-lbl">3. Đạt môn &amp; Tiến độ ${{co}}</div>
+        <div class="kpi-lbl">3. Đạt môn và Tiến độ ${{co}}</div>
         <div class="kpi-val" style="color:var(--ok)">${{a ? a.passPct + '%' : '—'}}</div>
         <div class="kpi-lines">
-          ${{a ? `
-            <div>Hà Nội: <b>${{c.acad.HN.passPct}}%</b> · TP.HCM: <b>${{c.acad.HCM.passPct}}%</b></div>
-            <div>Đúng tiến độ (nợ ≤2 môn): <b>${{a.onTrackPct}}%</b></div>
-            <div>Nợ ≥3 môn: <b>${{a.d3p}} SV (${{a.d3pPct}}%)</b></div>
-          ` : '<div>Khóa năm cuối đang hoàn tất tốt nghiệp</div>'}}
+          ${{a ? [
+            mRow('Đạt môn Hà Nội', `${{c.acad.HN.passPct}}%`),
+            mRow('Đạt môn TP.HCM', `${{c.acad.HCM.passPct}}%`),
+            mRow('Đi đúng tiến độ', `${{a.onTrackPct}}%`),
+            mRow('Nợ từ 3 môn trở lên', `${{a.d3p}} SV — ${{a.d3pPct}}%`)
+          ].join('') : '<div>Khóa năm cuối đang hoàn tất tốt nghiệp</div>'}}
         </div>
       </div>
       <div class="kpi">
-        <div class="kpi-lbl">4. Học lực Khá–Giỏi &amp; Kỳ này</div>
+        <div class="kpi-lbl">4. Học lực Khá – Giỏi ${{co}}</div>
         <div class="kpi-val" style="color:var(--navy)">${{t ? t.khaGioiPct + '%' : '—'}}</div>
         <div class="kpi-lines">
-          ${{t ? `
-            <div>Khá–Giỏi HN: <b>${{c.tiers.HN.khaGioiPct}}%</b> · HCM: <b>${{c.tiers.HCM.khaGioiPct}}%</b></div>
-            <div>Trung bình: ${{t.tbPct}}% · Yếu: ${{t.yeuPct}}%</div>
-          ` : '<div>Theo dõi tiến độ tốt nghiệp</div>'}}
-          ${{f ? `<div>Ước tính kỳ này: <b>${{f.forecastPct}}%</b> (HN ${{c.fc.HN.forecastPct}}% · HCM ${{c.fc.HCM.forecastPct}}%)</div>` : ''}}
+          ${{t ? [
+            mRow('Khá – Giỏi Hà Nội', `${{c.tiers.HN.khaGioiPct}}%`),
+            mRow('Khá – Giỏi TP.HCM', `${{c.tiers.HCM.khaGioiPct}}%`),
+            mRow('Trung bình / Yếu', `${{t.tbPct}}% / ${{t.yeuPct}}%`)
+          ].join('') : '<div>Theo dõi tiến độ tốt nghiệp</div>'}}
+          ${{f ? mRow('Ước tính kỳ này', `${{f.forecastPct}}%`) : ''}}
         </div>
       </div>
     </div>
   `;
 
   // Chart 1: Compare HN vs HCM for this cohort
-  document.getElementById('ch1Title').textContent = `1. So sánh chỉ số lõi Khóa ${{co}}: Hà Nội và TP.HCM (%)`;
-  document.getElementById('ch1Note').textContent = `100% số liệu sạch của riêng khóa ${{co}}`;
+  document.getElementById('ch1Title').textContent = `1. So sánh chỉ số Khóa ${{co}}: Hà Nội và TP.HCM`;
+  document.getElementById('ch1Note').textContent = `Đối chiếu hai cơ sở trên mức chung của Khóa ${{co}}`;
   const labels1 = ['Duy trì sĩ số'];
   const hn1 = [rHN.retentionPct], hcm1 = [rHCM.retentionPct], all1 = [r.retentionPct];
   if (a) {{
@@ -678,7 +692,7 @@ function renderSingleCohortView(co) {{
     all1.push(a.passPct, a.onTrackPct);
   }}
   if (t) {{
-    labels1.push('Học lực Khá–Giỏi');
+    labels1.push('Khá – Giỏi');
     hn1.push(c.tiers.HN.khaGioiPct); hcm1.push(c.tiers.HCM.khaGioiPct); all1.push(t.khaGioiPct);
   }}
   if (f) {{
@@ -691,8 +705,8 @@ function renderSingleCohortView(co) {{
     data: {{
       labels: labels1,
       datasets: [
-        {{ type: 'bar', label: 'Hà Nội (%)', data: hn1, backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 32, order: 2 }},
-        {{ type: 'bar', label: 'TP.HCM (%)', data: hcm1, backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 32, order: 2 }},
+        {{ type: 'bar', label: 'Hà Nội', data: hn1, backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 32, order: 2 }},
+        {{ type: 'bar', label: 'TP.HCM', data: hcm1, backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 32, order: 2 }},
         {{ type: 'line', label: `Mức chung ${{co}}`, data: all1, borderColor: '#0F172A', borderWidth: 2.2, borderDash: [6, 4], pointRadius: 4, pointBackgroundColor: '#fff', order: 1, datalabels: {{ display: false }} }},
       ]
     }},
@@ -706,18 +720,17 @@ function renderSingleCohortView(co) {{
     }}
   }});
 
-  // Chart 2: Academic Tier Distribution (Giỏi / Khá / TB / Yếu) or Status mix for KS23
   if (chart2) chart2.destroy();
   if (t) {{
-    document.getElementById('ch2Title').textContent = `2. Phân bố học lực Khóa ${{co}}: Hà Nội và TP.HCM (%)`;
-    document.getElementById('ch2Note').textContent = 'Phân loại từ điểm thi và đồ án thực tế (Giỏi ≥80, Khá 70–79, TB 50–69, Yếu <50)';
+    document.getElementById('ch2Title').textContent = `2. Phân bố học lực Khóa ${{co}}`;
+    document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án thực tế';
     chart2 = new Chart(document.getElementById('ch2'), {{
       type: 'bar',
       data: {{
         labels: ['Giỏi', 'Khá', 'Trung bình', 'Yếu'],
         datasets: [
-          {{ label: 'Hà Nội (%)', data: [c.tiers.HN.gioiPct, c.tiers.HN.khaPct, c.tiers.HN.tbPct, c.tiers.HN.yeuPct], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 }},
-          {{ label: 'TP.HCM (%)', data: [c.tiers.HCM.gioiPct, c.tiers.HCM.khaPct, c.tiers.HCM.tbPct, c.tiers.HCM.yeuPct], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 }},
+          {{ label: 'Hà Nội', data: [c.tiers.HN.gioiPct, c.tiers.HN.khaPct, c.tiers.HN.tbPct, c.tiers.HN.yeuPct], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 }},
+          {{ label: 'TP.HCM', data: [c.tiers.HCM.gioiPct, c.tiers.HCM.khaPct, c.tiers.HCM.tbPct, c.tiers.HCM.yeuPct], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 }},
         ]
       }},
       options: {{
@@ -730,15 +743,15 @@ function renderSingleCohortView(co) {{
       }}
     }});
   }} else {{
-    document.getElementById('ch2Title').textContent = `2. Cơ cấu trạng thái học vụ Khóa ${{co}} (Số sinh viên)`;
-    document.getElementById('ch2Note').textContent = 'Phân bổ theo cơ sở Hà Nội và TP.HCM';
+    document.getElementById('ch2Title').textContent = `2. Cơ cấu trạng thái học vụ Khóa ${{co}}`;
+    document.getElementById('ch2Note').textContent = 'Số lượng sinh viên theo cơ sở Hà Nội và TP.HCM';
     chart2 = new Chart(document.getElementById('ch2'), {{
       type: 'bar',
       data: {{
         labels: ['Đang học', 'Bảo lưu', 'Thôi học', 'Đình chỉ'],
         datasets: [
-          {{ label: 'Hà Nội (SV)', data: [rHN.active, rHN.bl, rHN.bh, rHN.dc], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 }},
-          {{ label: 'TP.HCM (SV)', data: [rHCM.active, rHCM.bl, rHCM.bh, rHCM.dc], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 }},
+          {{ label: 'Hà Nội', data: [rHN.active, rHN.bl, rHN.bh, rHN.dc], backgroundColor: '#1B365D', borderRadius: 6, maxBarThickness: 36 }},
+          {{ label: 'TP.HCM', data: [rHCM.active, rHCM.bl, rHCM.bh, rHCM.dc], backgroundColor: '#C8102E', borderRadius: 6, maxBarThickness: 36 }},
         ]
       }},
       options: {{
@@ -752,25 +765,25 @@ function renderSingleCohortView(co) {{
     }});
   }}
 
-  // Table: Split by Major (CNTT vs QTKD) x Campus for this cohort
-  document.getElementById('tblTitle').textContent = `3. Bảng chi tiết Khóa ${{co}} theo Ngành (CNTT · QTKD) và Cơ sở`;
+  document.getElementById('tblTitle').textContent = `3. Chi tiết Khóa ${{co}} theo Ngành và Cơ sở`;
   document.getElementById('tblHead').innerHTML = `
     <tr>
-      <th>Ngành &amp; Cơ sở (${{co}})</th>
+      <th>Ngành và Cơ sở</th>
       <th class="r">Đang học / Nhập học</th>
       <th class="r">Duy trì sĩ số</th>
-      <th class="r">Thôi học / Bảo lưu</th>
+      <th class="r">Thôi học</th>
+      <th class="r">Bảo lưu</th>
       <th class="r">Đạt môn lũy kế</th>
-      <th class="r">Nợ ≥3 môn</th>
-      <th class="r">Học lực Khá–Giỏi</th>
+      <th class="r">Nợ từ 3 môn</th>
+      <th class="r">Khá – Giỏi</th>
       <th class="r">Ước tính kỳ này</th>
     </tr>`;
   const slices = [
     ['Tổng Khóa ' + co, 'ALL', true],
-    ['• Ngành CNTT — Hà Nội', 'CNTT_HN', false],
-    ['• Ngành CNTT — TP.HCM', 'CNTT_HCM', false],
-    ['• Ngành QTKD — Hà Nội', 'QTKD_HN', false],
-    ['• Ngành QTKD — TP.HCM', 'QTKD_HCM', false],
+    ['Ngành CNTT — Hà Nội', 'CNTT_HN', false],
+    ['Ngành CNTT — TP.HCM', 'CNTT_HCM', false],
+    ['Ngành QTKD — Hà Nội', 'QTKD_HN', false],
+    ['Ngành QTKD — TP.HCM', 'QTKD_HCM', false],
   ];
   const rHtml = [];
   for (const [lbl, key, isTot] of slices) {{
@@ -782,9 +795,10 @@ function renderSingleCohortView(co) {{
         <td>${{lbl}}</td>
         <td class="r">${{sr.active}} / ${{sr.total}}</td>
         <td class="r">${{pillHtml(sr.retentionPct, 85, 75)}}</td>
-        <td class="r">${{sr.bh}} (${{sr.dropoutPct}}%) / ${{sr.bl}} (${{sr.reservePct}}%)</td>
+        <td class="r">${{sr.bh}} SV<br/><span style="font-size:11px;color:var(--muted)">${{sr.dropoutPct}}%</span></td>
+        <td class="r">${{sr.bl}} SV<br/><span style="font-size:11px;color:var(--muted)">${{sr.reservePct}}%</span></td>
         <td class="r">${{sa ? sa.passPct + '%' : '—'}}</td>
-        <td class="r">${{sa ? `${{sa.d3p}} (${{sa.d3pPct}}%)` : '—'}}</td>
+        <td class="r">${{sa ? `${{sa.d3p}} SV<br/><span style="font-size:11px;color:var(--muted)">${{sa.d3pPct}}%</span>` : '—'}}</td>
         <td class="r">${{st ? st.khaGioiPct + '%' : '—'}}</td>
         <td class="r">${{sf ? pillHtml(sf.forecastPct, 80, 75) : '—'}}</td>
       </tr>
@@ -792,12 +806,12 @@ function renderSingleCohortView(co) {{
   }}
   document.getElementById('tblBody').innerHTML = rHtml.join('');
 
-  document.getElementById('sumTitle').textContent = `Trọng tâm điều hành riêng Khóa ${{co}}`;
+  document.getElementById('sumTitle').textContent = `Nhận định riêng Khóa ${{co}}`;
   document.getElementById('sumList').innerHTML = `
-    <li><b>Mục tiêu giai đoạn:</b> ${{c.focus}}.</li>
-    <li><b>Quy mô &amp; Duy trì:</b> Hiện có <b>${{r.active}}/${{r.total}} SV</b> đang theo học (<b>${{r.retentionPct}}%</b>); trong đó Hà Nội đạt <b>${{rHN.retentionPct}}%</b> và TP.HCM đạt <b>${{rHCM.retentionPct}}%</b>.</li>
-    ${{a ? `<li><b>Tiến độ học tập:</b> Tỷ lệ đạt môn lũy kế đạt <b>${{a.passPct}}%</b>; có <b>${{a.d3p}} SV (${{a.d3pPct}}%)</b> đang nợ từ 3 môn trở lên (Hà Nội ${{c.acad.HN.d3p}} SV, TP.HCM ${{c.acad.HCM.d3p}} SV).</li>` : ''}}
-    ${{t ? `<li><b>Chất lượng học lực:</b> Tỷ lệ Khá – Giỏi của Hà Nội là <b>${{c.tiers.HN.khaGioiPct}}%</b> và TP.HCM là <b>${{c.tiers.HCM.khaGioiPct}}%</b>.</li>` : ''}}
+    <li><b>Trọng tâm giai đoạn:</b><br/>${{c.focus}}.</li>
+    <li><b>Sĩ số và duy trì:</b><br/>Đang theo học <b>${{r.active}} / ${{r.total}} SV</b>, đạt <b>${{r.retentionPct}}%</b>.<br/>Hà Nội đạt <b>${{rHN.retentionPct}}%</b>, TP.HCM đạt <b>${{rHCM.retentionPct}}%</b>.</li>
+    ${{a ? `<li><b>Tiến độ học tập:</b><br/>Tỷ lệ đạt môn lũy kế đạt <b>${{a.passPct}}%</b>.<br/>Nhóm nợ từ 3 môn trở lên gồm <b>${{a.d3p}} SV</b>, trong đó Hà Nội <b>${{c.acad.HN.d3p}} SV</b> và TP.HCM <b>${{c.acad.HCM.d3p}} SV</b>.</li>` : ''}}
+    ${{t ? `<li><b>Chất lượng học lực:</b><br/>Tỷ lệ Khá – Giỏi tại Hà Nội là <b>${{c.tiers.HN.khaGioiPct}}%</b>.<br/>Tỷ lệ Khá – Giỏi tại TP.HCM là <b>${{c.tiers.HCM.khaGioiPct}}%</b>.</li>` : ''}}
   `;
 }}
 
@@ -859,13 +873,14 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
         kg_vals.append({"cohort": co, "campus": "Hà Nội", "val": data["cohorts"][co]["tiers"]["HN"]["khaGioiPct"]})
         kg_vals.append({"cohort": co, "campus": "TP.HCM", "val": data["cohorts"][co]["tiers"]["HCM"]["khaGioiPct"]})
 
-    def kpi_col(title: str, big: str, line1: str, line2: str) -> dict[str, Any]:
+    def kpi_col(title: str, big: str, lines: list[str]) -> dict[str, Any]:
+        body_txt = "\n".join(lines)
         return {
             "tag": "column",
             "width": "weighted",
             "weight": 1,
             "vertical_align": "top",
-            "elements": [{"tag": "markdown", "content": f"<font color='grey'>{title}</font>\n**{big}**\n<font color='grey'>{line1}\n{line2}</font>"}],
+            "elements": [{"tag": "markdown", "content": f"<font color='grey'>{title}</font>\n**{big}**\n<font color='grey'>{body_txt}</font>"}],
         }
 
     card = {
@@ -875,8 +890,8 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
             "config": {"wide_screen_mode": True},
             "header": {
                 "template": "blue",
-                "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TUẦN HỆ ĐẠI HỌC PTIT — THEO TỪNG KHÓA ({data['weekCode']})"},
-                "subtitle": {"tag": "plain_text", "content": f"Chốt số liệu {data['snapshotDate']} · Đang học: {hc['active']}/{hc['total']} SV (HN {data['headcount']['HN']['active']} · HCM {data['headcount']['HCM']['active']})"},
+                "title": {"tag": "plain_text", "content": f"📊 BÁO CÁO TUẦN HỆ ĐẠI HỌC PTIT — {data['weekCode']}"},
+                "subtitle": {"tag": "plain_text", "content": f"Chốt số liệu {data['snapshotDate']} · Đang học: {hc['active']}/{hc['total']} SV"},
             },
             "body": {
                 "elements": [
@@ -886,10 +901,10 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "background_style": "grey",
                         "horizontal_spacing": "default",
                         "columns": [
-                            kpi_col("KS26 (NĂM 1)", f"{k26['ret']['ALL']['retentionPct']}%", f"HN {k26['ret']['HN']['retentionPct']}% | HCM {k26['ret']['HCM']['retentionPct']}%", f"Đạt môn: {k26['acad']['ALL']['passPct']}%"),
-                            kpi_col("KS25 (NĂM 2)", f"{k25['ret']['ALL']['retentionPct']}%", f"HN {k25['ret']['HN']['retentionPct']}% | HCM {k25['ret']['HCM']['retentionPct']}%", f"Khá-Giỏi: HN {k25['tiers']['HN']['khaGioiPct']}% | HCM {k25['tiers']['HCM']['khaGioiPct']}%"),
-                            kpi_col("KS24 (NĂM 3)", f"{k24['ret']['ALL']['retentionPct']}%", f"HN {k24['ret']['HN']['retentionPct']}% | HCM {k24['ret']['HCM']['retentionPct']}%", f"Nợ ≥3 môn: {k24['acad']['ALL']['d3p']} SV ({k24['acad']['ALL']['d3pPct']}%)"),
-                            kpi_col("KS23 (NĂM CUỐI)", f"{k23['ret']['ALL']['retentionPct']}%", f"Đang học: {k23['ret']['ALL']['active']}/{k23['ret']['ALL']['total']} SV", f"BL: {k23['ret']['ALL']['bl']} · TH: {k23['ret']['ALL']['bh']}"),
+                            kpi_col("KHÓA KS26", f"{k26['ret']['ALL']['retentionPct']}%", [f"Hà Nội: {k26['ret']['HN']['retentionPct']}%", f"TP.HCM: {k26['ret']['HCM']['retentionPct']}%", f"Đạt môn: {k26['acad']['ALL']['passPct']}%"]),
+                            kpi_col("KHÓA KS25", f"{k25['ret']['ALL']['retentionPct']}%", [f"Hà Nội: {k25['ret']['HN']['retentionPct']}%", f"TP.HCM: {k25['ret']['HCM']['retentionPct']}%", f"Khá-Giỏi HCM: {k25['tiers']['HCM']['khaGioiPct']}%"]),
+                            kpi_col("KHÓA KS24", f"{k24['ret']['ALL']['retentionPct']}%", [f"Hà Nội: {k24['ret']['HN']['retentionPct']}%", f"TP.HCM: {k24['ret']['HCM']['retentionPct']}%", f"Nợ ≥3 môn: {k24['acad']['ALL']['d3p']} SV"]),
+                            kpi_col("KHÓA KS23", f"{k23['ret']['ALL']['retentionPct']}%", [f"Đang học: {k23['ret']['ALL']['active']}/{k23['ret']['ALL']['total']} SV", f"Bảo lưu: {k23['ret']['ALL']['bl']} SV", f"Thôi học: {k23['ret']['ALL']['bh']} SV"]),
                         ],
                     },
                     {
@@ -897,7 +912,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "bar",
-                            "title": {"text": "1. Tỷ lệ duy trì sĩ số từng khóa: Hà Nội và TP.HCM (%)"},
+                            "title": {"text": "1. Tỷ lệ duy trì sĩ số từng khóa"},
                             "data": {"values": ret_vals},
                             "xField": ["cohort", "campus"],
                             "yField": "val",
@@ -912,7 +927,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "aspect_ratio": "16:9",
                         "chart_spec": {
                             "type": "bar",
-                            "title": {"text": "2. Học lực Khá – Giỏi từng khóa: Hà Nội và TP.HCM (%)"},
+                            "title": {"text": "2. Tỷ lệ học lực Khá – Giỏi từng khóa"},
                             "data": {"values": kg_vals},
                             "xField": ["cohort", "campus"],
                             "yField": "val",
@@ -925,12 +940,19 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                     {
                         "tag": "markdown",
                         "content": (
-                            "**TRỌNG TÂM ĐIỀU HÀNH THEO TỪNG KHÓA**\n"
-                            f"• **KS25 TP.HCM là tâm điểm cần hỗ trợ:** Ở KS26 và KS24, TP.HCM có học lực Khá–Giỏi cao hơn Hà Nội; riêng **KS25 TP.HCM** chỉ đạt **{k25['tiers']['HCM']['khaGioiPct']}%** (bằng một nửa KS25 Hà Nội **{k25['tiers']['HN']['khaGioiPct']}%**).\n"
-                            f"• **KS24 chuẩn bị 6 tháng tới tốt nghiệp:** Còn **{k24['acad']['ALL']['d3p']} SV ({k24['acad']['ALL']['d3pPct']}%)** nợ ≥3 môn (HN {k24['acad']['HN']['d3p']} · HCM {k24['acad']['HCM']['d3p']}), cần chốt kế hoạch học lại/thi lại.\n"
-                            f"• **KS26 giữ chân đầu vào tốt ({k26['ret']['ALL']['retentionPct']}%):** Thôi học chỉ **{k26['ret']['ALL']['bh']} SV ({k26['ret']['ALL']['dropoutPct']}%)**, đúng tiến độ **{k26['acad']['ALL']['onTrackPct']}%**.\n"
-                            f"• **Chăm sóc bảo lưu:** Toàn hệ có **{hc['bl']} SV đang bảo lưu** cần kế hoạch kéo quay lại học (thôi học thực tế là **{hc['bh']} SV**).\n\n"
-                            "🔗 [Mở Dashboard theo từng khóa (có bộ lọc KS26 · KS25 · KS24 · KS23)](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
+                            "**NHẬN ĐỊNH CHÍNH THEO TỪNG KHÓA**\n\n"
+                            f"**1. Khóa KS26**\n"
+                            f"• Duy trì sĩ số đạt **{k26['ret']['ALL']['retentionPct']}%**, thôi học ở mức thấp **{k26['ret']['ALL']['dropoutPct']}%**.\n"
+                            f"• Tỷ lệ đi đúng tiến độ đạt **{k26['acad']['ALL']['onTrackPct']}%** ở cả hai cơ sở.\n\n"
+                            f"**2. Khóa KS25**\n"
+                            f"• Học lực Khá – Giỏi tại TP.HCM đạt **{k25['tiers']['HCM']['khaGioiPct']}%**, thấp hơn Hà Nội ở mức **{k25['tiers']['HN']['khaGioiPct']}%**.\n"
+                            f"• Cần tập trung phụ đạo các môn lập trình chuyên sâu cho KS25 TP.HCM.\n\n"
+                            f"**3. Khóa KS24**\n"
+                            f"• Hiện còn **{k24['acad']['ALL']['d3p']} SV** nợ từ 3 môn trở lên — Hà Nội **{k24['acad']['HN']['d3p']} SV**, TP.HCM **{k24['acad']['HCM']['d3p']} SV**.\n"
+                            f"• Cần chốt sớm kế hoạch học lại và thi lại để đảm bảo tiến độ tốt nghiệp.\n\n"
+                            f"**4. Bảo lưu toàn hệ**\n"
+                            f"• Hiện có **{hc['bl']} SV** đang bảo lưu và **{hc['bh']} SV** đã thôi học.\n\n"
+                            "🔗 [Mở báo cáo chi tiết theo từng khóa](https://yukimarin.github.io/AI-Agent-Phantich/bi/06_Bao_Cao_Dieu_Hanh_PTIT_Executive.html)"
                         ),
                     },
                 ]

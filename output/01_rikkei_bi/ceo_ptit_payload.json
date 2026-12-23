@@ -1,6 +1,6 @@
 {
   "weekCode": "Tuần 52/2026",
-  "generatedAt": "23/12/2026 08:37",
+  "generatedAt": "23/12/2026 09:16",
   "snapshotDate": "2026-12-22",
   "headcount": {
     "ALL": {
@@ -43,8 +43,8 @@
   },
   "cohorts": {
     "KS26": {
-      "stage": "Năm 1 · Hòa nhập & Nền tảng",
-      "focus": "Giữ chân đầu vào và kết quả học kỳ nền tảng",
+      "stage": "Năm 1",
+      "focus": "Duy trì sĩ số năm đầu và kết quả học kỳ nền tảng",
       "ret": {
         "ALL": {
           "total": 404,
@@ -293,8 +293,8 @@
       }
     },
     "KS25": {
-      "stage": "Năm 2 · Chuyên ngành lõi",
-      "focus": "Chất lượng chuyên ngành và thu hẹp khoảng cách TP.HCM – Hà Nội",
+      "stage": "Năm 2",
+      "focus": "Chất lượng chuyên ngành giữa Hà Nội và TP.HCM",
       "ret": {
         "ALL": {
           "total": 567,
@@ -522,8 +522,8 @@
       }
     },
     "KS24": {
-      "stage": "Năm 3 · Chuẩn bị 6 tháng tới tốt nghiệp",
-      "focus": "Giải quyết nhóm nợ ≥3 môn để kịp tiến độ thực tập và tốt nghiệp",
+      "stage": "Năm 3",
+      "focus": "Tiến độ hoàn thành học phần và xử lý nhóm nợ từ 3 môn trở lên",
       "ret": {
         "ALL": {
           "total": 259,
@@ -700,8 +700,8 @@
       }
     },
     "KS23": {
-      "stage": "Năm cuối · Hoàn tất tốt nghiệp",
-      "focus": "Theo dõi sĩ số về đích và công tác hoàn tất tốt nghiệp",
+      "stage": "Năm cuối",
+      "focus": "Sĩ số đang học và tiến độ hoàn tất tốt nghiệp",
       "ret": {
         "ALL": {
           "total": 57,
