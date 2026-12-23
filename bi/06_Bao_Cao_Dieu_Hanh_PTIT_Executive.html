@@ -24,7 +24,7 @@
     .badge-date { padding: 6px 12px; border-radius: 999px; background: var(--ok-bg); color: var(--ok); font-size: 12px; font-weight: 700; white-space: nowrap; }
     .sec-title { font-size: 14px; font-weight: 800; color: var(--navy); text-transform: uppercase; letter-spacing: 0.3px; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
     .sec-title span { display: inline-block; width: 4px; height: 16px; background: var(--crimson); border-radius: 2px; }
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; }
     .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; line-height: 1.35; }
     .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 8px 0 8px; }
@@ -64,7 +64,7 @@
     <div class="badge-date" id="liveBadge">Cập nhật định kỳ</div>
   </div>
 
-  <div class="sec-title"><span></span>Phần I — 8 Chỉ số Trọng tâm Toàn Hệ PTIT</div>
+  <div class="sec-title"><span></span>Phần I — 6 Nhóm Chỉ số Trọng tâm Toàn Hệ PTIT</div>
   <div class="kpi-grid" id="kpiGrid"></div>
 
   <div class="sec-title"><span></span>Phần II — So sánh Giữa Cơ sở Hà Nội và TP.HCM</div>
@@ -122,9 +122,9 @@
           <td>Phản ánh mức độ gắn bó của sinh viên theo từng khóa và hiệu quả công tác chăm sóc người học giữa hai cơ sở.</td>
         </tr>
         <tr>
-          <td><b>2. Biến động học vụ &amp; Nguy cơ dừng học</b></td>
-          <td>Tổng hợp số lượng bảo lưu, thôi học, đình chỉ.<br/>Nhóm nguy cơ dừng học kỳ này chỉ tính sinh viên nghỉ học thực tế trên 20% tổng số buổi (không còn đủ điều kiện dự thi).</td>
-          <td>Giúp nhận diện chính xác nhóm sinh viên cần hỗ trợ học vụ kịp thời, tránh nhầm lẫn với các trường hợp chỉ thiếu điểm quá trình tạm thời.</td>
+          <td><b>2. Thôi học thực &amp; Bảo lưu (Tách bạch)</b></td>
+          <td>Tách riêng <b>Tỷ lệ thôi học</b> (mất vĩnh viễn) và <b>Tỷ lệ bảo lưu</b> (nhóm có thể quay lại học).<br/>Kỳ này theo dõi thêm nhóm SV nghỉ thực tế trên 20% số buổi (không đủ điều kiện dự thi).</td>
+          <td>Giúp Ban Giám đốc phân biệt rõ lượng sinh viên mất hẳn với lượng sinh viên có thể chăm sóc để quay lại học.</td>
         </tr>
         <tr>
           <td><b>3. Tỷ lệ đạt môn lũy kế</b></td>
@@ -142,19 +142,14 @@
           <td>Đánh giá chiều sâu chất lượng chuyên môn (tỷ lệ sinh viên Khá – Giỏi), không chỉ dừng ở mức đạt tối thiểu.</td>
         </tr>
         <tr>
-          <td><b>6. Ước tính đạt môn học kỳ hiện tại</b></td>
-          <td>Tính tổng hợp toàn hệ và theo cơ sở dựa trên lịch sử học tập và kết quả quá trình hiện hành (đã kiểm chứng độ lệch 5–7%).</td>
-          <td>Hỗ trợ Ban Giám đốc nắm sớm xu hướng kết quả cuối kỳ để chỉ đạo kế hoạch ôn tập, phụ đạo kịp thời.</td>
+          <td><b>6. Xu hướng học kỳ hiện tại &amp; Khảo sát ý kiến SV</b></td>
+          <td>Ước tính đạt môn toàn hệ/cơ sở (chỉ dùng tham khảo xu hướng, không dùng đánh giá kết quả cuối cùng) kèm kết quả khảo sát định kỳ (khi tỷ lệ tham gia ≥ 80%).</td>
+          <td>Hỗ trợ Ban Giám đốc nắm sớm xu hướng cuối kỳ và phản hồi thực tế của người học để ưu tiên nguồn lực hỗ trợ.</td>
         </tr>
-        <tr>
-          <td><b>7. Khảo thí &amp; Kỷ luật phòng thi</b></td>
-          <td>Thống kê toàn bộ ca thi đã kết thúc từ đầu tháng 11 đến nay trên hệ thống Khảo thí (biên bản xác nhận, vi phạm quy chế, sự cố kỹ thuật).</td>
-          <td>Theo dõi tính nghiêm minh trong thi cử và mức độ tuân thủ quy trình xác nhận biên bản của hội đồng coi thi.</td>
-        </tr>
-        <tr>
-          <td><b>8. Khảo sát ý kiến sinh viên</b></td>
-          <td>Tổng hợp phiếu khảo sát cuối kỳ (chỉ đưa vào báo cáo khi tỷ lệ sinh viên tham gia đạt từ 80% trở lên).</td>
-          <td>Ghi nhận trực tiếp phản hồi của người học về giảng dạy và cơ sở vật chất để ưu tiên phương án đầu tư.</td>
+        <tr style="background:#F8FAFC;">
+          <td><b>Đề xuất bổ sung kỳ tới</b></td>
+          <td>(1) Tiến độ chuẩn đầu ra Ngoại ngữ (Tiếng Anh / Tiếng Nhật).<br/>(2) Tỷ lệ Thực tập doanh nghiệp (OJT) đúng hạn &amp; Tốt nghiệp khóa KS23–KS24.</td>
+          <td>Hoàn thiện bức tranh đầu ra toàn diện của chương trình 4 năm, phục vụ trực tiếp mục tiêu tuyển sinh các khóa kế tiếp.</td>
         </tr>
       </tbody>
     </table>
@@ -163,7 +158,7 @@
 
 <script>
 Chart.register(ChartDataLabels);
-const CEO = {"weekCode": "Tuần 52/2026", "generatedAt": "23/12/2026 00:33", "snapshotDate": "2026-12-22", "dataCleanup": {"done": 45, "total": 51, "pct": 88.2, "hcmDonePct": 100.0, "hnRemaining": 6}, "retention": {"ALL": {"total": 1287, "active": 1065, "bl": 125, "bh": 77, "dc": 20, "retentionPct": 82.8, "churnPct": 17.2}, "HN": {"total": 946, "active": 788, "bl": 93, "bh": 48, "dc": 17, "retentionPct": 83.3, "churnPct": 16.7}, "HCM": {"total": 341, "active": 277, "bl": 32, "bh": 29, "dc": 3, "retentionPct": 81.2, "churnPct": 18.8}, "byCohort": {"KS23": {"ALL": {"total": 57, "active": 32, "bl": 9, "bh": 13, "dc": 3, "retentionPct": 56.1, "churnPct": 43.9}, "HN": {"total": 47, "active": 32, "bl": 7, "bh": 8, "dc": 0, "retentionPct": 68.1, "churnPct": 31.9}, "HCM": {"total": 10, "active": 0, "bl": 2, "bh": 5, "dc": 3, "retentionPct": 0.0, "churnPct": 100.0}}, "KS24": {"ALL": {"total": 259, "active": 187, "bl": 40, "bh": 32, "dc": 0, "retentionPct": 72.2, "churnPct": 27.8}, "HN": {"total": 198, "active": 147, "bl": 31, "bh": 20, "dc": 0, "retentionPct": 74.2, "churnPct": 25.8}, "HCM": {"total": 61, "active": 40, "bl": 9, "bh": 12, "dc": 0, "retentionPct": 65.6, "churnPct": 34.4}}, "KS25": {"ALL": {"total": 567, "active": 458, "bl": 62, "bh": 30, "dc": 17, "retentionPct": 80.8, "churnPct": 19.2}, "HN": {"total": 410, "active": 327, "bl": 47, "bh": 19, "dc": 17, "retentionPct": 79.8, "churnPct": 20.2}, "HCM": {"total": 157, "active": 131, "bl": 15, "bh": 11, "dc": 0, "retentionPct": 83.4, "churnPct": 16.6}}, "KS26": {"ALL": {"total": 404, "active": 388, "bl": 14, "bh": 2, "dc": 0, "retentionPct": 96.0, "churnPct": 4.0}, "HN": {"total": 291, "active": 282, "bl": 8, "bh": 1, "dc": 0, "retentionPct": 96.9, "churnPct": 3.1}, "HCM": {"total": 113, "active": 106, "bl": 6, "bh": 1, "dc": 0, "retentionPct": 93.8, "churnPct": 6.2}}}, "byMajor": {"CNTT_HN": {"total": 715, "active": 570, "bl": 85, "bh": 43, "dc": 17, "retentionPct": 79.7, "churnPct": 20.3}, "CNTT_HCM": {"total": 319, "active": 255, "bl": 32, "bh": 29, "dc": 3, "retentionPct": 79.9, "churnPct": 20.1}, "QTKD_HN": {"total": 231, "active": 218, "bl": 8, "bh": 5, "dc": 0, "retentionPct": 94.4, "churnPct": 5.6}, "QTKD_HCM": {"total": 22, "active": 22, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 100.0, "churnPct": 0.0}}}, "academic": {"ALL": {"sv": 1258, "passPct": 77.9, "d0Pct": 35.5, "d12Pct": 29.5, "d3p": 440, "d3pPct": 35.0, "onTrackPct": 65.0}, "HN": {"sv": 941, "passPct": 77.8, "d0Pct": 36.2, "d12Pct": 27.1, "d3p": 345, "d3pPct": 36.7, "onTrackPct": 63.3}, "HCM": {"sv": 317, "passPct": 78.3, "d0Pct": 33.4, "d12Pct": 36.6, "d3p": 95, "d3pPct": 30.0, "onTrackPct": 70.0}, "CNTT_ALL": {"sv": 991, "passPct": 76.3, "d0Pct": 31.0, "d12Pct": 30.6, "d3p": 381, "d3pPct": 38.4, "onTrackPct": 61.6}, "QTKD_ALL": {"sv": 267, "passPct": 84.1, "d0Pct": 52.4, "d12Pct": 25.5, "d3p": 59, "d3pPct": 22.1, "onTrackPct": 77.9}, "CNTT_HN": {"sv": 698, "passPct": 75.7, "d0Pct": 31.8, "d12Pct": 27.2, "d3p": 286, "d3pPct": 41.0, "onTrackPct": 59.0}, "CNTT_HCM": {"sv": 293, "passPct": 77.6, "d0Pct": 29.0, "d12Pct": 38.6, "d3p": 95, "d3pPct": 32.4, "onTrackPct": 67.6}, "QTKD_HN": {"sv": 243, "passPct": 83.7, "d0Pct": 49.0, "d12Pct": 26.7, "d3p": 59, "d3pPct": 24.3, "onTrackPct": 75.7}, "QTKD_HCM": {"sv": 24, "passPct": 96.7, "d0Pct": 87.5, "d12Pct": 12.5, "d3p": 0, "d3pPct": 0.0, "onTrackPct": 100.0}}, "tiers": {"ALL": {"n": 1249, "gioiPct": 7.2, "khaPct": 24.5, "khaGioiPct": 31.7, "tbPct": 55.9, "yeuPct": 12.4}, "HN": {"n": 934, "gioiPct": 8.4, "khaPct": 25.2, "khaGioiPct": 33.5, "tbPct": 54.0, "yeuPct": 12.5}, "HCM": {"n": 315, "gioiPct": 3.8, "khaPct": 22.5, "khaGioiPct": 26.3, "tbPct": 61.6, "yeuPct": 12.1}}, "forecast": {"ALL": {"classes": 20, "n": 797, "forecastPct": 80.5, "hardAbs20": 56, "hardAbs20Pct": 7.0}, "HN": {"classes": 14, "n": 564, "forecastPct": 81.7, "hardAbs20": 42, "hardAbs20Pct": 7.4}, "HCM": {"classes": 6, "n": 233, "forecastPct": 77.4, "hardAbs20": 14, "hardAbs20Pct": 6.0}, "CNTT": {"classes": 14, "n": 563, "forecastPct": 78.0, "hardAbs20": 32, "hardAbs20Pct": 5.7}, "QTKD": {"classes": 6, "n": 234, "forecastPct": 86.4, "hardAbs20": 24, "hardAbs20Pct": 10.3}, "CNTT_HN": {"classes": 9, "n": 352, "forecastPct": 79.6, "hardAbs20": 18, "hardAbs20Pct": 5.1}, "CNTT_HCM": {"classes": 5, "n": 211, "forecastPct": 75.3, "hardAbs20": 14, "hardAbs20Pct": 6.6}, "QTKD_HN": {"classes": 5, "n": 212, "forecastPct": 85.2, "hardAbs20": 24, "hardAbs20Pct": 11.3}, "QTKD_HCM": {"classes": 1, "n": 22, "forecastPct": 97.7, "hardAbs20": 0, "hardAbs20Pct": 0.0}}, "survey": {"responseRatePct": 99.6, "responded": 234, "total": 235, "topThemes": [{"label": "Cơ sở vật chất phòng học (WiFi, ổ điện)", "count": 26}, {"label": "Tăng cường hỗ trợ thực hành các môn chuyên ngành khó", "count": 19}, {"label": "Thông báo lịch học và xử lý thủ tục học vụ kịp thời hơn", "count": 14}]}, "khaothi": {"endedSessions": 178, "confirmedPct": 32.0, "confirmedCount": 57, "violations": 17, "aiViolations": 12, "techIssues": 8}};
+const CEO = {"weekCode": "Tuần 52/2026", "generatedAt": "23/12/2026 07:53", "snapshotDate": "2026-12-22", "dataCleanup": {"done": 45, "total": 51, "pct": 88.2, "hcmDonePct": 100.0, "hnRemaining": 6}, "retention": {"ALL": {"total": 1287, "active": 1065, "bl": 125, "bh": 77, "dc": 20, "retentionPct": 82.8, "dropoutPct": 6.0, "reservePct": 9.7, "suspendedPct": 1.6, "churnPct": 17.2}, "HN": {"total": 946, "active": 788, "bl": 93, "bh": 48, "dc": 17, "retentionPct": 83.3, "dropoutPct": 5.1, "reservePct": 9.8, "suspendedPct": 1.8, "churnPct": 16.7}, "HCM": {"total": 341, "active": 277, "bl": 32, "bh": 29, "dc": 3, "retentionPct": 81.2, "dropoutPct": 8.5, "reservePct": 9.4, "suspendedPct": 0.9, "churnPct": 18.8}, "byCohort": {"KS23": {"ALL": {"total": 57, "active": 32, "bl": 9, "bh": 13, "dc": 3, "retentionPct": 56.1, "dropoutPct": 22.8, "reservePct": 15.8, "suspendedPct": 5.3, "churnPct": 43.9}, "HN": {"total": 47, "active": 32, "bl": 7, "bh": 8, "dc": 0, "retentionPct": 68.1, "dropoutPct": 17.0, "reservePct": 14.9, "suspendedPct": 0.0, "churnPct": 31.9}, "HCM": {"total": 10, "active": 0, "bl": 2, "bh": 5, "dc": 3, "retentionPct": 0.0, "dropoutPct": 50.0, "reservePct": 20.0, "suspendedPct": 30.0, "churnPct": 100.0}}, "KS24": {"ALL": {"total": 259, "active": 187, "bl": 40, "bh": 32, "dc": 0, "retentionPct": 72.2, "dropoutPct": 12.4, "reservePct": 15.4, "suspendedPct": 0.0, "churnPct": 27.8}, "HN": {"total": 198, "active": 147, "bl": 31, "bh": 20, "dc": 0, "retentionPct": 74.2, "dropoutPct": 10.1, "reservePct": 15.7, "suspendedPct": 0.0, "churnPct": 25.8}, "HCM": {"total": 61, "active": 40, "bl": 9, "bh": 12, "dc": 0, "retentionPct": 65.6, "dropoutPct": 19.7, "reservePct": 14.8, "suspendedPct": 0.0, "churnPct": 34.4}}, "KS25": {"ALL": {"total": 567, "active": 458, "bl": 62, "bh": 30, "dc": 17, "retentionPct": 80.8, "dropoutPct": 5.3, "reservePct": 10.9, "suspendedPct": 3.0, "churnPct": 19.2}, "HN": {"total": 410, "active": 327, "bl": 47, "bh": 19, "dc": 17, "retentionPct": 79.8, "dropoutPct": 4.6, "reservePct": 11.5, "suspendedPct": 4.1, "churnPct": 20.2}, "HCM": {"total": 157, "active": 131, "bl": 15, "bh": 11, "dc": 0, "retentionPct": 83.4, "dropoutPct": 7.0, "reservePct": 9.6, "suspendedPct": 0.0, "churnPct": 16.6}}, "KS26": {"ALL": {"total": 404, "active": 388, "bl": 14, "bh": 2, "dc": 0, "retentionPct": 96.0, "dropoutPct": 0.5, "reservePct": 3.5, "suspendedPct": 0.0, "churnPct": 4.0}, "HN": {"total": 291, "active": 282, "bl": 8, "bh": 1, "dc": 0, "retentionPct": 96.9, "dropoutPct": 0.3, "reservePct": 2.7, "suspendedPct": 0.0, "churnPct": 3.1}, "HCM": {"total": 113, "active": 106, "bl": 6, "bh": 1, "dc": 0, "retentionPct": 93.8, "dropoutPct": 0.9, "reservePct": 5.3, "suspendedPct": 0.0, "churnPct": 6.2}}}, "byMajor": {"CNTT_HN": {"total": 715, "active": 570, "bl": 85, "bh": 43, "dc": 17, "retentionPct": 79.7, "dropoutPct": 6.0, "reservePct": 11.9, "suspendedPct": 2.4, "churnPct": 20.3}, "CNTT_HCM": {"total": 319, "active": 255, "bl": 32, "bh": 29, "dc": 3, "retentionPct": 79.9, "dropoutPct": 9.1, "reservePct": 10.0, "suspendedPct": 0.9, "churnPct": 20.1}, "QTKD_HN": {"total": 231, "active": 218, "bl": 8, "bh": 5, "dc": 0, "retentionPct": 94.4, "dropoutPct": 2.2, "reservePct": 3.5, "suspendedPct": 0.0, "churnPct": 5.6}, "QTKD_HCM": {"total": 22, "active": 22, "bl": 0, "bh": 0, "dc": 0, "retentionPct": 100.0, "dropoutPct": 0.0, "reservePct": 0.0, "suspendedPct": 0.0, "churnPct": 0.0}}}, "academic": {"ALL": {"sv": 1258, "passPct": 77.9, "d0Pct": 35.5, "d12Pct": 29.5, "d3p": 440, "d3pPct": 35.0, "onTrackPct": 65.0}, "HN": {"sv": 941, "passPct": 77.8, "d0Pct": 36.2, "d12Pct": 27.1, "d3p": 345, "d3pPct": 36.7, "onTrackPct": 63.3}, "HCM": {"sv": 317, "passPct": 78.3, "d0Pct": 33.4, "d12Pct": 36.6, "d3p": 95, "d3pPct": 30.0, "onTrackPct": 70.0}, "CNTT_ALL": {"sv": 991, "passPct": 76.3, "d0Pct": 31.0, "d12Pct": 30.6, "d3p": 381, "d3pPct": 38.4, "onTrackPct": 61.6}, "QTKD_ALL": {"sv": 267, "passPct": 84.1, "d0Pct": 52.4, "d12Pct": 25.5, "d3p": 59, "d3pPct": 22.1, "onTrackPct": 77.9}, "CNTT_HN": {"sv": 698, "passPct": 75.7, "d0Pct": 31.8, "d12Pct": 27.2, "d3p": 286, "d3pPct": 41.0, "onTrackPct": 59.0}, "CNTT_HCM": {"sv": 293, "passPct": 77.6, "d0Pct": 29.0, "d12Pct": 38.6, "d3p": 95, "d3pPct": 32.4, "onTrackPct": 67.6}, "QTKD_HN": {"sv": 243, "passPct": 83.7, "d0Pct": 49.0, "d12Pct": 26.7, "d3p": 59, "d3pPct": 24.3, "onTrackPct": 75.7}, "QTKD_HCM": {"sv": 24, "passPct": 96.7, "d0Pct": 87.5, "d12Pct": 12.5, "d3p": 0, "d3pPct": 0.0, "onTrackPct": 100.0}}, "tiers": {"ALL": {"n": 1249, "gioiPct": 7.2, "khaPct": 24.5, "khaGioiPct": 31.7, "tbPct": 55.9, "yeuPct": 12.4}, "HN": {"n": 934, "gioiPct": 8.4, "khaPct": 25.2, "khaGioiPct": 33.5, "tbPct": 54.0, "yeuPct": 12.5}, "HCM": {"n": 315, "gioiPct": 3.8, "khaPct": 22.5, "khaGioiPct": 26.3, "tbPct": 61.6, "yeuPct": 12.1}}, "forecast": {"ALL": {"classes": 20, "n": 797, "forecastPct": 80.5, "hardAbs20": 56, "hardAbs20Pct": 7.0}, "HN": {"classes": 14, "n": 564, "forecastPct": 81.7, "hardAbs20": 42, "hardAbs20Pct": 7.4}, "HCM": {"classes": 6, "n": 233, "forecastPct": 77.4, "hardAbs20": 14, "hardAbs20Pct": 6.0}, "CNTT": {"classes": 14, "n": 563, "forecastPct": 78.0, "hardAbs20": 32, "hardAbs20Pct": 5.7}, "QTKD": {"classes": 6, "n": 234, "forecastPct": 86.4, "hardAbs20": 24, "hardAbs20Pct": 10.3}, "CNTT_HN": {"classes": 9, "n": 352, "forecastPct": 79.6, "hardAbs20": 18, "hardAbs20Pct": 5.1}, "CNTT_HCM": {"classes": 5, "n": 211, "forecastPct": 75.3, "hardAbs20": 14, "hardAbs20Pct": 6.6}, "QTKD_HN": {"classes": 5, "n": 212, "forecastPct": 85.2, "hardAbs20": 24, "hardAbs20Pct": 11.3}, "QTKD_HCM": {"classes": 1, "n": 22, "forecastPct": 97.7, "hardAbs20": 0, "hardAbs20Pct": 0.0}}, "survey": {"responseRatePct": 99.6, "responded": 234, "total": 235, "topThemes": [{"label": "Cơ sở vật chất phòng học (WiFi, ổ điện)", "count": 26}, {"label": "Tăng cường hỗ trợ thực hành các môn chuyên ngành khó", "count": 19}, {"label": "Thông báo lịch học và xử lý thủ tục học vụ kịp thời hơn", "count": 14}]}, "khaothi": {"endedSessions": 178, "confirmedPct": 32.0, "confirmedCount": 57, "violations": 17, "aiViolations": 12, "techIssues": 8}};
 let ch1 = null, ch2 = null;
 
 function render() {
@@ -190,12 +185,12 @@ function render() {
       </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">2. Bảo lưu, thôi học &amp;<br/>Nguy cơ dừng học</div>
-      <div class="kpi-val" style="color:var(--crimson)">${rAll.churnPct}%</div>
+      <div class="kpi-lbl">2. Thôi học thực &amp; Bảo lưu<br/>(Tách bạch hai nhóm)</div>
+      <div class="kpi-val" style="color:var(--crimson)">${rAll.dropoutPct}% <span style="font-size:14px;font-weight:700;color:var(--warn)">(BL ${rAll.reservePct}%)</span></div>
       <div class="kpi-lines">
-        <div>Bảo lưu: <b>${rAll.bl}</b> · Thôi học: <b>${rAll.bh}</b> · Đình chỉ: <b>${rAll.dc}</b></div>
-        <div>Kỳ này nghỉ &gt;20% số buổi:</div>
-        <div><b>${fAll.hardAbs20} SV (${fAll.hardAbs20Pct}%)</b> không đủ ĐK thi</div>
+        <div>Thôi học (mất hẳn): <b>${rAll.bh} SV</b> (HN ${rHN.bh} · HCM ${rHCM.bh})</div>
+        <div>Bảo lưu (chờ quay lại): <b>${rAll.bl} SV</b> (HN ${rHN.bl} · HCM ${rHCM.bl})</div>
+        <div>Kỳ này nghỉ &gt;20% buổi: <b>${fAll.hardAbs20} SV (${fAll.hardAbs20Pct}%)</b></div>
       </div>
     </div>
     <div class="kpi">
@@ -226,30 +221,12 @@ function render() {
       </div>
     </div>
     <div class="kpi">
-      <div class="kpi-lbl">6. Ước tính đạt môn<br/>Học kỳ hiện tại</div>
+      <div class="kpi-lbl">6. Xu hướng kỳ hiện tại &amp;<br/>Khảo sát ý kiến SV</div>
       <div class="kpi-val" style="color:var(--ok)">${fAll.forecastPct}%</div>
       <div class="kpi-lines">
-        <div>Hà Nội: <b>${fHN.forecastPct}%</b></div>
-        <div>TP.HCM: <b>${fHCM.forecastPct}%</b></div>
-        <div>CNTT: <b>${CEO.forecast.CNTT.forecastPct}%</b> · QTKD: <b>${CEO.forecast.QTKD.forecastPct}%</b></div>
-      </div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-lbl">7. Công tác Khảo thí<br/>(Tháng 11 – 12/2026)</div>
-      <div class="kpi-val" style="color:var(--warn)">${kt.violations} vụ</div>
-      <div class="kpi-lines">
-        <div>Tổng ca thi đã chốt: <b>${kt.endedSessions} ca</b></div>
-        <div>Vi phạm quy chế: <b>${kt.violations}</b> (${kt.aiViolations} dùng công cụ hỗ trợ)</div>
-        <div>Biên bản đã xác nhận: <b>${kt.confirmedPct}%</b> (${kt.confirmedCount}/${kt.endedSessions})</div>
-      </div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-lbl">8. Khảo sát ý kiến SV<br/>(Kỳ T12 — TP.HCM)</div>
-      <div class="kpi-val" style="color:var(--navy)">${CEO.survey.responseRatePct}%</div>
-      <div class="kpi-lines">
-        <div>Tham gia: <b>${CEO.survey.responded} / ${CEO.survey.total} SV</b></div>
-        <div>Đề xuất ưu tiên hàng đầu:</div>
-        <div>Nâng cấp WiFi/ổ điện &amp; phụ đạo môn khó</div>
+        <div>Ước tính đạt (tham khảo): HN <b>${fHN.forecastPct}%</b> · HCM <b>${fHCM.forecastPct}%</b></div>
+        <div>Khảo sát T12 HCM: <b>${CEO.survey.responseRatePct}%</b> (${CEO.survey.responded}/${CEO.survey.total} SV)</div>
+        <div>Ưu tiên: WiFi/ổ điện phòng học &amp; phụ đạo môn khó</div>
       </div>
     </div>
   `;
@@ -277,9 +254,9 @@ function render() {
 
   document.getElementById('ceoTakeaways').innerHTML = `
     <li><b>Duy trì sĩ số cải thiện rõ ở khóa mới:</b> Khóa KS26 đạt <b>${CEO.retention.byCohort.KS26.ALL.retentionPct}%</b> (cao hơn KS25 ở mức <b>${CEO.retention.byCohort.KS25.ALL.retentionPct}%</b> và KS24 ở mức <b>${CEO.retention.byCohort.KS24.ALL.retentionPct}%</b>). Khoảng cách duy trì sĩ số giữa Hà Nội và TP.HCM hiện thu hẹp còn <b>${(rHN.retentionPct - rHCM.retentionPct).toFixed(1)}%</b>.</li>
-    <li><b>Chú ý chiều sâu chất lượng chuyên môn tại TP.HCM:</b> Dù tỷ lệ đạt môn lũy kế giữa hai cơ sở khá cân bằng (<b>${aHN.passPct}%</b> và <b>${aHCM.passPct}%</b>), tỷ lệ sinh viên đạt học lực <b>Khá – Giỏi</b> tại TP.HCM (<b>${tHCM.khaGioiPct}%</b>) đang thấp hơn Hà Nội <b>${(tHN.khaGioiPct - tHCM.khaGioiPct).toFixed(1)}%</b>. Đồng thời, ước tính đạt môn học kỳ hiện tại của khối CNTT TP.HCM ở mức <b>${CEO.forecast.CNTT_HCM.forecastPct}%</b>, cần tăng cường phụ đạo các môn lập trình chuyên sâu.</li>
-    <li><b>Siết chặt công tác giám sát và xác nhận biên bản thi:</b> Trong <b>${kt.endedSessions}</b> ca thi từ tháng 11 đến nay, mới có <b>${kt.confirmedPct}%</b> ca hoàn tất xác nhận biên bản và phát hiện <b>${kt.violations}</b> trường hợp vi phạm quy chế thi (chủ yếu do sử dụng công cụ bên ngoài). Đề xuất chuẩn hóa quy trình giám sát bắt buộc cho toàn bộ ca thi cuối kỳ.</li>
-    <li><b>Ưu tiên đầu tư cơ sở vật chất tại TP.HCM:</b> Theo khảo sát tháng 12 với <b>${CEO.survey.responseRatePct}%</b> sinh viên tham gia, hạ tầng phòng học (WiFi, ổ điện) là nội dung được phản ánh nhiều nhất, cần xử lý sớm để đảm bảo trải nghiệm học tập.</li>
+    <li><b>Tập trung chăm sóc nhóm bảo lưu để kéo quay lại học:</b> Toàn hệ hiện có <b>${rAll.bl} SV bảo lưu (${rAll.reservePct}%)</b> — lớn hơn số thôi học thực tế (<b>${rAll.bh} SV = ${rAll.dropoutPct}%</b>). Đây là nguồn giữ chân quan trọng cần có kịch bản chăm sóc trước kỳ học mới.</li>
+    <li><b>Nâng chiều sâu chất lượng chuyên môn tại TP.HCM:</b> Dù tỷ lệ đạt môn lũy kế giữa hai cơ sở cân bằng (<b>${aHN.passPct}%</b> và <b>${aHCM.passPct}%</b>), tỷ lệ sinh viên đạt học lực <b>Khá – Giỏi</b> tại TP.HCM (<b>${tHCM.khaGioiPct}%</b>) đang thấp hơn Hà Nội <b>${(tHN.khaGioiPct - tHCM.khaGioiPct).toFixed(1)}%</b>. Khối CNTT TP.HCM cần tăng cường phụ đạo các môn lập trình chuyên sâu.</li>
+    <li><b>Ưu tiên nâng cấp cơ sở vật chất phòng học tại TP.HCM:</b> Theo khảo sát tháng 12 với <b>${CEO.survey.responseRatePct}%</b> sinh viên tham gia, hạ tầng WiFi và ổ điện phòng học là nội dung được phản ánh nhiều nhất, cần xử lý sớm để đảm bảo trải nghiệm học tập.</li>
   `;
 
   const cohorts = ['KS23', 'KS24', 'KS25', 'KS26'];
