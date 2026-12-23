@@ -16,7 +16,7 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Be Vietnam Pro', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 56px; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 22px 20px 56px; }
     .hdr { background: var(--card); border: 1px solid var(--border); border-top: 3px solid var(--hcm); border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
     .hdr h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--hn); letter-spacing: -0.2px; }
     .hdr-sub { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -30,14 +30,14 @@
     .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
     .kpi-top { display: flex; justify-content: space-between; align-items: baseline; }
-    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; }
     .kpi-val { font-size: 28px; font-weight: 800; color: var(--hn); margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
     .kpi-val.accent { color: var(--hcm); }
     .kpi-sub { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .c-lines { font-size: 12.5px; border-top: 1px solid #F1F5F9; padding-top: 10px; display: flex; flex-direction: column; gap: 6px; }
     .m-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .m-row span { color: var(--muted); }
-    .m-row b { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; }
+    .m-row span { color: var(--muted); white-space: nowrap; }
+    .m-row b { color: var(--text); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; min-width: 0; margin-bottom: 16px; }
     .card-head { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -45,13 +45,16 @@
     .card .note { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .chart-box { position: relative; height: 280px; width: 100%; }
     .campus-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
-    .campus-panel { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #FFFFFF; }
+    .campus-panel { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #FFFFFF; min-width: 0; }
     .campus-hdr { padding: 10px 14px; font-size: 13px; font-weight: 800; color: #FFFFFF; display: flex; justify-content: space-between; align-items: center; }
     .campus-hdr.hn { background: var(--hn); }
     .campus-hdr.hcm { background: var(--hcm); }
+    .tbl-wrap { width: 100%; overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th { background: #F8FAFC; color: var(--muted); font-size: 11px; text-transform: uppercase; font-weight: 700; padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    td { padding: 9px 10px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.45; }
+    th { background: #F8FAFC; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.2px; font-weight: 700; padding: 10px 9px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+    td { padding: 10px 9px; border-bottom: 1px solid #F1F5F9; vertical-align: middle; line-height: 1.4; white-space: nowrap; }
+    th:first-child, td:first-child { padding-left: 14px; }
+    th:last-child, td:last-child { padding-right: 14px; }
     tr.tot-row td { background: #F8FAFC; font-weight: 700; border-top: 1px solid var(--border-strong); border-bottom: none; }
     .r { text-align: right; font-variant-numeric: tabular-nums; }
     .txt-alert { color: var(--hcm); font-weight: 700; }
@@ -59,7 +62,8 @@
     .summary-box h4 { margin: 0 0 10px; font-size: 13.5px; font-weight: 800; color: var(--hn); text-transform: uppercase; letter-spacing: 0.3px; }
     .summary-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.75; color: var(--text); }
     .summary-list li { margin-bottom: 8px; }
-    @media (max-width: 1024px) { .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .campus-split { grid-template-columns: 1fr; } }
+    @media (max-width: 1120px) { .campus-split { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) { .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 720px) { .kpi-grid-4, .grid-2 { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -129,13 +133,17 @@
 
 <script>
 Chart.register(ChartDataLabels);
-const DATA = {"weekCode": "Tuần 52/2026", "generatedAt": "23/12/2026 11:04", "snapshotDate": "2026-12-22", "summary": {"ALL": {"ret": {"total": 1287, "active": 1065, "bl": 125, "th": 97, "retentionPct": 82.8, "reservePct": 9.7, "dropoutPct": 7.5}, "acad": {"sv": 1234, "passPct": 75.6, "d3p": 476, "d3pPct": 38.6}, "tiers": {"n": 1225, "gioiPct": 7.3, "khaPct": 24.8, "khaGioiPct": 32.2, "tbPct": 55.5, "yeuPct": 12.3}}, "HN": {"ret": {"total": 946, "active": 788, "bl": 93, "th": 65, "retentionPct": 83.3, "reservePct": 9.8, "dropoutPct": 6.9}, "acad": {"sv": 918, "passPct": 75.8, "d3p": 369, "d3pPct": 40.2}, "tiers": {"n": 911, "gioiPct": 8.6, "khaPct": 25.6, "khaGioiPct": 34.1, "tbPct": 53.5, "yeuPct": 12.4}}, "HCM": {"ret": {"total": 341, "active": 277, "bl": 32, "th": 32, "retentionPct": 81.2, "reservePct": 9.4, "dropoutPct": 9.4}, "acad": {"sv": 316, "passPct": 75.1, "d3p": 107, "d3pPct": 33.9}, "tiers": {"n": 314, "gioiPct": 3.8, "khaPct": 22.6, "khaGioiPct": 26.4, "tbPct": 61.5, "yeuPct": 12.1}}}, "cohorts": {"KS26": {"stage": "Năm 1", "ret": {"ALL": {"total": 329, "active": 327, "bl": 1, "th": 1, "retentionPct": 99.4, "reservePct": 0.3, "dropoutPct": 0.3}, "HN": {"total": 234, "active": 233, "bl": 0, "th": 1, "retentionPct": 99.6, "reservePct": 0.0, "dropoutPct": 0.4}, "HCM": {"total": 95, "active": 94, "bl": 1, "th": 0, "retentionPct": 98.9, "reservePct": 1.1, "dropoutPct": 0.0}, "CNTT_HN": {"total": 123, "active": 122, "bl": 0, "th": 1, "retentionPct": 99.2, "reservePct": 0.0, "dropoutPct": 0.8}, "CNTT_HCM": {"total": 74, "active": 73, "bl": 1, "th": 0, "retentionPct": 98.6, "reservePct": 1.4, "dropoutPct": 0.0}, "QTKD_HN": {"total": 111, "active": 111, "bl": 0, "th": 0, "retentionPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0}, "QTKD_HCM": {"total": 21, "active": 21, "bl": 0, "th": 0, "retentionPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": {"sv": 329, "passPct": 88.7, "d3p": 7, "d3pPct": 2.1}, "HN": {"sv": 234, "passPct": 88.1, "d3p": 7, "d3pPct": 3.0}, "HCM": {"sv": 95, "passPct": 90.1, "d3p": 0, "d3pPct": 0.0}, "CNTT_HN": {"sv": 123, "passPct": 88.6, "d3p": 2, "d3pPct": 1.6}, "CNTT_HCM": {"sv": 73, "passPct": 86.8, "d3p": 0, "d3pPct": 0.0}, "QTKD_HN": {"sv": 111, "passPct": 87.8, "d3p": 5, "d3pPct": 4.5}, "QTKD_HCM": {"sv": 22, "passPct": 98.8, "d3p": 0, "d3pPct": 0.0}}, "tiers": {"ALL": {"n": 328, "gioiPct": 1.5, "khaPct": 15.9, "khaGioiPct": 17.4, "tbPct": 72.3, "yeuPct": 10.4}, "HN": {"n": 234, "gioiPct": 0.9, "khaPct": 14.1, "khaGioiPct": 15.0, "tbPct": 73.5, "yeuPct": 11.5}, "HCM": {"n": 94, "gioiPct": 3.2, "khaPct": 20.2, "khaGioiPct": 23.4, "tbPct": 69.1, "yeuPct": 7.4}, "CNTT_HN": {"n": 123, "gioiPct": 1.6, "khaPct": 16.3, "khaGioiPct": 17.9, "tbPct": 65.9, "yeuPct": 16.3}, "CNTT_HCM": {"n": 73, "gioiPct": 4.1, "khaPct": 17.8, "khaGioiPct": 21.9, "tbPct": 68.5, "yeuPct": 9.6}, "QTKD_HN": {"n": 111, "gioiPct": 0.0, "khaPct": 11.7, "khaGioiPct": 11.7, "tbPct": 82.0, "yeuPct": 6.3}, "QTKD_HCM": {"n": 21, "gioiPct": 0.0, "khaPct": 28.6, "khaGioiPct": 28.6, "tbPct": 71.4, "yeuPct": 0.0}}}, "KS25": {"stage": "Năm 2", "ret": {"ALL": {"total": 536, "active": 443, "bl": 68, "th": 25, "retentionPct": 82.6, "reservePct": 12.7, "dropoutPct": 4.7}, "HN": {"total": 385, "active": 320, "bl": 50, "th": 15, "retentionPct": 83.1, "reservePct": 13.0, "dropoutPct": 3.9}, "HCM": {"total": 151, "active": 123, "bl": 18, "th": 10, "retentionPct": 81.5, "reservePct": 11.9, "dropoutPct": 6.6}, "CNTT_HN": {"total": 265, "active": 213, "bl": 42, "th": 10, "retentionPct": 80.4, "reservePct": 15.8, "dropoutPct": 3.8}, "CNTT_HCM": {"total": 150, "active": 122, "bl": 18, "th": 10, "retentionPct": 81.3, "reservePct": 12.0, "dropoutPct": 6.7}, "QTKD_HN": {"total": 120, "active": 107, "bl": 8, "th": 5, "retentionPct": 89.2, "reservePct": 6.7, "dropoutPct": 4.2}, "QTKD_HCM": {"total": 1, "active": 1, "bl": 0, "th": 0, "retentionPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": {"sv": 570, "passPct": 73.5, "d3p": 292, "d3pPct": 51.2}, "HN": {"sv": 420, "passPct": 74.0, "d3p": 219, "d3pPct": 52.1}, "HCM": {"sv": 150, "passPct": 72.1, "d3p": 73, "d3pPct": 48.7}, "CNTT_HN": {"sv": 288, "passPct": 68.1, "d3p": 161, "d3pPct": 55.9}, "CNTT_HCM": {"sv": 149, "passPct": 72.3, "d3p": 72, "d3pPct": 48.3}, "QTKD_HN": {"sv": 132, "passPct": 82.0, "d3p": 58, "d3pPct": 43.9}, "QTKD_HCM": {"sv": 1, "passPct": 50.0, "d3p": 1, "d3pPct": 100.0}}, "tiers": {"ALL": {"n": 566, "gioiPct": 8.8, "khaPct": 28.3, "khaGioiPct": 37.1, "tbPct": 50.0, "yeuPct": 12.9}, "HN": {"n": 416, "gioiPct": 11.3, "khaPct": 31.7, "khaGioiPct": 43.0, "tbPct": 44.2, "yeuPct": 12.7}, "HCM": {"n": 150, "gioiPct": 2.0, "khaPct": 18.7, "khaGioiPct": 20.7, "tbPct": 66.0, "yeuPct": 13.3}, "CNTT_HN": {"n": 284, "gioiPct": 5.6, "khaPct": 22.9, "khaGioiPct": 28.5, "tbPct": 54.6, "yeuPct": 16.9}, "CNTT_HCM": {"n": 149, "gioiPct": 2.0, "khaPct": 18.8, "khaGioiPct": 20.8, "tbPct": 66.4, "yeuPct": 12.8}, "QTKD_HN": {"n": 132, "gioiPct": 23.5, "khaPct": 50.8, "khaGioiPct": 74.2, "tbPct": 22.0, "yeuPct": 3.8}, "QTKD_HCM": {"n": 1, "gioiPct": 0.0, "khaPct": 0.0, "khaGioiPct": 0.0, "tbPct": 0.0, "yeuPct": 100.0}}}, "KS24": {"stage": "Năm 3", "ret": {"ALL": {"total": 342, "active": 251, "bl": 44, "th": 47, "retentionPct": 73.4, "reservePct": 12.9, "dropoutPct": 13.7}, "HN": {"total": 259, "active": 191, "bl": 33, "th": 35, "retentionPct": 73.7, "reservePct": 12.7, "dropoutPct": 13.5}, "HCM": {"total": 83, "active": 60, "bl": 11, "th": 12, "retentionPct": 72.3, "reservePct": 13.3, "dropoutPct": 14.5}, "CNTT_HN": {"total": 259, "active": 191, "bl": 33, "th": 35, "retentionPct": 73.7, "reservePct": 12.7, "dropoutPct": 13.5}, "CNTT_HCM": {"total": 83, "active": 60, "bl": 11, "th": 12, "retentionPct": 72.3, "reservePct": 13.3, "dropoutPct": 14.5}, "QTKD_HN": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": {"sv": 335, "passPct": 75.3, "d3p": 177, "d3pPct": 52.8}, "HN": {"sv": 264, "passPct": 75.4, "d3p": 143, "d3pPct": 54.2}, "HCM": {"sv": 71, "passPct": 74.8, "d3p": 34, "d3pPct": 47.9}, "CNTT_HN": {"sv": 264, "passPct": 75.4, "d3p": 143, "d3pPct": 54.2}, "CNTT_HCM": {"sv": 70, "passPct": 74.9, "d3p": 34, "d3pPct": 48.6}, "QTKD_HN": null, "QTKD_HCM": {"sv": 1, "passPct": 0.0, "d3p": 0, "d3pPct": 0.0}}, "tiers": {"ALL": {"n": 331, "gioiPct": 10.6, "khaPct": 27.8, "khaGioiPct": 38.4, "tbPct": 48.3, "yeuPct": 13.3}, "HN": {"n": 261, "gioiPct": 11.1, "khaPct": 26.1, "khaGioiPct": 37.2, "tbPct": 50.2, "yeuPct": 12.6}, "HCM": {"n": 70, "gioiPct": 8.6, "khaPct": 34.3, "khaGioiPct": 42.9, "tbPct": 41.4, "yeuPct": 15.7}, "CNTT_HN": {"n": 261, "gioiPct": 11.1, "khaPct": 26.1, "khaGioiPct": 37.2, "tbPct": 50.2, "yeuPct": 12.6}, "CNTT_HCM": {"n": 70, "gioiPct": 8.6, "khaPct": 34.3, "khaGioiPct": 42.9, "tbPct": 41.4, "yeuPct": 15.7}, "QTKD_HN": null, "QTKD_HCM": null}}, "KS23": {"stage": "Năm cuối", "ret": {"ALL": {"total": 80, "active": 44, "bl": 12, "th": 24, "retentionPct": 55.0, "reservePct": 15.0, "dropoutPct": 30.0}, "HN": {"total": 68, "active": 44, "bl": 10, "th": 14, "retentionPct": 64.7, "reservePct": 14.7, "dropoutPct": 20.6}, "HCM": {"total": 12, "active": 0, "bl": 2, "th": 10, "retentionPct": 0.0, "reservePct": 16.7, "dropoutPct": 83.3}, "CNTT_HN": {"total": 68, "active": 44, "bl": 10, "th": 14, "retentionPct": 64.7, "reservePct": 14.7, "dropoutPct": 20.6}, "CNTT_HCM": {"total": 12, "active": 0, "bl": 2, "th": 10, "retentionPct": 0.0, "reservePct": 16.7, "dropoutPct": 83.3}, "QTKD_HN": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}, "tiers": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}}}};
+const DATA = {"weekCode": "Tuần 52/2026", "generatedAt": "23/12/2026 11:13", "snapshotDate": "2026-12-22", "summary": {"ALL": {"ret": {"total": 1287, "active": 1065, "bl": 125, "th": 97, "retentionPct": 82.8, "reservePct": 9.7, "dropoutPct": 7.5}, "acad": {"sv": 1234, "passPct": 75.6, "d3p": 476, "d3pPct": 38.6}, "tiers": {"n": 1225, "gioiPct": 7.3, "khaPct": 24.8, "khaGioiPct": 32.2, "tbPct": 55.5, "yeuPct": 12.3}}, "HN": {"ret": {"total": 946, "active": 788, "bl": 93, "th": 65, "retentionPct": 83.3, "reservePct": 9.8, "dropoutPct": 6.9}, "acad": {"sv": 918, "passPct": 75.8, "d3p": 369, "d3pPct": 40.2}, "tiers": {"n": 911, "gioiPct": 8.6, "khaPct": 25.6, "khaGioiPct": 34.1, "tbPct": 53.5, "yeuPct": 12.4}}, "HCM": {"ret": {"total": 341, "active": 277, "bl": 32, "th": 32, "retentionPct": 81.2, "reservePct": 9.4, "dropoutPct": 9.4}, "acad": {"sv": 316, "passPct": 75.1, "d3p": 107, "d3pPct": 33.9}, "tiers": {"n": 314, "gioiPct": 3.8, "khaPct": 22.6, "khaGioiPct": 26.4, "tbPct": 61.5, "yeuPct": 12.1}}}, "cohorts": {"KS26": {"stage": "Năm 1", "ret": {"ALL": {"total": 329, "active": 327, "bl": 1, "th": 1, "retentionPct": 99.4, "reservePct": 0.3, "dropoutPct": 0.3}, "HN": {"total": 234, "active": 233, "bl": 0, "th": 1, "retentionPct": 99.6, "reservePct": 0.0, "dropoutPct": 0.4}, "HCM": {"total": 95, "active": 94, "bl": 1, "th": 0, "retentionPct": 98.9, "reservePct": 1.1, "dropoutPct": 0.0}, "CNTT_HN": {"total": 123, "active": 122, "bl": 0, "th": 1, "retentionPct": 99.2, "reservePct": 0.0, "dropoutPct": 0.8}, "CNTT_HCM": {"total": 74, "active": 73, "bl": 1, "th": 0, "retentionPct": 98.6, "reservePct": 1.4, "dropoutPct": 0.0}, "QTKD_HN": {"total": 111, "active": 111, "bl": 0, "th": 0, "retentionPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0}, "QTKD_HCM": {"total": 21, "active": 21, "bl": 0, "th": 0, "retentionPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": {"sv": 329, "passPct": 88.7, "d3p": 7, "d3pPct": 2.1}, "HN": {"sv": 234, "passPct": 88.1, "d3p": 7, "d3pPct": 3.0}, "HCM": {"sv": 95, "passPct": 90.1, "d3p": 0, "d3pPct": 0.0}, "CNTT_HN": {"sv": 123, "passPct": 88.6, "d3p": 2, "d3pPct": 1.6}, "CNTT_HCM": {"sv": 73, "passPct": 86.8, "d3p": 0, "d3pPct": 0.0}, "QTKD_HN": {"sv": 111, "passPct": 87.8, "d3p": 5, "d3pPct": 4.5}, "QTKD_HCM": {"sv": 22, "passPct": 98.8, "d3p": 0, "d3pPct": 0.0}}, "tiers": {"ALL": {"n": 328, "gioiPct": 1.5, "khaPct": 15.9, "khaGioiPct": 17.4, "tbPct": 72.3, "yeuPct": 10.4}, "HN": {"n": 234, "gioiPct": 0.9, "khaPct": 14.1, "khaGioiPct": 15.0, "tbPct": 73.5, "yeuPct": 11.5}, "HCM": {"n": 94, "gioiPct": 3.2, "khaPct": 20.2, "khaGioiPct": 23.4, "tbPct": 69.1, "yeuPct": 7.4}, "CNTT_HN": {"n": 123, "gioiPct": 1.6, "khaPct": 16.3, "khaGioiPct": 17.9, "tbPct": 65.9, "yeuPct": 16.3}, "CNTT_HCM": {"n": 73, "gioiPct": 4.1, "khaPct": 17.8, "khaGioiPct": 21.9, "tbPct": 68.5, "yeuPct": 9.6}, "QTKD_HN": {"n": 111, "gioiPct": 0.0, "khaPct": 11.7, "khaGioiPct": 11.7, "tbPct": 82.0, "yeuPct": 6.3}, "QTKD_HCM": {"n": 21, "gioiPct": 0.0, "khaPct": 28.6, "khaGioiPct": 28.6, "tbPct": 71.4, "yeuPct": 0.0}}}, "KS25": {"stage": "Năm 2", "ret": {"ALL": {"total": 536, "active": 443, "bl": 68, "th": 25, "retentionPct": 82.6, "reservePct": 12.7, "dropoutPct": 4.7}, "HN": {"total": 385, "active": 320, "bl": 50, "th": 15, "retentionPct": 83.1, "reservePct": 13.0, "dropoutPct": 3.9}, "HCM": {"total": 151, "active": 123, "bl": 18, "th": 10, "retentionPct": 81.5, "reservePct": 11.9, "dropoutPct": 6.6}, "CNTT_HN": {"total": 265, "active": 213, "bl": 42, "th": 10, "retentionPct": 80.4, "reservePct": 15.8, "dropoutPct": 3.8}, "CNTT_HCM": {"total": 150, "active": 122, "bl": 18, "th": 10, "retentionPct": 81.3, "reservePct": 12.0, "dropoutPct": 6.7}, "QTKD_HN": {"total": 120, "active": 107, "bl": 8, "th": 5, "retentionPct": 89.2, "reservePct": 6.7, "dropoutPct": 4.2}, "QTKD_HCM": {"total": 1, "active": 1, "bl": 0, "th": 0, "retentionPct": 100.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": {"sv": 570, "passPct": 73.5, "d3p": 292, "d3pPct": 51.2}, "HN": {"sv": 420, "passPct": 74.0, "d3p": 219, "d3pPct": 52.1}, "HCM": {"sv": 150, "passPct": 72.1, "d3p": 73, "d3pPct": 48.7}, "CNTT_HN": {"sv": 288, "passPct": 68.1, "d3p": 161, "d3pPct": 55.9}, "CNTT_HCM": {"sv": 149, "passPct": 72.3, "d3p": 72, "d3pPct": 48.3}, "QTKD_HN": {"sv": 132, "passPct": 82.0, "d3p": 58, "d3pPct": 43.9}, "QTKD_HCM": {"sv": 1, "passPct": 50.0, "d3p": 1, "d3pPct": 100.0}}, "tiers": {"ALL": {"n": 566, "gioiPct": 8.8, "khaPct": 28.3, "khaGioiPct": 37.1, "tbPct": 50.0, "yeuPct": 12.9}, "HN": {"n": 416, "gioiPct": 11.3, "khaPct": 31.7, "khaGioiPct": 43.0, "tbPct": 44.2, "yeuPct": 12.7}, "HCM": {"n": 150, "gioiPct": 2.0, "khaPct": 18.7, "khaGioiPct": 20.7, "tbPct": 66.0, "yeuPct": 13.3}, "CNTT_HN": {"n": 284, "gioiPct": 5.6, "khaPct": 22.9, "khaGioiPct": 28.5, "tbPct": 54.6, "yeuPct": 16.9}, "CNTT_HCM": {"n": 149, "gioiPct": 2.0, "khaPct": 18.8, "khaGioiPct": 20.8, "tbPct": 66.4, "yeuPct": 12.8}, "QTKD_HN": {"n": 132, "gioiPct": 23.5, "khaPct": 50.8, "khaGioiPct": 74.2, "tbPct": 22.0, "yeuPct": 3.8}, "QTKD_HCM": {"n": 1, "gioiPct": 0.0, "khaPct": 0.0, "khaGioiPct": 0.0, "tbPct": 0.0, "yeuPct": 100.0}}}, "KS24": {"stage": "Năm 3", "ret": {"ALL": {"total": 342, "active": 251, "bl": 44, "th": 47, "retentionPct": 73.4, "reservePct": 12.9, "dropoutPct": 13.7}, "HN": {"total": 259, "active": 191, "bl": 33, "th": 35, "retentionPct": 73.7, "reservePct": 12.7, "dropoutPct": 13.5}, "HCM": {"total": 83, "active": 60, "bl": 11, "th": 12, "retentionPct": 72.3, "reservePct": 13.3, "dropoutPct": 14.5}, "CNTT_HN": {"total": 259, "active": 191, "bl": 33, "th": 35, "retentionPct": 73.7, "reservePct": 12.7, "dropoutPct": 13.5}, "CNTT_HCM": {"total": 83, "active": 60, "bl": 11, "th": 12, "retentionPct": 72.3, "reservePct": 13.3, "dropoutPct": 14.5}, "QTKD_HN": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": {"sv": 335, "passPct": 75.3, "d3p": 177, "d3pPct": 52.8}, "HN": {"sv": 264, "passPct": 75.4, "d3p": 143, "d3pPct": 54.2}, "HCM": {"sv": 71, "passPct": 74.8, "d3p": 34, "d3pPct": 47.9}, "CNTT_HN": {"sv": 264, "passPct": 75.4, "d3p": 143, "d3pPct": 54.2}, "CNTT_HCM": {"sv": 70, "passPct": 74.9, "d3p": 34, "d3pPct": 48.6}, "QTKD_HN": null, "QTKD_HCM": {"sv": 1, "passPct": 0.0, "d3p": 0, "d3pPct": 0.0}}, "tiers": {"ALL": {"n": 331, "gioiPct": 10.6, "khaPct": 27.8, "khaGioiPct": 38.4, "tbPct": 48.3, "yeuPct": 13.3}, "HN": {"n": 261, "gioiPct": 11.1, "khaPct": 26.1, "khaGioiPct": 37.2, "tbPct": 50.2, "yeuPct": 12.6}, "HCM": {"n": 70, "gioiPct": 8.6, "khaPct": 34.3, "khaGioiPct": 42.9, "tbPct": 41.4, "yeuPct": 15.7}, "CNTT_HN": {"n": 261, "gioiPct": 11.1, "khaPct": 26.1, "khaGioiPct": 37.2, "tbPct": 50.2, "yeuPct": 12.6}, "CNTT_HCM": {"n": 70, "gioiPct": 8.6, "khaPct": 34.3, "khaGioiPct": 42.9, "tbPct": 41.4, "yeuPct": 15.7}, "QTKD_HN": null, "QTKD_HCM": null}}, "KS23": {"stage": "Năm cuối", "ret": {"ALL": {"total": 80, "active": 44, "bl": 12, "th": 24, "retentionPct": 55.0, "reservePct": 15.0, "dropoutPct": 30.0}, "HN": {"total": 68, "active": 44, "bl": 10, "th": 14, "retentionPct": 64.7, "reservePct": 14.7, "dropoutPct": 20.6}, "HCM": {"total": 12, "active": 0, "bl": 2, "th": 10, "retentionPct": 0.0, "reservePct": 16.7, "dropoutPct": 83.3}, "CNTT_HN": {"total": 68, "active": 44, "bl": 10, "th": 14, "retentionPct": 64.7, "reservePct": 14.7, "dropoutPct": 20.6}, "CNTT_HCM": {"total": 12, "active": 0, "bl": 2, "th": 10, "retentionPct": 0.0, "reservePct": 16.7, "dropoutPct": 83.3}, "QTKD_HN": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}, "QTKD_HCM": {"total": 0, "active": 0, "bl": 0, "th": 0, "retentionPct": 0.0, "reservePct": 0.0, "dropoutPct": 0.0}}, "acad": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}, "tiers": {"ALL": null, "HN": null, "HCM": null, "CNTT_HN": null, "CNTT_HCM": null, "QTKD_HN": null, "QTKD_HCM": null}}}};
 let activeCoh = 'ALL';
 let activeMetric = 'pass';
 let ch1 = null, ch2 = null;
 
 const COL_HN = '#1E293B';
 const COL_HCM = '#B91C1C';
+
+function pct(v) {
+  return v == null ? '—' : Number(v).toFixed(1) + '%';
+}
 
 function mRow(label, value, alert) {
   const cls = alert ? ' class="txt-alert"' : '';
@@ -184,8 +192,8 @@ function renderKpis() {
         <div class="kpi-val accent">${sAll.ret.th}</div>
         <div class="kpi-sub">Sinh viên đã thôi học</div>
         <div class="c-lines">
-          ${mRow('Đang bảo lưu', `${sAll.ret.bl} SV — ${sAll.ret.reservePct}%`)}
-          ${mRow('Tỷ lệ thôi học', `${sAll.ret.dropoutPct}%`, true)}
+          ${mRow('Đang bảo lưu', `${sAll.ret.bl} SV · ${pct(sAll.ret.reservePct)}`)}
+          ${mRow('Tỷ lệ thôi học', pct(sAll.ret.dropoutPct), true)}
         </div>
       </div>
     `;
@@ -196,38 +204,38 @@ function renderKpis() {
     document.getElementById('kpiGrid').innerHTML = `
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Duy trì sĩ số ${activeCoh}</div></div>
-        <div class="kpi-val">${r.retentionPct}%</div>
+        <div class="kpi-val">${pct(r.retentionPct)}</div>
         <div class="kpi-sub">${r.active} / ${r.total} SV đang học</div>
         <div class="c-lines">
-          ${mRow('Hà Nội', `${rHN.retentionPct}% — ${rHN.active}/${rHN.total}`)}
-          ${mRow('TP.HCM', `${rHCM.retentionPct}% — ${rHCM.active}/${rHCM.total}`, rHCM.retentionPct < rHN.retentionPct - 5)}
+          ${mRow('Hà Nội', `${pct(rHN.retentionPct)} · ${rHN.active}/${rHN.total}`)}
+          ${mRow('TP.HCM', `${pct(rHCM.retentionPct)} · ${rHCM.active}/${rHCM.total}`, rHCM.retentionPct < rHN.retentionPct - 5)}
         </div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Bảo lưu và Thôi học</div></div>
-        <div class="kpi-val accent">${r.dropoutPct}%</div>
+        <div class="kpi-val accent">${pct(r.dropoutPct)}</div>
         <div class="kpi-sub">${r.th} SV đã thôi học</div>
         <div class="c-lines">
-          ${mRow('Đang bảo lưu', `${r.bl} SV — ${r.reservePct}%`)}
+          ${mRow('Đang bảo lưu', `${r.bl} SV · ${pct(r.reservePct)}`)}
           ${mRow('Thôi học HN / HCM', `${rHN.th} / ${rHCM.th} SV`)}
         </div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Tỷ lệ qua môn</div></div>
-        <div class="kpi-val">${a ? a.passPct + '%' : '—'}</div>
+        <div class="kpi-val">${a ? pct(a.passPct) : '—'}</div>
         <div class="kpi-sub">Các môn đã có kết quả</div>
         <div class="c-lines">
-          ${a ? mRow('Hà Nội / TP.HCM', `${c.acad.HN.passPct}% / ${c.acad.HCM.passPct}%`) : mRow('Giai đoạn', 'Năm cuối')}
-          ${a ? mRow('Nợ từ 3 môn trở lên', `${a.d3p} SV — ${a.d3pPct}%`, a.d3pPct >= 30) : ''}
+          ${a ? mRow('HN / TP.HCM', `${pct(c.acad.HN.passPct)} / ${pct(c.acad.HCM.passPct)}`) : mRow('Giai đoạn', 'Năm cuối')}
+          ${a ? mRow('Nợ từ 3 môn', `${a.d3p} SV · ${pct(a.d3pPct)}`, a.d3pPct >= 30) : ''}
         </div>
       </div>
       <div class="kpi">
         <div class="kpi-top"><div class="kpi-lbl">Học lực Khá – Giỏi</div></div>
-        <div class="kpi-val">${t ? t.khaGioiPct + '%' : '—'}</div>
+        <div class="kpi-val">${t ? pct(t.khaGioiPct) : '—'}</div>
         <div class="kpi-sub">Từ điểm thi và đồ án thực tế</div>
         <div class="c-lines">
-          ${t ? mRow('Hà Nội', `${c.tiers.HN.khaGioiPct}%`) : mRow('Giai đoạn', 'Hoàn tất tốt nghiệp')}
-          ${t ? mRow('TP.HCM', `${c.tiers.HCM.khaGioiPct}%`, c.tiers.HCM.khaGioiPct < c.tiers.HN.khaGioiPct - 8) : ''}
+          ${t ? mRow('Hà Nội', pct(c.tiers.HN.khaGioiPct)) : mRow('Giai đoạn', 'Hoàn tất tốt nghiệp')}
+          ${t ? mRow('TP.HCM', pct(c.tiers.HCM.khaGioiPct), c.tiers.HCM.khaGioiPct < c.tiers.HN.khaGioiPct - 8) : ''}
         </div>
       </div>
     `;
@@ -353,23 +361,23 @@ function buildCampusPanel(campusKey, title, hdrClass) {
       rows.push(`
         <tr>
           <td><b>${co}</b></td>
-          <td class="r">${r.active} / ${r.total}</td>
-          <td class="r${retCls}"><b>${r.retentionPct}%</b></td>
-          <td class="r">${r.bl} / ${r.th}</td>
-          <td class="r">${a ? a.passPct + '%' : '—'}</td>
-          <td class="r${kgCls}">${t ? t.khaGioiPct + '%' : '—'}</td>
+          <td class="r">${r.active}/${r.total}</td>
+          <td class="r${retCls}"><b>${pct(r.retentionPct)}</b></td>
+          <td class="r">${r.bl}/${r.th}</td>
+          <td class="r">${a ? pct(a.passPct) : '—'}</td>
+          <td class="r${kgCls}">${t ? pct(t.khaGioiPct) : '—'}</td>
         </tr>
       `);
     }
     const s = DATA.summary[campusKey];
     rows.push(`
       <tr class="tot-row">
-        <td>Tổng ${title}</td>
-        <td class="r">${s.ret.active} / ${s.ret.total}</td>
-        <td class="r">${s.ret.retentionPct}%</td>
-        <td class="r">${s.ret.bl} / ${s.ret.th}</td>
-        <td class="r">${s.acad.passPct}%</td>
-        <td class="r">${s.tiers.khaGioiPct}%</td>
+        <td>Tổng cộng</td>
+        <td class="r">${s.ret.active}/${s.ret.total}</td>
+        <td class="r">${pct(s.ret.retentionPct)}</td>
+        <td class="r">${s.ret.bl}/${s.ret.th}</td>
+        <td class="r">${pct(s.acad.passPct)}</td>
+        <td class="r">${pct(s.tiers.khaGioiPct)}</td>
       </tr>
     `);
   } else {
@@ -381,24 +389,24 @@ function buildCampusPanel(campusKey, title, hdrClass) {
       const a = c.acad[key], t = c.tiers[key];
       rows.push(`
         <tr>
-          <td><b>Ngành ${maj}</b></td>
-          <td class="r">${r.active} / ${r.total}</td>
-          <td class="r"><b>${r.retentionPct}%</b></td>
-          <td class="r">${r.bl} / ${r.th}</td>
-          <td class="r">${a ? a.passPct + '%' : '—'}</td>
-          <td class="r">${t ? t.khaGioiPct + '%' : '—'}</td>
+          <td><b>${maj}</b></td>
+          <td class="r">${r.active}/${r.total}</td>
+          <td class="r"><b>${pct(r.retentionPct)}</b></td>
+          <td class="r">${r.bl}/${r.th}</td>
+          <td class="r">${a ? pct(a.passPct) : '—'}</td>
+          <td class="r">${t ? pct(t.khaGioiPct) : '—'}</td>
         </tr>
       `);
     }
     const rt = c.ret[campusKey], at = c.acad[campusKey], tt = c.tiers[campusKey];
     rows.push(`
       <tr class="tot-row">
-        <td>Tổng ${activeCoh} ${title}</td>
-        <td class="r">${rt.active} / ${rt.total}</td>
-        <td class="r">${rt.retentionPct}%</td>
-        <td class="r">${rt.bl} / ${rt.th}</td>
-        <td class="r">${at ? at.passPct + '%' : '—'}</td>
-        <td class="r">${tt ? tt.khaGioiPct + '%' : '—'}</td>
+        <td>Tổng ${activeCoh}</td>
+        <td class="r">${rt.active}/${rt.total}</td>
+        <td class="r">${pct(rt.retentionPct)}</td>
+        <td class="r">${rt.bl}/${rt.th}</td>
+        <td class="r">${at ? pct(at.passPct) : '—'}</td>
+        <td class="r">${tt ? pct(tt.khaGioiPct) : '—'}</td>
       </tr>
     `);
   }
@@ -409,19 +417,21 @@ function buildCampusPanel(campusKey, title, hdrClass) {
         <span>Cơ sở ${title}</span>
         <span style="font-weight:500;font-size:11.5px;opacity:0.9;">${activeCoh === 'ALL' ? 'KS26 → KS23' : activeCoh}</span>
       </div>
-      <table>
-        <thead>
-          <tr>
-            <th>${col1}</th>
-            <th class="r">Đang học / Nhập</th>
-            <th class="r">Duy trì</th>
-            <th class="r">BL / TH</th>
-            <th class="r">Qua môn</th>
-            <th class="r">Khá – Giỏi</th>
-          </tr>
-        </thead>
-        <tbody>${rows.join('')}</tbody>
-      </table>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>${col1}</th>
+              <th class="r">Sĩ số</th>
+              <th class="r">Duy trì</th>
+              <th class="r">BL / TH</th>
+              <th class="r">Qua môn</th>
+              <th class="r">Khá – Giỏi</th>
+            </tr>
+          </thead>
+          <tbody>${rows.join('')}</tbody>
+        </table>
+      </div>
     </div>
   `;
 }
