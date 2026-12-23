@@ -359,7 +359,7 @@ def build_ceo_ptit_html(data: dict[str, Any]) -> tuple[Path, Path]:
           <div class="note" id="ch2Note">Đối chiếu cơ sở Hà Nội và TP.HCM cùng mức chung từng khóa</div>
         </div>
         <div class="seg seg-sm" id="segMetric">
-          <button class="active" data-m="pass">Đạt môn lũy kế</button>
+          <button class="active" data-m="pass">Tỷ lệ qua môn</button>
           <button data-m="kg">Học lực Khá – Giỏi</button>
         </div>
       </div>
@@ -423,7 +423,7 @@ function renderKpis() {{
         <div class="kpi-val">${{sHN.ret.retentionPct}}%</div>
         <div class="kpi-sub">${{sHN.ret.active}} / ${{sHN.ret.total}} SV đang học</div>
         <div class="c-lines">
-          ${{mRow('Đạt môn lũy kế', `${{sHN.acad.passPct}}%`)}}
+          ${{mRow('Tỷ lệ qua môn', `${{sHN.acad.passPct}}%`)}}
           ${{mRow('Học lực Khá – Giỏi', `${{sHN.tiers.khaGioiPct}}%`)}}
         </div>
       </div>
@@ -432,7 +432,7 @@ function renderKpis() {{
         <div class="kpi-val accent">${{sHCM.ret.retentionPct}}%</div>
         <div class="kpi-sub">${{sHCM.ret.active}} / ${{sHCM.ret.total}} SV đang học</div>
         <div class="c-lines">
-          ${{mRow('Đạt môn lũy kế', `${{sHCM.acad.passPct}}%`)}}
+          ${{mRow('Tỷ lệ qua môn', `${{sHCM.acad.passPct}}%`)}}
           ${{mRow('Học lực Khá – Giỏi', `${{sHCM.tiers.khaGioiPct}}%`, sHCM.tiers.khaGioiPct < sHN.tiers.khaGioiPct - 5)}}
         </div>
       </div>
@@ -470,9 +470,9 @@ function renderKpis() {{
         </div>
       </div>
       <div class="kpi">
-        <div class="kpi-top"><div class="kpi-lbl">Đạt môn lũy kế</div></div>
+        <div class="kpi-top"><div class="kpi-lbl">Tỷ lệ qua môn</div></div>
         <div class="kpi-val">${{a ? a.passPct + '%' : '—'}}</div>
-        <div class="kpi-sub">Các học phần đã chốt điểm</div>
+        <div class="kpi-sub">Các môn đã có kết quả</div>
         <div class="c-lines">
           ${{a ? mRow('Hà Nội / TP.HCM', `${{c.acad.HN.passPct}}% / ${{c.acad.HCM.passPct}}%`) : mRow('Giai đoạn', 'Năm cuối')}}
           ${{a ? mRow('Nợ từ 3 môn trở lên', `${{a.d3p}} SV — ${{a.d3pPct}}%`, a.d3pPct >= 30) : ''}}
@@ -492,31 +492,40 @@ function renderKpis() {{
 }}
 
 function makeUnifiedBarChart(canvasId, labels, hnData, hcmData, allData, yMax) {{
-  const datasets = [
-    {{ type: 'bar', label: 'Hà Nội', data: hnData, backgroundColor: COL_HN, borderRadius: 5, maxBarThickness: 32, order: 2 }},
-    {{ type: 'bar', label: 'TP.HCM', data: hcmData, backgroundColor: COL_HCM, borderRadius: 5, maxBarThickness: 32, order: 2 }},
-  ];
+  const datasets = [];
   if (allData) {{
     datasets.push({{
-      type: 'line', label: 'Mức chung', data: allData,
-      borderColor: COL_LINE, borderWidth: 2, borderDash: [5, 4],
-      pointRadius: 3.5, pointBackgroundColor: '#FFFFFF', pointBorderColor: COL_LINE,
-      order: 1, datalabels: {{ display: false }}
+      label: 'Mức chung', data: allData,
+      backgroundColor: '#CBD5E1', borderRadius: 4, maxBarThickness: 26
     }});
   }}
+  datasets.push(
+    {{ label: 'Hà Nội', data: hnData, backgroundColor: COL_HN, borderRadius: 4, maxBarThickness: 26 }},
+    {{ label: 'TP.HCM', data: hcmData, backgroundColor: COL_HCM, borderRadius: 4, maxBarThickness: 26 }}
+  );
   return new Chart(document.getElementById(canvasId), {{
     type: 'bar',
     data: {{ labels, datasets }},
     options: {{
       responsive: true, maintainAspectRatio: false,
-      layout: {{ padding: {{ top: 24 }} }},
+      layout: {{ padding: {{ top: 22 }} }},
       plugins: {{
-        legend: {{ position: 'top', align: 'start', labels: {{ usePointStyle: true, boxWidth: 8, padding: 14, font: {{ size: 11.5, weight: '600' }} }} }},
-        datalabels: {{ anchor: 'end', align: 'top', offset: 2, color: '#334155', font: {{ size: 10.5, weight: '700' }}, formatter: v => v.toFixed(1) + '%' }}
+        legend: {{
+          position: 'top', align: 'start',
+          labels: {{
+            usePointStyle: false, boxWidth: 10, boxHeight: 10, padding: 14,
+            color: '#334155', font: {{ size: 11.5, weight: '600' }}
+          }}
+        }},
+        datalabels: {{
+          anchor: 'end', align: 'top', offset: 2,
+          color: '#334155', font: {{ size: 10, weight: '700' }},
+          formatter: v => v.toFixed(1) + '%'
+        }}
       }},
       scales: {{
-        y: {{ beginAtZero: true, max: yMax, ticks: {{ callback: v => v + '%', stepSize: 20, color: '#64748B' }}, grid: {{ color: '#F1F5F9' }} }},
-        x: {{ grid: {{ display: false }}, ticks: {{ color: '#334155', font: {{ weight: '600' }} }} }}
+        y: {{ beginAtZero: true, max: yMax, ticks: {{ callback: v => v + '%', stepSize: 20, color: '#64748B', font: {{ size: 11 }} }}, grid: {{ color: '#F1F5F9' }} }},
+        x: {{ grid: {{ display: false }}, ticks: {{ color: '#334155', font: {{ size: 11.5, weight: '600' }} }} }}
       }}
     }}
   }});
@@ -541,8 +550,8 @@ function renderCharts() {{
 
     const cAcad = ['KS26', 'KS25', 'KS24'];
     if (activeMetric === 'pass') {{
-      document.getElementById('ch2Title').textContent = '2. Tỷ lệ đạt môn lũy kế từng khóa';
-      document.getElementById('ch2Note').textContent = 'Tính trên các học phần đã chốt điểm chính thức';
+      document.getElementById('ch2Title').textContent = '2. Tỷ lệ qua môn từng khóa';
+      document.getElementById('ch2Note').textContent = 'Tính trên các môn học đã có điểm chính thức';
       ch2 = makeUnifiedBarChart(
         'ch2', cAcad,
         cAcad.map(c => DATA.cohorts[c].acad.HN.passPct),
@@ -552,7 +561,7 @@ function renderCharts() {{
       );
     }} else {{
       document.getElementById('ch2Title').textContent = '2. Tỷ lệ học lực Khá – Giỏi từng khóa';
-      document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án các học phần đã hoàn thành';
+      document.getElementById('ch2Note').textContent = 'Tổng hợp từ điểm thi và đồ án các môn đã hoàn thành';
       ch2 = makeUnifiedBarChart(
         'ch2', cAcad,
         cAcad.map(c => DATA.cohorts[c].tiers.HN.khaGioiPct),
@@ -565,11 +574,11 @@ function renderCharts() {{
     const c = DATA.cohorts[activeCoh];
     document.getElementById('segMetric').style.display = 'none';
     document.getElementById('ch1Title').textContent = `1. So sánh chỉ số Khóa ${{activeCoh}}`;
-    document.getElementById('ch1Note').textContent = `Đối chiếu Hà Nội và TP.HCM trên mức chung Khóa ${{activeCoh}}`;
+    document.getElementById('ch1Note').textContent = `Đối chiếu mức chung, Hà Nội và TP.HCM của Khóa ${{activeCoh}}`;
     const lbl1 = ['Duy trì sĩ số'];
     const hn1 = [c.ret.HN.retentionPct], hcm1 = [c.ret.HCM.retentionPct], all1 = [c.ret.ALL.retentionPct];
     if (c.acad.ALL) {{
-      lbl1.push('Đạt môn lũy kế');
+      lbl1.push('Tỷ lệ qua môn');
       hn1.push(c.acad.HN.passPct); hcm1.push(c.acad.HCM.passPct); all1.push(c.acad.ALL.passPct);
     }}
     if (c.tiers.ALL) {{
@@ -674,7 +683,7 @@ function buildCampusPanel(campusKey, title, hdrClass) {{
             <th class="r">Đang học / Nhập</th>
             <th class="r">Duy trì</th>
             <th class="r">BL / TH</th>
-            <th class="r">Đạt môn</th>
+            <th class="r">Qua môn</th>
             <th class="r">Khá – Giỏi</th>
           </tr>
         </thead>
@@ -699,7 +708,7 @@ function renderTablesAndSummary() {{
   if (activeCoh === 'ALL') {{
     document.getElementById('sumTitle').textContent = '3 Điểm trọng tâm cần lưu ý';
     document.getElementById('sumList').innerHTML = `
-      <li><b>Khóa KS26 duy trì và học tập rất tốt:</b><br/>Tỷ lệ duy trì đạt <b>${{k26.ret.ALL.retentionPct}}%</b>, đạt môn lũy kế đạt <b>${{k26.acad.ALL.passPct}}%</b> và cân bằng ở cả hai cơ sở.</li>
+      <li><b>Khóa KS26 duy trì và học tập rất tốt:</b><br/>Tỷ lệ duy trì đạt <b>${{k26.ret.ALL.retentionPct}}%</b>, tỷ lệ qua môn đạt <b>${{k26.acad.ALL.passPct}}%</b> và cân bằng ở cả hai cơ sở.</li>
       <li><b>Chênh lệch chất lượng TP.HCM tập trung tại Khóa KS25:</b><br/>Học lực Khá – Giỏi của KS25 TP.HCM đạt <b>${{k25.tiers.HCM.khaGioiPct}}%</b>, thấp hơn Hà Nội ở mức <b>${{k25.tiers.HN.khaGioiPct}}%</b>.<br/>Cần tăng cường phụ đạo chuyên môn cho khối lập trình của KS25 TP.HCM.</li>
       <li><b>Khóa KS24 cần phương án cho nhóm nợ môn:</b><br/>Hiện có <b>${{k24.acad.ALL.d3p}} SV</b> nợ từ 3 môn trở lên, gồm <b>${{k24.acad.HN.d3p}} SV</b> tại Hà Nội và <b>${{k24.acad.HCM.d3p}} SV</b> tại TP.HCM, cần sớm chốt kế hoạch học lại và thi lại.</li>
     `;
@@ -708,7 +717,7 @@ function renderTablesAndSummary() {{
     document.getElementById('sumTitle').textContent = `Nhận định Khóa ${{activeCoh}}`;
     document.getElementById('sumList').innerHTML = `
       <li><b>Tỷ lệ duy trì sĩ số:</b><br/>Toàn khóa đạt <b>${{c.ret.ALL.retentionPct}}%</b> — Hà Nội <b>${{c.ret.HN.retentionPct}}%</b> và TP.HCM <b>${{c.ret.HCM.retentionPct}}%</b>.</li>
-      ${{c.acad.ALL ? `<li><b>Kết quả đạt môn:</b><br/>Đạt môn lũy kế <b>${{c.acad.ALL.passPct}}%</b>; hiện có <b>${{c.acad.ALL.d3p}} SV</b> nợ từ 3 môn trở lên.</li>` : ''}}
+      ${{c.acad.ALL ? `<li><b>Tỷ lệ qua môn:</b><br/>Qua môn đạt <b>${{c.acad.ALL.passPct}}%</b>; hiện có <b>${{c.acad.ALL.d3p}} SV</b> nợ từ 3 môn trở lên.</li>` : ''}}
       ${{c.tiers.ALL ? `<li><b>Chất lượng học lực Khá – Giỏi:</b><br/>Hà Nội đạt <b>${{c.tiers.HN.khaGioiPct}}%</b> và TP.HCM đạt <b>${{c.tiers.HCM.khaGioiPct}}%</b>.</li>` : ''}}
     `;
   }}
@@ -850,7 +859,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "content": (
                             "**3 ĐIỂM TRỌNG TÂM CẦN LƯU Ý**\n\n"
                             f"**1. Khóa KS26**\n"
-                            f"• Duy trì sĩ số đạt **{k26['ret']['ALL']['retentionPct']}%**, đạt môn lũy kế **{k26['acad']['ALL']['passPct']}%** và ổn định ở cả hai cơ sở.\n\n"
+                            f"• Duy trì sĩ số đạt **{k26['ret']['ALL']['retentionPct']}%**, tỷ lệ qua môn đạt **{k26['acad']['ALL']['passPct']}%** và ổn định ở cả hai cơ sở.\n\n"
                             f"**2. Khóa KS25**\n"
                             f"• Học lực Khá – Giỏi tại TP.HCM đạt **{k25['tiers']['HCM']['khaGioiPct']}%**, thấp hơn Hà Nội ở mức **{k25['tiers']['HN']['khaGioiPct']}%**.\n"
                             f"• Cần tập trung phụ đạo chuyên môn cho khối lập trình của KS25 TP.HCM.\n\n"
