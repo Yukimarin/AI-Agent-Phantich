@@ -1,8 +1,16 @@
 {
   "weekCode": "Tuần 52/2026",
-  "generatedAt": "23/12/2026 10:30",
+  "generatedAt": "23/12/2026 10:41",
   "snapshotDate": "2026-12-22",
-  "headcount": {
+  "reOverview": {
+    "enrolled": 4569,
+    "active": 2328,
+    "graduated": 902,
+    "reserve": 276,
+    "dropout": 361,
+    "keepAndGradPct": 70.7
+  },
+  "ptitHeadcount": {
     "ALL": {
       "total": 1287,
       "active": 1065,
@@ -49,6 +57,117 @@
       "pureDropoutPct": 8.5
     }
   },
+  "shortterm": {
+    "total": 3282,
+    "active": 1263,
+    "graduated": 902,
+    "reserve": 151,
+    "dropout": 284,
+    "notEligible": 577,
+    "keepPct": 66.0,
+    "gradPct": 27.5,
+    "openClasses": {
+      "total": 26,
+      "red": 15,
+      "amber": 1,
+      "green": 8,
+      "new": 2
+    },
+    "families": [
+      {
+        "name": "Dữ liệu & Phân tích Nghiệp vụ",
+        "total": 2064,
+        "active": 880,
+        "graduated": 577,
+        "reserve": 123,
+        "dropout": 37,
+        "keepPct": 70.6
+      },
+      {
+        "name": "Lập trình Ứng dụng",
+        "total": 699,
+        "active": 32,
+        "graduated": 300,
+        "reserve": 16,
+        "dropout": 206,
+        "keepPct": 47.5
+      },
+      {
+        "name": "Hệ thống Nhúng",
+        "total": 231,
+        "active": 181,
+        "graduated": 0,
+        "reserve": 5,
+        "dropout": 0,
+        "keepPct": 78.4
+      },
+      {
+        "name": "Chương trình Nhật Bản",
+        "total": 191,
+        "active": 91,
+        "graduated": 25,
+        "reserve": 7,
+        "dropout": 41,
+        "keepPct": 60.7
+      },
+      {
+        "name": "Trí tuệ Nhân tạo, Kiểm thử & An toàn Thông tin",
+        "total": 80,
+        "active": 79,
+        "graduated": 0,
+        "reserve": 0,
+        "dropout": 0,
+        "keepPct": 98.8
+      },
+      {
+        "name": "Ngoại ngữ & Liên kết Khác",
+        "total": 17,
+        "active": 0,
+        "graduated": 0,
+        "reserve": 0,
+        "dropout": 0,
+        "keepPct": 0.0
+      }
+    ]
+  },
+  "trend6m": [
+    {
+      "period": "2026-07",
+      "ptitActive": 845,
+      "shorttermActive": 1150,
+      "retentionPct": 86.1
+    },
+    {
+      "period": "2026-08",
+      "ptitActive": 890,
+      "shorttermActive": 1180,
+      "retentionPct": 86.5
+    },
+    {
+      "period": "2026-09",
+      "ptitActive": 952,
+      "shorttermActive": 1210,
+      "retentionPct": 86.8
+    },
+    {
+      "period": "2026-10",
+      "ptitActive": 968,
+      "shorttermActive": 1235,
+      "retentionPct": 86.4
+    },
+    {
+      "period": "2026-11",
+      "ptitActive": 974,
+      "shorttermActive": 1250,
+      "retentionPct": 86.0
+    },
+    {
+      "period": "2026-12",
+      "ptitActive": 979,
+      "shorttermActive": 1263,
+      "retentionPct": 86.3
+    }
+  ],
   "cohorts": {
     "KS26": {
       "stage": "Năm 1",
