@@ -78,11 +78,18 @@ def _file_date(p: Path) -> str:
     return datetime.fromtimestamp(p.stat().st_mtime).strftime("%d/%m/%Y")
 
 
-def _build_academic_status_risk(rf: dict[str, Any]) -> dict[str, Any]:
-    """Dự báo sinh viên có nguy cơ chuyển trạng thái học vụ (Bảo lưu / Thôi học) từ 3 tín hiệu hành vi thực tế:
-      1. Nghỉ học vượt ngưỡng nặng (>= 30% số buổi môn hiện tại).
+def _build_academic_status_risk(
+    rf: dict[str, Any],
+    s360: list[dict[str, Any]],
+    master_coh_by_code: dict[str, str],
+    master_coh_by_name: dict[str, str],
+    master_st_by_code: dict[str, str],
+    master_st_by_name: dict[str, str],
+) -> dict[str, Any]:
+    """Dự báo sinh viên đang học có nguy cơ chuyển trạng thái học vụ (Bảo lưu / Thôi học) cho đủ cả 3 khóa KS24, KS25, KS26:
+      1. Nghỉ học vượt ngưỡng nặng (>= 30% số buổi môn hiện tại/gần nhất).
       2. Thường xuyên làm đơn xin phép (>= 4 buổi phép, hoặc >= 3 buổi phép kèm vắng >= 20%).
-      3. Vắng kéo dài qua nhiều môn liên tiếp (>= 20% môn hiện tại và >= 20% trung bình các môn).
+      3. Vắng kéo dài qua nhiều môn liên tiếp (>= 20% môn hiện tại/gần nhất và >= 20% trung bình các môn).
     """
     live_map: dict[str, dict[str, int]] = {}
     for p in (LIVE_KS26_PATH, LIVE_KS25_PATH):
@@ -106,9 +113,13 @@ def _build_academic_status_risk(rf: dict[str, Any]) -> dict[str, Any]:
     buckets: dict[tuple[str, str], dict[str, int]] = defaultdict(
         lambda: {"total": 0, "risk": 0, "heavyAbs": 0, "freqLeave": 0, "chronic": 0}
     )
+
+    # 1. KS25 & KS26 từ dữ liệu lớp đang chạy live (ptit_risk_forecast + live caches)
     for s in rf.get("students", []):
         code = str(s.get("code") or "").strip().upper()
         coh = str(s.get("cohort") or "").upper()
+        if coh not in ("KS25", "KS26"):
+            continue
         camp = "HCM" if str(s.get("campus") or "").upper() == "HCM" else "HN"
         lv = live_map.get(code, {})
         ex_n = lv.get("excused", 0)
@@ -131,6 +142,43 @@ def _build_academic_status_risk(rf: dict[str, Any]) -> dict[str, Any]:
             if is_risk:
                 buckets[k]["risk"] += 1
 
+    # 2. KS24 từ hồ sơ chuyên cần các môn gần nhất trong students_360 (chỉ tính SV đang học theo Master)
+    seen_k24: set[str] = set()
+    for s in s360:
+        sc = str(s.get("studentCode") or "").strip().upper()
+        nm = _norm_name(str(s.get("fullName") or ""))
+        coh = master_coh_by_code.get(sc) or master_coh_by_name.get(nm) or _parse_cohort(sc) or str(s.get("cohort") or "").upper()
+        if coh != "KS24":
+            continue
+        m_st = master_st_by_code.get(sc) or master_st_by_name.get(nm)
+        if m_st and m_st != "DANG_HOC":
+            continue
+        if not m_st and str(s.get("status") or "").upper() != "ĐANG HỌC":
+            continue
+        uid = sc or nm
+        if uid in seen_k24:
+            continue
+        seen_k24.add(uid)
+        camp = "HCM" if "HCM" in str(s.get("campus") or s.get("mainClass") or "").upper() else "HN"
+        cs = s.get("courses") or []
+        abs_rates = [float(c["absenceRate"]) for c in cs if isinstance(c.get("absenceRate"), (int, float))]
+        if not abs_rates:
+            continue
+        last_abs = abs_rates[-1]
+        avg_abs = sum(abs_rates) / len(abs_rates)
+        is_heavy = last_abs >= 30.0
+        is_chronic = last_abs >= 20.0 and avg_abs >= 20.0
+        is_risk = is_heavy or is_chronic
+
+        for k in (("ALL", "ALL"), ("ALL", camp), ("KS24", "ALL"), ("KS24", camp)):
+            buckets[k]["total"] += 1
+            if is_heavy:
+                buckets[k]["heavyAbs"] += 1
+            if is_chronic:
+                buckets[k]["chronic"] += 1
+            if is_risk:
+                buckets[k]["risk"] += 1
+
     def pack(coh: str, camp: str) -> dict[str, Any] | None:
         b = buckets.get((coh, camp))
         if not b or b["total"] <= 0:
@@ -145,7 +193,7 @@ def _build_academic_status_risk(rf: dict[str, Any]) -> dict[str, Any]:
         }
 
     out: dict[str, Any] = {}
-    for coh in ("ALL", "KS25", "KS26"):
+    for coh in ("ALL", "KS24", "KS25", "KS26"):
         out[coh] = {"ALL": pack(coh, "ALL"), "HN": pack(coh, "HN"), "HCM": pack(coh, "HCM")}
     return out
 
@@ -300,6 +348,8 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
 
     master_coh_by_code: dict[str, str] = {}
     master_coh_by_name: dict[str, str] = {}
+    master_st_by_code: dict[str, str] = {}
+    master_st_by_name: dict[str, str] = {}
     ret_b: dict[tuple[str, str, str], dict[str, int]] = defaultdict(lambda: defaultdict(int))
 
     for r in rows[1:]:
@@ -332,6 +382,11 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             st = "THOI_HOC"
         else:
             st = "DANG_HOC"
+
+        if ma:
+            master_st_by_code[ma] = st
+        if ten_n:
+            master_st_by_name[ten_n] = st
 
         for k in (
             ("ALL", "ALL", "ALL"),
@@ -472,7 +527,7 @@ def compute_ceo_ptit_payload() -> dict[str, Any]:
             "HCM": {"ret": pack_ret(("ALL", "HCM", "ALL")), "acad": pack_acad(("ALL", "HCM", "ALL")), "tiers": pack_tier(("ALL", "HCM", "ALL"))},
         },
         "weeklyOps": _build_weekly_ops(rf),
-        "statusRisk": _build_academic_status_risk(rf),
+        "statusRisk": _build_academic_status_risk(rf, s360, master_coh_by_code, master_coh_by_name, master_st_by_code, master_st_by_name),
         "weeklyTrend": _build_weekly_trend(),
         "cohorts": by_cohort,
     }
@@ -1432,7 +1487,7 @@ def send_ceo_lark_card(data: dict[str, Any]) -> dict[str, Any]:
                         "content": (
                             "**TÓM TẮT THỰC TRẠNG SỐ LIỆU (KS24 – KS26)**\n\n"
                             f"**1. Bảo lưu, Thôi học và Dự báo nguy cơ học vụ từng khóa**\n"
-                            f"• **KS24:** Đang học **{k24['ret']['ALL']['active']}/{k24['ret']['ALL']['total']}** ({k24['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k24['ret']['ALL']['bl']} SV** · Thôi học **{k24['ret']['ALL']['th']} SV**\n"
+                            f"• **KS24:** Đang học **{k24['ret']['ALL']['active']}/{k24['ret']['ALL']['total']}** ({k24['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k24['ret']['ALL']['bl']} SV** · Thôi học **{k24['ret']['ALL']['th']} SV** · Dự báo nguy cơ **{data['statusRisk']['KS24']['ALL']['risk']} SV**\n"
                             f"• **KS25:** Đang học **{k25['ret']['ALL']['active']}/{k25['ret']['ALL']['total']}** ({k25['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k25['ret']['ALL']['bl']} SV** · Thôi học **{k25['ret']['ALL']['th']} SV** · Dự báo nguy cơ **{data['statusRisk']['KS25']['ALL']['risk']} SV**\n"
                             f"• **KS26:** Đang học **{k26['ret']['ALL']['active']}/{k26['ret']['ALL']['total']}** ({k26['ret']['ALL']['retentionPct']:.1f}%) · Bảo lưu **{k26['ret']['ALL']['bl']} SV** · Thôi học **{k26['ret']['ALL']['th']} SV** · Dự báo nguy cơ **{data['statusRisk']['KS26']['ALL']['risk']} SV**\n"
                             f"• **Tổng hệ (KS24–KS26):** Đang học **{s_all['active']}/{s_all['total']}** ({s_all['retentionPct']:.1f}%) · Bảo lưu **{s_all['bl']} SV** · Thôi học **{s_all['th']} SV** · Dự báo nguy cơ **{sr_all['ALL']['risk']} SV** (**{sr_all['ALL']['riskPct']:.1f}%**)\n\n"

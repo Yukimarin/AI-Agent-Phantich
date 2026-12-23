@@ -1,5 +1,5 @@
 {
-  "updatedAt": "23/12/2026 16:10",
+  "updatedAt": "23/12/2026 16:18",
   "snapshotDate": "2026-12-23",
   "enrolledTotal": 4570,
   "ptitTotal": 1207,
@@ -7,11 +7,11 @@
   "ptitActive": 1021,
   "ptitReserve": 113,
   "ptitDropout": 73,
-  "ptitStatusRisk": 87,
-  "ptitStatusRiskPct": 10.9,
+  "ptitStatusRisk": 119,
+  "ptitStatusRiskPct": 11.1,
   "shorttermActive": 1263,
   "retentionPct": 84.6,
-  "avgEligPct": 84.6,
+  "avgEligPct": 84.8,
   "ptitPassForecastPct": 80.5,
   "ptitActive20": [
     {
@@ -44,7 +44,7 @@
       "className": "HCM-KS25-CNTT6",
       "courseCode": "IT-301",
       "total": 40,
-      "eligPct": 75.0,
+      "eligPct": 82.5,
       "passForecastPct": 68.2,
       "cc": 17.5,
       "bt": 2.5,
@@ -68,10 +68,10 @@
       "className": "HN-KS25-CNTT2",
       "courseCode": "IT-301",
       "total": 42,
-      "eligPct": 73.8,
+      "eligPct": 71.4,
       "passForecastPct": 70.8,
-      "cc": 19.1,
-      "bt": 9.5,
+      "cc": 26.2,
+      "bt": 14.3,
       "el": 23.8
     },
     {
@@ -116,7 +116,7 @@
       "className": "HN-K26-QTKD1",
       "courseCode": "MKT101",
       "total": 43,
-      "eligPct": 79.1,
+      "eligPct": 86.0,
       "passForecastPct": 78.8,
       "cc": 25.6,
       "bt": 11.6,
@@ -128,9 +128,9 @@
       "className": "HCM-KS25-CNTT5",
       "courseCode": "IT-301",
       "total": 42,
-      "eligPct": 83.3,
+      "eligPct": 88.1,
       "passForecastPct": 79.2,
-      "cc": 19.1,
+      "cc": 14.3,
       "bt": 2.4,
       "el": 23.8
     },
@@ -152,10 +152,10 @@
       "className": "HCM-KS26-CNTT2",
       "courseCode": "IT103A-K26",
       "total": 42,
-      "eligPct": 83.3,
+      "eligPct": 85.7,
       "passForecastPct": 85.3,
-      "cc": 4.8,
-      "bt": 9.5,
+      "cc": 9.5,
+      "bt": 11.9,
       "el": 19.1
     },
     {
@@ -164,10 +164,10 @@
       "className": "HN-KS26-CNTT2",
       "courseCode": "IT103A-K26",
       "total": 41,
-      "eligPct": 82.9,
+      "eligPct": 70.7,
       "passForecastPct": 85.9,
       "cc": 9.8,
-      "bt": 7.3,
+      "bt": 17.1,
       "el": 7.3
     },
     {
@@ -224,10 +224,10 @@
       "className": "HN-KS26-CNTT1",
       "courseCode": "IT103A-K26",
       "total": 43,
-      "eligPct": 95.3,
+      "eligPct": 93.0,
       "passForecastPct": 91.1,
       "cc": 2.3,
-      "bt": 4.7,
+      "bt": 2.3,
       "el": 2.3
     },
     {
