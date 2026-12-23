@@ -1,7 +1,7 @@
 {
   "weekCode": "Tuần 52/2026",
   "monthCode": "Tháng 12/2026",
-  "generatedAt": "23/12/2026 16:10",
+  "generatedAt": "23/12/2026 16:19",
   "snapshotDate": "2026-12-23",
   "sourceDates": {
     "master": "09/12/2026",
@@ -89,116 +89,142 @@
     "ALL": {
       "ALL": {
         "total": 795,
-        "elig": 667,
-        "eligPct": 83.9,
-        "ccOkPct": 80.9,
-        "red": 134,
-        "redPct": 16.9
+        "elig": 669,
+        "eligPct": 84.2,
+        "ccOkPct": 80.5,
+        "red": 132,
+        "redPct": 16.6
       },
       "HN": {
         "total": 563,
-        "elig": 485,
-        "eligPct": 86.1,
-        "ccOkPct": 80.3,
-        "red": 82,
-        "redPct": 14.6
+        "elig": 481,
+        "eligPct": 85.4,
+        "ccOkPct": 79.7,
+        "red": 86,
+        "redPct": 15.3
       },
       "HCM": {
         "total": 232,
-        "elig": 182,
-        "eligPct": 78.4,
+        "elig": 188,
+        "eligPct": 81.0,
         "ccOkPct": 82.3,
-        "red": 52,
-        "redPct": 22.4
+        "red": 46,
+        "redPct": 19.8
       }
     },
     "KS25": {
       "ALL": {
         "total": 415,
-        "elig": 342,
-        "eligPct": 82.4,
-        "ccOkPct": 73.0,
-        "red": 78,
-        "redPct": 18.8
+        "elig": 346,
+        "eligPct": 83.4,
+        "ccOkPct": 72.8,
+        "red": 74,
+        "redPct": 17.8
       },
       "HN": {
         "total": 291,
-        "elig": 245,
-        "eligPct": 84.2,
-        "ccOkPct": 72.5,
-        "red": 49,
-        "redPct": 16.8
+        "elig": 244,
+        "eligPct": 83.8,
+        "ccOkPct": 71.5,
+        "red": 50,
+        "redPct": 17.2
       },
       "HCM": {
         "total": 124,
-        "elig": 97,
-        "eligPct": 78.2,
-        "ccOkPct": 74.2,
-        "red": 29,
-        "redPct": 23.4
+        "elig": 102,
+        "eligPct": 82.3,
+        "ccOkPct": 75.8,
+        "red": 24,
+        "redPct": 19.4
       }
     },
     "KS26": {
       "ALL": {
         "total": 380,
-        "elig": 325,
-        "eligPct": 85.5,
-        "ccOkPct": 89.5,
-        "red": 56,
-        "redPct": 14.7
+        "elig": 323,
+        "eligPct": 85.0,
+        "ccOkPct": 88.9,
+        "red": 58,
+        "redPct": 15.3
       },
       "HN": {
         "total": 272,
-        "elig": 240,
-        "eligPct": 88.2,
+        "elig": 237,
+        "eligPct": 87.1,
         "ccOkPct": 88.6,
-        "red": 33,
-        "redPct": 12.1
+        "red": 36,
+        "redPct": 13.2
       },
       "HCM": {
         "total": 108,
-        "elig": 85,
-        "eligPct": 78.7,
-        "ccOkPct": 91.7,
-        "red": 23,
-        "redPct": 21.3
+        "elig": 86,
+        "eligPct": 79.6,
+        "ccOkPct": 89.8,
+        "red": 22,
+        "redPct": 20.4
       }
     }
   },
   "statusRisk": {
     "ALL": {
       "ALL": {
-        "total": 795,
-        "risk": 87,
-        "riskPct": 10.9,
-        "heavyAbs": 38,
-        "freqLeave": 38,
-        "chronic": 50
+        "total": 1075,
+        "risk": 119,
+        "riskPct": 11.1,
+        "heavyAbs": 63,
+        "freqLeave": 39,
+        "chronic": 76
       },
       "HN": {
-        "total": 563,
-        "risk": 69,
-        "riskPct": 12.3,
-        "heavyAbs": 28,
+        "total": 783,
+        "risk": 94,
+        "riskPct": 12.0,
+        "heavyAbs": 48,
         "freqLeave": 29,
-        "chronic": 40
+        "chronic": 60
       },
       "HCM": {
-        "total": 232,
-        "risk": 18,
-        "riskPct": 7.8,
-        "heavyAbs": 10,
-        "freqLeave": 9,
-        "chronic": 10
+        "total": 292,
+        "risk": 25,
+        "riskPct": 8.6,
+        "heavyAbs": 15,
+        "freqLeave": 10,
+        "chronic": 16
+      }
+    },
+    "KS24": {
+      "ALL": {
+        "total": 280,
+        "risk": 31,
+        "riskPct": 11.1,
+        "heavyAbs": 25,
+        "freqLeave": 0,
+        "chronic": 26
+      },
+      "HN": {
+        "total": 220,
+        "risk": 25,
+        "riskPct": 11.4,
+        "heavyAbs": 20,
+        "freqLeave": 0,
+        "chronic": 20
+      },
+      "HCM": {
+        "total": 60,
+        "risk": 6,
+        "riskPct": 10.0,
+        "heavyAbs": 5,
+        "freqLeave": 0,
+        "chronic": 6
       }
     },
     "KS25": {
       "ALL": {
         "total": 415,
-        "risk": 55,
-        "riskPct": 13.3,
+        "risk": 56,
+        "riskPct": 13.5,
         "heavyAbs": 22,
-        "freqLeave": 38,
+        "freqLeave": 39,
         "chronic": 18
       },
       "HN": {
@@ -211,10 +237,10 @@
       },
       "HCM": {
         "total": 124,
-        "risk": 13,
-        "riskPct": 10.5,
+        "risk": 14,
+        "riskPct": 11.3,
         "heavyAbs": 8,
-        "freqLeave": 9,
+        "freqLeave": 10,
         "chronic": 5
       }
     },
@@ -271,7 +297,7 @@
         "label": "Tuần 52 (23/12)",
         "hnElig": 84.7,
         "hcmElig": 83.2,
-        "hnCc": 80.9,
+        "hnCc": 80.4,
         "hcmCc": 83.7
       }
     ],
@@ -300,8 +326,8 @@
         "label": "Tuần 52 (23/12)",
         "hnElig": 80.7,
         "hcmElig": 77.3,
-        "hnCc": 72.6,
-        "hcmCc": 74.3
+        "hnCc": 71.6,
+        "hcmCc": 75.9
       }
     ],
     "KS26": [
@@ -330,7 +356,7 @@
         "hnElig": 88.8,
         "hcmElig": 83.7,
         "hnCc": 95.1,
-        "hcmCc": 89.7
+        "hcmCc": 87.3
       }
     ]
   },
@@ -837,9 +863,9 @@
       "passAll": 75.7,
       "kgHN": 34.1,
       "kgHCM": 26.4,
-      "eligHN": 86.1,
-      "eligHCM": 78.4,
-      "ccHN": 80.3,
+      "eligHN": 85.4,
+      "eligHCM": 81.0,
+      "ccHN": 79.7,
       "ccHCM": 82.3
     }
   ]
