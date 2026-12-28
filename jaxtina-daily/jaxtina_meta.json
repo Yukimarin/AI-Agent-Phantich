@@ -1,16 +1,23 @@
 {
-  "reportDate": "2026-12-26",
-  "reportDateVn": "T7, 26/12/2026",
-  "fetchedAt": "2026-12-26 23:36",
+  "reportDate": "2026-12-28",
+  "reportDateVn": "T2, 28/12/2026",
+  "fetchedAt": "2026-12-28 21:12",
   "totalClasses": 12,
-  "totalStudents": 324,
-  "scheduledToday": 0,
-  "markedToday": 0,
-  "attendanceRate": 0.0,
-  "presentToday": 0,
-  "absentTotal": 0,
-  "absentUnexcused": 0,
-  "excused": 0,
-  "issuesCount": 0,
-  "markedClassNames": []
+  "totalStudents": 323,
+  "scheduledToday": 6,
+  "markedToday": 6,
+  "attendanceRate": 58.2,
+  "presentToday": 103,
+  "absentTotal": 75,
+  "absentUnexcused": 67,
+  "excused": 8,
+  "issuesCount": 6,
+  "markedClassNames": [
+    "HCM-K25-ENG-LV3.3-Jaxtina",
+    "HN-K25-ENG-LV1.7-Jaxtina",
+    "HN-K25-ENG-LV2.7-Jaxtina",
+    "HN-K25-ENG-LV2.8-Jaxtina",
+    "HN-K25-ENG-LV3.4-Jaxtina",
+    "HN-K25-ENG-LV3.5-Jaxtina"
+  ]
 }
