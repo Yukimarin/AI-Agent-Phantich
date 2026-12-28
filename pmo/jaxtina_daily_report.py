@@ -15,6 +15,7 @@ from __future__ import annotations
 import html
 import json
 import sys
+import unicodedata
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
@@ -40,6 +41,28 @@ COURSE_START_DATE = date(2026, 12, 14)
 
 DOW_VN_TO_PY = {"T2": 0, "T3": 1, "T4": 2, "T5": 3, "T6": 4, "T7": 5, "CN": 6}
 PY_TO_DOW_VN = {v: k for k, v in DOW_VN_TO_PY.items()}
+
+
+def _strip_vn_accents(text: str) -> str:
+    """Chuyển chuỗi tiếng Việt về dạng không dấu chữ thường (đ -> d) để sắp xếp chuẩn Alphabet A-Z."""
+    s = str(text or "").strip().lower().replace("đ", "d")
+    s = unicodedata.normalize("NFD", s)
+    return "".join(ch for ch in s if unicodedata.category(ch) != "Mn")
+
+
+def _vn_alpha_sort_key(sv: dict[str, Any]) -> tuple[str, str, str, str, str]:
+    """Khóa sắp xếp chuẩn Alphabet A-Z theo Tên (bỏ hậu tố số như 'Duy 2') -> Họ tên đầy đủ -> Mã SV."""
+    fn = " ".join(str(sv.get("fullName") or "").strip().split())
+    parts = [p for p in fn.split(" ") if p]
+    name_parts = [p for p in parts if not p.isdigit()]
+    given_raw = name_parts[-1] if name_parts else (parts[-1] if parts else "")
+    return (
+        _strip_vn_accents(given_raw),
+        given_raw.lower(),
+        _strip_vn_accents(fn),
+        fn.lower(),
+        str(sv.get("studentCode") or "").strip().upper(),
+    )
 
 
 def _load_crm_index() -> tuple[dict[str, dict], dict[str, dict]]:
@@ -271,14 +294,8 @@ def fetch_jaxtina_attendance(target_date: str | None = None) -> dict[str, Any]:
                 }
             )
 
-        # Khóa cố định thứ tự sinh viên theo Mã SV tăng dần (bất biến qua mọi lần xuất)
-        students_out.sort(
-            key=lambda x: (
-                str(x.get("studentCode") or "").strip().upper(),
-                str(x.get("fullName") or "").strip().lower(),
-                str(x.get("studentId") or ""),
-            )
-        )
+        # Khóa cố định thứ tự sinh viên theo Alphabet A-Z (Tên -> Họ & Tên đệm -> Mã SV, bất biến qua mọi lần xuất)
+        students_out.sort(key=_vn_alpha_sort_key)
 
         # Tóm tắt theo ngày cho từng ngày trong scan_dates
         day_summaries: dict[str, dict[str, Any]] = {}
@@ -492,16 +509,9 @@ def export_class_excels(data: dict[str, Any]) -> list[Path]:
         ws.cell(11, overall_col).border = border_all
         ws.column_dimensions[get_column_letter(overall_col)].width = 14
 
-        # Rows 12+: Students (khóa cố định thứ tự theo Mã SV)
+        # Rows 12+: Students (khóa cố định thứ tự theo Alphabet A-Z: Tên -> Họ tên -> Mã SV)
         start_row = 12
-        sorted_students = sorted(
-            cls["students"],
-            key=lambda x: (
-                str(x.get("studentCode") or "").strip().upper(),
-                str(x.get("fullName") or "").strip().lower(),
-                str(x.get("studentId") or ""),
-            ),
-        )
+        sorted_students = sorted(cls["students"], key=_vn_alpha_sort_key)
         for idx, sv in enumerate(sorted_students, start=1):
             r = start_row + idx - 1
             ws.row_dimensions[r].height = 20
@@ -1581,14 +1591,29 @@ async function downloadClassExcel(className, fallbackHref, btnEl) {{
       ws.getCell(11, overallCol).border = thinBorder;
       ws.getColumn(overallCol).width = 14;
 
-      // Rows 12+: Students (khóa cứng thứ tự theo Mã SV tăng dần để không bao giờ đảo hàng giữa các lần xuất)
+      // Rows 12+: Students (khóa cứng thứ tự theo Alphabet Tiếng Việt A-Z: Tên -> Họ tên -> Mã SV)
       const sColLtr = colToLetter(firstSessCol);
       const eColLtr = colToLetter(lastSessCol);
+      const normVn = (s) => String(s || '').trim().toLowerCase().replace(/đ/g, 'd').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+      const getGiven = (full) => {{
+        const parts = String(full || '').trim().replace(/\\s+/g, ' ').split(' ').filter(Boolean);
+        const words = parts.filter((p) => !/^\\d+$/.test(p));
+        return words.length ? words[words.length - 1] : (parts[parts.length - 1] || '');
+      }};
       const orderedStudents = [...hist.students].sort((a, b) => {{
-        const ca = String(a.studentCode || '').trim().toUpperCase();
-        const cb = String(b.studentCode || '').trim().toUpperCase();
-        if (ca && cb && ca !== cb) return ca.localeCompare(cb, 'en', {{ numeric: true, sensitivity: 'base' }});
-        return String(a.fullName || '').localeCompare(String(b.fullName || ''), 'vi');
+        const fa = String(a.fullName || '').trim().replace(/\\s+/g, ' ');
+        const fb = String(b.fullName || '').trim().replace(/\\s+/g, ' ');
+        const ga = getGiven(fa);
+        const gb = getGiven(fb);
+        const cmpGivenBase = normVn(ga).localeCompare(normVn(gb), 'en');
+        if (cmpGivenBase !== 0) return cmpGivenBase;
+        const cmpGivenExact = ga.localeCompare(gb, 'vi', {{ sensitivity: 'variant' }});
+        if (cmpGivenExact !== 0) return cmpGivenExact;
+        const cmpFullBase = normVn(fa).localeCompare(normVn(fb), 'en');
+        if (cmpFullBase !== 0) return cmpFullBase;
+        const cmpFullExact = fa.localeCompare(fb, 'vi', {{ sensitivity: 'variant' }});
+        if (cmpFullExact !== 0) return cmpFullExact;
+        return String(a.studentCode || '').trim().toUpperCase().localeCompare(String(b.studentCode || '').trim().toUpperCase(), 'en', {{ numeric: true, sensitivity: 'base' }});
       }});
       orderedStudents.forEach((sv, idx) => {{
         const r = 12 + idx;
